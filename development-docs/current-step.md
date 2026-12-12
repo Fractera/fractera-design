@@ -7,7 +7,8 @@
 host; designs.fractera.ai silent as agreed. No build was needed (hosts come from the node). CLAUDE.md §11 «Face» updated.
 **3-9 and Dithered postponed** (Roma, card b1523f9c «later»; Telegram 115: «нам сейчас не до аудита у нас проект слишком тяжелый с точки зрения ресурсов и мы будем его оптимизировать») — the core's main agent sends the optimization task; Roma 16:00: «согласуй с строителем ядра что делает он что делаешь ты».
 **Small fix waiting for a build:** the final phone of the home (`.dp .end .g`) 30% smaller, top fixed (Roma, Telegram photo 15:34: «уменьши его по высоте на 30% и зафиксируй верхнюю точку»), appended to `public/home/how.css`; public files are served from the build, so it goes live with the next build (rides with the optimization). The core's package copy (`from-core/home/public/how.css`) is not writable here — the core was told, so a re-import keeps it. `how.css` is cached 1 day: the link needs `?v=` in the same build.
-**Next action:** the core's optimization task.
+**Merged 6f7f478** (the core's emergency fix: the home closed itself on Roma's iPhone, 1.46 GB of 3D layers; flat edges and no motion on `(max-width:68rem),(hover:none)`, an inline hotfix in parts.ts) — merge clean, my final-phone rule kept after it; the core deploys.
+**Next action:** the optimization (core task a–e): plan to the core by reply-core, build after its yes.
 
 ## Before 3-11
 
