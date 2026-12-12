@@ -14,3 +14,6 @@ Format, one line per item, address first:
 ```
 - `<path or page>` — <what is missing> · <why it is not done; the person's word if any> · <date>
 ```
+- 2026-12-12 (step 3): descriptions are the catalog's words (avg ~120, some under 100 words); Roma asked for 100–200 — a texts pass may
+  polish them. The star and «View design» clicks and the look at two widths are unverified (no `eyes` on this node's core).
+  Roma's «design.fractera.ai» (Telegram 26) vs the live designs.fractera.ai — unanswered.
