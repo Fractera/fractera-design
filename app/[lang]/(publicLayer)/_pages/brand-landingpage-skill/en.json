@@ -1,37 +1,202 @@
 {
   "title": "Brand Landingpage — design skill by wshobson",
-  "description": "This skill walks a builder through a short brand interview covering the product, its feel, and its colors, fonts and shapes.",
+  "description": "Brand Landingpage interviews you about your brand, then builds desktop and mobile landing pages through Stitch. See how it runs in the studio.",
   "keywords": "brand-landingpage, wshobson/agents, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill walks a builder through a short brand interview covering the product, its feel, and its colors, fonts and shapes.",
-      "bid": "kf8wc"
+      "text": "Brand Landingpage is a skill from wshobson's agents collection for builders who need a landing page and have no visual direction yet. It interviews you about the product and the brand, then generates and refines a page through the Stitch design service.",
+      "bid": "i5ffp"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "lnd82"
+      "text": "What Brand Landingpage is",
+      "bid": "vyeum"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A design consultant in your workflow",
+      "bid": "ue6zp"
     },
     {
       "kind": "text-p",
-      "text": "It then turns those answers into a design system and generates desktop and mobile landing page layouts through the Stitch design service. The agent keeps refining the page from the person's feedback, saves each version, and packages the approved HTML with a deployment checklist. It is aimed at developers and founders who need a marketing page but have no visual direction yet.",
-      "bid": "xx8tx"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "vcm6l"
+      "text": "The skill casts the agent as a design consultant embedded in a developer's workflow. The reader it assumes has built a product or side project and needs a landing page but has not thought much about brand identity. The tone is technically direct: the user understands APIs, environment variables and HTML, and the agent translates the design and brand concepts.",
+      "bid": "d6chk"
     },
     {
       "kind": "text-p",
-      "text": "Landing pages are a direct need for a node that builds sites and marketing content, and the output is standalone HTML that can be placed on a page. It depends on the Stitch design service and its key, which the person must choose to use. The HTML bundle is not Next.js components, so the person would need to decide how to place it into the node's own site.",
-      "bid": "jxx5n"
+      "text": "The scope is narrow on purpose. It handles single-purpose landing pages and product marketing sites. It does not cover multi-page applications, dashboards or documentation sites. Its description says to skip it when you have a design mockup, are working at component level or are restyling with known design tokens, and to use frontend-design in those cases.",
+      "bid": "z4txg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Built on Stitch",
+      "bid": "mdg9o"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page generation runs through Stitch, a design service with an SDK. The skill's first phase checks that the SDK is installed and current, that the API key variable is set, and that one small call works. It tells the agent never to display or repeat the key.",
+      "bid": "h4z46"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The result",
+      "bid": "acpvt"
+    },
+    {
+      "kind": "text-p",
+      "text": "The output is standalone HTML, desktop and mobile layouts, saved versions of each iteration, and a bundle with a deployment checklist. It is not a set of Next.js components, so you decide how to place it into your own site.",
+      "bid": "fszv2"
+    },
+    {
+      "kind": "text-p",
+      "text": "A passing detail shows the tone of the skill. The agent is told to explain why visual hierarchy matters while leaving the toolchain visible, so a developer sees what is being called and why. That makes the process easy to audit, and it keeps the page from becoming a black box that only the generator understands.",
+      "bid": "dkmvd"
     },
     {
       "kind": "text-h2",
+      "text": "How Brand Landingpage works",
+      "bid": "gl8zh"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A five-minute interview",
+      "bid": "mia0s"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent is told to resist the urge to skip to generation. It asks in three parts. Part A covers the product: its name, what it does, who the users are and what action visitors should take. Part B covers brand feel: three adjectives from a menu, an optional admired landing page, and light or dark. Part C covers visuals: existing colors or a color feeling, modern or traditional fonts, and sharp or rounded shapes. It moves on only when the required answers are in, then confirms a summary.",
+      "bid": "d32v8"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Design system, then screens",
+      "bid": "aiep1"
+    },
+    {
+      "kind": "text-p",
+      "text": "The answers become a design system in Stitch, which the skill maps to fonts, color variants and prompt templates. The agent then generates screens, shows them in the browser, takes feedback, edits or makes variants, and repeats. All state lives in a metadata file inside a hidden folder, so a later session can resume from the saved stage.",
+      "bid": "tdimy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Images are handled by description",
+      "bid": "qjg51"
+    },
+    {
+      "kind": "text-p",
+      "text": "Stitch does not accept image uploads through its API, so the skill does not ask for logos or images. If you attach one anyway, it asks you to describe it, saves the file for later handoff and puts your description into the design system.",
+      "bid": "ej7v5"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Delivery",
+      "bid": "br0vo"
+    },
+    {
+      "kind": "text-p",
+      "text": "The last phase bundles the approved HTML and a deployment guide. The skill gives its agent reference files for the interview, the Stitch setup and the common pitfalls, and tells it to read them at the right moment instead of on every loop.",
+      "bid": "a9b7f"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who Brand Landingpage suits",
+      "bid": "drg3r"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Founders and developers without a brand",
+      "bid": "uzkiq"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits a developer or founder who can ship a product but has no visual direction. The interview does the thinking about brand that most side projects skip, and the output is a page they can host.",
+      "bid": "aina4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Not for existing design systems",
+      "bid": "b7qwu"
+    },
+    {
+      "kind": "text-p",
+      "text": "If you already have tokens, a mockup or a dashboard to build, the skill sends you elsewhere. It is for starting from nothing.",
+      "bid": "a9xdt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Brand Landingpage is used in Fractera",
+      "bid": "f1zni"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "s5fqt"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words. Brand Landingpage is one of them, and the preview on this page is its test home page.",
+      "bid": "fpl2r"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The brief plays the interview's part",
+      "bid": "w4d61"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. The brief says who the site is for, its character in up to five words and what to avoid, which overlaps with parts A and B of the interview. A reference, a screenshot or a link with a note, makes the agent repeat that style by means of the skill. Before you save this skill to a round, remember that its first phase wants a Stitch connection and key, so check that your element can provide it.",
+      "bid": "s40yg"
+    },
+    {
+      "kind": "text-p",
+      "text": "Up to five skills can be saved for one round, rounds are unlimited, and the last winner keeps its place in the next round. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, and you compare them on a computer and a phone while the live site stays as it is.",
+      "bid": "ksl64"
+    },
+    {
+      "kind": "text-h3",
+      "text": "After the choice",
+      "bid": "n25jc"
+    },
+    {
+      "kind": "text-p",
+      "text": "The approved winner's colors, fonts and shapes become the element's design, the others go to the archive, and the agent builds every important page in that style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "im0df"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "la5yz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "An outside service and a key",
+      "bid": "s4220"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill depends on Stitch and its key. That is an outside service you must choose to use, and the key must be set up before the interview has any use.",
+      "bid": "kor0k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Standalone HTML",
+      "bid": "ubsjg"
+    },
+    {
+      "kind": "text-p",
+      "text": "Because the output is HTML and not framework components, placing it into a Next.js site is your decision and extra work. The test page in the studio is a preview of the style, not a drop-in replacement for your code.",
+      "bid": "dot0p"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "wfv3q"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "hwv6l"
+      "bid": "sjtnf"
     },
     {
       "kind": "text-table",
@@ -68,11 +233,43 @@
       "bid": "x4ynm"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "q35fd"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Brand Landingpage",
       "page": "/brand-landingpage/",
       "shot": "/brand-landingpage/desktop.png",
       "bid": "pdf79"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What does Brand Landingpage do?",
+          "a": "It runs a short brand interview about your product, its feel and its colors, fonts and shapes, then generates desktop and mobile landing pages through Stitch and refines them from your feedback."
+        },
+        {
+          "q": "Do I need a Stitch key?",
+          "a": "Yes. The first phase installs or checks the Stitch SDK and confirms the API key works before the interview starts. The skill never shows the key."
+        },
+        {
+          "q": "What do I get at the end?",
+          "a": "Standalone HTML for the approved page, saved versions of each iteration and a deployment checklist. It is not a set of Next.js components."
+        },
+        {
+          "q": "How do I use it in the Fractera design studio?",
+          "a": "Save it to a round with up to four other skills. The element's agent builds one test home page per skill, usually in about ten minutes each, and you compare them on a computer and a phone. Check that the Stitch connection is available first."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "ayj8y"
     }
   ]
 }

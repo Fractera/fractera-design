@@ -1,6 +1,5 @@
 {
   "order": 107,
-  "noindex": true,
   "ogImage": "/design-taste-frontend/og.png",
   "heroImage": "/design-taste-frontend/desktop.png",
   "heroAlt": "The first screen of the Design Taste Frontend design preview",
@@ -10,5 +9,6 @@
     "license": "MIT",
     "listing": "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend",
     "author": "leonxlnx"
-  }
+  },
+  "words": "hand"
 }

@@ -1,6 +1,5 @@
 {
   "order": 144,
-  "noindex": true,
   "ogImage": "/brand-landingpage/og.png",
   "heroImage": "/brand-landingpage/desktop.png",
   "heroAlt": "The first screen of the Brand Landingpage design preview",
@@ -10,5 +9,6 @@
     "license": "MIT",
     "listing": "https://skills.sh/wshobson/agents/brand-landingpage",
     "author": "wshobson"
-  }
+  },
+  "words": "hand"
 }

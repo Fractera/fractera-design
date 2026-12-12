@@ -1,37 +1,197 @@
 {
   "title": "Frontend Design — design skill by nexu-io",
-  "description": "This skill guides an agent to design and build production-grade frontend interfaces such as websites, landing pages, dashboards, app screens and React…",
+  "description": "Frontend Design from Open Design, adapted from Anthropic's skill: pick an audience, commit to one look, build real states. See it in the Fractera studio.",
   "keywords": "frontend-design, nexu-io/open-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill guides an agent to design and build production-grade frontend interfaces such as websites, landing pages, dashboards, app screens and React components.",
-      "bid": "gx2x4"
+      "text": "Frontend Design from the nexu-io Open Design project is a short, plain skill for building real interfaces. It is adapted from Anthropic's own frontend-design skill, and it asks the agent to commit to one clear look and ship working code.",
+      "bid": "as7h0"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "ud4fl"
+      "text": "What this Frontend Design skill is",
+      "bid": "rff2i"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A skill adapted from Anthropic's",
+      "bid": "ixqvx"
     },
     {
       "kind": "text-p",
-      "text": "It asks the agent to settle the audience and tone first, commit to one concrete aesthetic direction, and then implement working HTML/CSS/JS or framework code with real states, responsive layout and accessibility. It is aimed at people building product UI or redesigning existing screens.",
-      "bid": "bl5lc"
+      "text": "The skill file says in its first line that it is adapted from Anthropic's official frontend-design skill for OpenDesign, and its metadata links the upstream source. It lives in the Open Design repository, a workspace that describes itself as a collaborative design agent environment with skills, templates, design systems and plugins. The licence is Apache-2.0, and the full terms sit in a license file next to the skill.",
+      "bid": "pximt"
     },
     {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "i6feg"
+      "kind": "text-h3",
+      "text": "Working code, not a poster",
+      "bid": "fbzjj"
     },
     {
       "kind": "text-p",
-      "text": "It directly serves building and beautifying the node's web products and pages and needs no outside service; it is stack-agnostic guidance that works with the node's Next.js and Tailwind setup, though it refers to OpenDesign injections that a node will not provide, which only reduces its usefulness. The license is Apache-2.0, stated in LICENSE.txt, which I did not review in detail.",
-      "bid": "iqqqh"
+      "text": "The goal is stated plainly: not to make it nicer, but to ship working frontend code with a clear design point of view and enough product detail that it feels designed for the user's context. The skill covers websites, landing pages, dashboards, application screens, HTML artifacts and React, Vue or Svelte components.",
+      "bid": "hmhmi"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Honest content",
+      "bid": "hdbj3"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill tells the agent to use honest content. If data is unknown, label it as sample, pending or unavailable instead of inventing claims. A dashboard should include the filters, empty, loading and error states, tables and navigation that a real person expects.",
+      "bid": "c1me4"
     },
     {
       "kind": "text-h2",
+      "text": "How it works",
+      "bid": "r49e8"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Understand, then commit",
+      "bid": "tbsev"
+    },
+    {
+      "kind": "text-p",
+      "text": "The workflow has six steps. First the agent reads the brief: audience, main job, domain and tone, plus technical limits such as framework and accessibility. If the repository already has design tokens, components, screenshots or a DESIGN.md, those are the source of truth. Second, the agent commits to one aesthetic direction, such as brutally minimal, editorial, luxury, playful, industrial or calm enterprise, and makes it concrete through type, spacing, color, hierarchy, motion and component shape.",
+      "bid": "d4537"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Avoid the obvious defaults",
+      "bid": "wv4r1"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill lists generic habits to avoid: purple-blue gradients, vague glass cards, interchangeable SaaS layouts, over-rounded cards, stock icon rows and decorative blobs that serve nothing. The same instinct appears in its craft step. Type should be expressive but readable, accent color is used sparingly, and texture, borders and shadows appear only when they support the concept.",
+      "bid": "yfr7w"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Build with the project's own parts",
+      "bid": "zvwnw"
+    },
+    {
+      "kind": "text-p",
+      "text": "For code, the skill prefers the repository's framework, components, icons and tokens. A standalone artifact is self-contained HTML, CSS and JavaScript unless a framework is requested. It asks for semantic markup, keyboard-accessible controls, visible focus states, sensible contrast and CSS variables for repeated colors, spacing, shadows and type scale.",
+      "bid": "f9t6e"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Review before delivery",
+      "bid": "vfyq0"
+    },
+    {
+      "kind": "text-p",
+      "text": "The last step is a self-review. The interface should work at mobile and desktop widths, text should fit its containers, interactive elements should have hover, focus, active and disabled states, the design should avoid obvious AI tropes, and the result should have one memorable quality a person could describe after closing the page.",
+      "bid": "y43pf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who this skill suits",
+      "bid": "q8hs4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Product interfaces and redesigns",
+      "bid": "axbwu"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at people building product UI or redesigning existing screens, and it makes no assumptions about stack. Dashboards and tools should be scannable and dense enough for repeated use, while marketing pages can be more expressive.",
+      "bid": "ofuio"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A light touch",
+      "bid": "k81ns"
+    },
+    {
+      "kind": "text-p",
+      "text": "At about five kilobytes, it is one of the shortest design skills in the library. It does not bring scripts, theme catalogs or scoring tables. That suits a team that wants a design prompt without a heavy method, and it leaves more decisions to the agent.",
+      "bid": "o8x3m"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill's own example prompt shows the intended scale: a production-quality SaaS analytics dashboard for a finance team, with real interaction states, refined typography and a distinctive visual direction. That is a brief with a person, a job and a feeling in it, and the skill is written to turn a brief of that kind into code that someone could actually use on the first day.",
+      "bid": "ycb6d"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "zfk18"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "ggt2k"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words. Frontend Design from nexu-io is one of them, and the preview on this page is its test home page.",
+      "bid": "ws8oh"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Brief, reference and round",
+      "bid": "fy2oz"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. The brief says who the site is for, its character in up to five words and what to avoid. A reference, a screenshot or a link with a note, makes the agent repeat that style by means of the skill. This skill's first step is exactly an audience and tone question, so the brief answers it directly.",
+      "bid": "uchvd"
+    },
+    {
+      "kind": "text-p",
+      "text": "Up to five skills can be saved in a round, rounds are unlimited, and the last winner keeps its place in the next one. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, and you compare them on a computer and a phone while your live site stays as it is.",
+      "bid": "bvrx4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "After the choice",
+      "bid": "uqaox"
+    },
+    {
+      "kind": "text-p",
+      "text": "The approved winner's colors, fonts and shapes become the element's design. The other test pages go to the archive, and the agent builds every important page in the chosen style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "dwvma"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "rl6jr"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Some lines point to OpenDesign",
+      "bid": "dca28"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill has a section on OpenDesign integration, where an injected design system acts as the brand contract and craft references such as typography and color are applied. A node does not provide those injections. The skill still works from its general rules, and it is less rich without them.",
+      "bid": "pgz7b"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A short skill gives you variance",
+      "bid": "pyxs4"
+    },
+    {
+      "kind": "text-p",
+      "text": "With few rules, results depend more on the agent and the brief. Two runs can differ more than with a rule-heavy skill. Use a clear brief and compare it with a stricter skill in the same round.",
+      "bid": "uyx68"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "tpupv"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "we0c0"
+      "bid": "j8gpr"
     },
     {
       "kind": "text-table",
@@ -68,11 +228,43 @@
       "bid": "nusq2"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "pq7u2"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Frontend Design",
       "page": "/open-design-frontend-design/",
       "shot": "/open-design-frontend-design/desktop.png",
       "bid": "q6jb1"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the nexu-io Frontend Design skill?",
+          "a": "It is a short skill from the Open Design project, adapted from Anthropic's frontend-design skill. It asks an agent to settle audience and tone, commit to one look, and ship working, accessible, responsive code."
+        },
+        {
+          "q": "How is it different from Anthropic's version?",
+          "a": "It keeps the same method and adds OpenDesign notes for design systems and craft references. Those notes do not apply on a Fractera node, so the core workflow is what runs."
+        },
+        {
+          "q": "What does it tell the agent to avoid?",
+          "a": "Purple-blue gradients, vague glass cards, interchangeable SaaS layouts, over-rounded cards, stock icon rows and decorative blobs, along with invented claims and data."
+        },
+        {
+          "q": "How do I try it in the Fractera design studio?",
+          "a": "Search the library for it, save it to a round with up to four other skills, and your element's agent builds one test home page per skill, usually in about ten minutes each. Compare them on a computer and a phone."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the Apache-2.0 licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "uwp9j"
     }
   ]
 }

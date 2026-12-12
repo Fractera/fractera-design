@@ -1,37 +1,187 @@
 {
   "title": "Hallmark — design skill by nutlope",
-  "description": "Hallmark is a design skill that makes an agent build new websites and pages that look deliberately designed rather than generated.",
+  "description": "Hallmark from Together AI deals three of fifty design themes and lints each page in a real browser. See how it works and how the Fractera studio uses it.",
   "keywords": "hallmark, nutlope/hallmark, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Hallmark is a design skill that makes an agent build new websites and pages that look deliberately designed rather than generated.",
-      "bid": "w0tbm"
+      "text": "Hallmark is a design skill from Together AI for Claude Code, Codex, Cursor and OpenCode. It sets a hard floor of rules against machine-made looks, deals a visual theme to build on, and checks the finished page in a real browser.",
+      "bid": "sa8xn"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "gjnpo"
+      "text": "What Hallmark is",
+      "bid": "r76zp"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A floor, then freedom",
+      "bid": "frpfl"
     },
     {
       "kind": "text-p",
-      "text": "It enforces a hard floor of anti-default rules, deals a theme and layout shape so consecutive builds differ, and runs lint and screenshot checks on the output. It is aimed at people building landing pages and sites who want their UI to look made by a designer.",
-      "bid": "vp7dc"
+      "text": "The README describes Hallmark as holding a hard floor and then getting out of the way. The rules come in tiers. The Floor never ships: contrast, focus, reduced motion, invented facts and a broken phone layout are all refused. Reflex gates cover the defaults a model falls into, and a build with a reason may overrule one on the record. Finish checks are craft points. The agent knows which rules are fixed and which it can argue with.",
+      "bid": "wkca2"
     },
     {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "xrl6a"
+      "kind": "text-h3",
+      "text": "Fifty themes, three at a time",
+      "bid": "j0vv3"
     },
     {
       "kind": "text-p",
-      "text": "It directly serves building sites and landing pages on a Next.js node, and its image generation and photo library are optional paid or outside services the person chooses. It also installs an edit-time hook into the user's .claude/settings.json, which the person should know about. Its scripts use puppeteer and a Together AI call, which only send prompts and image requests out, not the person's dat",
-      "bid": "hk34o"
+      "text": "A theme in Hallmark is a material: paper, type, colour, surfaces, its own components and texture, with a picture of a finished page. The catalog has fifty, each kept in one file of at most 8 KB. For a new build the skill deals three themes that fit the prompt and have not been used lately, and the page is built around one of them. A theme never says what a page contains or in what order, so two prompts in the same theme produce different pages.",
+      "bid": "e0cca"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Built from the job",
+      "bid": "qrpqj"
+    },
+    {
+      "kind": "text-p",
+      "text": "Hallmark starts from what the visitor came to do. A booking page books, a shop sells, a newsletter subscribes, and the main action sits where that kind of page puts it. The page ends on that action. If you ask for a custom page, the skill drops the themes and works from your prompt alone, under the same rules and checks.",
+      "bid": "o078o"
     },
     {
       "kind": "text-h2",
+      "text": "How a Hallmark build runs",
+      "bid": "a9qkp"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Pre-flight and the ask",
+      "bid": "u7bxb"
+    },
+    {
+      "kind": "text-p",
+      "text": "Pre-flight reads the project: fonts, palette, framework and any locked design file. The skill then asks once for the material it needs, such as photos, screenshots and real numbers, and says nothing is invented. You can also point it at a URL, a dev server or an app, and it captures the screenshots itself.",
+      "bid": "i0o2a"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Hero first, then the rest",
+      "bid": "biyg0"
+    },
+    {
+      "kind": "text-p",
+      "text": "The hero is built alone, rendered and reviewed cold before the rest of the page exists. After that the skill runs a linter in a real browser at eight widths, and a subagent reviews the page with fresh eyes. Each page is self-contained HTML and CSS, and the first CSS comment records the decisions it took.",
+      "bid": "kj6g7"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Photographs with credit",
+      "bid": "h1i73"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill ships a library of 755 openly licensed photographs, picked per subject and credited on the page. The README says the list holds links to files on Wikimedia Commons and no image files, each with its own licence such as CC0, public domain, CC BY or CC BY-SA. It does not use stock sites.",
+      "bid": "cm1cw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Redesign and audit by name",
+      "bid": "ew9qc"
+    },
+    {
+      "kind": "text-p",
+      "text": "Hallmark never starts on an existing design unless you name it. The command redesign rebuilds a page and keeps its content and wiring. The command audit only reports. Before a redesign, a tool records every link, field, handler and heading, and fails the redesign if one goes missing.",
+      "bid": "kai4r"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who Hallmark suits",
+      "bid": "g6zrt"
+    },
+    {
+      "kind": "text-h3",
+      "text": "People building new sites and landing pages",
+      "bid": "of1bw"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is for someone who wants a new page that looks made by a designer. The theme library and the job-first structure suit product pages, studios, shops and services. It points to Impeccable, frontend-design, Open Design, Kami and taste-skill as its influences, so it sits in a family of anti-generic design skills.",
+      "bid": "ga97n"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What it needs on your machine",
+      "bid": "pgmik"
+    },
+    {
+      "kind": "text-p",
+      "text": "It needs Node 18 or later. The browser checks and screenshots also need puppeteer-core and Chrome. Without them the static checks still run. The installer can add an edit-time Floor check to Claude Code, and image generation goes through a Together AI call, which is an outside service you choose to use.",
+      "bid": "cv448"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Hallmark is used in Fractera",
+      "bid": "ykyw4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "q8473"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills written by third-party developers, each with its GitHub link, and you search it by describing what you want in your own words. Hallmark is one of them, and the preview on this page is its test home page.",
+      "bid": "fcojj"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Brief and reference",
+      "bid": "hoj6v"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. The brief says who the site is for, its character in up to five words and what to avoid, and it goes into every test page. A reference, a screenshot or a link with a note, makes the agent repeat that style by means of the skill. Hallmark's own habit of asking once for photos and real numbers fits this: the brief gives it the facts, so the test page does not need invented ones.",
+      "bid": "qnhrw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Comparing and choosing",
+      "bid": "wqow4"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can save up to five skills for one round and run as many rounds as you like. The last winner keeps its place in the next round. For each saved skill the element's own agent builds the same test home page, one at a time, usually in about ten minutes, and you compare them on a computer and a phone while the live site stays as it is. The approved winner's colors, fonts and shapes become the element's design, the others go to the archive, and the agent builds every important page in the chosen style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "uzncc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "nexsw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Built for new pages",
+      "bid": "i7zs7"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill's own description says to use it for something new, and never on an existing design unless you name Hallmark. Its redesign command exists, but a test home page in the studio is a new build, which is the case it was made for.",
+      "bid": "tyt8u"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Outside services and hooks",
+      "bid": "g7v79"
+    },
+    {
+      "kind": "text-p",
+      "text": "The image generation goes to Together AI and the photo library points to Wikimedia Commons, so both involve outside services. The optional hook edits your Claude Code settings. Know what you accept before installing it yourself.",
+      "bid": "esf55"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "lqfk0"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "q9cul"
+      "bid": "xmz8w"
     },
     {
       "kind": "text-table",
@@ -68,11 +218,43 @@
       "bid": "r2fug"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "v97pw"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Hallmark",
       "page": "/hallmark/",
       "shot": "/hallmark/desktop.png",
       "bid": "nr4nx"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is Hallmark?",
+          "a": "Hallmark is a design skill from Together AI that makes an agent build pages that look designed. It enforces a hard floor of rules, deals themes from a catalog of fifty, and lints the result in a real browser."
+        },
+        {
+          "q": "How do Hallmark themes work?",
+          "a": "A theme is a material: paper, type, colour, surfaces and texture. The skill deals three that fit the prompt, and the page's layout is built from its job, so two prompts in one theme give different pages."
+        },
+        {
+          "q": "Can Hallmark redesign an existing page?",
+          "a": "Yes, but only when you name it, as in redesign or audit with a path. A redesign keeps content and wiring and checks that no link, field or heading went missing. Audit only reports."
+        },
+        {
+          "q": "How does Hallmark fit the Fractera design studio?",
+          "a": "It is one of the library's skills. Save it to a round with up to four others, and your element's agent builds the same test home page for each, usually in about ten minutes apiece. You compare on a computer and a phone, then pick a winner."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "jlw7o"
     }
   ]
 }

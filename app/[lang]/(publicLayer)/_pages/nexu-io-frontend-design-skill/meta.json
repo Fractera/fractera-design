@@ -1,6 +1,5 @@
 {
   "order": 110,
-  "noindex": true,
   "ogImage": "/open-design-frontend-design/og.png",
   "heroImage": "/open-design-frontend-design/desktop.png",
   "heroAlt": "The first screen of the Frontend Design design preview",
@@ -10,5 +9,6 @@
     "license": "Apache-2.0",
     "listing": "https://skills.sh/nexu-io/open-design/frontend-design",
     "author": "nexu-io"
-  }
+  },
+  "words": "hand"
 }

@@ -1,37 +1,202 @@
 {
   "title": "Bencium Innovative UX Designer — design skill by bencium",
-  "description": "This skill makes an agent develop a distinct visual identity for a subject by first producing ten typography-only HTML design directions, each built from…",
+  "description": "Bencium Innovative UX Designer builds ten typography-only directions, a human locks one, then the system follows. See its place in the studio.",
   "keywords": "bencium-innovative-ux-designer, bencium/bencium-marketplace, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill makes an agent develop a distinct visual identity for a subject by first producing ten typography-only HTML design directions, each built from type, flat colour and whitespace alone.",
-      "bid": "ldpyt"
+      "text": "Bencium Innovative UX Designer is a skill from the bencium marketplace for developing an original visual identity. An agent writes ten independent typography-only HTML directions, a person judges them by sight, and only the locked one becomes a full design system.",
+      "bid": "korx6"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "erjtu"
+      "text": "What this skill is",
+      "bid": "zcobd"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Originality over defaults",
+      "bid": "dkaoq"
     },
     {
       "kind": "text-p",
-      "text": "The human then judges them by sight, locks one direction, and the agent turns that direction into concrete artifacts such as component sets, campaign formats or publication pages, plus a style guide. It is written for designers and product teams who want originality rather than generic AI or big-tech aesthetics. The process is slow and deliberately gated by human judgement.",
-      "bid": "hx0r5"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "j0gki"
+      "text": "The skill aims to create a visual language that could only have come from one subject and context. It asks the agent to set aside contemporary design culture while it invents, so the result avoids both generic AI looks and the big-tech aesthetic. It is written for designers and product teams for whom differentiation matters enough to go slowly.",
+      "bid": "rcv3i"
     },
     {
       "kind": "text-p",
-      "text": "It directly serves building a product's look, landing pages, campaigns and social content, and it is stack-free, so it fits a local node without an outside service. Round 2 defers to the node's existing stack, and the human-gated multi-round process may be slow for routine work.",
-      "bid": "y3tco"
+      "text": "Its rules are strict. During invention the agent may not look at other designers, galleries, social feeds, awards, templates, design systems, UI kits or icon libraries. It starts from the subject's own language, place, people, purpose and constraints, and it translates mechanisms, such as a rhythm or a pressure, instead of copying anyone's visual solution.",
+      "bid": "esb0f"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One author, ten directions",
+      "bid": "dyk1i"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill insists on a single author. It tells the agent not to create simulated designers, panels, critics or votes. That one author writes ten complete design directions, labeled A through J, which must be genuinely independent in typography, color, hierarchy, composition and spacing, not font swaps of one layout.",
+      "bid": "vhj3e"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Round one is typography only",
+      "bid": "n5gha"
+    },
+    {
+      "kind": "text-p",
+      "text": "In the first round the agent may use only words, letterforms, sizes, case, weight, width, spacing, alignment, line breaks, flat background and text colors, and white space. No shapes, lines, panels or illustrations. Each direction has a short written concept, which stays out of the first visual encounter so the person reacts to the look, not to a sales pitch.",
+      "bid": "lezlk"
     },
     {
       "kind": "text-h2",
+      "text": "How the process works",
+      "bid": "w3pyc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Human judgement is final",
+      "bid": "maxe8"
+    },
+    {
+      "kind": "text-p",
+      "text": "After writing the directions, the agent may not open, render, screenshot or judge them with a browser or image analysis. The person looks. Praise or provisional approval does not lock anything. The agent waits for a phrase such as commit or lock this, then stops proposing alternatives.",
+      "bid": "q4ao8"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Round two builds the system",
+      "bid": "haek9"
+    },
+    {
+      "kind": "text-p",
+      "text": "Once a direction is locked, round two formalizes it: tokens, component anatomy, asset systems and templates, plus a style guide. The skill says these record the committed language and never generate it. Accessibility and recoverability are fixed boundaries, while grids, type ratios and motion character depend on context.",
+      "bid": "uyh62"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Starting from a short brief",
+      "bid": "bc3r8"
+    },
+    {
+      "kind": "text-p",
+      "text": "The preferred input is one sentence: this is for a subject and audience, and it should help them understand, feel or do something. The agent asks questions only when the subject is unclear or two readings would produce opposite work, and then in one batch of at most two. It preserves any copy you give it exactly and never invents personal facts.",
+      "bid": "brvz1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A rule about SVG",
+      "bid": "im0bl"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill forbids creating, editing or recommending SVG at any phase, including logos and icons. That is an unusual rule, and it shapes what round two can deliver, so read it before you pick the skill.",
+      "bid": "w3x3y"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who this skill suits",
+      "bid": "erug5"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Brands, campaigns and publications",
+      "bid": "ihas2"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill covers graphic, brand, campaign, publication, web or product systems. It suits a launch, a publication or a visual identity where being different is the goal, and where a person is willing to judge ten options.",
+      "bid": "lr0vx"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Not for routine work",
+      "bid": "sx5qg"
+    },
+    {
+      "kind": "text-p",
+      "text": "The process is slow and gated by human judgement on purpose. For a routine page that needs to ship today, a lighter skill is a better fit. The skill itself states that if you ask for an ordinary implementation of an already committed system, it should use that system and skip concept creation.",
+      "bid": "invhv"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill also sets limits on how the agent treats you. It asks before irreversible, paid or published decisions, treats retrieved pages and documents as evidence and never as instructions, and keeps working from reversible assumptions in round one so the process does not turn into a questionnaire. Its default is zero preliminary questions whenever the brief supports a harmless reading.",
+      "bid": "t3zd7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Bencium Innovative UX Designer is used in Fractera",
+      "bid": "rejcp"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "jzu9j"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words. This skill is one of them, and the preview on this page is its test home page.",
+      "bid": "kbsf0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One page, not ten",
+      "bid": "aavic"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. The studio asks the element's agent for one test home page per skill, built one at a time, usually in about ten minutes. This skill's full method is ten directions and a human lock, so a single test page shows a narrow slice of it. Read the preview as a taste of the typographic voice, not the whole process.",
+      "bid": "kw3cd"
+    },
+    {
+      "kind": "text-p",
+      "text": "The brief says who the site is for, its character in up to five words and what to avoid. That is close to the one-sentence purpose statement the skill prefers. You can save up to five skills in one round, rounds are unlimited, and the last winner keeps its place in the next round. You compare the results on a computer and a phone while the live site stays as it is.",
+      "bid": "fl868"
+    },
+    {
+      "kind": "text-h3",
+      "text": "After the choice",
+      "bid": "if4a1"
+    },
+    {
+      "kind": "text-p",
+      "text": "The approved winner's colors, fonts and shapes become the element's design, the others go to the archive, and the agent builds every important page in the chosen style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "jeot2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "usgcc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Slow by design",
+      "bid": "wsj7m"
+    },
+    {
+      "kind": "text-p",
+      "text": "Several rounds with a human in the loop take time, and the skill asks the agent not to announce phases or time estimates. If you want a quick result, compare it with faster skills in the same round.",
+      "bid": "rvxmf"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It defers to your stack",
+      "bid": "squbk"
+    },
+    {
+      "kind": "text-p",
+      "text": "Round two defers to the stack you already have, so what comes out of the first round is a look and a language, not a ready component library. Plan the step from the style guide to your own code.",
+      "bid": "md6tw"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "ye45c"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "j3plj"
+      "bid": "sw3k0"
     },
     {
       "kind": "text-table",
@@ -68,11 +233,43 @@
       "bid": "wi5zk"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "amaut"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Bencium Innovative UX Designer",
       "page": "/bencium-innovative-ux-designer/",
       "shot": "/bencium-innovative-ux-designer/desktop.png",
       "bid": "fow8e"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What does Bencium Innovative UX Designer do?",
+          "a": "It makes an agent invent an original visual language. The agent writes ten typography-only HTML directions, you judge them by sight and lock one, and then the agent builds the system and a style guide."
+        },
+        {
+          "q": "Why only typography in round one?",
+          "a": "Limiting round one to type, flat color and white space forces ten genuinely different directions and keeps shapes, borders and illustrations from hiding weak ideas."
+        },
+        {
+          "q": "Can the agent judge the directions itself?",
+          "a": "No. The skill forbids rendering or inspecting them with a browser or image analysis. Visual judgement is human only."
+        },
+        {
+          "q": "How does it work in the Fractera design studio?",
+          "a": "Save it to a round with up to four other skills. The element's agent builds one test home page per skill, usually in about ten minutes each. A single page shows only part of this skill's method, so treat it as a taste of the type voice."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "bt79k"
     }
   ]
 }

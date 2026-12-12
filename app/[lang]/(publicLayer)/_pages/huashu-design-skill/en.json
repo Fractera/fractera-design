@@ -1,37 +1,197 @@
 {
   "title": "Huashu Design — design skill by alchaincyf",
-  "description": "This skill turns an agent into a design studio that makes high-fidelity HTML prototypes, 1920×1080 slide decks, timeline-driven animations and videos…",
+  "description": "Huashu Design makes an agent a design studio for HTML prototypes, decks and animations, and always shows three directions first. See how it works.",
   "keywords": "huashu-design, alchaincyf/huashu-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill turns an agent into a design studio that makes high-fidelity HTML prototypes, 1920×1080 slide decks, timeline-driven animations and videos, infographics, and social-media image sets such as Xiaohongshu cards.",
-      "bid": "n6ny9"
+      "text": "Huashu Design is a skill by alchaincyf, known as Huashu, that makes an agent work like a design studio. It produces HTML prototypes, 1920 by 1080 slide decks, animations, infographics and social image sets, and it always shows three design directions before it builds one.",
+      "bid": "tb3vi"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "kghy4"
+      "text": "What Huashu Design is",
+      "bid": "ry682"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A studio in one skill",
+      "bid": "elm4e"
     },
     {
       "kind": "text-p",
-      "text": "Before building, the agent must present three design directions as real drafts and wait for the person to pick one. It also tells the agent to check facts and brand assets first, and to run lint checks and save a short list of the person's taste preferences. The skill is aimed at designers and content makers who want output that does not look AI-generated.",
-      "bid": "jf20c"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "hc7ac"
+      "text": "The skill text opens by telling the agent it is a designer, not a programmer who writes HTML. HTML is only the medium, in the way Figma or After Effects are for other people. The standard is output that nobody can identify as AI-made. The skill also warns that the agent has a default taste, a warm cream background, high-contrast serif headlines, clay-colored accents and numbered labels, and that this default has to be left behind for each subject.",
+      "bid": "xn9kt"
     },
     {
       "kind": "text-p",
-      "text": "It directly serves making prototypes, decks, animations and social posts, which a Fractera node is for, and its output is standalone HTML and media files kept locally. The 'install' rating assumes the scripts and reference files exist; the bundle only includes SKILL.md, so the Python tools and the direction-review workflow are unverified. It also says production web apps are out of scope, so it fi",
-      "bid": "mhvno"
+      "text": "To make that standard real, the file describes a team of roles the agent plays: art director, brand researcher, visual designer, motion designer, front-end engineer and copywriter. Each has a stated job and a stated failure when it is missing.",
+      "bid": "wpwx2"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What it makes",
+      "bid": "oc175"
+    },
+    {
+      "kind": "text-p",
+      "text": "The README promises, in three to thirty minutes, a launch animation, a clickable app prototype, an editable slide deck or a print-grade infographic. Later versions added Xiaohongshu image sets, an App Store promo module and a WeChat mini program module. The skill's own scope line says visual output in HTML: interactive prototypes, variation exploration, decks, timeline animations, infographics and App Store images. It states that production web apps, SEO sites and systems that need a backend are out of scope.",
+      "bid": "yvir2"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Language of the skill",
+      "bid": "zs9kv"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill file and README are written mainly in Chinese, with English summaries and an English guide linked from the README. The agent reads the file in its own way, and the output follows the language of your request.",
+      "bid": "osfmi"
     },
     {
       "kind": "text-h2",
+      "text": "How Huashu Design works",
+      "bid": "u7wxc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three directions, always",
+      "bid": "hdp4r"
+    },
+    {
+      "kind": "text-p",
+      "text": "The central rule is a gate that applies every time, even if you name a style or a brand. The agent must first produce three design directions as real drafts and let you choose. The README says it makes six thumbnails, picks three, and builds those as actual drafts. Only after you choose does the full work start.",
+      "bid": "ocws4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Facts and brand first",
+      "bid": "nb7ps"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before design, the agent verifies facts, starts from what already exists and follows a brand asset protocol: find the real logo, product images and interface screenshots, and do not draw a brand from imagination. If it has nothing, it works from the subject. It also treats template decoration and fake content as faults.",
+      "bid": "w4acb"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A polish loop and gate files",
+      "bid": "fq974"
+    },
+    {
+      "kind": "text-p",
+      "text": "Finishing is not the end of writing. The skill asks the agent to look at its own screenshots and revise. It also turns checkpoints into files, so a missing file means a step was skipped. Three short commands at the start read the user's saved preferences, the recent look of delivered work so it can avoid repeating itself, and the tools available.",
+      "bid": "alkv6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Learning your taste",
+      "bid": "yg9b6"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill keeps a short list of the person's taste preferences and lessons from earlier projects, and applies them only within the scope you stated. The README mentions a library of 84 styles with sample pages and a design check that flags collisions between directions.",
+      "bid": "ii5mh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who Huashu Design suits",
+      "bid": "cxsad"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Designers and content makers",
+      "bid": "cwy54"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits people who want prototypes, decks, animations and social images that do not look generated. The README says each page of its own documentation was made with the skill.",
+      "bid": "hrxgn"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Not for production sites",
+      "bid": "vzuck"
+    },
+    {
+      "kind": "text-p",
+      "text": "Because production web apps are out of scope, this skill is a poor first choice if what you need is a Next.js application. It is better for the visual side: a look, a prototype, a launch piece.",
+      "bid": "fhv04"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Huashu Design is used in Fractera",
+      "bid": "s7wt0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A skill in the studio's library",
+      "bid": "itk8q"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words. Huashu Design is one of them, and the preview on this page is its test home page.",
+      "bid": "k3qsw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three directions inside one test page",
+      "bid": "u3eo7"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. The brief says who the site is for, its character in up to five words and what to avoid. This skill normally stops to show you three directions. The studio asks the element's agent for one test home page per skill, so what you see here is the outcome of that single run, which may differ from a full session with the skill on your own computer.",
+      "bid": "doib0"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can save up to five skills in a round, rounds are unlimited, and the last winner keeps its place in the next one. A reference, a screenshot or a link with a note, makes the agent repeat that style by means of the skill. The agent builds each test page one at a time, usually in about ten minutes, and you compare them on a computer and a phone while the live site stays as it is.",
+      "bid": "e62zx"
+    },
+    {
+      "kind": "text-h3",
+      "text": "After the choice",
+      "bid": "cbc79"
+    },
+    {
+      "kind": "text-p",
+      "text": "The approved winner's colors, fonts and shapes become the element's design, the others go to the archive, and the agent builds every important page in that style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "jj7vp"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "q6nme"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A big bundle",
+      "bid": "d0tar"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is more than SKILL.md. The README says references, assets, scripts and demos hold more than 430 files that the skill needs, so a partial install loses part of the method. Check the installation directory after you add it yourself.",
+      "bid": "j1dc7"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Python tools",
+      "bid": "la17g"
+    },
+    {
+      "kind": "text-p",
+      "text": "The helper scripts are written in Python, and the design check wants a Python version of Playwright. Without it the check skips itself and prints the install command.",
+      "bid": "y20wd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "r33go"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "omybf"
+      "bid": "lzsoq"
     },
     {
       "kind": "text-table",
@@ -68,11 +228,43 @@
       "bid": "u1jur"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "lc4mk"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Huashu Design",
       "page": "/huashu-design/",
       "shot": "/huashu-design/desktop.png",
       "bid": "agh48"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is Huashu Design?",
+          "a": "It is a skill by alchaincyf that makes an agent work like a design studio, producing HTML prototypes, slide decks, animations, infographics and social image sets."
+        },
+        {
+          "q": "Why does it show three directions first?",
+          "a": "The skill requires it for every task, even when you name a style or brand. It makes six thumbnails, builds three as real drafts and waits for your choice before doing the full work."
+        },
+        {
+          "q": "Can it build a production website?",
+          "a": "No. The skill says production web apps, SEO sites and systems with a backend are outside its scope. It is for visual outputs."
+        },
+        {
+          "q": "How does it run in the Fractera design studio?",
+          "a": "Save it to a round with up to four other skills. The element's agent builds one test home page per skill, usually in about ten minutes each, and you compare them on a computer and a phone before choosing."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence since 14 May 2026, for personal and commercial use. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "uqti0"
     }
   ]
 }

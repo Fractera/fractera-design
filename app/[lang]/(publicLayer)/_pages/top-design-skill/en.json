@@ -1,37 +1,192 @@
 {
   "title": "Top Design — design skill by wondelai",
-  "description": "The skill guides an agent to design award-level websites with dramatic typography, custom easing motion, scroll-driven storytelling, and performance budgets.",
+  "description": "Top Design scores a site 0 to 10 and teaches an agent award-level type, motion and scroll. See its method and its place in the Fractera design studio.",
   "keywords": "top-design, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "The skill guides an agent to design award-level websites with dramatic typography, custom easing motion, scroll-driven storytelling, and performance budgets.",
-      "bid": "zmhqh"
+      "text": "Top Design is a skill from the wondelai skills collection that aims a coding agent at award-level web design: dramatic type, custom motion, scroll that tells a story and a performance budget to keep it all fast.",
+      "bid": "ocxi4"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "buz4w"
+      "text": "What Top Design is",
+      "bid": "rlifc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A design skill with a score",
+      "bid": "bygj9"
     },
     {
       "kind": "text-p",
-      "text": "It scores a page 0-10 across typography, composition, motion, color and details, then lists fixes. It is aimed at designers and developers building landing pages, portfolios and brand sites who want an Awwwards-grade look.",
-      "bid": "eaeb9"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "mrpfi"
+      "text": "Most design skills hand the agent a list of rules. Top Design also hands it a grade. The skill rates any digital experience from 0 to 10, where 10 is a site that would be featured on Awwwards, and asks the agent to state the current score and name the specific changes needed to reach 10. A rubric describes each band, from amateur at 0 to 2 up to world-class at 10.",
+      "bid": "g2wuu"
     },
     {
       "kind": "text-p",
-      "text": "It fits directly into building and styling web pages on a Fractera node and runs without any outside account. Its style is opinionated (banned easings, mandatory 10:1 type scale), so an agent should treat its rules as guidance and check them against the node's Tailwind and shadcn/ui tokens rather than follow them blindly.",
-      "bid": "a17md"
+      "text": "The grade is built from five categories with fixed weights: typography counts for 25 percent, visual composition for 25, motion and interaction for 20, color and atmosphere for 15, and details and craft for 15. The skill gives a quick formula for the total, and each category has its own table of what a low, middle and high score looks like.",
+      "bid": "ra28l"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The agencies it copies from",
+      "bid": "mttix"
+    },
+    {
+      "kind": "text-p",
+      "text": "The text names studios such as Locomotive, Studio Freight, AREA 17, Active Theory and Hello Monday as its model, and says they share one idea: typography is the design, motion creates emotion, and white space is used on purpose. The core principle is that every pixel is intentional and nothing is default or accidental. The skill says the gap between an 8 and a 10 is intention, not skill.",
+      "bid": "phd5d"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A bundle of reference files",
+      "bid": "c440v"
+    },
+    {
+      "kind": "text-p",
+      "text": "The main file points to deeper references that the agent reads when needed: one on typography with named font pairings and fluid type scales, one on layout systems, one on animation patterns with copy-paste scroll reveals and stagger timings, and one of case studies that break down real agency sites. The skill file stays readable because the detail sits in these references.",
+      "bid": "r9cyi"
     },
     {
       "kind": "text-h2",
+      "text": "The seven pillars",
+      "bid": "vjm9u"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Typography and layout",
+      "bid": "ybwbh"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first pillar treats type as architecture. The skill asks for a scale contrast of at least ten to one between display and body text, such as 180 pixels against 14, negative tracking on large type, and a premium typeface instead of Inter, Roboto, Arial or the system font on a hero. The second pillar is layout. A strong grid is the point, because breaking it only means something when the grid is visible underneath. White space is treated as an active material, and asymmetry and bleeding images are encouraged.",
+      "bid": "fmzg5"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Motion and color",
+      "bid": "fmwvg"
+    },
+    {
+      "kind": "text-p",
+      "text": "Motion has three laws in the text: purpose over decoration, custom curves and orchestration over isolated effects. The words ease, ease-in, ease-out and linear are banned, and the skill lists expo-out, quart-out and expo-in-out curves to use instead. Page load follows a timed choreography from structure through title, subtitle and navigation. Color should feel invented for the project. The skill avoids pure black and pure white in favor of values like #0a0a0a and #fafaf9, and prefers one strong accent over a multicolor palette.",
+      "bid": "ybkmj"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Scroll, performance and micro-interactions",
+      "bid": "rzdrc"
+    },
+    {
+      "kind": "text-p",
+      "text": "The fifth pillar treats scroll as a narrative device with smooth scrolling, pinned sections and purposeful parallax on decorative elements only. The sixth makes performance a design constraint from the start, with sixty frames per second as a hard requirement, preloaded fonts and modern image formats. The seventh covers the small things: selection colors, magnetic buttons, designed focus states and considered loading and error screens.",
+      "bid": "bqjif"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each pillar closes with an ethical boundary. Layout must never hide navigation. Motion must respect reduced-motion settings and never block interaction. Scroll hijacking is called hostile. Speed must not cost accessibility. These limits are part of the skill, not an afterthought.",
+      "bid": "vltkb"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who Top Design suits",
+      "bid": "a8tht"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Brand sites and portfolios",
+      "bid": "ne6ir"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill fits landing pages, portfolios and brand sites where the look is the product. Its trigger phrases include Awwwards quality, scroll animations, parallax storytelling and cinematic web design. If you want a site that makes people stop scrolling, this is the right kind of guidance.",
+      "bid": "nx1fm"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Less suited to dense tools",
+      "bid": "ct5i6"
+    },
+    {
+      "kind": "text-p",
+      "text": "A dashboard that people use eight hours a day gains little from banned easings and a ten-to-one type scale. The rules are opinionated, and they push toward spectacle. Use the skill where spectacle serves the goal, and read its pillars as guidance to check against the rest of your design system.",
+      "bid": "c968r"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Top Design is used in Fractera",
+      "bid": "wsvvn"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "rntfd"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, reached from the panel's Build and Design page or from the element's Telegram Mini App. Its library holds more than a hundred design skills written by third-party developers, each linked to its GitHub page, and you find them by describing what you want in your own words. Top Design is one of them, and the preview here is its test home page.",
+      "bid": "u9ofz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What a round looks like",
+      "bid": "kn2fr"
+    },
+    {
+      "kind": "text-p",
+      "text": "In the studio you pick skills, add an optional brief, then generate and compare. Up to five skills can be saved for one round, rounds are unlimited, and the last winner keeps its place in the next one. For every saved skill the element's agent builds the same test home page, one at a time, usually in about ten minutes. You compare them on a computer and a phone while your live site is untouched.",
+      "bid": "kvgw2"
+    },
+    {
+      "kind": "text-p",
+      "text": "The brief tells the agent who the site is for, its character in up to five words and what to avoid. A reference, either a screenshot or a link with a note, makes the agent repeat that style by means of the skill. With Top Design a brief like \"calm, editorial, trustworthy\" will pull against the skill's appetite for drama, which makes the comparison with quieter skills informative.",
+      "bid": "d6bps"
+    },
+    {
+      "kind": "text-h3",
+      "text": "After you choose",
+      "bid": "mou9g"
+    },
+    {
+      "kind": "text-p",
+      "text": "The winner's colors, fonts and shapes become the element's design. The other test pages are archived, and the agent builds every important page in the chosen style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "cnle9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "uptdp"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Opinionated rules need a second look",
+      "bid": "d8h8m"
+    },
+    {
+      "kind": "text-p",
+      "text": "A mandatory ten-to-one type scale and banned easings are strong choices. The skill expects the agent to follow them closely. Check the test page against the shape of your own content, since long headings and dense menus can fight a display-size scale.",
+      "bid": "bzffq"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Heavy effects have a cost",
+      "bid": "ppg4b"
+    },
+    {
+      "kind": "text-p",
+      "text": "Smooth-scroll libraries, pinned sections and layered motion add weight, and the skill itself asks for performance budgets. Look at the test page on a phone and on a slow connection before you decide.",
+      "bid": "ekojn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "qj5aw"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "m3o62"
+      "bid": "mhori"
     },
     {
       "kind": "text-table",
@@ -68,11 +223,43 @@
       "bid": "jpceg"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "noc26"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Top Design",
       "page": "/top-design/",
       "shot": "/top-design/desktop.png",
       "bid": "mlbhu"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What does Top Design do?",
+          "a": "It guides an agent to build award-level websites. It scores a page from 0 to 10 across typography, composition, motion, color and details, lists the fixes, and teaches seven pillars from typography to micro-interactions."
+        },
+        {
+          "q": "Which sites is Top Design for?",
+          "a": "Landing pages, portfolios and brand sites where visual impact is the goal. It is less fitting for dense tools and dashboards, where its dramatic type scale and motion rules add little."
+        },
+        {
+          "q": "Does it ban anything?",
+          "a": "Yes. It bans default easings such as ease and linear, pure black and pure white, and Inter, Roboto, Arial or system fonts on a hero. It also warns against scroll hijacking and requires reduced-motion support."
+        },
+        {
+          "q": "How do I compare Top Design with other skills in Fractera?",
+          "a": "Save it to a round in your element's design studio with up to four other skills. The element's agent builds the same test home page for each, one at a time, and you compare them on a computer and a phone before choosing a winner."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "g5jxm"
     }
   ]
 }

@@ -1,6 +1,5 @@
 {
   "order": 101,
-  "noindex": true,
   "ogImage": "/impeccable/og.png",
   "heroImage": "/impeccable/desktop.png",
   "heroAlt": "The first screen of the Impeccable design preview",
@@ -9,5 +8,6 @@
     "codeRepository": "https://github.com/pbakaus/impeccable",
     "license": "Apache-2.0",
     "author": "pbakaus"
-  }
+  },
+  "words": "hand"
 }

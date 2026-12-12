@@ -1,37 +1,192 @@
 {
   "title": "Design Taste Frontend — design skill by leonxlnx",
-  "description": "This skill guides an agent through designing or redesigning public web pages such as landing pages, portfolios and product sites, and app screens such as…",
+  "description": "Design Taste Frontend decides a site's design by its kind of business, uses real photographs and gates the result in a browser. See how it works.",
   "keywords": "design-taste-frontend, leonxlnx/taste-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill guides an agent through designing or redesigning public web pages such as landing pages, portfolios and product sites, and app screens such as dashboards and settings.",
-      "bid": "v2pke"
+      "text": "Design Taste Frontend is the main skill of tasteskill by leonxlnx. It builds company, product and shop sites in plain copy and real photographs, and it decides the whole design from one question: what kind of business is this.",
+      "bid": "cc4jr"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "owz15"
+      "text": "What Design Taste Frontend is",
+      "bid": "kwqw6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "An anti-slop skill with house rules",
+      "bid": "pcnup"
     },
     {
       "kind": "text-p",
-      "text": "It deals a research-based art direction from a bundled library, pushes the agent to find an idea from the client's own subject, and gates the result with a real-browser inspector and screenshot review. It also searches open picture collections for real images of the subject's world. It is written for designers and developers who build sites for clients.",
-      "bid": "q5hfu"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "s5buc"
+      "text": "The skill describes itself as the anti-slop frontend skill and aims at professional company websites at the level of figma.com and x.ai. It opens with nine house rules that win over everything else in the file. Among them: no caption or description under any image, every visual must render at 1440, 1024, 768 and 390 pixels wide, one section per screen with the hero alone on the first screen, and equal left and right content edges.",
+      "bid": "i1taz"
     },
     {
       "kind": "text-p",
-      "text": "It directly serves building and styling public pages and app screens for a product, and it stays local, but it calls open picture collections over the network, which is why it is install-with-service. The bundled scripts could not be read, so their contents are unverified; the SKILL.md itself describes only local checks and downloads of pictures into the project.",
-      "bid": "ekpcc"
+      "text": "Other house rules cover motion and imagery. A linked card lifts two pixels on hover, a photo zooms slightly inside its frame, buttons step on hover and press on click, and every hero enters once on load. The skill asks for more and better real photographs, real full-colour icons of known products instead of drawn ones, and small diagram visuals inside cards.",
+      "bid": "zb7ch"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The kind of business decides everything",
+      "bid": "yw6lo"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first section of the skill tells the agent to write the kind of business on the plan's first line and declare it in the page itself. The table sorts a brief into software, gaming, tech, product, service or place. A cafe, bakery, guesthouse, shop or gym is a place. A clinic, law firm or agency is a service. An app or developer tool is software. A maker that also opens its door, like a ceramics studio, counts as a place.",
+      "bid": "l1qfw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Effects only where they fit",
+      "bid": "j41lz"
+    },
+    {
+      "kind": "text-p",
+      "text": "The kind controls what the page may contain. Shader effects, scenes, loops and dark heroes belong to technical subjects such as software, AI, developer tools, gaming and hardware. A local cafe or guesthouse gets photographs, flat colour, type and a dealt moment instead. The skill treats a shader on a bakery page as a mistake.",
+      "bid": "d0nam"
     },
     {
       "kind": "text-h2",
+      "text": "How Design Taste Frontend works",
+      "bid": "j7h2l"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A plan by kind",
+      "bid": "y3r3q"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each kind has its own page plan. A place leads with photographs: the skill asks for twelve to twenty on a full page, puts the visit block on the second screen, and follows with the offer, the place and orders or booking. A product page shows the product big, with a different picture in each section and every headline promise pictured. When a client has no photographs, the skill searches open picture collections for licensed stand-ins and lists them in its report.",
+      "bid": "xns94"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Dealt moments and variety",
+      "bid": "u9hz6"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill deals compositions and moments from lists, so two pages of the same kind do not come out identical. Every page gets one dealt moment, two on a long page, and the checker holds both. Sections do not repeat a structure, and a page uses one contrasting ground.",
+      "bid": "vh96w"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A checker in a real browser",
+      "bid": "dc0va"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill ships scripts for planning and checking. Its description mentions a real-browser inspector and a finish gate that enforce the rules, and the file names helpers for starting a plan, dealing moments, searching photographs and checking consistency. An agent is expected to run them before it says the page is done.",
+      "bid": "ii2y6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Privacy details in copy",
+      "bid": "pdmgv"
+    },
+    {
+      "kind": "text-p",
+      "text": "One of the house rules covers addresses. Only street and district appear, with no house number, postcode or coordinates, no register or VAT numbers, no phone in a real format, and contacts on a reserved example domain. That keeps invented sample sites from printing realistic personal details.",
+      "bid": "yl1q1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who Design Taste Frontend suits",
+      "bid": "icoql"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Builders of sites for clients",
+      "bid": "gjfss"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is written for designers and developers who build sites for clients, from landing pages and portfolios to shops, studios and hotels. It works with static HTML and CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project.",
+      "bid": "jr4n3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Where it asks for more than you may have",
+      "bid": "zpqvg"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill leans on photographs and calls open picture collections over the network to find them. If your project must stay fully offline, that matters. Its bundled scripts are part of how it works, so check them before relying on it in a sensitive setting.",
+      "bid": "zbjia"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Design Taste Frontend is used in Fractera",
+      "bid": "zfvu3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One skill among a hundred",
+      "bid": "ki77b"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every custom element in a Fractera node has its own design studio, reached from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with its GitHub link, and you search it by describing the look you want in your own words. Design Taste Frontend is in it, and the preview on this page is its test home page.",
+      "bid": "pga31"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The brief matters here",
+      "bid": "bcozc"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. The brief names who the site is for, its character in up to five words and what to avoid, and it goes into every test page. For this skill the first of those is especially useful, because its whole method starts with the kind of business. A clear answer about who the site serves lets the skill choose a plan for it.",
+      "bid": "v7csy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rounds and the winner",
+      "bid": "kq3y2"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can save up to five skills in one round, and rounds are unlimited. The last winner keeps its place in the next round. The element's own agent builds the same test home page for each saved skill, one at a time, usually in about ten minutes, and you compare them on a computer and a phone while the live site stays as it is. The approved winner's colors, fonts and shapes become the element's design, the rest go to the archive, and the agent builds every important page in that style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "cr1ms"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "xma2o"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Real photographs may be stand-ins",
+      "bid": "miasp"
+    },
+    {
+      "kind": "text-p",
+      "text": "When a client has no photographs, the skill uses licensed stand-ins of the same kind of thing and lists them. In a test page those images illustrate a direction. Replace them with your own before you publish.",
+      "bid": "nsfdg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Strict rules, strong results",
+      "bid": "r0ttq"
+    },
+    {
+      "kind": "text-p",
+      "text": "Nine house rules and a finish gate leave the agent little room. That is the point, and it also means the output will look like this skill and not like a blend. Compare it with a looser skill in the same round.",
+      "bid": "hg9k7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "pfxac"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "hen2m"
+      "bid": "q4ryx"
     },
     {
       "kind": "text-table",
@@ -68,11 +223,43 @@
       "bid": "iikjv"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "txc6s"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Design Taste Frontend",
       "page": "/design-taste-frontend/",
       "shot": "/design-taste-frontend/desktop.png",
       "bid": "y9e8s"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is Design Taste Frontend?",
+          "a": "It is the main skill of tasteskill by leonxlnx, an anti-slop frontend skill for company, product, shop and app sites. It decides the design from the kind of business and checks the result in a real browser."
+        },
+        {
+          "q": "Why does the kind of business matter?",
+          "a": "The kind sets the page plan and what is allowed. Places such as cafes lead with photographs, while shader effects and scenes are kept for software, AI, gaming and hardware pages."
+        },
+        {
+          "q": "Does it work with my stack?",
+          "a": "It builds static HTML and CSS or works inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project."
+        },
+        {
+          "q": "How do I compare it with other skills in the Fractera studio?",
+          "a": "Save it to a round with up to four other skills in your element's design studio. The element's agent builds one test home page per skill, usually in about ten minutes each, and you compare them on a computer and a phone."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "tgdyx"
     }
   ]
 }

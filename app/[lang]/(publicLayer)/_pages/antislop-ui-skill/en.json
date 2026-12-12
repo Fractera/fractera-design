@@ -1,37 +1,197 @@
 {
   "title": "Antislop UI — design skill by miqdadbadjuber",
-  "description": "This skill guides an agent through building or editing any user interface, covering color, layout, components, decorative elements, app dashboards, motion…",
+  "description": "Antislop UI lists the tells of generic AI interfaces, each with a reason and a fix, and needs a DESIGN.md to ship. See it in the Fractera studio.",
   "keywords": "antislop-ui, miqdadbadjuber/anti-slop, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill guides an agent through building or editing any user interface, covering color, layout, components, decorative elements, app dashboards, motion and page performance.",
-      "bid": "uhcd6"
+      "text": "Antislop UI is the interface skill of antislop, a rulebook for AI coding agents by miqdadbadjuber. It lists the habits that make generated screens look generic, explains why each one reads that way, gives the fix, and ends with a checklist to run before delivery.",
+      "bid": "c6fui"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "qlwd0"
+      "text": "What Antislop UI is",
+      "bid": "ylobk"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A filter, not a style guide",
+      "bid": "ox1b1"
     },
     {
       "kind": "text-p",
-      "text": "It gives each anti-pattern a description, the reason it reads as generic AI output, and a concrete fix, and it ends with a checklist to run before delivery. It is aimed at people building websites, web apps and dashboards who want interfaces that look chosen rather than templated.",
-      "bid": "zdmd1"
+      "text": "The antislop README calls the whole project a rulebook an agent reads when a task generates or edits UI, web pages, user-facing copy or code comments. It describes itself as a filter and not a style guide: it carries no colors or fonts of its own. Antislop UI is the part for interfaces and covers color, layout, components, decoration, structural flow, app dashboards, motion and page performance. It is meant to be loaded together with the core file, which holds the mechanism, including a purpose test, three tiers of rules and a delivery gate.",
+      "bid": "f2rwk"
     },
     {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "lyczc"
+      "kind": "text-h3",
+      "text": "Tell, why and fix",
+      "bid": "n8gtg"
     },
     {
       "kind": "text-p",
-      "text": "It is directly useful for building and polishing node-hosted UIs and needs no outside service. It is written as a rules layer that references a core file and rule numbers not in this package, so it works best alongside those files; it is not tied to a foreign stack.",
-      "bid": "i4jrm"
+      "text": "Every entry has the same shape. The tell is the pattern, the why says why it reads as generic AI output, and the fix says what to do instead, with the governing core rule cited by number. For example, the blue-to-purple gradient is called the most over-represented color treatment in training data, a signal of no brand identity, and the fix is to pull the palette from the product's own identity and keep a gradient only when it separates one level of hierarchy from another.",
+      "bid": "m4a6z"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What the catalogue covers",
+      "bid": "o9il5"
+    },
+    {
+      "kind": "text-p",
+      "text": "The headings show the range. Visual and color entries include excessive glassmorphism, excessive border radius, glow everywhere, background grids and a dark mode chosen for no reason. Layout and component entries include copy-paste feature cards, the bento grid, a how-it-works section that always has three steps, a trusted-by logo bar and a most-popular pricing card. Decorative entries cover generic AI icons, emoji as decoration, eyebrow badges above headlines and fake terminal windows.",
+      "bid": "aw67i"
+    },
+    {
+      "kind": "text-p",
+      "text": "Other sections cover structural flow, such as dead navigation and non-functional controls, and app dashboards, such as invented numbers on stat cards, filler activity feeds and charts without a question. Motion and performance get entries too: endless pulses, stacked template animations, unsized media and render-blocking scripts.",
+      "bid": "pxy2j"
     },
     {
       "kind": "text-h2",
+      "text": "How Antislop UI works",
+      "bid": "jllhp"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Direction before layout",
+      "bid": "i73sb"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill treats direction as mandatory for shippable UI. The agent checks for DESIGN.md or design.md, or an explicit reference, before building. With direction it follows it and uses the rules as a filter. Without direction it asks once whether the user has one. If not, the result is labelled a draft without direction and is not a shippable deliverable.",
+      "bid": "zpda0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "An optional pixel step",
+      "bid": "vvrln"
+    },
+    {
+      "kind": "text-p",
+      "text": "If you give a reference, a screenshot, a live link or a recording, and want it built, the agent offers a companion skill called antislop-pixel once. It builds from the reference or extracts a design file for a redesign. The skill says never to force it. It also does not support reference-direct redesign of an existing site: you write the design file first, confirm, then rebuild.",
+      "bid": "v7ut5"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A checklist at the end",
+      "bid": "xbdc5"
+    },
+    {
+      "kind": "text-p",
+      "text": "The file ends with a UI checklist that adds to the delivery gate in the core. The README is frank about the limits of the approach. It shows four states of one brief: without antislop, with antislop and a design file, with antislop alone, and with a design file alone. Antislop alone removes the slop and leaves a plain layout. A design file alone gives direction but the slop remains. The two together give the good result.",
+      "bid": "pmukb"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Sister skills",
+      "bid": "k9jty"
+    },
+    {
+      "kind": "text-p",
+      "text": "The same project ships separate skills for copywriting, human accessibility, mobile layout, code and pixel work. Antislop UI is only the visual layer, and the others are loaded when the task needs them.",
+      "bid": "mrd8e"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who Antislop UI suits",
+      "bid": "t50eb"
+    },
+    {
+      "kind": "text-h3",
+      "text": "People whose pages feel templated",
+      "bid": "s25na"
+    },
+    {
+      "kind": "text-p",
+      "text": "If your generated pages share a recognizable template, this skill gives you a vocabulary for what is wrong and a fix for each item. It suits websites, web apps and dashboards where the goal is an interface that looks chosen.",
+      "bid": "to79l"
+    },
+    {
+      "kind": "text-h3",
+      "text": "People who already have a direction",
+      "bid": "tlu7g"
+    },
+    {
+      "kind": "text-p",
+      "text": "Because it is a filter, it works best next to a design file or a clear brand. Teams that already know the look they want can use it as a quality check.",
+      "bid": "hflno"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Antislop UI is used in Fractera",
+      "bid": "jt34r"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "i0trf"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words. Antislop UI is in it, and the preview on this page is its test home page.",
+      "bid": "b6and"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The brief supplies the direction",
+      "bid": "k6khh"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. The brief says who the site is for, its character in up to five words and what to avoid, and it goes into every test page. For a filter skill the third part is the natural fit, since what to avoid is what the skill is built around. A reference, a screenshot or a link with a note, makes the agent repeat that style by means of the skill. The brief and the reference are also the closest the studio has to the design file the skill asks for.",
+      "bid": "o9c2s"
+    },
+    {
+      "kind": "text-p",
+      "text": "Up to five skills can be saved for one round, rounds are unlimited, and the last winner keeps its place in the next round. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, and you compare them on a computer and a phone while the live site stays as it is.",
+      "bid": "k7p1u"
+    },
+    {
+      "kind": "text-h3",
+      "text": "After the choice",
+      "bid": "qthuu"
+    },
+    {
+      "kind": "text-p",
+      "text": "The approved winner's colors, fonts and shapes become the element's design, the others go to the archive, and the agent builds every important page in that style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "n89qn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "s40hu"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It leans on a core file",
+      "bid": "c0470"
+    },
+    {
+      "kind": "text-p",
+      "text": "Antislop UI refers to a core file and to rule numbers that are not in this package, so it works best together with them. Alone it can feel incomplete.",
+      "bid": "dcbrd"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Removing is not designing",
+      "bid": "a5jb9"
+    },
+    {
+      "kind": "text-p",
+      "text": "A page cleaned of every tell can still be bland. Compare the test page with a skill that brings its own taste, and see which suits your site.",
+      "bid": "maawt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "f2k3p"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "aofpg"
+      "bid": "i7ppa"
     },
     {
       "kind": "text-table",
@@ -68,11 +228,43 @@
       "bid": "d5qxg"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "ixs4s"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Antislop UI",
       "page": "/antislop-ui/",
       "shot": "/antislop-ui/desktop.png",
       "bid": "dhf22"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is Antislop UI?",
+          "a": "It is the interface skill of antislop, a rulebook for AI coding agents by miqdadbadjuber. It lists the generic habits of AI-built UI, with a reason and a fix for each, and closes with a delivery checklist."
+        },
+        {
+          "q": "Does Antislop UI pick colors and fonts?",
+          "a": "No. It is a filter, not a style guide. Direction comes from a DESIGN.md file or a reference. Without one the result is labelled a draft without direction."
+        },
+        {
+          "q": "What kinds of problems does it catch?",
+          "a": "Blue-purple gradients, heavy glassmorphism, copy-paste feature cards, eyebrow badges, fake terminal windows, dead navigation, invented dashboard numbers, endless animations and unsized media, among others."
+        },
+        {
+          "q": "How do I use it in the Fractera design studio?",
+          "a": "Save it to a round with up to four other skills. The element's agent builds one test home page per skill, usually in about ten minutes each, and you compare them on a computer and a phone. Your brief gives the skill its direction."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "xe2bw"
     }
   ]
 }

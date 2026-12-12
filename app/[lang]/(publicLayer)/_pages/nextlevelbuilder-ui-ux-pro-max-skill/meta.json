@@ -1,6 +1,5 @@
 {
   "order": 127,
-  "noindex": true,
   "ogImage": "/ui-ux-pro-max/og.png",
   "heroImage": "/ui-ux-pro-max/desktop.png",
   "heroAlt": "The first screen of the UI UX Pro Max design preview",
@@ -10,5 +9,6 @@
     "license": "MIT",
     "listing": "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max",
     "author": "nextlevelbuilder"
-  }
+  },
+  "words": "hand"
 }

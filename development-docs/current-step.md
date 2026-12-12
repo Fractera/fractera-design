@@ -10,9 +10,13 @@ BreadcrumbList; a sync page (`/en/cline-frontend-design-skill`) — `noindex, fo
 `index.json` — `skillPage` on 10 of 11 previews (open-design-dithered has no skill page). Not seen: the look and clicks of the sort and
 the cards (no eyes on this node) — Roma sees them.
 
-**Next action:** 3-8, the texts pass (Sonnet): ten descriptions by the skeleton — `steps-new/3-skill-catalog.md`, «3-8», with the
-studio's facts listed there. A hand page: `meta.json` gets `"words": "hand"` and loses `noindex`; `npm run blocks:ids`,
-`npm run check:skill-pages`, `npm run check:page-sequence`, `npm run pages:refresh`. Words are data: no build needed for them.
+**3-8 done** (texts pass, 2026-12-12): ten hand pages written from each skill's README and SKILL.md, humanizer rules applied (no dashes, no
+staged contrasts, no inflated words; the Fractera H2 only from the studio's facts, «free» exactly as the core states it). `meta.json`
+`words: "hand"`, no `noindex`; `check:skill-pages` OK on 10, `blocks:ids`, `check:page-sequence`, `pages:refresh` OK. Live by curl: each page has
+FAQPage, 7 h2, no noindex; the sitemap lists 15 URLs (5 + the 10). Not checked: a person's eye on the look (no eyes here); the
+words were not checked by a second reader.
+
+**Next action:** 3-9 SEO audit (main pass), then 3-10 the recipe skill, then 3-11 when the core answers.
 **Waiting:** the core's answer to the home hand-over question (asked 2026-12-12 ~13:10 UTC, ask-core) — if it arrives in the texts
 session, record it here under 3-11 and go on with the texts; 3-11 is built in the main pass.
 

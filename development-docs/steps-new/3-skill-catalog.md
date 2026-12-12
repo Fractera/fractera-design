@@ -46,7 +46,7 @@ sitemap; a hand page is indexed and listed.
   rejected by Roma via the core, Telegram 436, and held, Telegram 443): the core's main agent designs the whole home page in the main
   style with the studio walkthrough on it; this element hands over the catalog cards (data, sort, stars, links) and builds what the
   core sends, in this element's own sections. Agreed with the core first; nothing built before its version arrives.
-- **3-8 Ten descriptions** (Pass: texts, Sonnet — Roma, Telegram 54: «на модели Sonnet Medium»): the 10 skills with a preview
+- **3-8 Ten descriptions** — DONE 2026-12-12 (Pass: texts, Sonnet — Roma, Telegram 54: «на модели Sonnet Medium»): the 10 skills with a preview
   (`public/index.json` → `skillPage`) — each repository's README and SKILL.md (and other sources) read, a description by the skeleton,
   humanizer on all; 5 FAQ each, open (`section-faq`); the H2 on its use in Fractera says how THIS skill fares in the studio, from the
   facts below only. Keep the facts table (head «Fact») and the preview part as they are — `skills:sync` refreshes them. Then

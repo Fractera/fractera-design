@@ -1,6 +1,5 @@
 {
   "order": 169,
-  "noindex": true,
   "ogImage": "/antislop-ui/og.png",
   "heroImage": "/antislop-ui/desktop.png",
   "heroAlt": "The first screen of the Antislop UI design preview",
@@ -10,5 +9,6 @@
     "license": "MIT",
     "listing": "https://skills.sh/miqdadbadjuber/anti-slop/antislop-ui",
     "author": "miqdadbadjuber"
-  }
+  },
+  "words": "hand"
 }

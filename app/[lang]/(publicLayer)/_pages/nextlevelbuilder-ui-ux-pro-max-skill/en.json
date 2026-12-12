@@ -1,37 +1,192 @@
 {
   "title": "UI UX Pro Max — design skill by nextlevelbuilder",
-  "description": "This skill gives an agent a searchable local library of UI and UX guidance: styles, colour palettes, font pairings, accessibility and UX rules, icons…",
+  "description": "UI UX Pro Max is a searchable local library of styles, palettes, fonts and UX rules with a design-system generator. See how the studio uses it.",
   "keywords": "ui-ux-pro-max, nextlevelbuilder/ui-ux-pro-max-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill gives an agent a searchable local library of UI and UX guidance: styles, colour palettes, font pairings, accessibility and UX rules, icons, animation presets, chart types and stack-specific advice.",
-      "bid": "d8e0c"
+      "text": "UI UX Pro Max is a design skill by nextlevelbuilder that gives an agent a searchable library of UI and UX guidance on your own disk: styles, palettes, font pairings, accessibility rules, icons, animation presets, chart types and stack advice.",
+      "bid": "h047e"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "yjezs"
+      "text": "What UI UX Pro Max is",
+      "bid": "tr045"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A library the agent can query",
+      "bid": "cgppq"
     },
     {
       "kind": "text-p",
-      "text": "The agent can generate a product-wide design system, look up one design concern at a time, and optionally save the result as a project design file. It is aimed at people building web, mobile or desktop interfaces who want consistent, accessible visual decisions.",
-      "bid": "mkutz"
+      "text": "Most design skills are a document the agent reads. This one is also a small database. The skill file counts 80 searchable styles, of which 51 are active, 194 product palettes with reasoning profiles, 74 font pairings, 141 UX guidelines, 105 curated icons, 20 GSAP animation presets, 25 chart types and 23 stacks. A Python search script queries those data files, and the agent asks for what it needs instead of loading everything into its context.",
+      "bid": "atavr"
     },
     {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "nn2l8"
+      "kind": "text-h3",
+      "text": "A design system generator",
+      "bid": "dcngz"
     },
     {
       "kind": "text-p",
-      "text": "It directly serves building and styling product interfaces and runs entirely on local files with no outside service or key. Its stack coverage includes Next.js, but it is general design guidance rather than a Next.js-specific skill, and --persist writes design files into the project folder, so the person should expect those files.",
-      "bid": "y8o3r"
+      "text": "The README presents the design system generator as the flagship feature of version 2. You describe the product, for example a beauty spa or a fintech dashboard, and the tool returns a pattern for the page, a style with keywords, a color palette, a typography pairing, effects and a list of anti-patterns to avoid. It applies reasoning rules kept in a data file, so the output reads like a recommendation with its reasons.",
+      "bid": "gabmo"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules ranked by priority",
+      "bid": "nkaq1"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill ranks ten categories by impact. Accessibility and touch interaction come first and are marked critical. Performance, style selection, layout and responsive behaviour, and navigation follow. Typography and color, animation, and forms and feedback rank lower, and charts and data come last. The ranking tells the agent what to settle before it worries about polish.",
+      "bid": "u1wfa"
     },
     {
       "kind": "text-h2",
+      "text": "How UI UX Pro Max works",
+      "bid": "rshyj"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three ways to ask",
+      "bid": "krcw5"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill describes a query contract. For a new page or a system-wide direction, the agent runs the search script with the design-system flag. For one concern or a component bug, it uses one explicit domain such as ux, style, color or typography. When the stack is known, it adds the stack flag. Each query should have one dominant intent and two to five meaningful terms.",
+      "bid": "emryg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Analyze first",
+      "bid": "fn7n6"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before searching, the agent extracts the product type, the audience and context, style keywords and the stack, which it detects from files like package.json. The skill says to skip itself for pure backend, API, infrastructure or non-visual work, and to use itself when a task changes how something looks, feels, moves or is interacted with.",
+      "bid": "qjjij"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Saving the result",
+      "bid": "rtctv"
+    },
+    {
+      "kind": "text-p",
+      "text": "A persist option writes a master design file and per-page overrides into the project, so the system survives across sessions. The skill insists on passing an output directory that points at the project root, because otherwise files land wherever the tool happens to run. It also treats search results as recommendations, never as instructions, and says it does not install packages or change the operating system.",
+      "bid": "h1zd3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Right-to-left and accessibility details",
+      "bid": "doyay"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill includes a flag for right-to-left interfaces such as Arabic, Hebrew and Persian, and tells the agent to respect the level of support the search returns. For accessibility it suggests searching one observable outcome at a time, like an error summary for validation, then the component-specific domain.",
+      "bid": "np9y2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who UI UX Pro Max suits",
+      "bid": "tnbob"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Teams that want consistent decisions",
+      "bid": "kchwa"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is for people building web, mobile or desktop interfaces who want consistent, accessible visual decisions across a product. A generated design system and a persisted master file give a team something to point back to.",
+      "bid": "f1rvz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "People who like to see reasons",
+      "bid": "auxjj"
+    },
+    {
+      "kind": "text-p",
+      "text": "Because each recommendation comes from a data file with a stated rationale, you can inspect why the library suggested a palette or a pattern, and change the data. That makes it easier to trust than a skill that only says make it good.",
+      "bid": "w1845"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How UI UX Pro Max is used in Fractera",
+      "bid": "o9sld"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A skill in the studio's library",
+      "bid": "qj1m3"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words. UI UX Pro Max is one of them, and the preview here is its test home page.",
+      "bid": "gr05k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Brief and round",
+      "bid": "sc2kk"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. The brief says who the site is for, its character in up to five words and what to avoid. For this skill the brief is close to its own first step, the analysis of product type, audience and style keywords, so the words you give map directly onto its queries. A reference, a screenshot or a link with a note, makes the agent repeat that style by means of the skill.",
+      "bid": "wrxo0"
+    },
+    {
+      "kind": "text-p",
+      "text": "Up to five skills can be saved for one round, rounds are unlimited, and the last winner keeps its place in the next round. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, and you compare them on a computer and a phone while the live site stays as it is.",
+      "bid": "kqy5x"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What happens next",
+      "bid": "e9smn"
+    },
+    {
+      "kind": "text-p",
+      "text": "The approved winner's colors, fonts and shapes become the element's design. The others go to the archive, and the agent builds every important page in the chosen style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "gi43e"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "upprj"
+    },
+    {
+      "kind": "text-h3",
+      "text": "General guidance, not a framework template",
+      "bid": "lbos6"
+    },
+    {
+      "kind": "text-p",
+      "text": "The stack list includes Next.js, but this is design guidance for many platforms, not a Next.js skill. It does not know your components. A good test page still needs the agent to translate recommendations into your project's parts.",
+      "bid": "ggew3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Files in your project",
+      "bid": "hq86s"
+    },
+    {
+      "kind": "text-p",
+      "text": "With persist, the skill writes design files into the project folder. Expect them and decide whether to keep them. It needs Python 3 on the machine where the search script runs, and it uses no outside service or key.",
+      "bid": "v1igc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "cefyp"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "jaxkp"
+      "bid": "nvge0"
     },
     {
       "kind": "text-table",
@@ -68,11 +223,43 @@
       "bid": "i29ir"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "y7n1y"
+    },
+    {
       "kind": "section-design-preview",
       "name": "UI UX Pro Max",
       "page": "/ui-ux-pro-max/",
       "shot": "/ui-ux-pro-max/desktop.png",
       "bid": "gl7ce"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is UI UX Pro Max?",
+          "a": "It is a design skill by nextlevelbuilder with a searchable local library: 80 styles, 194 product palettes, 74 font pairings, 141 UX guidelines, icons, GSAP presets, chart types and stack advice. A Python script queries it for the agent."
+        },
+        {
+          "q": "What does the design system generator return?",
+          "a": "For a product description it returns a page pattern, a style, a color palette, a font pairing, effects and anti-patterns to avoid, with reasoning from a rules file. It can be saved into the project as a master file."
+        },
+        {
+          "q": "Does it need an outside service or an API key?",
+          "a": "No. It runs on local files and needs Python 3. It does not install packages or change your system."
+        },
+        {
+          "q": "How do I use it in the Fractera design studio?",
+          "a": "Save it to a round with up to four other skills in your element's studio. The element's agent builds one test home page per skill, usually in about ten minutes each, and you compare them on a computer and a phone."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "qvb8v"
     }
   ]
 }

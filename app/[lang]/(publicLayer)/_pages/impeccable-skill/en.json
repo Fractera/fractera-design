@@ -1,37 +1,197 @@
 {
   "title": "Impeccable — design skill by pbakaus",
-  "description": "Impeccable is a frontend design skill by Paul Bakaus that gives an AI coding agent a working design vocabulary: typography, colour, spatial rhythm, motion…",
+  "description": "Impeccable by Paul Bakaus gives an AI agent 24 design commands, a scored critique and a 63-rule slop detector. See how it runs in the Fractera studio.",
   "keywords": "impeccable, pbakaus/impeccable, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Impeccable is a frontend design skill by Paul Bakaus that gives an AI coding agent a working design vocabulary: typography, colour, spatial rhythm, motion and interaction, each with concrete rules instead of vague taste.",
-      "bid": "pn9gd"
+      "text": "Impeccable is a design skill by Paul Bakaus for AI coding agents. It gives the agent named design moves, a reviewer that scores a screen, and a detector that flags the habits that make generated pages look alike.",
+      "bid": "ma8j5"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "k26by"
+      "text": "What Impeccable is",
+      "bid": "ydo0c"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A vocabulary for design requests",
+      "bid": "x5fg5"
     },
     {
       "kind": "text-p",
-      "text": "It steers the agent away from the familiar generic look of generated interfaces and toward deliberate, crafted pages. It also brings a set of focused commands to audit, critique and polish an existing screen, so the same skill serves a first draft and the last pass before release. It is aimed at people who build landing pages, marketing sites and product screens with an agent and want them to look designed rather than assembled.",
-      "bid": "q9fk0"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "p59q7"
+      "text": "Anyone who has asked an agent to \"make it pop\" knows how that ends. The agent guesses, and the guess is usually the same safe page it always builds. Impeccable replaces the guess with commands. Each command loads a playbook written for one move and points it at one target, so a request like \"bolder the pricing cards\" or \"quieter the landing page\" means something specific.",
+      "bid": "jbci7"
     },
     {
       "kind": "text-p",
-      "text": "It is one of the two design skills every Fractera node carries in its own base. It is stack-free: its rules are about the result on screen, not about a framework, so it applies to any site an agent builds.",
-      "bid": "ewaex"
+      "text": "The README lists 24 commands. Some steer a design: bolder, quieter, distill, colorize, typeset, layout, animate, delight and overdrive. Some review it: critique gives a scored UX review, and audit gives a technical report on accessibility, performance, theming and responsive behaviour. Others finish the work: polish, harden, clarify, adapt, optimize and onboard. The 24th, craft, is a deprecated alias for a plain build request.",
+      "bid": "hk6kt"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A detector with no model behind it",
+      "bid": "zzduh"
+    },
+    {
+      "kind": "text-p",
+      "text": "Impeccable also ships a slop detector made of 63 deterministic rules. It looks for the tells the README names directly: Inter used for everything, purple-to-blue gradients, cards nested inside cards, gray text on colored backgrounds, and a rounded icon tile above every heading. It also catches quality problems such as cramped padding and skipped headings. The detector needs no API key and calls no language model, so the same page gives the same findings every time.",
+      "bid": "c0ics"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Where it is strongest",
+      "bid": "xbakb"
+    },
+    {
+      "kind": "text-p",
+      "text": "The author says plainly that Impeccable works best on interfaces that already exist. You point it at a page or a component and iterate. It builds new pages too, but the README treats that as the harder mode and links a separate guide for it. A narrow target gets better results than a whole page at a glance, and the README suggests starting with one component.",
+      "bid": "h1qf9"
     },
     {
       "kind": "text-h2",
+      "text": "How Impeccable works",
+      "bid": "l1tpx"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Project context first",
+      "bid": "w7caj"
+    },
+    {
+      "kind": "text-p",
+      "text": "You run the init command once per project. It reads your code, asks only what it cannot infer, such as who the product is for and what constraints apply, and writes a file called PRODUCT.md. The document command can then capture the existing visual system in DESIGN.md. Every later command reads both files, so the agent works from the project's own facts instead of general taste.",
+      "bid": "m58o0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Modes that set the level of ambition",
+      "bid": "ej6qc"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill text sorts a surface into one of four modes. Persuade covers landing pages and pricing, where the visitor decides and acts. Operate covers apps and dashboards, where the visitor completes a task. Read covers documentation and articles. Experience covers portfolios and galleries, where the work itself leads. Persuade and Experience get bold, distinct work. On Operate and Read, ambition shows up as precision and restraint, because patterns people already know earn their place there.",
+      "bid": "n7spf"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Checking the result by looking at it",
+      "bid": "k6mdd"
+    },
+    {
+      "kind": "text-p",
+      "text": "One of the core principles is to verify the rendered result at the sizes it ships at, using the skill's own shot command, and to batch the checks so one look fixes several things. Another says the brief wins: if you pin an era, a font or a palette, the agent honours it even when a saturated-pattern warning disagrees. A third separates refinement from redesign. Refinement keeps the identity, behaviour and copy that exist. Redesign treats the old look as evidence of what to leave behind.",
+      "bid": "p3073"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Live mode and the detector in other places",
+      "bid": "yasf1"
+    },
+    {
+      "kind": "text-p",
+      "text": "Live mode opens your running dev server with an overlay. You select an element, pick a direction, and Impeccable swaps variants in place. Accept one and it is written back to your source. The README says it works with Vite, Next, SvelteKit, Astro, Nuxt and plain HTML, and that it edits a local checkout only. The detector can also run in a terminal or in CI, including SARIF output for GitHub code scanning, and a Chrome extension overlays the same findings on any live page.",
+      "bid": "rtvzl"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who Impeccable suits",
+      "bid": "inoa1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "People who already have something on screen",
+      "bid": "g9o8l"
+    },
+    {
+      "kind": "text-p",
+      "text": "If you have a page that works but looks generic, Impeccable is built for you. You can critique it, fix the highest-ranked problems, and finish with polish and harden before release. The audit ranks findings from P0, which blocks release, to P3, which is polish, so a small team can decide what to fix first.",
+      "bid": "wvrzp"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Teams that use more than one agent",
+      "bid": "h7he0"
+    },
+    {
+      "kind": "text-p",
+      "text": "The README lists a long set of supported tools, including Claude Code, Codex CLI, GitHub Copilot, Gemini CLI, OpenCode and Kiro. The installer detects which ones you have and can set up a design hook that scans every UI file the agent edits and hands findings back before the agent says it is done. A git submodule option lets a whole team pin one version.",
+      "bid": "bglk2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Impeccable is used in Fractera",
+      "bid": "x2s43"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One of the skills you can pick in the studio",
+      "bid": "pkl6p"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every custom element in a Fractera node has its own design studio. You open it from the panel's Build and Design page or from the element's Telegram Mini App. The library there holds more than a hundred design skills written by third-party developers, each with its GitHub link, and you search it by describing what you want in your own words. Impeccable is one of those skills, and the preview on this page is its test page.",
+      "bid": "wz5d8"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How a round with Impeccable runs",
+      "bid": "kltu5"
+    },
+    {
+      "kind": "text-p",
+      "text": "The studio has three steps: pick skills, add an optional brief, then generate and compare. You can save up to five skills for one round, and rounds are unlimited. The last winner keeps its place in the next round, so you can set Impeccable against new candidates without starting over. For each saved skill the element's own agent builds the same test home page, one at a time, usually in about ten minutes. You compare the results on a computer and a phone while your live site stays as it is.",
+      "bid": "ftuch"
+    },
+    {
+      "kind": "text-p",
+      "text": "In the brief you say who the site is for, its character in up to five words, and what to avoid. That goes into every test page. If you add a reference, a screenshot or a link with a note, the agent repeats that style by means of the skill. For Impeccable this fits the way the skill already treats a brief: its own rule says the brief wins, so a pinned color or font should survive in the test page.",
+      "bid": "x1xbw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What happens to the winner",
+      "bid": "vk9l4"
+    },
+    {
+      "kind": "text-p",
+      "text": "When you approve a winner, its colors, fonts and shapes become the element's design. The other test pages go to the archive. Then the agent builds every important page in the chosen style. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "pq2rt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits and what to check",
+      "bid": "vaj7d"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A test page shows one slice",
+      "bid": "gwh6g"
+    },
+    {
+      "kind": "text-p",
+      "text": "A single home page cannot show the commands that make Impeccable useful over time, such as critique, audit and live mode. Those work on code that already exists. If you pick Impeccable in the studio, treat the preview as a first impression of its taste and expect its review commands to matter more once your pages are built.",
+      "bid": "jsmbe"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Read what it installs",
+      "bid": "r0762"
+    },
+    {
+      "kind": "text-p",
+      "text": "Installing the skill with its installer can add a design hook to your coding tool, and live mode can run a script from your package.json when you apply copy edits. The README tells you to review that script before using live mode in an unfamiliar repository, and not to inject live mode into a deployed site. These are choices you make when you install it yourself outside the studio.",
+      "bid": "kajag"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "vwq2y"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "d74x9"
+      "bid": "sw7ea"
     },
     {
       "kind": "text-table",
@@ -60,11 +220,43 @@
       "bid": "o7ylq"
     },
     {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "bu3kn"
+    },
+    {
       "kind": "section-design-preview",
       "name": "Impeccable",
       "page": "/impeccable/",
       "shot": "/impeccable/desktop.png",
       "bid": "f6r92"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is Impeccable?",
+          "a": "Impeccable is a design skill by Paul Bakaus for AI coding agents. It adds 24 design commands, a scored critique, an accessibility and performance audit, and a detector with 63 rules that flags generic AI design habits."
+        },
+        {
+          "q": "Does the Impeccable detector use an AI model or an API key?",
+          "a": "No. Its 63 rules are deterministic, so they need no language model and no API key. The same page produces the same findings each time, and the detector can run in a terminal, in CI or in a browser extension."
+        },
+        {
+          "q": "Is Impeccable better for new pages or existing ones?",
+          "a": "The author says it is strongest on interfaces that already exist: point it at a page or component and iterate. It also builds new pages, which the README calls the harder mode."
+        },
+        {
+          "q": "How do I try Impeccable in the Fractera design studio?",
+          "a": "Open the design studio of your custom element, search the library for Impeccable, and save it to a round with up to four other skills. The element's agent builds one test home page per saved skill, usually in about ten minutes each, and you compare them on a computer and a phone."
+        },
+        {
+          "q": "Is it free, and what is the licence?",
+          "a": "The skill is open source under the Apache-2.0 licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "jkjsx"
     }
   ]
 }
