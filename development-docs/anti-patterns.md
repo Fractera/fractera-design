@@ -13,3 +13,7 @@ precaution: the template hands every new element this table empty.
 
 - 2026-12-12 (step 3-11): a placeholder inside an HTML comment was filled from inside — the browser read the cards as a comment while
   curl counted them. Replace a marked comment whole, and count what a browser sees: take `<!--…-->` out before counting (`check:home`).
+
+- 2026-12-12 (step 3-12): wheel paging that told a new gesture by gaps between events moved two, then four scenes on a trackpad —
+  inertia and coalesced events make gaps meaningless. Start a move only while the wheel accelerates (mean of the last 10 |deltaY|
+  ≥ mean of the last 70) and never within 300 ms after a move; a bench that sends wheel input from outside a slow page lies too.

@@ -83,5 +83,14 @@ sitemap; a hand page is indexed and listed.
 - **3-10 The recipe as a skill** (Pass: main): `next-design-preview` grows the page stage — study the repo and sources, the description
   by the skeleton through humanizer, the FAQ, `skillPage`, publish with every search attribute and the first-screen screenshot, audit
   and confirm live; it names `check:skill-pages` — so every next skill page comes out the same.
+- **3-12 The home's weight and motion — DONE 2026-12-12** (Pass: main; the core's tasks after Roma's iPhone crash, Roma 544-571):
+  merged the core's 6f7f478 (b1cc1ec); 997cbfe — build-time pass over the package HTML (8 px WebP blur for 54/54 pictures,
+  width/height only where missing, the film's own tag with two sources from 1.4 s, the inline hotfix out, ?v= on three
+  stylesheets), motion on a computer only after load, phones still (no transition, animation or smooth scroll), the film
+  autoplays unless calm/saveData; 592d191 — the final phone 30 % smaller, top fixed; section paging on a computer — 2fc24eb,
+  16293ae (scenes overflowing ≤ 20 % land centered), d862321 (event-time lock), 0ee567b (fullPage.js acceleration rule).
+  Evidence by the core live: one notch 661-694 ms centered, burst 1 scene, 1.8 s fading swipe 1, notch 1, two swipes 2, the
+  library free, phones with the film playing, blur 54/54, 231 MB of layers at 3x (was 1.46 GB). Not checked by me: any of it by
+  eye or wheel (no eyes, no wheel on this node) — only check builds and simulations.
 
 Order: 3-7 (build) → 3-11 with the core → 3-8 (texts pass) → build → 3-9 → 3-10.

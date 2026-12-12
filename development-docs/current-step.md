@@ -1,5 +1,11 @@
 # Current step
 
+**Active step:** 3 reopened. **3-12 done** 2026-12-12 — the home's weight and motion (details and commits in
+`steps-new/3-skill-catalog.md`, 3-12); the core verified 0ee567b live and closed it; Roma got the result from the core.
+**Next action:** none asked. Postponed by Roma («later», card b1523f9c): 3-9 SEO audit, Dithered's own skill page, then 3-10.
+**Queue:** empty.
+
+## Before 3-12
 **Active step:** 3 reopened. **3-11 done** 2026-12-12 — the core's approved home built (details and evidence in
 `steps-new/3-skill-catalog.md`, 3-11); committed and pushed (hash in the reply to the core); the core deploys and runs its browser test.
 **The move to design.fractera.ai is live** (checked 2026-12-12 16:04 UTC by curl, Telegram 111 «Работаем»): home, `/en/impeccable-skill`,
