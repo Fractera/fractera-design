@@ -98,32 +98,39 @@ export function HomeIsland() {
         return land(i - 1, -1)
       }
       let raf = 0
+      let endAt = 0
+      const html = document.documentElement
       const go = (to: number) => {
         moving = true
+        // `scroll-smooth` on <html> would turn every frame's scrollTo into a glide of its own.
+        html.style.scrollBehavior = 'auto'
         const from = scrollY
         const t0 = performance.now()
         // cubic-bezier(.65,0,.35,1) is the ease-in-out cubic.
         const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
         const step = (now: number) => {
-          const t = Math.min(1, (now - t0) / 700)
-          scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' as ScrollBehavior })
+          const t = Math.max(0, Math.min(1, (now - t0) / 700))
+          scrollTo(0, from + (to - from) * ease(t))
           if (t < 1) raf = requestAnimationFrame(step)
-          else { moving = false; openSeen(true) }
+          else { moving = false; endAt = performance.now(); html.style.scrollBehavior = ''; openSeen(true) }
         }
         raf = requestAnimationFrame(step)
       }
-      off.push(() => cancelAnimationFrame(raf))
+      off.push(() => { cancelAnimationFrame(raf); html.style.scrollBehavior = '' })
+      // One gesture moves one scene (core measure 2026-12-12: a Mac trackpad burst moved two). Time is the EVENT's own time, so events
+      // that waited behind a busy frame still count as part of their gesture: everything made while a move runs, and every event of
+      // the same gesture after it (gaps under 150 ms, momentum included), is swallowed; a running move is never retargeted.
       let sum = 0
-      let last = 0
+      let last = -1e9
       let spent = false
       on(window, 'wheel', ((e: WheelEvent) => {
         if (e.ctrlKey) return
-        const now = performance.now()
-        const quiet = now - last > 150
-        last = now
-        if (quiet) { sum = 0; spent = false }
-        // A trackpad's inertia after a jump is swallowed until the wheel is quiet for 150 ms.
-        if (moving || spent) { e.preventDefault(); return }
+        const t = e.timeStamp
+        const gap = t - last
+        last = t
+        if (moving || t < endAt) { e.preventDefault(); spent = true; return }
+        if (gap > 150) { sum = 0; spent = false }
+        if (spent) { e.preventDefault(); return }
         const d = e.deltaY > 0 ? 1 : -1
         const to = target(d)
         if (to === null) { sum = 0; return }
@@ -131,6 +138,7 @@ export function HomeIsland() {
         sum += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)
         if (Math.abs(sum) < 50) return
         spent = true
+        sum = 0
         go(to)
       }) as EventListener, { passive: false })
       on(window, 'keydown', ((e: KeyboardEvent) => {
