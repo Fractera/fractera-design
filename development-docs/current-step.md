@@ -1,11 +1,11 @@
 # Current step
 
-**Active step:** 1 — analyse the product quiz (`development-docs/steps-new/1-analyse-the-product-quiz.md`).
+**Active step:** none — step 2 closed (merge `showcase-import` and serve the previews, `steps-done/2.md`); step 1 set aside
+(`steps-done/1.md`).
 
-**Last change:** born 2026-12-12 from the template; the core's main agent drafted the product quiz and this first step.
+**Last change:** 2026-12-12 — step 2 committed and pushed; the core was told the hash to deploy and check from outside.
 
-**Next action:** the readiness check (substep 0); then read the quiz and the request; enough → plan step 2 for the «yes»; not enough → the questions to the main agent
-(`npm run tell-core`).
+**Next action:** wait for the core's outside check. Then only on Roma's word: one next preview by skill `next-design-preview`.
 
 **Queue:** empty.
 

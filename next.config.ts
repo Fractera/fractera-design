@@ -25,6 +25,16 @@ const nextConfig: NextConfig = {
   turbopack: { root },
   serverExternalPackages: ["better-sqlite3"],
 
+  // Step 2 (design-skill previews): `/<slug>/` keeps its trailing slash — the preview pages load `desktop.png` and their assets by
+  // relative paths, and Next's own 308 to `/<slug>` would break them. `proxy.ts` rewrites `/<slug>/` to `public/<slug>/index.html`
+  // and gives `/<slug>` its slash back.
+  skipTrailingSlashRedirect: true,
+
+  // The whole element stays out of search (the core's task, Roma 2026-12-12): pages, `index.json`, pictures — every answer.
+  async headers() {
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+  },
+
   // Old addresses live in other people's bookmarks: they answer with a permanent
   // redirect, not a 404.
   async redirects() {

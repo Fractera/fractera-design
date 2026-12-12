@@ -263,6 +263,7 @@
     "scripts/migrate-sections.map.json",
     "development-docs/reports/migration-sections-",
     "app/[lang]/(protectedLayer)/prototypes/_archive/",
+    "public/index.json",
     "config/design-config.ts",
     "config/design-config.schema.ts",
     "config/design-config.defaults.ts",

@@ -1,6 +1,9 @@
 ---
 name: next-design-preview
-description: "Builder skill. The person asks for the next design preview («сделай следующий навык», «следующее превью», «покажи дизайн <skill>»): one design skill of the Fractera catalog builds Yulia's landing alone, by brief.md, into public/<slug>/ with two shots and a line in public/index.json; then deploy and the link with the phone picture to the person. One preview per request."
+description: >
+  Builder skill. The person asks for the next design preview («сделай следующий навык», «следующее превью», «покажи дизайн
+  <skill>»): one design skill of the Fractera catalog builds Yulia's landing alone, by brief.md, into public/<slug>/ with two
+  shots and a line in public/index.json; then deploy and the link with the phone picture to the person. One preview per request.
 ---
 
 # The next design preview

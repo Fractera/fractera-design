@@ -5,6 +5,7 @@ import { shouldBypassAuthEdge } from "@/lib/auth/auth-bypass.edge";
 import { isOwnerAtMachine } from "@/lib/auth/owner-at-machine";
 import { isTemporaryPublicAddress } from "@/lib/auth/temporary-address";
 import { isShowcaseRequest } from "@/lib/showcase";
+import previewIndex from "./public/index.json";
 import { getSession } from "@/lib/auth/get-session";
 import { authBaseFromHost, connectedDomainAuthBase, projectsBaseFromHost, publicAuthBaseFor } from "@/lib/auth-base-server";
 import { authUrl as nodeAuthUrl } from "@/lib/microservices/urls";
@@ -360,8 +361,52 @@ function languageRouter(request: NextRequest): NextResponse {
   return withLangCookie(NextResponse.redirect(url), lang, request);
 }
 
+// Step 2: the preview folders are the entries of `public/index.json` (`previews[].page`, e.g. «/antislop-ui/») plus the boards.
+const PREVIEW_DIRS = new Set<string>(
+  [
+    ...(Array.isArray((previewIndex as { previews?: unknown[] }).previews) ? (previewIndex as { previews: Array<{ slug?: string; page?: string }> }).previews : [])
+      .map((p) => (p.page ?? (p.slug ? `/${p.slug}/` : "")).replace(/index\.html$/, "")),
+    "/boards/five-styles/",
+  ].filter((d) => /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/.test(d)),
+);
+
+function previewRoute(request: NextRequest): NextResponse | null {
+  const { pathname } = request.nextUrl;
+  if (pathname === "/index.json") {
+    const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS" };
+    if (request.method === "GET" || request.method === "HEAD") {
+      const res = NextResponse.next();
+      for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+      return res;
+    }
+    if (request.method === "OPTIONS") return new NextResponse(null, { status: 204, headers: { ...cors, "Access-Control-Max-Age": "86400" } });
+    return NextResponse.json({ error: "MethodNotAllowed", message: "index.json is read-only: GET." }, { status: 405, headers: { Allow: "GET, HEAD, OPTIONS" } });
+  }
+  if (PREVIEW_DIRS.has(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `${pathname}index.html`;
+    return NextResponse.rewrite(url);
+  }
+  // `/<slug>` → `/<slug>/`: the pages load `../assets/…` relatively. A plain URL, not nextUrl.clone(), and not next.config
+  // `redirects()` — its source ignores the trailing slash and would redirect `/<slug>/` to itself.
+  if (PREVIEW_DIRS.has(`${pathname}/`)) {
+    const url = new URL(request.url);
+    url.pathname = `${pathname}/`;
+    return NextResponse.redirect(url, 308);
+  }
+  return null;
+}
+
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
+
+  // ── Job −2: DESIGN-SKILL PREVIEWS (step 2) ─────────────────────────────
+  // `/index.json` is read by the cores of other Fractera nodes: GET/HEAD with `Access-Control-Allow-Origin: *`, a preflight is
+  // answered, any other method refused. `/<slug>/` answers `public/<slug>/index.html` (Next does not serve a folder's index.html);
+  // `/<slug>` gets its slash back.
+  const preview = previewRoute(request);
+  if (preview) return preview;
+
 
   // ── Job −1: ВИТРИНА НЕ ПРИНИМАЕТ ЗАПИСЬ (256-3) ──────────────────────────
   //
@@ -657,5 +702,5 @@ async function architectPagesGate(request: NextRequest): Promise<NextResponse | 
 // Exclude Next internals and any file with an extension (static assets, the
 // webmanifest, favicons) — those are served directly.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|.*\\..*).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|.*\\..*).*)", "/index.json"],
 };
