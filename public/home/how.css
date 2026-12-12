@@ -177,6 +177,14 @@
   .dp .cmp .v{height:560px;margin:8px 0 -60px;perspective:1500px}.dp .cmp .g{scale:.7}.dp .cmp .g:nth-of-type(1){--gx:-186px!important;--ry:24deg!important}.dp .cmp .g:nth-of-type(2){--gx:186px!important;--ry:-24deg!important}.dp .sun{width:1100px;height:1100px;margin:-550px 0 0 -550px;top:54%}.dp .nms{grid-template-columns:minmax(0,1fr);gap:10px;text-align:left}.dp .nms p{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}.dp .nms span{text-align:right}
   .dp .nms span{font-size:.9375rem}.dp .lk{height:280px}.dp .cmp .hd h4:first-child{margin-top:14px}.dp .op .v{margin-bottom:-104px}.dp .end .v{height:430px;margin:18px 0 -50px}.dp .lp{scale:.44;margin:-300px 0 0 -420px}.dp .end .g{scale:.52;--gx:118px!important;--gy:20px!important}.dp .cta{width:100%;justify-content:center}
 }
+/* a touch screen keeps every 3D slice as a picture of its own: the 164 slices of the metal edges were 1.16 GB on an iPhone and its browser closed the page. There the edge is flat: two plates moved by what the slope would show */
+@media (max-width:68rem),(hover:none){
+  .dp .s{--p:0!important}.dp *{transition:none!important;animation:none!important}
+  .dp .ph{transform-style:flat}.dp .pe{display:none}
+  .dp .ph .pe:nth-of-type(6n){display:block;transform:translate(calc(var(--i)*-2.200px*tan(var(--ry,-25deg))),calc(var(--i)*2.200px*tan(var(--rx,9deg)))) scale(calc(1 - var(--i)*.0013))}
+  .dp .pk{transform:translate(calc(-13px*tan(var(--ry,-25deg))),calc(13px*tan(var(--rx,9deg))))}
+  .dp .lp .pe:nth-of-type(8){display:block;transform:translate(-4px,2px)}
+}
 @media (prefers-reduced-motion:reduce){.dp *{animation:none!important;transition:none!important}}
 
 /* Roma 2026-12-12 (Telegram, photo): the final phone 30% lower, its top fixed, so it no longer cuts the laptop keyboard */
