@@ -2,6 +2,9 @@
 
 **Active step:** 3 reopened. **3-11 done** 2026-12-12 — the core's approved home built (details and evidence in
 `steps-new/3-skill-catalog.md`, 3-11); committed and pushed (hash in the reply to the core); the core deploys and runs its browser test.
+**The move to design.fractera.ai is live** (checked 2026-12-12 16:04 UTC by curl, Telegram 111 «Работаем»): home, `/en/impeccable-skill`,
+`index.json`, `llms.txt`, `robots.txt`, the sitemap — 200 and 0 references to designs.fractera.ai; canonical, og:url, og:image on the new
+host; designs.fractera.ai silent as agreed. No build was needed (hosts come from the node). CLAUDE.md §11 «Face» updated.
 **Next action:** Dithered's own skill page (backlog), then 3-9 SEO audit, 3-10 the recipe skill.
 
 ## Before 3-11

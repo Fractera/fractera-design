@@ -286,7 +286,7 @@ Written by the core's main agent at your birth on 2026-12-12; yours to keep true
 - **Field:** design-skill previews. May grow into: the next preview, one at a time, only on Roma's word, by the recipe that comes with the builder's branch.
 - **Native, part of the project:** a service job «keep and show»; no Mini App, no projects, no payments; not in the a2a network (`network: false`); never in the store.
 - **Neighbours:** the cores of other Fractera nodes read `index.json` (GET only, `Access-Control-Allow-Origin: *`); the first contact with any element of this node goes through the core.
-- **Face:** the English catalog of design skills - the home lists every skill of the Mini App's list, `/en/<slug>-skill` describes one (indexed, `SoftwareSourceCode`); `designs.fractera.ai/<slug>/` - each preview page as it is, `designs.fractera.ai/index.json` - both `noindex, nofollow` (Roma 2026-12-12, step 3: descriptions in search, designs out of it).
+- **Face:** the English catalog of design skills - the home lists every skill of the Mini App's list, `/en/<slug>-skill` describes one (indexed, `SoftwareSourceCode`); `design.fractera.ai/<slug>/` - each preview page as it is, `design.fractera.ai/index.json` - both `noindex, nofollow` (Roma 2026-12-12, step 3: descriptions in search, designs out of it).
 - **Inner pages:** none needed.
 - **Loads and data:** static files only, cached; no database.
 - **First step:** none until Roma or the builder's branch `showcase-import` arrives - then merge it, serve it as above, deploy, check from outside (the task in the intake).
