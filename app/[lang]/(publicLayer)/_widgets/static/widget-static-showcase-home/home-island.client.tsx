@@ -25,12 +25,22 @@ export function HomeIsland() {
 
     // how.js — the phones lean after the scroll and the pointer; a scene opens when its picture is in view, after the page has loaded.
     const S = [...root.querySelectorAll<HTMLElement>('.s')]
-    const start = () => {
-      // Scenes the visitor already sees open in the same frame, before `js`, so nothing seen disappears and flies in again.
+    let moving = false
+    // Scenes the visitor already sees open at once; after a page move only those whose picture is in view as the observer counts it.
+    const openSeen = (strict = false) => {
       const h = innerHeight
-      for (const s of S) { const r = (s.querySelector<HTMLElement>('.v') ?? s).getBoundingClientRect(); if (r.top < h && r.bottom > 0) s.classList.add('on') }
+      for (const s of S) {
+        const r = (s.querySelector<HTMLElement>('.v') ?? s).getBoundingClientRect()
+        const seen = Math.min(r.bottom, h) - Math.max(r.top, 0)
+        if (strict ? seen >= Math.min(r.height, h) * 0.6 : seen > 0) s.classList.add('on')
+      }
+    }
+    const start = () => {
+      // In the same frame, before `js`, so nothing seen disappears and flies in again.
+      openSeen()
       root.classList.add('js')
       const eye = new IntersectionObserver((es) => es.forEach((e) => {
+        if (moving) return
         if (e.intersectionRatio >= 0.6 || e.intersectionRect.height >= innerHeight * 0.6) { e.target.closest('.s')?.classList.add('on'); eye.unobserve(e.target) }
       }), { threshold: [0, 0.2, 0.4, 0.6] })
       S.forEach((s) => { if (!s.classList.contains('on')) eye.observe(s.querySelector<HTMLElement>('.v') ?? s) })
@@ -52,6 +62,79 @@ export function HomeIsland() {
         s.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3))
         s.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3))
       }) as EventListener, { passive: true })
+
+      // Section paging (Roma 549, 551; core task 2026-12-12 17:18): one wheel gesture or key moves one scene in 0.7 s, its top under the
+      // header; a scene taller than the window scrolls inside and pages at its edges; the library and the footer scroll freely.
+      const head = () => document.querySelector<HTMLElement>('[data-project-header]')?.getBoundingClientRect().height ?? 0
+      const top = (el: Element) => el.getBoundingClientRect().top + scrollY - head()
+      /** Where one step in direction `d` lands, or null when the page scrolls as usual here. */
+      const target = (d: 1 | -1): number | null => {
+        const y = scrollY
+        const room = innerHeight - head()
+        const ts = S.map(top)
+        const end = top(S[S.length - 1]) + S[S.length - 1].offsetHeight
+        if (y > end + 2 || (d > 0 && y >= end - 2)) return null
+        let i = ts.length - 1
+        while (i > 0 && ts[i] > y + 2) i--
+        const bottom = (i + 1 < ts.length ? ts[i + 1] : end)
+        if (d > 0) {
+          if (y < ts[0] - 2) return ts[0]
+          if (bottom - y > room + 2) return null
+          return bottom
+        }
+        if (y > ts[i] + 2) return bottom - ts[i] > room + 2 ? null : ts[i]
+        if (i === 0) return null
+        return Math.max(ts[i - 1], ts[i] - room)
+      }
+      let raf = 0
+      const go = (to: number) => {
+        moving = true
+        const from = scrollY
+        const t0 = performance.now()
+        // cubic-bezier(.65,0,.35,1) is the ease-in-out cubic.
+        const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
+        const step = (now: number) => {
+          const t = Math.min(1, (now - t0) / 700)
+          scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' as ScrollBehavior })
+          if (t < 1) raf = requestAnimationFrame(step)
+          else { moving = false; openSeen(true) }
+        }
+        raf = requestAnimationFrame(step)
+      }
+      off.push(() => cancelAnimationFrame(raf))
+      let sum = 0
+      let last = 0
+      let spent = false
+      on(window, 'wheel', ((e: WheelEvent) => {
+        if (e.ctrlKey) return
+        const now = performance.now()
+        const quiet = now - last > 150
+        last = now
+        if (quiet) { sum = 0; spent = false }
+        // A trackpad's inertia after a jump is swallowed until the wheel is quiet for 150 ms.
+        if (moving || spent) { e.preventDefault(); return }
+        const d = e.deltaY > 0 ? 1 : -1
+        const to = target(d)
+        if (to === null) { sum = 0; return }
+        e.preventDefault()
+        sum += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)
+        if (Math.abs(sum) < 50) return
+        spent = true
+        go(to)
+      }) as EventListener, { passive: false })
+      on(window, 'keydown', ((e: KeyboardEvent) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return
+        const a = document.activeElement
+        if (a && a !== document.body && /^(INPUT|TEXTAREA|SELECT|BUTTON|A|VIDEO)$/.test(a.tagName)) return
+        if ((a as HTMLElement | null)?.isContentEditable) return
+        const d = ({ PageDown: 1, ArrowDown: 1, PageUp: -1, ArrowUp: -1 } as Record<string, 1 | -1>)[e.key] ?? (e.key === ' ' ? (e.shiftKey ? -1 : 1) : 0)
+        if (!d) return
+        if (moving) { e.preventDefault(); return }
+        const to = target(d)
+        if (to === null) return
+        e.preventDefault()
+        go(to)
+      }) as EventListener)
     }
     if (desk) {
       if (document.readyState === 'complete') start()
