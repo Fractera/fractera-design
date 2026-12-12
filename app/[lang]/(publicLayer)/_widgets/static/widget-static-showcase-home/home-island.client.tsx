@@ -23,31 +23,45 @@ export function HomeIsland() {
     const desk = matchMedia(DESK).matches && !calm
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
 
-    // how.js — the phones lean to the pointer while the page stands still; a scene opens when it has settled in view, after load.
+    // how.js, Roma 594: «анимация срабатывает только тогда когда курсор мыши попадает на изображение … пока мы прокручиваем картинки
+    // статические … без зависимости от позиционирования». Every scene always stands in its final picture: the island never adds `js`,
+    // so how.css hides or offsets nothing, and no scroll position, settling or visibility gives anything. A scene comes alive only while
+    // the pointer is over its picture (.v): `live` plays its micro-animations (HOME_SNAP_CSS) and the phone leans to the pointer;
+    // leaving it eases the lean back to rest. While the page scrolls nothing starts (the browser's snap stays).
     const S = [...root.querySelectorAll<HTMLElement>('.s')]
-    // Scenes the visitor already sees open at once; after the scroll settles only those whose picture is at least 60 % in view.
-    const openSeen = (strict = false) => {
-      const h = innerHeight
-      for (const s of S) {
-        const r = (s.querySelector<HTMLElement>('.v') ?? s).getBoundingClientRect()
-        const seen = Math.min(r.bottom, h) - Math.max(r.top, 0)
-        if (strict ? seen >= Math.min(r.height, h) * 0.6 : seen > 0) s.classList.add('on')
-      }
-    }
     const start = () => {
-      // In the same frame, before `js`, so nothing seen disappears and flies in again.
-      openSeen()
-      root.classList.add('js')
-      // A scene's motion starts after the scroll has settled (Roma 549): on scrollend, or 150 ms without a scroll event where the browser
-      // has no scrollend.
-      // While the page scrolls nothing in a scene moves (Roma 592: two motions at once, the heavy 3D objects cannot keep up): no
-      // scroll-linked lean at all (--p stays 0 — a snapped scene stands centered, where it was 0 anyway), no pointer tilt until it settles.
       let rest = 0
       let scrolling = false
-      const settle = () => { clearTimeout(rest); scrolling = false; openSeen(true) }
+      const wake = (s: HTMLElement) => s.classList.add('live')
+      const calmDown = (s: HTMLElement) => { s.classList.remove('live'); s.style.setProperty('--mx', '0'); s.style.setProperty('--my', '0') }
+      const settle = () => {
+        clearTimeout(rest)
+        scrolling = false
+        // The pointer may rest on a picture the scroll brought under it: that one comes alive now, the page standing still.
+        for (const s of S) { const v = s.querySelector<HTMLElement>('.v'); if (v?.matches(':hover')) wake(s); else calmDown(s) }
+      }
       on(window, 'scrollend', settle)
-      on(window, 'scroll', () => { scrolling = true; clearTimeout(rest); rest = window.setTimeout(settle, 150) }, { passive: true })
+      on(window, 'scroll', () => {
+        // The micro-animations stop at once; the lean stays frozen until the page stands still, so no transition runs during the scroll.
+        if (!scrolling) for (const s of S) s.classList.remove('live')
+        scrolling = true
+        clearTimeout(rest)
+        rest = window.setTimeout(settle, 150)
+      }, { passive: true })
       off.push(() => clearTimeout(rest))
+      for (const s of S) {
+        const v = s.querySelector<HTMLElement>('.v')
+        if (!v) continue
+        on(v, 'pointerenter', () => { if (!scrolling) wake(s) })
+        on(v, 'pointerleave', () => { if (!scrolling) calmDown(s) })
+        on(v, 'pointermove', ((e: PointerEvent) => {
+          if (scrolling) return
+          if (!s.classList.contains('live')) wake(s)
+          s.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3))
+          s.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3))
+        }) as EventListener, { passive: true })
+      }
+      off.push(() => { for (const s of S) { s.classList.remove('live'); s.style.removeProperty('--mx'); s.style.removeProperty('--my') } })
       // Native scroll snap (Roma 590: the scripted paging fought the Mac trackpad): the island only says which scenes fit — overflow at
       // most 20 % of the room under the header lands centered, a taller one snaps at its start and scrolls inside; HOME_SNAP_CSS does
       // the rest, and only the browser moves the page.
@@ -62,14 +76,6 @@ export function HomeIsland() {
       root.classList.add('snap')
       on(window, 'resize', fit, { passive: true })
       off.push(() => { root.classList.remove('snap'); html.style.scrollPaddingTop = ''; for (const s of S) delete s.dataset.snap })
-      on(root, 'pointermove', ((e: PointerEvent) => {
-        if (scrolling) return
-        const s = (e.target as HTMLElement).closest?.<HTMLElement>('.s')
-        if (!s) return
-        s.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3))
-        s.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3))
-      }) as EventListener, { passive: true })
-
     }
     if (desk) {
       if (document.readyState === 'complete') start()
@@ -139,7 +145,7 @@ export function HomeIsland() {
       if (more) more.onclick = () => { grid.classList.add('all'); const mo = root.querySelector<HTMLElement>('.mo'); if (mo) mo.hidden = true }
       paint()
     }
-    return () => { for (const f of off) f(); root.classList.remove('js', 'ready') }
+    return () => { for (const f of off) f(); root.classList.remove('ready') }
   }, [])
   return null
 }
