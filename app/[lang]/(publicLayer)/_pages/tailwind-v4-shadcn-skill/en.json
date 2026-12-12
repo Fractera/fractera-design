@@ -1,0 +1,76 @@
+{
+  "title": "Tailwind V4 Shadcn — design skill by secondsky",
+  "description": "The skill guides an agent through setting up Tailwind CSS v4 with shadcn/ui in a React project built with Vite.",
+  "keywords": "tailwind-v4-shadcn, secondsky/claude-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through setting up Tailwind CSS v4 with shadcn/ui in a React project built with Vite.",
+      "bid": "wa3io"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "mrla7"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers the CSS variable and @theme inline pattern, dark mode with a theme provider, and fixes for common theming failures such as missing color utilities and double-wrapped hsl() values. It also explains the v3-to-v4 migration and the Tailwind v4 plugin syntax. It is aimed at developers who want their interface colors and dark mode to work on the first try.",
+      "bid": "yvqt0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "o0cku"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tailwind v4 and shadcn/ui are the same stack the node uses, so the theme variable architecture and dark mode rules apply directly. The setup itself assumes Vite, while nodes run Next.js 16 App Router, so the vite config and ThemeProvider wiring must be rebuilt for Next.js before use.",
+      "bid": "n0xcd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "qoiu2"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`secondsky/claude-skills@tailwind-v4-shadcn`"
+        ],
+        [
+          "Source",
+          "[secondsky/claude-skills](https://github.com/secondsky/claude-skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "8,152"
+        ],
+        [
+          "GitHub stars",
+          "243"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "vqegf"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Tailwind V4 Shadcn",
+      "bid": "gh675"
+    }
+  ]
+}

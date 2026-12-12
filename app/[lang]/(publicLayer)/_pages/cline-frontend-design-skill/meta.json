@@ -1,0 +1,11 @@
+{
+  "order": 102,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "cline/skills@frontend-design",
+    "codeRepository": "https://github.com/cline/skills",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/cline/skills/frontend-design",
+    "author": "cline"
+  }
+}

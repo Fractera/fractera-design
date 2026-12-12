@@ -1,0 +1,11 @@
+{
+  "order": 168,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "ibelick/ui-skills@ui-skills-root",
+    "codeRepository": "https://github.com/ibelick/ui-skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/ibelick/ui-skills/ui-skills-root",
+    "author": "ibelick"
+  }
+}

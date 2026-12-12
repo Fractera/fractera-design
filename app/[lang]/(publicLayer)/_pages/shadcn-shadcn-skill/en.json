@@ -1,0 +1,72 @@
+{
+  "title": "Shadcn — design skill by shadcn",
+  "description": "This skill teaches an agent to manage shadcn/ui inside a project: adding, searching, updating, and debugging components, and applying style presets.",
+  "keywords": "shadcn, shadcn/ui, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill teaches an agent to manage shadcn/ui inside a project: adding, searching, updating, and debugging components, and applying style presets.",
+      "bid": "ust15"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "t585k"
+    },
+    {
+      "kind": "text-p",
+      "text": "It sets out rules for forms, layout, icons, styling, and chat interfaces, and points the agent to the CLI's docs command before it writes component code. It is aimed at developers building app interfaces who want consistent components that follow the project's own config.",
+      "bid": "jlrha"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "zhykf"
+    },
+    {
+      "kind": "text-p",
+      "text": "The node already builds its interface with Next.js, Tailwind and shadcn/ui, so this skill fits directly and needs no account or key. It runs the official CLI through npx, which fetches the package when used; that is normal for this stack, so it is not flagged as a risk.",
+      "bid": "z3ysi"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "v3arj"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`shadcn/ui@shadcn`"
+        ],
+        [
+          "Source",
+          "[shadcn/ui](https://github.com/shadcn/ui)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "271,099"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "w1bd5"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Shadcn",
+      "bid": "l1l5x"
+    }
+  ]
+}

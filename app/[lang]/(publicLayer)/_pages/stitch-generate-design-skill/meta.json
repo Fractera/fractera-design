@@ -1,0 +1,11 @@
+{
+  "order": 117,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "google-labs-code/stitch-skills@stitch::generate-design",
+    "codeRepository": "https://github.com/google-labs-code/stitch-skills",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/google-labs-code/stitch-skills/stitch-generate-design",
+    "author": "google-labs-code"
+  }
+}

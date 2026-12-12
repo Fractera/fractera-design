@@ -1,0 +1,11 @@
+{
+  "order": 103,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wshobson/agents@visual-design-foundations",
+    "codeRepository": "https://github.com/wshobson/agents",
+    "license": "MIT",
+    "listing": "https://skills.sh/wshobson/agents/visual-design-foundations",
+    "author": "wshobson"
+  }
+}

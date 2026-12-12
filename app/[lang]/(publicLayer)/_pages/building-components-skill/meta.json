@@ -1,0 +1,10 @@
+{
+  "order": 152,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "vercel/components.build@building-components",
+    "codeRepository": "https://github.com/vercel/components.build",
+    "listing": "https://skills.sh/vercel/components.build/building-components",
+    "author": "vercel"
+  }
+}

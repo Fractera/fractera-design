@@ -1,0 +1,11 @@
+{
+  "order": 121,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "jakubkrehel/skills@better-typography",
+    "codeRepository": "https://github.com/jakubkrehel/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/jakubkrehel/skills/better-typography",
+    "author": "jakubkrehel"
+  }
+}

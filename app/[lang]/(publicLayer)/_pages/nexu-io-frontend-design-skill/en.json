@@ -1,0 +1,78 @@
+{
+  "title": "Frontend Design — design skill by nexu-io",
+  "description": "This skill guides an agent to design and build production-grade frontend interfaces such as websites, landing pages, dashboards, app screens and React…",
+  "keywords": "frontend-design, nexu-io/open-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent to design and build production-grade frontend interfaces such as websites, landing pages, dashboards, app screens and React components.",
+      "bid": "gx2x4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "ud4fl"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to settle the audience and tone first, commit to one concrete aesthetic direction, and then implement working HTML/CSS/JS or framework code with real states, responsive layout and accessibility. It is aimed at people building product UI or redesigning existing screens.",
+      "bid": "bl5lc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "i6feg"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and beautifying the node's web products and pages and needs no outside service; it is stack-agnostic guidance that works with the node's Next.js and Tailwind setup, though it refers to OpenDesign injections that a node will not provide, which only reduces its usefulness. The license is Apache-2.0, stated in LICENSE.txt, which I did not review in detail.",
+      "bid": "iqqqh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "we0c0"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nexu-io/open-design@frontend-design`"
+        ],
+        [
+          "Source",
+          "[nexu-io/open-design](https://github.com/nexu-io/open-design)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "4,870"
+        ],
+        [
+          "GitHub stars",
+          "105,591"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "nusq2"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Frontend Design",
+      "page": "/open-design-frontend-design/",
+      "shot": "/open-design-frontend-design/desktop.png",
+      "bid": "q6jb1"
+    }
+  ]
+}

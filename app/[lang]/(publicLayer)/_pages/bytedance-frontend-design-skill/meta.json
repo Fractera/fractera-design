@@ -1,0 +1,11 @@
+{
+  "order": 114,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "bytedance/deer-flow@frontend-design",
+    "codeRepository": "https://github.com/bytedance/deer-flow",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/bytedance/deer-flow/frontend-design",
+    "author": "bytedance"
+  }
+}

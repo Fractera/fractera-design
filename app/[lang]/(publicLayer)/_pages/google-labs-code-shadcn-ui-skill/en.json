@@ -1,0 +1,76 @@
+{
+  "title": "Shadcn UI — design skill by google-labs-code",
+  "description": "This skill teaches an agent to find, install and customize shadcn/ui components, which are copied into the project as editable source rather than imported…",
+  "keywords": "shadcn-ui, google-labs-code/stitch-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill teaches an agent to find, install and customize shadcn/ui components, which are copied into the project as editable source rather than imported from a library.",
+      "bid": "hvviu"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "mzg1p"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers the CLI commands, the cn() class-merging helper, variant styling, theme variables, and composing blocks such as login forms and dashboards. It is aimed at frontend developers building React applications on the node.",
+      "bid": "hw7p0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "tge2h"
+    },
+    {
+      "kind": "text-p",
+      "text": "shadcn/ui is part of the node's own frontend stack, so this directly serves building application UI. The Tailwind 3 references (tailwind.config.js, @tailwind directives) and the verify script that checks for tailwind.config.js do not match a Tailwind 4 node, so an agent must check those against the node's real setup before following them.",
+      "bid": "bt3rb"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "rbba0"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`google-labs-code/stitch-skills@shadcn-ui`"
+        ],
+        [
+          "Source",
+          "[google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "53,939"
+        ],
+        [
+          "GitHub stars",
+          "8,662"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "hraf3"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Shadcn UI",
+      "bid": "d1fgy"
+    }
+  ]
+}

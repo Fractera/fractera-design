@@ -1,0 +1,76 @@
+{
+  "title": "Bencium Controlled UX Designer — design skill by bencium",
+  "description": "This skill gives an agent a design-first way to build web interfaces: it makes the agent propose colour, type, layout and motion options and wait for…",
+  "keywords": "bencium-controlled-ux-designer, bencium/bencium-marketplace, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill gives an agent a design-first way to build web interfaces: it makes the agent propose colour, type, layout and motion options and wait for approval before applying them.",
+      "bid": "u9jif"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "txq8n"
+    },
+    {
+      "kind": "text-p",
+      "text": "It then guides the build with Tailwind and shadcn/ui conventions, accessibility checks, responsive rules and a short review checklist. It suits someone who wants distinctive, non-generic pages and apps without the agent making visual choices unasked.",
+      "bid": "szgw3"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "ns9te"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building sites and landing pages on the node's Next.js, Tailwind and shadcn stack, and it is mostly stack-free design habits. The always-ask rule will slow an agent that is expected to work autonomously, and the Playwright step is optional.",
+      "bid": "xwzxn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "yokc4"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`bencium/bencium-marketplace@bencium-controlled-ux-designer`"
+        ],
+        [
+          "Source",
+          "[bencium/bencium-marketplace](https://github.com/bencium/bencium-marketplace)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "4,758"
+        ],
+        [
+          "GitHub stars",
+          "476"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "e0j3p"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Bencium Controlled UX Designer",
+      "bid": "mvrni"
+    }
+  ]
+}

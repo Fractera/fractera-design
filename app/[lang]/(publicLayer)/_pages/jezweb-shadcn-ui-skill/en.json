@@ -1,0 +1,76 @@
+{
+  "title": "Shadcn UI — design skill by jezweb",
+  "description": "This skill guides an agent through adding shadcn/ui components to a React project that already has its theme set up.",
+  "keywords": "shadcn-ui, jezweb/claude-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through adding shadcn/ui components to a React project that already has its theme set up.",
+      "bid": "ik44e"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "pxtun"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers which components to install first, which extra npm packages each one needs, and gotchas such as Radix Select's empty-string rule, React Hook Form null values, and Lucide icon tree-shaking. It also gives recipes for forms, data tables, modals, navigation and settings pages. It is aimed at developers building web apps and admin interfaces.",
+      "bid": "n7rhm"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "zk4cr"
+    },
+    {
+      "kind": "text-p",
+      "text": "Node's stack is Next.js, React 19, Tailwind 4 and shadcn/ui, so this directly serves building product UI. It assumes tailwind-theme-builder has already run, and the install commands use pnpm, so an agent should check the node's package manager first. I only read SKILL.md in full and did not review the two reference files' contents.",
+      "bid": "f9t4c"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wg9mv"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jezweb/claude-skills@shadcn-ui`"
+        ],
+        [
+          "Source",
+          "[jezweb/claude-skills](https://github.com/jezweb/claude-skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "3,608"
+        ],
+        [
+          "GitHub stars",
+          "1,094"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "e6j9b"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Shadcn UI",
+      "bid": "vipi2"
+    }
+  ]
+}

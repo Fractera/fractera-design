@@ -1,0 +1,76 @@
+{
+  "title": "Improve UI — design skill by ibelick",
+  "description": "This skill audits one existing product surface, such as a page or app flow, against the design rules that actually govern it.",
+  "keywords": "improve-ui, ibelick/ui-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill audits one existing product surface, such as a page or app flow, against the design rules that actually govern it.",
+      "bid": "x3hlt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "omwne"
+    },
+    {
+      "kind": "text-p",
+      "text": "It reports only findings that can be proven from source evidence, and it never edits product code. For each change the user selects, it writes a self-contained implementation plan that another agent can execute. It is aimed at people who want to refine or clean up a UI without changing its identity.",
+      "bid": "ffgla"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "mu1ki"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is useful for reviewing and refining interfaces, but it is written generically for any stack and would need adapting to Fractera's Next.js, Tailwind 4 and shadcn/ui setup, so its use is \"ideas\". It has no paid or cloud service dependency.",
+      "bid": "bn0lh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "fyszd"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`ibelick/ui-skills@improve-ui`"
+        ],
+        [
+          "Source",
+          "[ibelick/ui-skills](https://github.com/ibelick/ui-skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "8,613"
+        ],
+        [
+          "GitHub stars",
+          "10,524"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "jnocs"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Improve UI",
+      "bid": "kgbdb"
+    }
+  ]
+}

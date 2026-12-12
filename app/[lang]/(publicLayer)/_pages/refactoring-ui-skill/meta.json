@@ -1,0 +1,11 @@
+{
+  "order": 163,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wondelai/skills@refactoring-ui",
+    "codeRepository": "https://github.com/wondelai/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/wondelai/skills/refactoring-ui",
+    "author": "wondelai"
+  }
+}

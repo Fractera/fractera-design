@@ -1,0 +1,11 @@
+{
+  "order": 166,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "secondsky/claude-skills@tailwind-v4-shadcn",
+    "codeRepository": "https://github.com/secondsky/claude-skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/secondsky/claude-skills/tailwind-v4-shadcn",
+    "author": "secondsky"
+  }
+}

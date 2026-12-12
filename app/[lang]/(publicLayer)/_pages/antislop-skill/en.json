@@ -1,0 +1,76 @@
+{
+  "title": "Antislop — design skill by miqdadbadjuber",
+  "description": "This skill is a design filter for AI coding agents building interfaces.",
+  "keywords": "antislop, miqdadbadjuber/anti-slop, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill is a design filter for AI coding agents building interfaces.",
+      "bid": "v37h9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "z4agc"
+    },
+    {
+      "kind": "text-p",
+      "text": "It makes the agent check its UI work against a list of common generic-AI patterns, require a written purpose for each visual technique, and hold the result to a liveliness and craftsmanship bar. It also covers accessibility, mobile behaviour, honest content, and a delivery check before the work is called done. It is aimed at people who build sites, web apps, and landing pages and want them to look designed rather than generated.",
+      "bid": "uowgo"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "qgky1"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is stack-free and directly serves building and reviewing UI for products, so it fits a node well. Its update section documents npx antislop-ai --update, which downloads and runs an npm package and overwrites skill folders without asking, so the agent should only run that when the user asks. The visible part of the file has no hidden instructions, but the truncated remainder and the referenced c",
+      "bid": "km7i2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "oqbt3"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`miqdadbadjuber/anti-slop@antislop`"
+        ],
+        [
+          "Source",
+          "[miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "8,632"
+        ],
+        [
+          "GitHub stars",
+          "8,024"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "ldubq"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Antislop",
+      "bid": "o0itk"
+    }
+  ]
+}

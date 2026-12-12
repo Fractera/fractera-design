@@ -1,0 +1,11 @@
+{
+  "order": 157,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "superdesigndev/superdesign-skill@superdesign",
+    "codeRepository": "https://github.com/superdesigndev/superdesign-skill",
+    "license": "MIT",
+    "listing": "https://skills.sh/superdesigndev/superdesign-skill/superdesign",
+    "author": "superdesigndev"
+  }
+}

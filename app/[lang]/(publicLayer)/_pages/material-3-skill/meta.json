@@ -1,0 +1,11 @@
+{
+  "order": 207,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "hamen/material-3-skill@material-3",
+    "codeRepository": "https://github.com/hamen/material-3-skill",
+    "license": "MIT",
+    "listing": "https://skills.sh/hamen/material-3-skill/material-3",
+    "author": "hamen"
+  }
+}

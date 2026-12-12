@@ -1,0 +1,78 @@
+{
+  "title": "Huashu Design — design skill by alchaincyf",
+  "description": "This skill turns an agent into a design studio that makes high-fidelity HTML prototypes, 1920×1080 slide decks, timeline-driven animations and videos…",
+  "keywords": "huashu-design, alchaincyf/huashu-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill turns an agent into a design studio that makes high-fidelity HTML prototypes, 1920×1080 slide decks, timeline-driven animations and videos, infographics, and social-media image sets such as Xiaohongshu cards.",
+      "bid": "n6ny9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "kghy4"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before building, the agent must present three design directions as real drafts and wait for the person to pick one. It also tells the agent to check facts and brand assets first, and to run lint checks and save a short list of the person's taste preferences. The skill is aimed at designers and content makers who want output that does not look AI-generated.",
+      "bid": "jf20c"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "hc7ac"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves making prototypes, decks, animations and social posts, which a Fractera node is for, and its output is standalone HTML and media files kept locally. The 'install' rating assumes the scripts and reference files exist; the bundle only includes SKILL.md, so the Python tools and the direction-review workflow are unverified. It also says production web apps are out of scope, so it fi",
+      "bid": "mhvno"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "omybf"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`alchaincyf/huashu-design@huashu-design`"
+        ],
+        [
+          "Source",
+          "[alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "52,070"
+        ],
+        [
+          "GitHub stars",
+          "28,499"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "u1jur"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Huashu Design",
+      "page": "/huashu-design/",
+      "shot": "/huashu-design/desktop.png",
+      "bid": "agh48"
+    }
+  ]
+}

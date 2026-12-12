@@ -1,0 +1,76 @@
+{
+  "title": "Wpds — design skill by wordpress",
+  "description": "This skill guides an agent building or reviewing user interfaces that follow the WordPress Design System.",
+  "keywords": "wpds, wordpress/agent-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent building or reviewing user interfaces that follow the WordPress Design System.",
+      "bid": "m6k32"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "n5ryz"
+    },
+    {
+      "kind": "text-p",
+      "text": "It tells the agent to pull components, design tokens and reference pages from a WPDS MCP server rather than the web, to prefer WPDS components and tokens, and to end with a recap of decisions and scope. It is aimed at developers working on WordPress-related products such as Gutenberg plugins, WooCommerce extensions and Jetpack-style features.",
+      "bid": "z504t"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "rjn6z"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is built for WordPress components and tokens (@wordpress/components, @wordpress/ui), which a Fractera node does not use, so an agent would have to adapt it to Next.js, Tailwind and shadcn/ui. It only helps with UI work that targets the WordPress look, and it depends on a local MCP server the person must set up.",
+      "bid": "t92w4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "via73"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wordpress/agent-skills@wpds`"
+        ],
+        [
+          "Source",
+          "[wordpress/agent-skills](https://github.com/wordpress/agent-skills)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "4,199"
+        ],
+        [
+          "GitHub stars",
+          "2,323"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "brecw"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Wpds",
+      "bid": "ce9zp"
+    }
+  ]
+}

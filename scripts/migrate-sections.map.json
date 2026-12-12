@@ -250,7 +250,11 @@
       "sign-in events, block",
       "\\bblocks the server\\b",
       "MCP у блоков",
-      "нижний блок с информации"
+      "нижний блок с информации",
+      "building blocks",
+      "composing blocks",
+      "Blocks catalogue",
+      "component, block or template"
     ],
     "files": [
       "components/block-highlight/"

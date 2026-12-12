@@ -1,0 +1,11 @@
+{
+  "order": 130,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "emilkowalski/skills@prototype",
+    "codeRepository": "https://github.com/emilkowalski/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/emilkowalski/skills/prototype",
+    "author": "emilkowalski"
+  }
+}

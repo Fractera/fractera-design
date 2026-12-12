@@ -1,0 +1,10 @@
+{
+  "order": 191,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "borghei/claude-skills@product-designer",
+    "codeRepository": "https://github.com/borghei/claude-skills",
+    "listing": "https://skills.sh/borghei/claude-skills/product-designer",
+    "author": "borghei"
+  }
+}

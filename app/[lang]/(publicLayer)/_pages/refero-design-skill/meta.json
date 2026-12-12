@@ -1,0 +1,11 @@
+{
+  "order": 155,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "referodesign/refero_skill@refero-design",
+    "codeRepository": "https://github.com/referodesign/refero_skill",
+    "license": "MIT",
+    "listing": "https://skills.sh/referodesign/refero_skill/refero-design",
+    "author": "referodesign"
+  }
+}

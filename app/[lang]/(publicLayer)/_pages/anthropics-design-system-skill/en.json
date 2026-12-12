@@ -1,0 +1,76 @@
+{
+  "title": "Design System — design skill by anthropics",
+  "description": "The skill guides an agent through auditing a design system for naming drift and hardcoded values, documenting a component's variants, states, props and…",
+  "keywords": "design-system, anthropics/knowledge-work-plugins, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through auditing a design system for naming drift and hardcoded values, documenting a component's variants, states, props and accessibility notes, or proposing a new component that fits existing tokens.",
+      "bid": "hcgh0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "jlwwg"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at design and front-end teams maintaining a shared UI library. The output is structured markdown reports and tables. It mentions optional connections to a design tool and a wiki but gives no stack-specific code.",
+      "bid": "zrg6g"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "sq7jh"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design habit skill that helps when maintaining UI components, so it is occasionally useful on a node building sites or apps; it does not cover Tailwind or shadcn specifics, so an agent would need to apply it to the node's own components by judgment.",
+      "bid": "qnh6k"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ssz66"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/knowledge-work-plugins@design-system`"
+        ],
+        [
+          "Source",
+          "[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "4,356"
+        ],
+        [
+          "GitHub stars",
+          "34,489"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "rhnz7"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design System",
+      "bid": "pxml4"
+    }
+  ]
+}

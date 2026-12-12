@@ -1,0 +1,11 @@
+{
+  "order": 172,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wondelai/skills@microinteractions",
+    "codeRepository": "https://github.com/wondelai/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/wondelai/skills/microinteractions",
+    "author": "wondelai"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "order": 148,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "firecrawl/firecrawl-workflows@firecrawl-demo-walkthrough",
+    "codeRepository": "https://github.com/firecrawl/firecrawl-workflows",
+    "license": "ISC",
+    "listing": "https://skills.sh/firecrawl/firecrawl-workflows/firecrawl-demo-walkthrough",
+    "author": "firecrawl"
+  }
+}

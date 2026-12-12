@@ -1,0 +1,11 @@
+{
+  "order": 123,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "designed-by-ai/skills@design-mobile-apps",
+    "codeRepository": "https://github.com/designed-by-ai/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/designed-by-ai/skills/design-mobile-apps",
+    "author": "designed-by-ai"
+  }
+}

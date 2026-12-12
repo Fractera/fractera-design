@@ -1,0 +1,11 @@
+{
+  "order": 182,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wondelai/skills@design-everyday-things",
+    "codeRepository": "https://github.com/wondelai/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/wondelai/skills/design-everyday-things",
+    "author": "wondelai"
+  }
+}

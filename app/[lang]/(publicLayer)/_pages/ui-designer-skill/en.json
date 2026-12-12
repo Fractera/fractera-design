@@ -1,0 +1,76 @@
+{
+  "title": "UI Designer — design skill by daniel-dan-conrad",
+  "description": "This skill guides an agent to design and build frontend interfaces such as landing pages, dashboards, components and posters with a deliberate, distinctive…",
+  "keywords": "ui-designer, daniel-dan-conrad/ui-designer-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent to design and build frontend interfaces such as landing pages, dashboards, components and posters with a deliberate, distinctive visual direction.",
+      "bid": "uwmh8"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "i4qb1"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to settle on purpose, tone, constraints and a memorable detail before writing code, and to avoid generic font stacks and template layouts. It also points to a bundled script that would pick a matching stock image from a local catalogue. The guidance is written for designers and developers who want less generic web UI.",
+      "bid": "pbfrm"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "ti3wq"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design guide that directly serves building and styling web UI, so it fits a node well. The bundled image script and its assets/images.csv catalogue are referenced but not shipped, so that part would not run as described, and the claimed automatic update check is not visible in the files. The licence file it names is also missing.",
+      "bid": "ryei2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "nckfe"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`daniel-dan-conrad/ui-designer-skill@ui-designer`"
+        ],
+        [
+          "Source",
+          "[daniel-dan-conrad/ui-designer-skill](https://github.com/daniel-dan-conrad/ui-designer-skill)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "3,645"
+        ],
+        [
+          "GitHub stars",
+          "0"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "c9dgu"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UI Designer",
+      "bid": "ym0ap"
+    }
+  ]
+}

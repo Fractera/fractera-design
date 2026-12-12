@@ -1,0 +1,11 @@
+{
+  "order": 129,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "uizze/uizze@uizze-ui",
+    "codeRepository": "https://github.com/uizze/uizze",
+    "license": "MIT",
+    "listing": "https://skills.sh/uizze/uizze/uizze-ui",
+    "author": "uizze"
+  }
+}

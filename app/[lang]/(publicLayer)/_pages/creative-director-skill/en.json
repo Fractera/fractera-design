@@ -1,0 +1,76 @@
+{
+  "title": "Creative Director — design skill by nexu-io",
+  "description": "This entry describes a creative-direction helper that is meant to guide an agent through a design project, from defining what good looks like to choosing a…",
+  "keywords": "creative-director, nexu-io/open-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This entry describes a creative-direction helper that is meant to guide an agent through a design project, from defining what good looks like to choosing a visual style and checking the result.",
+      "bid": "mh276"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "mhy7x"
+    },
+    {
+      "kind": "text-p",
+      "text": "It names several ideation methods and a way of scoring work against award-level criteria. The file itself mostly points to an upstream repository for the full workflow, scripts and references. Its main concrete content is a planning sequence written for the OpenDesign tool, not for Fractera.",
+      "bid": "imm7v"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "x6q2l"
+    },
+    {
+      "kind": "text-p",
+      "text": "Creative direction and critique serve making content and designing products, but this file gives little usable instruction on its own and its orchestration section assumes OpenDesign resources a Fractera node does not have. Its methods could inform planning, but the full workflow lives upstream and is unverified here.",
+      "bid": "lhjst"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ijx49"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nexu-io/open-design@creative-director`"
+        ],
+        [
+          "Source",
+          "[nexu-io/open-design](https://github.com/nexu-io/open-design)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "3,485"
+        ],
+        [
+          "GitHub stars",
+          "105,591"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "jj6tb"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Creative Director",
+      "bid": "lbw8p"
+    }
+  ]
+}

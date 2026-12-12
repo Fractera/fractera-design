@@ -1,0 +1,11 @@
+{
+  "order": 122,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "mattpocock/skills@grill-with-docs",
+    "codeRepository": "https://github.com/mattpocock/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/mattpocock/skills/grill-with-docs",
+    "author": "mattpocock"
+  }
+}

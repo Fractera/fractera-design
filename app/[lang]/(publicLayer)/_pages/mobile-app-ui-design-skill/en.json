@@ -1,0 +1,76 @@
+{
+  "title": "Mobile App UI Design — design skill by ceorkm",
+  "description": "The skill guides an agent through designing mobile app screens, user flows, navigation and reusable components with a mobile-first approach.",
+  "keywords": "mobile-app-ui-design, ceorkm/mobile-app-ui-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through designing mobile app screens, user flows, navigation and reusable components with a mobile-first approach.",
+      "bid": "jyk3y"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "p9ssy"
+    },
+    {
+      "kind": "text-p",
+      "text": "It sets rules for structure (thumb zone, reading order, flow mapping), typography, a 60/30/10 colour split, an 8-point spacing grid, soft tinted shadows and emotional peak-end moments. It is aimed at designers and developers making app mockups or polishing existing app UI. It also suggests a separate store-screenshot skill when publishing is mentioned.",
+      "bid": "lou9h"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "rrte2"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design guide that directly serves building and polishing app interfaces for a product, and its code hints (Tailwind, Lucide, Recharts) fit the node's stack. The referenced file references/industry-conventions.md is not in the package, so that part is unverified.",
+      "bid": "ulw6l"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "jpy9q"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`ceorkm/mobile-app-ui-design@mobile-app-ui-design`"
+        ],
+        [
+          "Source",
+          "[ceorkm/mobile-app-ui-design](https://github.com/ceorkm/mobile-app-ui-design)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "12,131"
+        ],
+        [
+          "GitHub stars",
+          "491"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "xwkzq"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Mobile App UI Design",
+      "bid": "k87z7"
+    }
+  ]
+}

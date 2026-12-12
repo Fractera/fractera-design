@@ -3,7 +3,7 @@
   "counts": {
     "composite": 15,
     "primitive": 35,
-    "section": 4
+    "section": 6
   },
   "parts": [
     {
@@ -529,6 +529,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-native-landing/index.tsx",
         "components/ai-elements/chain-of-thought.tsx",
         "components/ai-elements/tool.tsx",
+        "components/sections/section-skill-catalog/index.tsx",
         "components/shell/shell-account.client.tsx"
       ]
     },
@@ -585,6 +586,7 @@
         "components/auth/setup-ladder.client.tsx",
         "components/block-highlight/block-highlight.client.tsx",
         "components/dev/viewport-badge.client.tsx",
+        "components/media/design-preview.client.tsx",
         "components/media/video-cover.client.tsx",
         "components/menu/footer/admin-link.client.tsx",
         "components/menu/footer/cookie-settings-button.client.tsx",
@@ -823,7 +825,8 @@
         ]
       },
       "usedBy": [
-        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx"
+        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
+        "components/sections/section-design-preview/index.tsx"
       ]
     },
     {
@@ -1408,9 +1411,31 @@
         "components/sections/section-faq/index.tsx",
         "components/sections/section-head/index.tsx",
         "components/sections/section-hero-centered/index.tsx",
+        "components/sections/section-skill-catalog/index.tsx",
         "components/sections/section-warning-card/index.tsx",
         "lib/content/text-set.tsx"
       ]
+    },
+    {
+      "id": "section-design-preview",
+      "kind": "section",
+      "path": "components/sections/section-design-preview/index.tsx",
+      "export": "section-design-preview",
+      "what": {
+        "en": "The design part of a skill page (step 3): with `page` — a wide «View design» button that unfolds the preview below in an iframe only",
+        "ru": "The design part of a skill page (step 3): with `page` — a wide «View design» button that unfolds the preview below in an iframe only"
+      },
+      "how": "A page lists { kind: \"section-design-preview\", …fields } and PageBody renders it from this element's set (components/sections/index.ts).",
+      "words": {
+        "en": [
+          "design preview",
+          "section-design-preview"
+        ],
+        "ru": [
+          "design preview"
+        ]
+      },
+      "usedBy": []
     },
     {
       "id": "section-faq",
@@ -1471,6 +1496,27 @@
         ],
         "ru": [
           "hero centered"
+        ]
+      },
+      "usedBy": []
+    },
+    {
+      "id": "section-skill-catalog",
+      "kind": "section",
+      "path": "components/sections/section-skill-catalog/index.tsx",
+      "export": "section-skill-catalog",
+      "what": {
+        "en": "The home's list of every design skill (step 3): a card-link per skill, «Preview» or «Coming soon». Its items are written by",
+        "ru": "The home's list of every design skill (step 3): a card-link per skill, «Preview» or «Coming soon». Its items are written by"
+      },
+      "how": "A page lists { kind: \"section-skill-catalog\", …fields } and PageBody renders it from this element's set (components/sections/index.ts).",
+      "words": {
+        "en": [
+          "skill catalog",
+          "section-skill-catalog"
+        ],
+        "ru": [
+          "skill catalog"
         ]
       },
       "usedBy": []

@@ -1,0 +1,76 @@
+{
+  "title": "Prototype — design skill by vinvcn",
+  "description": "Guides an agent to build a disposable prototype that answers one design question before real code is written.",
+  "keywords": "prototype, vinvcn/mattpocock-skills-zh-cn, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Guides an agent to build a disposable prototype that answers one design question before real code is written.",
+      "bid": "w6k0q"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "ei869"
+    },
+    {
+      "kind": "text-p",
+      "text": "It offers two branches: a single shareable HTML file for testing whether a state model or logic feels right, and a throwaway UI route with several variants switched by URL parameter. The prototype is kept off the main branch, and its verdict is recorded on the related issue.",
+      "bid": "g2aoy"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "bg0y8"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a workflow habit for design exploration rather than a stack tool, so it is useful now and then; it assumes a project task runner, a git branch workflow and issue tracking, and it describes Next.js-style routing only loosely, so an agent on a node would need to adapt it to the node's own routes and conventions.",
+      "bid": "ije9b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ag71o"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`vinvcn/mattpocock-skills-zh-cn@prototype`"
+        ],
+        [
+          "Source",
+          "[vinvcn/mattpocock-skills-zh-cn](https://github.com/vinvcn/mattpocock-skills-zh-cn)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,887"
+        ],
+        [
+          "GitHub stars",
+          "5,498"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "ky3hm"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Prototype",
+      "bid": "sag2j"
+    }
+  ]
+}

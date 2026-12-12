@@ -1,0 +1,76 @@
+{
+  "title": "Userinterface Wiki — design skill by raphaelsalaja",
+  "description": "This skill gives an agent a large set of UI and UX rules for web interfaces: animation timing and easing, exit animations, CSS pseudo-elements and View…",
+  "keywords": "userinterface-wiki, raphaelsalaja/userinterface-wiki, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill gives an agent a large set of UI and UX rules for web interfaces: animation timing and easing, exit animations, CSS pseudo-elements and View Transitions, audio feedback and Web Audio synthesis, morphing icons, container resizing, UX laws, prefetching, typography and visual design.",
+      "bid": "fmpbi"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "km8jj"
+    },
+    {
+      "kind": "text-p",
+      "text": "It lets the agent review existing code and generate new components, citing file and line for each finding. The intended users are front-end developers and designers building or auditing web products.",
+      "bid": "ckbkq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "oyfzu"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is framework-neutral design guidance that directly serves building and polishing products on the node, and it is not built for a stack the node replaces. Its examples use Motion, which is a UI library rather than a replacement for the node's own stack, so no adaptation is needed. Only the SKILL.md and rule files shown were reviewed, and the remaining files were not read.",
+      "bid": "ubq7q"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "c5dzc"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`raphaelsalaja/userinterface-wiki@userinterface-wiki`"
+        ],
+        [
+          "Source",
+          "[raphaelsalaja/userinterface-wiki](https://github.com/raphaelsalaja/userinterface-wiki)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "4,621"
+        ],
+        [
+          "GitHub stars",
+          "940"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "gpc0h"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Userinterface Wiki",
+      "bid": "eleob"
+    }
+  ]
+}

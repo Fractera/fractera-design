@@ -1,0 +1,76 @@
+{
+  "title": "Design Mobile Apps — design skill by designed-by-ai",
+  "description": "This skill lets an agent drive the Sleek design service over its REST API: it creates a project, sends a written brief, and gets back mobile screen designs…",
+  "keywords": "design-mobile-apps, designed-by-ai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill lets an agent drive the Sleek design service over its REST API: it creates a project, sends a written brief, and gets back mobile screen designs as renders and HTML.",
+      "bid": "p579o"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "g72oq"
+    },
+    {
+      "kind": "text-p",
+      "text": "It then guides the agent to turn those designs into working React Native or HTML code, with checks along the way. It is aimed at people who want a mobile app interface designed quickly and then built. Authentication uses a device-approval flow or a pasted API key.",
+      "bid": "reata"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "jkuuy"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves designing app screens and producing HTML that runs on a node, but the design step depends on the outside Sleek service and its paid credits, so the person must choose that. The React Native target is outside the node's Next.js stack, so only the HTML path fits the node as written.",
+      "bid": "hulmx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "pxoh8"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`designed-by-ai/skills@design-mobile-apps`"
+        ],
+        [
+          "Source",
+          "[designed-by-ai/skills](https://github.com/designed-by-ai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "1,188,024"
+        ],
+        [
+          "GitHub stars",
+          "25"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "lf2y2"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Mobile Apps",
+      "bid": "rvzdr"
+    }
+  ]
+}

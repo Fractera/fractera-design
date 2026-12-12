@@ -1,0 +1,11 @@
+{
+  "order": 180,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "vinvcn/mattpocock-skills-zh-cn@prototype",
+    "codeRepository": "https://github.com/vinvcn/mattpocock-skills-zh-cn",
+    "license": "MIT",
+    "listing": "https://skills.sh/vinvcn/mattpocock-skills-zh-cn/prototype",
+    "author": "vinvcn"
+  }
+}

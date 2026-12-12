@@ -1,0 +1,11 @@
+{
+  "order": 171,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "huntabyte/shadcn-svelte@shadcn-svelte",
+    "codeRepository": "https://github.com/huntabyte/shadcn-svelte",
+    "license": "MIT",
+    "listing": "https://skills.sh/huntabyte/shadcn-svelte/shadcn-svelte",
+    "author": "huntabyte"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Shadcn Vue — design skill by unovue",
+  "description": "This skill guides an agent through adding, searching, fixing and styling shadcn-vue components, which are copied as source code into a Vue project using the…",
+  "keywords": "shadcn-vue, unovue/shadcn-vue, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through adding, searching, fixing and styling shadcn-vue components, which are copied as source code into a Vue project using the CLI.",
+      "bid": "d2s0i"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "nu4rv"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers form layout, overlays, icons, Tailwind usage and preset switching, with rule files that show incorrect and correct code. It is aimed at developers building Vue or Nuxt interfaces.",
+      "bid": "tjlby"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "zn6j0"
+    },
+    {
+      "kind": "text-p",
+      "text": "The node's UI stack is React 19 with shadcn/ui, so this Vue-based kit does not fit as written and should only be read for its patterns, such as FieldGroup and data-invalid validation. The skill also runs the latest CLI from npm and can pull code from any GitHub repo via add, which is the stated purpose but should be reviewed before use.",
+      "bid": "d5fz2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wqs44"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`unovue/shadcn-vue@shadcn-vue`"
+        ],
+        [
+          "Source",
+          "[unovue/shadcn-vue](https://github.com/unovue/shadcn-vue)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,943"
+        ],
+        [
+          "GitHub stars",
+          "10,770"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "v2tgt"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Shadcn Vue",
+      "bid": "f17rd"
+    }
+  ]
+}

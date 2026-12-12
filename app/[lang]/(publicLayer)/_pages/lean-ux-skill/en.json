@@ -1,0 +1,76 @@
+{
+  "title": "Lean UX — design skill by wondelai",
+  "description": "This skill guides an agent to replace heavy UX deliverables with lean practice: state assumptions, write testable hypotheses with pre-agreed success…",
+  "keywords": "lean-ux, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent to replace heavy UX deliverables with lean practice: state assumptions, write testable hypotheses with pre-agreed success criteria, run the lowest-fidelity experiment, and co-design with the whole team.",
+      "bid": "cl78m"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "n6yvk"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at product teams and designers who want faster learning and less documentation. The skill is a set of reference-backed methods plus a scoring diagnostic, not a tool that touches code or data.",
+      "bid": "gz7jz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "vkxvg"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design method that fits building product UX, but it does not produce code, content or media for a node, so its use is occasional rather than daily. Its reference files were not reviewed in full, so the depth of the detailed steps is unverified.",
+      "bid": "l57h3"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "uidr5"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@lean-ux`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,692"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "flgc5"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Lean UX",
+      "bid": "i9w3o"
+    }
+  ]
+}

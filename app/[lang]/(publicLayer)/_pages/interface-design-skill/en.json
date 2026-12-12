@@ -1,0 +1,76 @@
+{
+  "title": "Interface Design — design skill by dammyjay93",
+  "description": "The skill guides an agent through designing product interfaces such as dashboards, admin panels, SaaS apps, settings pages and data tools with deliberate…",
+  "keywords": "interface-design, dammyjay93/interface-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through designing product interfaces such as dashboards, admin panels, SaaS apps, settings pages and data tools with deliberate hierarchy, tokens, depth, states and motion.",
+      "bid": "gam6j"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "kufs3"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to explore the product's domain first, name a focal point, and verify results with swap, squint, signature and token checks. It explicitly excludes marketing pages and landing pages.",
+      "bid": "feja5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "i31s0"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building the product UI of a node, and it is stack-agnostic guidance that fits Next.js with Tailwind and shadcn/ui. It mentions optional image-generation and inline render tools that the node may not have, and the agent should skip those when absent.",
+      "bid": "jgd8l"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "as69u"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`dammyjay93/interface-design@interface-design`"
+        ],
+        [
+          "Source",
+          "[dammyjay93/interface-design](https://github.com/dammyjay93/interface-design)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "31,741"
+        ],
+        [
+          "GitHub stars",
+          "5,909"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "s1x39"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Interface Design",
+      "bid": "n43rd"
+    }
+  ]
+}

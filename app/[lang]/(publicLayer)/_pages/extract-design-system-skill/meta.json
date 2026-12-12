@@ -1,0 +1,11 @@
+{
+  "order": 132,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "arvindrk/extract-design-system@extract-design-system",
+    "codeRepository": "https://github.com/arvindrk/extract-design-system",
+    "license": "MIT",
+    "listing": "https://skills.sh/arvindrk/extract-design-system/extract-design-system",
+    "author": "arvindrk"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Build Design — design skill by jakubkrehel",
+  "description": "This skill guides an agent to turn a Figma file or a design image into UI code that matches the design, reusing the project's existing tokens and components.",
+  "keywords": "build-design, jakubkrehel/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent to turn a Figma file or a design image into UI code that matches the design, reusing the project's existing tokens and components.",
+      "bid": "ujsw9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "tr5ku"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to read values at their source, map each to a project token or component, build only the frames and states shown, then compare renders against the design and report deviations. It is aimed at developers implementing designs in an existing front-end codebase.",
+      "bid": "lj5hl"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "d7b7h"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building UI for a product from a design, which is central to a node, and it works with the node's Tailwind and component setup. It needs a Figma connection to get exact values, and screenshot-only use gives estimates; its boundary rules (no token invention, no neighbouring edits) are sound. The Figma MCP is an outside service the person would choose to connect, so the use is ins",
+      "bid": "geq8y"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "xrdhq"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jakubkrehel/skills@build-design`"
+        ],
+        [
+          "Source",
+          "[jakubkrehel/skills](https://github.com/jakubkrehel/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,838"
+        ],
+        [
+          "GitHub stars",
+          "10,361"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "p0xo6"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Build Design",
+      "bid": "b3zju"
+    }
+  ]
+}

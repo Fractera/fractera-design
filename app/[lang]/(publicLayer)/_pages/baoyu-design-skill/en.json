@@ -1,0 +1,76 @@
+{
+  "title": "Baoyu Design — design skill by jimliu",
+  "description": "The skill guides an agent through a full design workflow for producing visual deliverables as self-contained HTML, including mockups, prototypes, landing…",
+  "keywords": "baoyu-design, jimliu/baoyu-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through a full design workflow for producing visual deliverables as self-contained HTML, including mockups, prototypes, landing pages, slide decks, print documents, animations and diagrams.",
+      "bid": "uuhrp"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "kd0ii"
+    },
+    {
+      "kind": "text-p",
+      "text": "It also covers authoring reusable design systems with tokens and components, and exporting slide decks to editable PowerPoint. The main users are designers, product builders and content makers who need visual artifacts without a heavy design tool.",
+      "bid": "c3tsp"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "n4chq"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and making visual content for products, and its outputs are local, self-contained HTML and files; it produces standalone HTML rather than the node's Next.js and Tailwind components, so agents should keep that output separate from the app code. Some exports and design-system steps rely on local tooling that was not fully verified from the visible files.",
+      "bid": "e3w7z"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "xeii4"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jimliu/baoyu-design@baoyu-design`"
+        ],
+        [
+          "Source",
+          "[jimliu/baoyu-design](https://github.com/jimliu/baoyu-design)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "6,928"
+        ],
+        [
+          "GitHub stars",
+          "5,888"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "i4snj"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Baoyu Design",
+      "bid": "nk3el"
+    }
+  ]
+}

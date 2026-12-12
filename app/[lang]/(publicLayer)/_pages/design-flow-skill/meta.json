@@ -1,0 +1,11 @@
+{
+  "order": 189,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "julianoczkowski/designer-skills@design-flow",
+    "codeRepository": "https://github.com/julianoczkowski/designer-skills",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/julianoczkowski/designer-skills/design-flow",
+    "author": "julianoczkowski"
+  }
+}

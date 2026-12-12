@@ -1,0 +1,78 @@
+{
+  "title": "Design Taste Frontend — design skill by leonxlnx",
+  "description": "This skill guides an agent through designing or redesigning public web pages such as landing pages, portfolios and product sites, and app screens such as…",
+  "keywords": "design-taste-frontend, leonxlnx/taste-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through designing or redesigning public web pages such as landing pages, portfolios and product sites, and app screens such as dashboards and settings.",
+      "bid": "v2pke"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "owz15"
+    },
+    {
+      "kind": "text-p",
+      "text": "It deals a research-based art direction from a bundled library, pushes the agent to find an idea from the client's own subject, and gates the result with a real-browser inspector and screenshot review. It also searches open picture collections for real images of the subject's world. It is written for designers and developers who build sites for clients.",
+      "bid": "q5hfu"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "s5buc"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and styling public pages and app screens for a product, and it stays local, but it calls open picture collections over the network, which is why it is install-with-service. The bundled scripts could not be read, so their contents are unverified; the SKILL.md itself describes only local checks and downloads of pictures into the project.",
+      "bid": "ekpcc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "hen2m"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`leonxlnx/taste-skill@design-taste-frontend`"
+        ],
+        [
+          "Source",
+          "[leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "721,073"
+        ],
+        [
+          "GitHub stars",
+          "108,703"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "iikjv"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Taste Frontend",
+      "page": "/design-taste-frontend/",
+      "shot": "/design-taste-frontend/desktop.png",
+      "bid": "y9e8s"
+    }
+  ]
+}

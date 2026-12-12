@@ -1,0 +1,11 @@
+{
+  "order": 179,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "unovue/shadcn-vue@shadcn-vue",
+    "codeRepository": "https://github.com/unovue/shadcn-vue",
+    "license": "MIT",
+    "listing": "https://skills.sh/unovue/shadcn-vue/shadcn-vue",
+    "author": "unovue"
+  }
+}

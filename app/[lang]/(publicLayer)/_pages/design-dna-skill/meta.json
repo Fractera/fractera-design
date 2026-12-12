@@ -1,0 +1,11 @@
+{
+  "order": 106,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "zanwei/design-dna@design-dna",
+    "codeRepository": "https://github.com/zanwei/design-dna",
+    "license": "MIT",
+    "listing": "https://skills.sh/zanwei/design-dna/design-dna",
+    "author": "zanwei"
+  }
+}

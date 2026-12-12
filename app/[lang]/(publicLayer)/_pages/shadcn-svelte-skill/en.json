@@ -1,0 +1,76 @@
+{
+  "title": "Shadcn Svelte — design skill by huntabyte",
+  "description": "Guides an agent through managing shadcn-svelte components in a Svelte project: adding, updating, debugging and styling UI pieces through the CLI, following…",
+  "keywords": "shadcn-svelte, huntabyte/shadcn-svelte, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Guides an agent through managing shadcn-svelte components in a Svelte project: adding, updating, debugging and styling UI pieces through the CLI, following enforced rules for forms, composition, icons and Tailwind classes.",
+      "bid": "mqpup"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "u46la"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at developers building Svelte interfaces who use the shadcn-svelte component library. The skill reads components.json for project context and points to official docs for component APIs.",
+      "bid": "p3ygh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "esets"
+    },
+    {
+      "kind": "text-p",
+      "text": "The node's stack is Next.js with React, so a Svelte component library does not fit the node's own UI stack and the skill must be read for ideas rather than installed as written. Its CLI commands only touch the project's own components and are not risky.",
+      "bid": "lokpz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ufyxm"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`huntabyte/shadcn-svelte@shadcn-svelte`"
+        ],
+        [
+          "Source",
+          "[huntabyte/shadcn-svelte](https://github.com/huntabyte/shadcn-svelte)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "6,982"
+        ],
+        [
+          "GitHub stars",
+          "9,236"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "b5x0i"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Shadcn Svelte",
+      "bid": "bhihl"
+    }
+  ]
+}

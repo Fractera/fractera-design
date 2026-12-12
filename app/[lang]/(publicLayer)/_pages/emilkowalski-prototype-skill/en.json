@@ -1,0 +1,76 @@
+{
+  "title": "Prototype — design skill by emilkowalski",
+  "description": "Guides an agent through a design exploration for one described UI piece: it scopes the request to a single component, maps the project's stack and tokens…",
+  "keywords": "prototype, emilkowalski/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Guides an agent through a design exploration for one described UI piece: it scopes the request to a single component, maps the project's stack and tokens, and builds three or more genuinely different variants on named axes such as layout, density, or motion.",
+      "bid": "gesi2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "bk6qb"
+    },
+    {
+      "kind": "text-p",
+      "text": "The variants are shown behind a keyboard-driven visual picker on an isolated prototype route, and the agent stops for the user to choose. The chosen variant is then integrated into production code and the prototype surface deleted. It is aimed at frontend developers and designers exploring UI directions.",
+      "bid": "iks4o"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "v8fqp"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a generic design-exploration method for UI pieces, useful now and then for building a node's interface, but it relies on the Emil Kowalski craft conventions and assumes a generic dev-server project, so an agent would need to adapt the harness to the node's Next.js 16 stack and Blocks catalogue rather than install it as written. Its PICKER.md companion was not supplied in full, so the picker",
+      "bid": "swpcf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "rsg5x"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`emilkowalski/skills@prototype`"
+        ],
+        [
+          "Source",
+          "[emilkowalski/skills](https://github.com/emilkowalski/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "191,740"
+        ],
+        [
+          "GitHub stars",
+          "53,028"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "kops1"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Prototype",
+      "bid": "rnbji"
+    }
+  ]
+}

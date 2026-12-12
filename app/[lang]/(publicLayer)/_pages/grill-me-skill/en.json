@@ -1,0 +1,76 @@
+{
+  "title": "Grill Me — design skill by julianoczkowski",
+  "description": "This skill makes an agent act as a relentless interviewer: it questions the person about a plan or design, walks each branch of the decision tree, and…",
+  "keywords": "grill-me, julianoczkowski/designer-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill makes an agent act as a relentless interviewer: it questions the person about a plan or design, walks each branch of the decision tree, and resolves dependencies one at a time.",
+      "bid": "xqsd5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "bmqht"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before asking, the agent is told to look at the codebase and existing components, styles, or tokens so it only asks what it cannot find. For every question it offers a recommended answer. It is aimed at people stress-testing a landing page, dashboard, settings page or portfolio site before building it.",
+      "bid": "ku4ld"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "kml28"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free planning habit that helps while designing site or app pages on a node, though it adds no concrete build capability. It is useful now and then rather than core to building, so it is valuable but not essential.",
+      "bid": "i0jxz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wn729"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`julianoczkowski/designer-skills@grill-me`"
+        ],
+        [
+          "Source",
+          "[julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "5,492"
+        ],
+        [
+          "GitHub stars",
+          "597"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "i2cmw"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Grill Me",
+      "bid": "pb7vs"
+    }
+  ]
+}

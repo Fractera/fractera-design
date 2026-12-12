@@ -1,5 +1,6 @@
 {
   "widthToggle": true,
   "viewportBadge": true,
-  "faq": false
+  "faq": false,
+  "languageSwitcher": false
 }

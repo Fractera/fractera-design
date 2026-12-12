@@ -1,0 +1,76 @@
+{
+  "title": "Firecrawl Website Design Clone — design skill by firecrawl",
+  "description": "This skill tells an agent to scrape a reference website with the Firecrawl CLI, capture a full-page screenshot, and read its branding data, HTML and…",
+  "keywords": "firecrawl-website-design-clone, firecrawl/firecrawl-workflows, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill tells an agent to scrape a reference website with the Firecrawl CLI, capture a full-page screenshot, and read its branding data, HTML and stylesheets.",
+      "bid": "o9f7k"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "w2oov"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent then writes a DESIGN.md covering colors, typography, spacing, components and layout. It can also collect a site's logo, palette, fonts and homepage messaging for a document such as a slide deck. It is aimed at designers and developers who want to match an existing site's look.",
+      "bid": "sqhq6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "znghr"
+    },
+    {
+      "kind": "text-p",
+      "text": "It helps a node's agent study a reference site's visual style for building or documenting UI, but it is only occasionally useful for content and products. It calls the hosted Firecrawl service, which the person must pay for and key, and the source sites' logos and copy carry rights the person must check.",
+      "bid": "ay32a"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ylqva"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`firecrawl/firecrawl-workflows@firecrawl-website-design-clone`"
+        ],
+        [
+          "Source",
+          "[firecrawl/firecrawl-workflows](https://github.com/firecrawl/firecrawl-workflows)"
+        ],
+        [
+          "Licence",
+          "ISC"
+        ],
+        [
+          "Installs",
+          "33,311"
+        ],
+        [
+          "GitHub stars",
+          "214"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "b9pz3"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Firecrawl Website Design Clone",
+      "bid": "oxkvg"
+    }
+  ]
+}

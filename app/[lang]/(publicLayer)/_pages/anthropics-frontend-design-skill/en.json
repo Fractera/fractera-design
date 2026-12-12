@@ -1,0 +1,76 @@
+{
+  "title": "Frontend Design — design skill by anthropics",
+  "description": "This skill guides an agent through designing distinctive, intentional user interfaces rather than generic templated ones.",
+  "keywords": "frontend-design, anthropics/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through designing distinctive, intentional user interfaces rather than generic templated ones.",
+      "bid": "hd0s9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "e03ij"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to ground visuals in the product's subject, plan a small token system for color, type and layout, check that plan against cliché patterns, then build and self-critique. It also gives copywriting rules so interface text stays plain, active and consistent. It is aimed at designers and builders making new or reshaped screens.",
+      "bid": "qzajm"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "j9el6"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design guidance skill that directly serves building and polishing the node's web UI, so it fits as written. Its reliance on taste judgement means output quality still depends on the agent and the person's brief.",
+      "bid": "p0v6d"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "e9t2t"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/skills@frontend-design`"
+        ],
+        [
+          "Source",
+          "[anthropics/skills](https://github.com/anthropics/skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "1,066,454"
+        ],
+        [
+          "GitHub stars",
+          "186,767"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "y8ii9"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Frontend Design",
+      "bid": "xt1wu"
+    }
+  ]
+}

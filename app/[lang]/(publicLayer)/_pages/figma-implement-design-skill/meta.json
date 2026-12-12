@@ -1,0 +1,11 @@
+{
+  "order": 174,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "openai/skills@figma-implement-design",
+    "codeRepository": "https://github.com/openai/skills",
+    "license": "custom",
+    "listing": "https://skills.sh/openai/skills/figma-implement-design",
+    "author": "openai"
+  }
+}

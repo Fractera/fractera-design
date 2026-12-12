@@ -1,0 +1,76 @@
+{
+  "title": "UI UX Pro Max — design skill by sickn33",
+  "description": "This skill gives an agent a local search tool over bundled design datasets: styles, color palettes, font pairings, UX rules, chart types and…",
+  "keywords": "ui-ux-pro-max, sickn33/agentic-awesome-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill gives an agent a local search tool over bundled design datasets: styles, color palettes, font pairings, UX rules, chart types and framework-specific guidance.",
+      "bid": "v7s3a"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "uc593"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent can generate a full design system for a product, or run narrower lookups for a single topic. It is aimed at people building landing pages, dashboards, shops and apps who want consistent, accessible UI.",
+      "bid": "xe5vk"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "d08z9"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and styling product UI on a Next.js and Tailwind node, and it runs locally with Python 3 and no network calls. Its recommendations are heuristics rather than measured results, and the swiftui and flutter stacks are irrelevant to this node.",
+      "bid": "q3k3g"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "fe1qd"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`sickn33/agentic-awesome-skills@ui-ux-pro-max`"
+        ],
+        [
+          "Source",
+          "[sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "3,534"
+        ],
+        [
+          "GitHub stars",
+          "49,052"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "xa739"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UI UX Pro Max",
+      "bid": "atymy"
+    }
+  ]
+}

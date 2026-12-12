@@ -1,0 +1,76 @@
+{
+  "title": "UX Heuristics — design skill by wondelai",
+  "description": "This skill guides an agent through reviewing an interface for usability problems.",
+  "keywords": "ux-heuristics, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through reviewing an interface for usability problems.",
+      "bid": "f7c29"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "tzurf"
+    },
+    {
+      "kind": "text-p",
+      "text": "It applies Steve Krug's principles and Jakob Nielsen's 10 heuristics, rates each issue by severity, and scores the design with a diagnostic checklist. It also covers form usability, navigation, accessibility, and recognizing dark patterns. The people it serves are product builders and designers who want to find and fix why users get confused.",
+      "bid": "sgmzz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "t0gh3"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free method that directly serves building and improving a product's interface, so an agent on a node can use it as written. Its scoring formula is somewhat subjective and the audit still needs human judgment.",
+      "bid": "u4ex1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "owxv6"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@ux-heuristics`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "9,936"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "if32u"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UX Heuristics",
+      "bid": "rkjoq"
+    }
+  ]
+}

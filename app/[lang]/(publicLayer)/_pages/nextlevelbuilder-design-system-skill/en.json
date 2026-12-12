@@ -1,0 +1,76 @@
+{
+  "title": "Design System — design skill by nextlevelbuilder",
+  "description": "This skill gives an agent a three-layer design token system (primitive, semantic, component) that compiles to CSS variables, plus rules for checking that…",
+  "keywords": "design-system, nextlevelbuilder/ui-ux-pro-max-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill gives an agent a three-layer design token system (primitive, semantic, component) that compiles to CSS variables, plus rules for checking that HTML and CSS use those variables instead of hardcoded values.",
+      "bid": "yli3t"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "lg9x8"
+    },
+    {
+      "kind": "text-p",
+      "text": "Its main use is generating brand-consistent presentation slides: it searches a set of CSV decision tables for deck structure, layouts, typography, colours, copy formulas and chart types, then builds HTML slides with Chart.js charts. It is aimed at people making investor pitches and other persuasive decks.",
+      "bid": "elrsd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "kswvj"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves making presentations and marketing decks for a product, which fits what a node is for. It is not written for Fractera's Next.js and Tailwind stack, but its output is standalone HTML and CSS variables, so it can be installed as written; the image fetcher uses outside image services, so the person should know that. The slide flow expects a brand guidelines file and a project-level",
+      "bid": "bd5lt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wqvi5"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nextlevelbuilder/ui-ux-pro-max-skill@design-system`"
+        ],
+        [
+          "Source",
+          "[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "46,970"
+        ],
+        [
+          "GitHub stars",
+          "144,274"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "vr8rk"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design System",
+      "bid": "rx1bp"
+    }
+  ]
+}

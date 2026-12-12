@@ -1,0 +1,76 @@
+{
+  "title": "Refactoring UI — design skill by wondelai",
+  "description": "This skill gives an agent a set of visual design rules for web interfaces: build hierarchy with size, weight and color, keep spacing and type on fixed…",
+  "keywords": "refactoring-ui, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill gives an agent a set of visual design rules for web interfaces: build hierarchy with size, weight and color, keep spacing and type on fixed scales, use a grayscale-first workflow, and add shadows and depth in a consistent way.",
+      "bid": "byhag"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "kic6x"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at developers who build UIs without a designer and want their pages to look finished. It also includes a yes/no checklist that scores an existing design and names the fixes for each failed check. The Tailwind class examples fit the node's stack directly.",
+      "bid": "erd92"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "xyyde"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and polishing the UI of a product, and its Tailwind examples match the node's stack without changes. Its design advice is stack-free and needs no keys or outside services. The reference files were not reviewed, so their depth is unknown.",
+      "bid": "j9cdq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wfdys"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@refactoring-ui`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "9,715"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "vgsij"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Refactoring UI",
+      "bid": "qnlur"
+    }
+  ]
+}

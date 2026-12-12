@@ -1,0 +1,70 @@
+{
+  "title": "Impeccable — design skill by pbakaus",
+  "description": "Impeccable is a frontend design skill by Paul Bakaus that gives an AI coding agent a working design vocabulary: typography, colour, spatial rhythm, motion…",
+  "keywords": "impeccable, pbakaus/impeccable, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Impeccable is a frontend design skill by Paul Bakaus that gives an AI coding agent a working design vocabulary: typography, colour, spatial rhythm, motion and interaction, each with concrete rules instead of vague taste.",
+      "bid": "pn9gd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "k26by"
+    },
+    {
+      "kind": "text-p",
+      "text": "It steers the agent away from the familiar generic look of generated interfaces and toward deliberate, crafted pages. It also brings a set of focused commands to audit, critique and polish an existing screen, so the same skill serves a first draft and the last pass before release. It is aimed at people who build landing pages, marketing sites and product screens with an agent and want them to look designed rather than assembled.",
+      "bid": "q9fk0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "p59q7"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is one of the two design skills every Fractera node carries in its own base. It is stack-free: its rules are about the result on screen, not about a framework, so it applies to any site an agent builds.",
+      "bid": "ewaex"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "d74x9"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`pbakaus/impeccable@impeccable`"
+        ],
+        [
+          "Source",
+          "[pbakaus/impeccable](https://github.com/pbakaus/impeccable)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "o7ylq"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Impeccable",
+      "page": "/impeccable/",
+      "shot": "/impeccable/desktop.png",
+      "bid": "f6r92"
+    }
+  ]
+}

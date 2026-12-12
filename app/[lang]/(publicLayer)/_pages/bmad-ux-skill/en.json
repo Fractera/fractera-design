@@ -1,0 +1,76 @@
+{
+  "title": "Bmad UX — design skill by bmad-code-org",
+  "description": "This skill guides an agent through capturing a product's UX vision as two linked documents: DESIGN.md for visual identity and EXPERIENCE.md for behavior…",
+  "keywords": "bmad-ux, bmad-code-org/bmad-method, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through capturing a product's UX vision as two linked documents: DESIGN.md for visual identity and EXPERIENCE.md for behavior, information architecture, states and accessibility.",
+      "bid": "max87"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "ziru2"
+    },
+    {
+      "kind": "text-p",
+      "text": "It runs a facilitated discovery that pulls requirements from an existing ticket, records decisions in a memory log, and optionally renders creative-tool mockups, then finalizes and validates the spines. It is aimed at product owners and designers planning a UX before building.",
+      "bid": "ro04b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "qhcsg"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a planning and specification method rather than code for a web stack, so it helps with designing UX but does not build anything in Next.js or shadcn directly; it depends on a BMad project layout (tickets, memlog, output folders) and would need that structure adapted to a Fractera node.",
+      "bid": "cuoaf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "m4gfp"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`bmad-code-org/bmad-method@bmad-ux`"
+        ],
+        [
+          "Source",
+          "[bmad-code-org/bmad-method](https://github.com/bmad-code-org/bmad-method)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "13,152"
+        ],
+        [
+          "GitHub stars",
+          "54,906"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "rjaqz"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Bmad UX",
+      "bid": "lzp91"
+    }
+  ]
+}

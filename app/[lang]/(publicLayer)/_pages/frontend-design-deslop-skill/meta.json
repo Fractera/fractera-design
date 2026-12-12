@@ -1,0 +1,11 @@
+{
+  "order": 113,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "samber/cc-skills@frontend-design-deslop",
+    "codeRepository": "https://github.com/samber/cc-skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/samber/cc-skills/frontend-design-deslop",
+    "author": "samber"
+  }
+}

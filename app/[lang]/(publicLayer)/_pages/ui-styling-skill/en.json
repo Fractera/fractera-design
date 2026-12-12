@@ -1,0 +1,76 @@
+{
+  "title": "UI Styling — design skill by nextlevelbuilder",
+  "description": "This skill guides an agent through building user interfaces with shadcn/ui components on Radix primitives, Tailwind utility classes, responsive layouts, dark…",
+  "keywords": "ui-styling, nextlevelbuilder/ui-ux-pro-max-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through building user interfaces with shadcn/ui components on Radix primitives, Tailwind utility classes, responsive layouts, dark mode and theme tokens.",
+      "bid": "x7trf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "raozu"
+    },
+    {
+      "kind": "text-p",
+      "text": "It also covers a canvas-based approach for generating posters and visual brand pieces. It is aimed at developers building app screens and designers producing marketing visuals. It includes a helper script that wraps the shadcn CLI and a generator for Tailwind config files.",
+      "bid": "cl78h"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "wmdve"
+    },
+    {
+      "kind": "text-p",
+      "text": "shadcn/ui and Tailwind are the node's own UI stack, so the component, theming and accessibility guidance applies directly to sites and apps built on it. The tailwind_config_gen.py script writes a v3-style tailwind.config file, which conflicts with the Tailwind 4 CSS-first setup, so an agent should skip that script on this node and use the @theme approach from the references instead.",
+      "bid": "qacng"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "sov14"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nextlevelbuilder/ui-ux-pro-max-skill@ui-styling`"
+        ],
+        [
+          "Source",
+          "[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "44,844"
+        ],
+        [
+          "GitHub stars",
+          "144,274"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "mzx2e"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UI Styling",
+      "bid": "p7b8s"
+    }
+  ]
+}

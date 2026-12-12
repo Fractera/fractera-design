@@ -1,0 +1,76 @@
+{
+  "title": "Principle Exhaust The Design Space — design skill by cursor",
+  "description": "This skill tells an agent to pause before settling on a new UI interaction or architecture choice that the codebase has no precedent for.",
+  "keywords": "principle-exhaust-the-design-space, cursor/plugins, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill tells an agent to pause before settling on a new UI interaction or architecture choice that the codebase has no precedent for.",
+      "bid": "vhwg6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "oprbq"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to build two or three competing prototypes and compare them side by side. It also extends the same habit to product decisions where the user experience depends on feel rather than logic. The file is only a short stub, so an agent gets the intent but no concrete steps.",
+      "bid": "rkmc5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "kyobo"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design habit, so it works on any node, but it only applies now and then to new UI or architecture decisions. Its thinness means an agent would have to supply its own method.",
+      "bid": "ixst2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "pyzr7"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`cursor/plugins@principle-exhaust-the-design-space`"
+        ],
+        [
+          "Source",
+          "[cursor/plugins](https://github.com/cursor/plugins)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "4,624"
+        ],
+        [
+          "GitHub stars",
+          "15,138"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "e1ip7"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Principle Exhaust The Design Space",
+      "bid": "ze7q8"
+    }
+  ]
+}

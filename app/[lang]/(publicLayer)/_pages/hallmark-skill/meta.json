@@ -1,0 +1,11 @@
+{
+  "order": 136,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "nutlope/hallmark@hallmark",
+    "codeRepository": "https://github.com/nutlope/hallmark",
+    "license": "MIT",
+    "listing": "https://skills.sh/nutlope/hallmark/hallmark",
+    "author": "nutlope"
+  }
+}

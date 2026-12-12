@@ -1,0 +1,11 @@
+{
+  "order": 124,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "mattpocock/skills@prototype",
+    "codeRepository": "https://github.com/mattpocock/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/mattpocock/skills/prototype",
+    "author": "mattpocock"
+  }
+}

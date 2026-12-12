@@ -1,0 +1,76 @@
+{
+  "title": "Theme Factory — design skill by anthropics",
+  "description": "The skill gives an agent ten ready-made visual themes, each with a colour palette and a font pairing, that can be applied to slide decks, documents, reports…",
+  "keywords": "theme-factory, anthropics/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill gives an agent ten ready-made visual themes, each with a colour palette and a font pairing, that can be applied to slide decks, documents, reports or HTML pages.",
+      "bid": "mb1gp"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "tlz0i"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent shows a PDF showcase, asks the person to pick one, then reads that theme's file and applies its colours and fonts consistently. If no theme fits, it can invent a new named palette from a short description. It is aimed at people who make presentations and styled documents.",
+      "bid": "j0q2j"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "d1y45"
+    },
+    {
+      "kind": "text-p",
+      "text": "Styling is useful for landing pages and content, but it is not tied to the node's Tailwind or shadcn stack, so an agent would have to translate the palette itself; the skill is stack-free and only produces design values, so install is appropriate. Its showcase step asks to display a PDF, which is harmless here.",
+      "bid": "aoqln"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "is403"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/skills@theme-factory`"
+        ],
+        [
+          "Source",
+          "[anthropics/skills](https://github.com/anthropics/skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "98,125"
+        ],
+        [
+          "GitHub stars",
+          "186,768"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "x4z0s"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Theme Factory",
+      "bid": "ukaek"
+    }
+  ]
+}

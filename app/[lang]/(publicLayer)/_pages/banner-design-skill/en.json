@@ -1,0 +1,76 @@
+{
+  "title": "Banner Design — design skill by nextlevelbuilder",
+  "description": "This skill guides an agent through designing banners for social networks, ads, website heroes and print.",
+  "keywords": "banner-design, nextlevelbuilder/ui-ux-pro-max-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through designing banners for social networks, ads, website heroes and print.",
+      "bid": "czrof"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "wtvxc"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks for the purpose, platform, content and brand details, then builds two or three art-direction options in HTML and CSS, using supplied assets or CSS-made visuals. It checks sizes, safe zones, text contrast and the ratio of text to image before exporting PNG files into a campaign folder. The person can then review the options side by side and ask for changes.",
+      "bid": "hk7my"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "n6omg"
+    },
+    {
+      "kind": "text-p",
+      "text": "Banners for social, ads and landing pages are central to making content for a product, and the HTML/CSS approach fits a local node without outside services. Image generation and browser capture are optional, and the skill says what to do when they are missing. Some details, such as the exact PNG capture method, are left to the runtime.",
+      "bid": "ezopd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "dfbb3"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nextlevelbuilder/ui-ux-pro-max-skill@banner-design`"
+        ],
+        [
+          "Source",
+          "[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "43,685"
+        ],
+        [
+          "GitHub stars",
+          "144,274"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "kdx2l"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Banner Design",
+      "bid": "dd39j"
+    }
+  ]
+}

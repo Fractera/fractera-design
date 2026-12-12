@@ -1,0 +1,76 @@
+{
+  "title": "Image To UI — design skill by uizze",
+  "description": "Guides an agent to recreate a screenshot, mockup, or visual reference as a faithful 1:1 UI implementation in the project's existing stack.",
+  "keywords": "image-to-ui, uizze/uizze, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Guides an agent to recreate a screenshot, mockup, or visual reference as a faithful 1:1 UI implementation in the project's existing stack.",
+      "bid": "r5hou"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "x71id"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent inspects the image, matches layout, typography, colors and assets, then renders the result and compares it against the reference to fix visible differences. It serves developers and designers turning visual designs into working interface code.",
+      "bid": "zpy76"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "dl3to"
+    },
+    {
+      "kind": "text-p",
+      "text": "Directly serves building product interfaces from design references, and it is stack-free so it fits a Fractera node's Next.js and Tailwind setup as written. Rendering verification depends on the agent having a way to run and screenshot the app, which is not specified.",
+      "bid": "rzfej"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "thxq4"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`uizze/uizze@image-to-ui`"
+        ],
+        [
+          "Source",
+          "[uizze/uizze](https://github.com/uizze/uizze)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "105,680"
+        ],
+        [
+          "GitHub stars",
+          "81"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "vmyk5"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Image To UI",
+      "bid": "p988l"
+    }
+  ]
+}

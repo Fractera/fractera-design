@@ -1,0 +1,11 @@
+{
+  "order": 145,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "jakubkrehel/skills@better-colors",
+    "codeRepository": "https://github.com/jakubkrehel/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/jakubkrehel/skills/better-colors",
+    "author": "jakubkrehel"
+  }
+}

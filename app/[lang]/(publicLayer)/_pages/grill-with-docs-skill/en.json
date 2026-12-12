@@ -1,0 +1,76 @@
+{
+  "title": "Grill With Docs — design skill by mattpocock",
+  "description": "This skill is a short wrapper that tells the agent to invoke two other skills, one for relentless questioning of a plan and one for domain modeling.",
+  "keywords": "grill-with-docs, mattpocock/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill is a short wrapper that tells the agent to invoke two other skills, one for relentless questioning of a plan and one for domain modeling.",
+      "bid": "hxf4t"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "uoenl"
+    },
+    {
+      "kind": "text-p",
+      "text": "The interview is meant to sharpen a plan or design while it records decisions as architecture decision records and a glossary. It is aimed at people planning a product or feature before building it.",
+      "bid": "c652u"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "q8bof"
+    },
+    {
+      "kind": "text-p",
+      "text": "Planning and documenting design decisions serves building a product, but the actual method lives in the \"grilling\" and \"domain-modeling\" skills, which are not in this package, so installing this alone would do nothing useful. Its disable-model-invocation setting means it only runs when the person asks for it.",
+      "bid": "dh0ny"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "kk5hp"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`mattpocock/skills@grill-with-docs`"
+        ],
+        [
+          "Source",
+          "[mattpocock/skills](https://github.com/mattpocock/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "1,270,063"
+        ],
+        [
+          "GitHub stars",
+          "310,203"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "y806o"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Grill With Docs",
+      "bid": "zrv99"
+    }
+  ]
+}

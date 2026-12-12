@@ -1,0 +1,11 @@
+{
+  "order": 162,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wondelai/skills@ux-heuristics",
+    "codeRepository": "https://github.com/wondelai/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/wondelai/skills/ux-heuristics",
+    "author": "wondelai"
+  }
+}

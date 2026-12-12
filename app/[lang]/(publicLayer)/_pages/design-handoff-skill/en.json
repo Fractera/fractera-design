@@ -1,0 +1,76 @@
+{
+  "title": "Design Handoff — design skill by anthropics",
+  "description": "This skill makes an agent write a developer handoff spec for a finished design, covering layout, design tokens, component props, interaction states…",
+  "keywords": "design-handoff, anthropics/knowledge-work-plugins, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill makes an agent write a developer handoff spec for a finished design, covering layout, design tokens, component props, interaction states, responsive breakpoints, edge cases, motion and accessibility notes.",
+      "bid": "yukv7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "b6sny"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at designers and product teams passing screens to engineers. If a Figma link is given, the agent is told to pull measurements and tokens from it; otherwise it works from a text description or screenshot. The output is a fixed markdown template with tables for each section.",
+      "bid": "gvqv9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "t1ofl"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is stack-free and useful when a node is building a product UI, but it is a generic template rather than a tool for building anything on the node. The Figma connector is optional, and the skill refers to a CONNECTORS.md file that is not in the installed folder, so that link will be dead.",
+      "bid": "mms62"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "bxvrf"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/knowledge-work-plugins@design-handoff`"
+        ],
+        [
+          "Source",
+          "[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "3,675"
+        ],
+        [
+          "GitHub stars",
+          "34,489"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "s9i9w"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Handoff",
+      "bid": "p0tit"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Tailwind Design System — design skill by wshobson",
+  "description": "Guides an agent through building a Tailwind CSS v4 design system: CSS-first theme tokens in @theme, OKLCH semantic colours, class-based dark mode via…",
+  "keywords": "tailwind-design-system, wshobson/agents, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Guides an agent through building a Tailwind CSS v4 design system: CSS-first theme tokens in @theme, OKLCH semantic colours, class-based dark mode via @custom-variant, keyframe animation tokens, and component variant patterns.",
+      "bid": "nij1c"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "ep3rf"
+    },
+    {
+      "kind": "text-p",
+      "text": "Aimed at developers creating shared component libraries or standardising UI across a codebase, and at anyone migrating from v3. The skill itself is a short overview whose detailed patterns live in a separate reference file.",
+      "bid": "dbc1h"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "cgk9z"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tailwind v4 theming and component styling are central to building and presenting sites and apps on a Fractera node, and the skill is pure CSS with no outside service. It is a stack-free styling guide for the node's own Tailwind 4 stack, so it can be installed as written. Its depth beyond the quick start is unverified.",
+      "bid": "dp1cp"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "rmflr"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wshobson/agents@tailwind-design-system`"
+        ],
+        [
+          "Source",
+          "[wshobson/agents](https://github.com/wshobson/agents)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "71,699"
+        ],
+        [
+          "GitHub stars",
+          "42,117"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "am37u"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Tailwind Design System",
+      "bid": "xs06t"
+    }
+  ]
+}

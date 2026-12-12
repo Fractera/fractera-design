@@ -1,5 +1,6 @@
 import path from "node:path"
 import type { NextConfig } from "next"
+import previewIndex from "./public/index.json"
 
 // The node starts this site with the standalone server: it reads PORT and HOSTNAME
 // from the environment, which is exactly how the node assigns a port. `next start`
@@ -30,9 +31,20 @@ const nextConfig: NextConfig = {
   // and gives `/<slug>` its slash back.
   skipTrailingSlashRedirect: true,
 
-  // The whole element stays out of search (the core's task, Roma 2026-12-12): pages, `index.json`, pictures — every answer.
+  // Step 3 (Roma 2026-12-12, Telegram 24: «дизайнерскую часть страницы нужно заблокировать индексацию»): the skill pages and the home
+  // are open to search; the previews stay out — every preview is the same sample landing in another style, and indexed it would make
+  // the site look like a doorway. Closed: each preview folder of `public/index.json`, the boards, the shared preview assets, the list.
   async headers() {
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+    const dirs = new Set<string>(["/boards", "/assets"])
+    for (const p of (previewIndex as { previews?: Array<{ slug?: string; page?: string }> }).previews ?? []) {
+      const dir = (p.page ?? (p.slug ? `/${p.slug}/` : "")).replace(/index\.html$/, "").replace(/\/+$/, "")
+      if (/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(dir)) dirs.add(dir)
+    }
+    return [
+      { source: "/index.json", headers: noindex },
+      ...[...dirs].flatMap((d) => [{ source: d, headers: noindex }, { source: `${d}/:path*`, headers: noindex }]),
+    ]
   },
 
   // Old addresses live in other people's bookmarks: they answer with a permanent

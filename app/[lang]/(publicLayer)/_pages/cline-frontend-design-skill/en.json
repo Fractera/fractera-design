@@ -1,0 +1,76 @@
+{
+  "title": "Frontend Design — design skill by cline",
+  "description": "Guides an agent to design and build frontend pages, components and applications with a bold, deliberate aesthetic direction rather than generic templated…",
+  "keywords": "frontend-design, cline/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Guides an agent to design and build frontend pages, components and applications with a bold, deliberate aesthetic direction rather than generic templated looks.",
+      "bid": "t05dd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "wcozy"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to settle on a clear visual tone, pick distinctive typography, use CSS variables for colour, and add motion and atmospheric details. It serves people who need polished web interfaces made in code.",
+      "bid": "cmfr0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "w23j1"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building production web interfaces for a node, and it is stack-free apart from mentioning Motion for React, which is optional. Its guidance is generic and gives no concrete implementation steps, so output quality will depend on the agent.",
+      "bid": "ajzc7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "fzj9u"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`cline/skills@frontend-design`"
+        ],
+        [
+          "Source",
+          "[cline/skills](https://github.com/cline/skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "7,959"
+        ],
+        [
+          "GitHub stars",
+          "40"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "xrm9u"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Frontend Design",
+      "bid": "ww85x"
+    }
+  ]
+}

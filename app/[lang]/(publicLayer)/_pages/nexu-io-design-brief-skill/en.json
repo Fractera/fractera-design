@@ -1,0 +1,76 @@
+{
+  "title": "Design Brief — design skill by nexu-io",
+  "description": "Turns a short design request, either a structured key-value brief or plain English, into a fixed set of design dimensions such as palette, typography…",
+  "keywords": "design-brief, nexu-io/open-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Turns a short design request, either a structured key-value brief or plain English, into a fixed set of design dimensions such as palette, typography, layout, mood, density and exclusions.",
+      "bid": "ehjwb"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "uzdpk"
+    },
+    {
+      "kind": "text-p",
+      "text": "It maps each value to concrete colour, font and spacing tokens, then writes a DESIGN.md and a visual preview page. It is meant for designers and agents who need a design system settled before any layout work starts.",
+      "bid": "cceyx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "qfkm0"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building a product's look and feel and fits the node's stack without outside services, since it only writes local files. The skill's own text says it generates DESIGN.md from scratch and asks before overwriting, which is safe. The file list shows the open-design.json manifest was not reviewed here, so that part is unchecked.",
+      "bid": "omsgp"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "uz7wc"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nexu-io/open-design@design-brief`"
+        ],
+        [
+          "Source",
+          "[nexu-io/open-design](https://github.com/nexu-io/open-design)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "3,492"
+        ],
+        [
+          "GitHub stars",
+          "105,591"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "j50ic"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Brief",
+      "bid": "y8d8h"
+    }
+  ]
+}

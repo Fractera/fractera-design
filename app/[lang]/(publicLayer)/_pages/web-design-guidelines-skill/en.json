@@ -1,0 +1,76 @@
+{
+  "title": "Web Design Guidelines — design skill by vercel-labs",
+  "description": "This skill tells an agent to review UI code against a set of web interface guidelines.",
+  "keywords": "web-design-guidelines, vercel-labs/agent-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill tells an agent to review UI code against a set of web interface guidelines.",
+      "bid": "u54c9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "s9uft"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent first downloads the current rule list from a remote GitHub file, reads the files the person names, checks them against each rule, and reports problems as file-and-line findings. It is aimed at developers and designers who want their site's interface checked for accessibility and usability.",
+      "bid": "zrni6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "mvxvm"
+    },
+    {
+      "kind": "text-p",
+      "text": "Checking UI code for accessibility and usability directly serves building and running sites on a node. It needs no key or paid service, only a fetch of a public GitHub file, but the rules are not in the skill, so an agent's review depends on whatever that remote file currently says.",
+      "bid": "kipx8"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "q8m4v"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`vercel-labs/agent-skills@web-design-guidelines`"
+        ],
+        [
+          "Source",
+          "[vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "816,555"
+        ],
+        [
+          "GitHub stars",
+          "33,421"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "e7ulh"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Web Design Guidelines",
+      "bid": "x7hqo"
+    }
+  ]
+}

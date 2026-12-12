@@ -1,0 +1,76 @@
+{
+  "title": "Brief To Tasks — design skill by julianoczkowski",
+  "description": "The skill reads a design brief stored in a feature subfolder, inspects the existing codebase for components, tokens and conventions, and splits the work into…",
+  "keywords": "brief-to-tasks, julianoczkowski/designer-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill reads a design brief stored in a feature subfolder, inspects the existing codebase for components, tokens and conventions, and splits the work into ordered vertical-slice tasks.",
+      "bid": "tw9bk"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "n9fjp"
+    },
+    {
+      "kind": "text-p",
+      "text": "The result is saved as a TASKS.md markdown checklist that classifies each component as reused, modified or new. It is aimed at designers and developers planning how a UI feature gets built step by step.",
+      "bid": "pv29q"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "zndgp"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free planning habit that helps a person building a site or app on a node break UI work into ordered tasks, but it is used only during planning, not every day. It reads the brief and project files and writes one markdown file, with no external services or secrets involved.",
+      "bid": "jhjlx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "by97j"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`julianoczkowski/designer-skills@brief-to-tasks`"
+        ],
+        [
+          "Source",
+          "[julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "5,232"
+        ],
+        [
+          "GitHub stars",
+          "597"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "eod1o"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Brief To Tasks",
+      "bid": "y59lh"
+    }
+  ]
+}

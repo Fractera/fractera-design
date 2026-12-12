@@ -1,0 +1,11 @@
+{
+  "order": 144,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wshobson/agents@brand-landingpage",
+    "codeRepository": "https://github.com/wshobson/agents",
+    "license": "MIT",
+    "listing": "https://skills.sh/wshobson/agents/brand-landingpage",
+    "author": "wshobson"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Web Design Engineer — design skill by conardli",
+  "description": "The skill guides an agent to design and build polished browser-rendered visual artifacts such as landing pages, dashboards, prototypes, slide decks…",
+  "keywords": "web-design-engineer, conardli/garden-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent to design and build polished browser-rendered visual artifacts such as landing pages, dashboards, prototypes, slide decks, animations and data visualizations in HTML, CSS, JavaScript and React.",
+      "bid": "seytd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "i7wxk"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks for context first, declares a design system before coding, shows an early draft for course-correction, and offers critique and browser acceptance testing on request. It is aimed at designers and developers who want distinctive front-end work rather than generic AI-styled pages.",
+      "bid": "vgeme"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "q5eax"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building front-end pages, dashboards and prototypes for a product, and it is stack-free in that it writes plain HTML and React with pinned CDN scripts rather than replacing the node's own stack. Some workflow steps assume WebSearch and optional tools like yt-dlp and ffmpeg for sourcing brand assets, which the node operator may need to provide; the React section uses CDN Babel, w",
+      "bid": "qsv4g"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "s3w4s"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`conardli/garden-skills@web-design-engineer`"
+        ],
+        [
+          "Source",
+          "[conardli/garden-skills](https://github.com/conardli/garden-skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "9,172"
+        ],
+        [
+          "GitHub stars",
+          "13,523"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "fiekb"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Web Design Engineer",
+      "bid": "v2d1x"
+    }
+  ]
+}

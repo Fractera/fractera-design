@@ -1,0 +1,76 @@
+{
+  "title": "Canvas Design — design skill by anthropics",
+  "description": "This skill tells an agent to design a static poster or artwork as a PNG or PDF.",
+  "keywords": "canvas-design, anthropics/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill tells an agent to design a static poster or artwork as a PNG or PDF.",
+      "bid": "kig8i"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "iclet"
+    },
+    {
+      "kind": "text-p",
+      "text": "It starts by writing a short visual design philosophy as a Markdown file, then turns that philosophy into a single-page composition. The agent picks typefaces from a bundled font folder and checks margins and spacing so nothing overlaps or runs off the page. It suits people who need striking static graphics for posters, social images or landing-page visuals.",
+      "bid": "pyd0k"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "hs6nu"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves making visual content such as posters and social images, and it is stack-free with bundled fonts and no outside service. The skill does not name a rendering tool, so the agent will need to choose one for producing PNG and PDF output.",
+      "bid": "of8m5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wahm4"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/skills@canvas-design`"
+        ],
+        [
+          "Source",
+          "[anthropics/skills](https://github.com/anthropics/skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "126,048"
+        ],
+        [
+          "GitHub stars",
+          "186,768"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "nfhpb"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Canvas Design",
+      "bid": "bqryd"
+    }
+  ]
+}

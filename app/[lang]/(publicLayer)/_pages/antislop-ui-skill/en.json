@@ -1,0 +1,78 @@
+{
+  "title": "Antislop UI — design skill by miqdadbadjuber",
+  "description": "This skill guides an agent through building or editing any user interface, covering color, layout, components, decorative elements, app dashboards, motion…",
+  "keywords": "antislop-ui, miqdadbadjuber/anti-slop, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through building or editing any user interface, covering color, layout, components, decorative elements, app dashboards, motion and page performance.",
+      "bid": "uhcd6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "qlwd0"
+    },
+    {
+      "kind": "text-p",
+      "text": "It gives each anti-pattern a description, the reason it reads as generic AI output, and a concrete fix, and it ends with a checklist to run before delivery. It is aimed at people building websites, web apps and dashboards who want interfaces that look chosen rather than templated.",
+      "bid": "zdmd1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "lyczc"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is directly useful for building and polishing node-hosted UIs and needs no outside service. It is written as a rules layer that references a core file and rule numbers not in this package, so it works best alongside those files; it is not tied to a foreign stack.",
+      "bid": "i4jrm"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "aofpg"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`miqdadbadjuber/anti-slop@antislop-ui`"
+        ],
+        [
+          "Source",
+          "[miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "7,522"
+        ],
+        [
+          "GitHub stars",
+          "8,024"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "d5qxg"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Antislop UI",
+      "page": "/antislop-ui/",
+      "shot": "/antislop-ui/desktop.png",
+      "bid": "dhf22"
+    }
+  ]
+}

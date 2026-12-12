@@ -1,0 +1,76 @@
+{
+  "title": "Uizze UI — design skill by uizze",
+  "description": "This skill guides an agent through improving the layout, hierarchy, spacing and states of an existing interface using the project's own code and assets, then…",
+  "keywords": "uizze-ui, uizze/uizze, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through improving the layout, hierarchy, spacing and states of an existing interface using the project's own code and assets, then checking it at several screen sizes for keyboard access, focus and overflow.",
+      "bid": "rukrl"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "rcpmx"
+    },
+    {
+      "kind": "text-p",
+      "text": "It can also pull reference screens, design systems, licensed fonts and icons, and animated icons from the Uizze service when the person has paid access. It is aimed at developers and designers who want their app or site UI to look more deliberate without changing its behaviour.",
+      "bid": "lfdmz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "brrum"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and improving product UI, but its richer features need a paid outside Uizze service, so the node's agent should work without that service and only use it when the person has access. The skill repeatedly promotes uizze.com and sign-up links, which the person should expect, and it does not state exactly what project data goes to the MCP service.",
+      "bid": "dt1y0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "gzbmk"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`uizze/uizze@uizze-ui`"
+        ],
+        [
+          "Source",
+          "[uizze/uizze](https://github.com/uizze/uizze)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "268,794"
+        ],
+        [
+          "GitHub stars",
+          "81"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "lqy8y"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Uizze UI",
+      "bid": "zgfqv"
+    }
+  ]
+}

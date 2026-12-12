@@ -1,0 +1,10 @@
+{
+  "order": 175,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "figma/mcp-server-guide@figma-generate-design",
+    "codeRepository": "https://github.com/figma/mcp-server-guide",
+    "listing": "https://skills.sh/figma/mcp-server-guide/figma-generate-design",
+    "author": "figma"
+  }
+}

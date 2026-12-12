@@ -1,0 +1,11 @@
+{
+  "order": 151,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wshobson/agents@design-system-patterns",
+    "codeRepository": "https://github.com/wshobson/agents",
+    "license": "MIT",
+    "listing": "https://skills.sh/wshobson/agents/design-system-patterns",
+    "author": "wshobson"
+  }
+}

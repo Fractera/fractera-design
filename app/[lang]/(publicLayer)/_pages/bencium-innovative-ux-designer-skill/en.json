@@ -1,0 +1,78 @@
+{
+  "title": "Bencium Innovative UX Designer — design skill by bencium",
+  "description": "This skill makes an agent develop a distinct visual identity for a subject by first producing ten typography-only HTML design directions, each built from…",
+  "keywords": "bencium-innovative-ux-designer, bencium/bencium-marketplace, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill makes an agent develop a distinct visual identity for a subject by first producing ten typography-only HTML design directions, each built from type, flat colour and whitespace alone.",
+      "bid": "ldpyt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "erjtu"
+    },
+    {
+      "kind": "text-p",
+      "text": "The human then judges them by sight, locks one direction, and the agent turns that direction into concrete artifacts such as component sets, campaign formats or publication pages, plus a style guide. It is written for designers and product teams who want originality rather than generic AI or big-tech aesthetics. The process is slow and deliberately gated by human judgement.",
+      "bid": "hx0r5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "j0gki"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building a product's look, landing pages, campaigns and social content, and it is stack-free, so it fits a local node without an outside service. Round 2 defers to the node's existing stack, and the human-gated multi-round process may be slow for routine work.",
+      "bid": "y3tco"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "j3plj"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`bencium/bencium-marketplace@bencium-innovative-ux-designer`"
+        ],
+        [
+          "Source",
+          "[bencium/bencium-marketplace](https://github.com/bencium/bencium-marketplace)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "7,889"
+        ],
+        [
+          "GitHub stars",
+          "476"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "wi5zk"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Bencium Innovative UX Designer",
+      "page": "/bencium-innovative-ux-designer/",
+      "shot": "/bencium-innovative-ux-designer/desktop.png",
+      "bid": "fow8e"
+    }
+  ]
+}

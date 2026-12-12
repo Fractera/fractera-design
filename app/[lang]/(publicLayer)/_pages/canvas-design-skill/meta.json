@@ -1,0 +1,11 @@
+{
+  "order": 133,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "anthropics/skills@canvas-design",
+    "codeRepository": "https://github.com/anthropics/skills",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/anthropics/skills/canvas-design",
+    "author": "anthropics"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "order": 126,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "vercel-labs/agent-skills@web-design-guidelines",
+    "codeRepository": "https://github.com/vercel-labs/agent-skills",
+    "listing": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines",
+    "author": "vercel-labs"
+  }
+}

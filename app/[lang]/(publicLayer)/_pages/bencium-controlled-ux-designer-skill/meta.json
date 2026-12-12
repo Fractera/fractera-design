@@ -1,0 +1,11 @@
+{
+  "order": 111,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "bencium/bencium-marketplace@bencium-controlled-ux-designer",
+    "codeRepository": "https://github.com/bencium/bencium-marketplace",
+    "license": "MIT",
+    "listing": "https://skills.sh/bencium/bencium-marketplace/bencium-controlled-ux-designer",
+    "author": "bencium"
+  }
+}

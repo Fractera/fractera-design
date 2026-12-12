@@ -1,0 +1,78 @@
+{
+  "title": "Brand Landingpage — design skill by wshobson",
+  "description": "This skill walks a builder through a short brand interview covering the product, its feel, and its colors, fonts and shapes.",
+  "keywords": "brand-landingpage, wshobson/agents, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill walks a builder through a short brand interview covering the product, its feel, and its colors, fonts and shapes.",
+      "bid": "kf8wc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "lnd82"
+    },
+    {
+      "kind": "text-p",
+      "text": "It then turns those answers into a design system and generates desktop and mobile landing page layouts through the Stitch design service. The agent keeps refining the page from the person's feedback, saves each version, and packages the approved HTML with a deployment checklist. It is aimed at developers and founders who need a marketing page but have no visual direction yet.",
+      "bid": "xx8tx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "vcm6l"
+    },
+    {
+      "kind": "text-p",
+      "text": "Landing pages are a direct need for a node that builds sites and marketing content, and the output is standalone HTML that can be placed on a page. It depends on the Stitch design service and its key, which the person must choose to use. The HTML bundle is not Next.js components, so the person would need to decide how to place it into the node's own site.",
+      "bid": "jxx5n"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "hwv6l"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wshobson/agents@brand-landingpage`"
+        ],
+        [
+          "Source",
+          "[wshobson/agents](https://github.com/wshobson/agents)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "39,736"
+        ],
+        [
+          "GitHub stars",
+          "42,117"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "x4ynm"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Brand Landingpage",
+      "page": "/brand-landingpage/",
+      "shot": "/brand-landingpage/desktop.png",
+      "bid": "pdf79"
+    }
+  ]
+}

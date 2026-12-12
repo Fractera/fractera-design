@@ -1,0 +1,76 @@
+{
+  "title": "Web Typography — design skill by wondelai",
+  "description": "The skill guides an agent through choosing, pairing and coding web typefaces: picking body and heading faces, setting readable sizes, line lengths and line…",
+  "keywords": "web-typography, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through choosing, pairing and coding web typefaces: picking body and heading faces, setting readable sizes, line lengths and line heights, building a clear type hierarchy, and loading web fonts efficiently with fallbacks and fluid clamp() scaling.",
+      "bid": "i0v1q"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "aq6d4"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is written for web designers and front-end developers making readable sites and long-form content. It includes a diagnostic checklist and scoring rubric to judge whether a page's typography works.",
+      "bid": "ukj7t"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "jjwbl"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and styling sites and content pages on a Next.js/Tailwind node, and it is a stack-free design guide that works with the node's CSS. Only SKILL.md was reviewed; the bundled reference files were not read, so their completeness is unverified.",
+      "bid": "eaib7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "y8tck"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@web-typography`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "9,453"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "uhlzb"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Web Typography",
+      "bid": "zatab"
+    }
+  ]
+}

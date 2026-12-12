@@ -1,0 +1,76 @@
+{
+  "title": "Principle Experience First — design skill by cursor",
+  "description": "This skill nudges an agent to favour user delight over implementation convenience when product, UX, or feature-scope tradeoffs arise.",
+  "keywords": "principle-experience-first, cursor/plugins, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill nudges an agent to favour user delight over implementation convenience when product, UX, or feature-scope tradeoffs arise.",
+      "bid": "uim52"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "p20jp"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks for every feature to be justified, fewer but more polished features, quick throwaway prototypes before production code, and attention to transitions, alignment, spacing, and error states. It treats engineers and library consumers as users too.",
+      "bid": "kf0qt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "n94j4"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design and product habit that an agent can use now and then when scope or UX choices come up, with no service or stack dependency. It is thin on procedure, so its effect will depend on the agent's judgement.",
+      "bid": "whjt7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "of4af"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`cursor/plugins@principle-experience-first`"
+        ],
+        [
+          "Source",
+          "[cursor/plugins](https://github.com/cursor/plugins)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "4,601"
+        ],
+        [
+          "GitHub stars",
+          "15,138"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "a32iv"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Principle Experience First",
+      "bid": "pmsfs"
+    }
+  ]
+}

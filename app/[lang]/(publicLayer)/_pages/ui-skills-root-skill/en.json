@@ -1,0 +1,76 @@
+{
+  "title": "UI Skills Root — design skill by ibelick",
+  "description": "This skill acts as a router for UI work: when an agent gets a clear UI goal, it decides whether the task is UI-related, picks a category through the…",
+  "keywords": "ui-skills-root, ibelick/ui-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill acts as a router for UI work: when an agent gets a clear UI goal, it decides whether the task is UI-related, picks a category through the ui-skills CLI, and loads only the one to three most specific UI skills needed before implementing.",
+      "bid": "ccroz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "weoh6"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at developers using coding agents such as Codex, Cursor, or Claude Code who want focused design and craft guidance. The skill itself contains only routing rules and CLI commands, so the actual UI guidance lives in the separate skills it points to.",
+      "bid": "eem8b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "tmpv5"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a generic UI-routing layer rather than a stack-specific skill, and it depends on an external npx CLI registry to deliver any real content, which a node would only use now and then. It is built around a generic frontend workflow rather than the node's Next.js 16 stack, so it should be read for its selection ideas and adapted to the node's own Blocks catalogue and stack instead of installed as",
+      "bid": "mra2l"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ybzj7"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`ibelick/ui-skills@ui-skills-root`"
+        ],
+        [
+          "Source",
+          "[ibelick/ui-skills](https://github.com/ibelick/ui-skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "7,612"
+        ],
+        [
+          "GitHub stars",
+          "10,524"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "p9bsl"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UI Skills Root",
+      "bid": "ioa8j"
+    }
+  ]
+}

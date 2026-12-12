@@ -1,0 +1,76 @@
+{
+  "title": "Design Flow — design skill by julianoczkowski",
+  "description": "This skill acts as a guide that walks a designer through a fixed sequence of design phases: clarifying thinking, writing a design brief, defining information…",
+  "keywords": "design-flow, julianoczkowski/designer-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill acts as a guide that walks a designer through a fixed sequence of design phases: clarifying thinking, writing a design brief, defining information architecture, setting design tokens, breaking the brief into tasks, and building the frontend.",
+      "bid": "cv46b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "zrmjg"
+    },
+    {
+      "kind": "text-p",
+      "text": "It pauses for confirmation between phases and can resume from files already saved in a feature folder. It is aimed at designers starting a project from scratch or running the full process for a feature.",
+      "bid": "qgsxq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "f5ons"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design process that could help a designer on a node, but it depends on sibling skills (grill-me, design-brief, frontend-design and others) that are not part of this package and it writes to a .design folder, so it would need those installed too. It is a process guide rather than something that directly builds or runs content, so the value is modest.",
+      "bid": "bf5l7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "adwg4"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`julianoczkowski/designer-skills@design-flow`"
+        ],
+        [
+          "Source",
+          "[julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "5,307"
+        ],
+        [
+          "GitHub stars",
+          "597"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "zvzyx"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Flow",
+      "bid": "jtcvo"
+    }
+  ]
+}

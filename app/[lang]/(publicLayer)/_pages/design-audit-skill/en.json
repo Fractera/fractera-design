@@ -1,0 +1,76 @@
+{
+  "title": "Design Audit — design skill by bencium",
+  "description": "This skill makes an agent act as a UI/UX reviewer for an existing app.",
+  "keywords": "design-audit, bencium/bencium-marketplace, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill makes an agent act as a UI/UX reviewer for an existing app.",
+      "bid": "q25iu"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "yq794"
+    },
+    {
+      "kind": "text-p",
+      "text": "It walks every screen at mobile, tablet and desktop sizes, scores the interface across fifteen dimensions such as hierarchy, spacing, color, states and accessibility, and removes any element that adds no meaning. The output is a three-phase plan (critical, refinement, polish) with exact implementation notes, and nothing is changed until the person approves it. It is written for people who want a product to look more polished without changing how it works.",
+      "bid": "m94af"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "hdb3i"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is stack-free design guidance that directly serves building and polishing a product's interface, so an agent can follow it on a node as written. It expects project documents such as a design system and app flow to exist, which a node may not have, and the agent would need to build or request them.",
+      "bid": "h7173"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "t3rrx"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`bencium/bencium-marketplace@design-audit`"
+        ],
+        [
+          "Source",
+          "[bencium/bencium-marketplace](https://github.com/bencium/bencium-marketplace)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "4,224"
+        ],
+        [
+          "GitHub stars",
+          "476"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "sc4yb"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Audit",
+      "bid": "efzdg"
+    }
+  ]
+}

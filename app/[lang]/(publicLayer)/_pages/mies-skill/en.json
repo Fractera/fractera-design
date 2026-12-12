@@ -1,0 +1,72 @@
+{
+  "title": "Mies — design skill by deeflect",
+  "description": "This skill guides an agent through designing, redesigning, critiquing, and tightening user-facing interfaces, such as product screens, dashboards, onboarding…",
+  "keywords": "mies, deeflect/mies, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through designing, redesigning, critiquing, and tightening user-facing interfaces, such as product screens, dashboards, onboarding flows, and component libraries.",
+      "bid": "vj8eg"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "erd0m"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to question each element's purpose, remove what doesn't earn its place, and then refine spacing, type, states, motion, and copy. It works through separate modes for framing, setting a design foundation, composing screens, inspecting, refining, animating, and writing interface text. It is aimed at designers and developers who build products and brand surfaces.",
+      "bid": "llrcd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "opgwl"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is stack-free design guidance that directly helps build and polish product interfaces and interface copy on a node, with no outside service required. The skill's references were not all read in full, so some details remain unverified.",
+      "bid": "juoz8"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wpw1p"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`deeflect/mies@mies`"
+        ],
+        [
+          "Source",
+          "[deeflect/mies](https://github.com/deeflect/mies)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "9,958"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "eu576"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Mies",
+      "bid": "o38r3"
+    }
+  ]
+}

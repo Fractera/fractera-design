@@ -1,0 +1,76 @@
+{
+  "title": "Figma Implement Design — design skill by openai",
+  "description": "The skill guides an agent through turning a Figma design into production UI code: it reads a Figma URL or the selected node, fetches design context and a…",
+  "keywords": "figma-implement-design, openai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through turning a Figma design into production UI code: it reads a Figma URL or the selected node, fetches design context and a screenshot through the Figma MCP server, downloads assets from the server's localhost endpoint, and maps Figma values onto the project's own components and tokens.",
+      "bid": "ldut9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "jv96w"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is written for developers and designers who want pixel-close implementation. The skill is a markdown-only workflow with no scripts in the listed files.",
+      "bid": "b6ufj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "pcuf9"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is useful for building UI from designs, but it depends on the Figma MCP server, and its examples assume React and Tailwind, so an agent on a Fractera node would need to map the output onto the node's Next.js and shadcn/ui stack.",
+      "bid": "j8y2b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "llvbh"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`openai/skills@figma-implement-design`"
+        ],
+        [
+          "Source",
+          "[openai/skills](https://github.com/openai/skills)"
+        ],
+        [
+          "Licence",
+          "custom"
+        ],
+        [
+          "Installs",
+          "6,863"
+        ],
+        [
+          "GitHub stars",
+          "28,474"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "l9jg1"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Figma Implement Design",
+      "bid": "jzl99"
+    }
+  ]
+}

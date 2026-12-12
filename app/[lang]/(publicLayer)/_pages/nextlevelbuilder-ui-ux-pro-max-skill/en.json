@@ -1,0 +1,78 @@
+{
+  "title": "UI UX Pro Max — design skill by nextlevelbuilder",
+  "description": "This skill gives an agent a searchable local library of UI and UX guidance: styles, colour palettes, font pairings, accessibility and UX rules, icons…",
+  "keywords": "ui-ux-pro-max, nextlevelbuilder/ui-ux-pro-max-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill gives an agent a searchable local library of UI and UX guidance: styles, colour palettes, font pairings, accessibility and UX rules, icons, animation presets, chart types and stack-specific advice.",
+      "bid": "d8e0c"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "yjezs"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent can generate a product-wide design system, look up one design concern at a time, and optionally save the result as a project design file. It is aimed at people building web, mobile or desktop interfaces who want consistent, accessible visual decisions.",
+      "bid": "mkutz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "nn2l8"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and styling product interfaces and runs entirely on local files with no outside service or key. Its stack coverage includes Next.js, but it is general design guidance rather than a Next.js-specific skill, and --persist writes design files into the project folder, so the person should expect those files.",
+      "bid": "y8o3r"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "jaxkp"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max`"
+        ],
+        [
+          "Source",
+          "[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "430,813"
+        ],
+        [
+          "GitHub stars",
+          "144,274"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "i29ir"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UI UX Pro Max",
+      "page": "/ui-ux-pro-max/",
+      "shot": "/ui-ux-pro-max/desktop.png",
+      "bid": "gl7ce"
+    }
+  ]
+}

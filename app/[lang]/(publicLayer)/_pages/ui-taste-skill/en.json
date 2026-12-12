@@ -1,0 +1,72 @@
+{
+  "title": "UI Taste — design skill by uizze.sh",
+  "description": "This skill gives a coding agent a set of design playbooks for building, redesigning, polishing, and reviewing web and iOS interfaces.",
+  "keywords": "ui-taste, uizze.sh, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill gives a coding agent a set of design playbooks for building, redesigning, polishing, and reviewing web and iOS interfaces.",
+      "bid": "dj4in"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "d755g"
+    },
+    {
+      "kind": "text-p",
+      "text": "It routes each request to a matching workflow, such as new work, product dashboards, simplification, read-only audits, or native iOS checks. It asks the agent to study the existing product and comparable screens first, to build from a realistic target image, and to render and inspect the result at real device sizes. It can optionally pull references and assets from a paid Uizze service.",
+      "bid": "s11ac"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "s1zqn"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly helps build and polish product UI for web and iOS, and it works without an account, though its fullest form uses a paid Uizze MCP and an image tool. Many linked playbook files are missing from this package, so agents will have gaps until those files are supplied.",
+      "bid": "e0ara"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "v971n"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`uizze.sh@ui-taste`"
+        ],
+        [
+          "Source",
+          "uizze.sh"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "927,172"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "wwjc5"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UI Taste",
+      "bid": "cumt5"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Frontend Design — design skill by julianoczkowski",
+  "description": "This skill tells an agent to build distinctive, production-quality frontend interfaces by first scanning the existing codebase for components, design tokens…",
+  "keywords": "frontend-design, julianoczkowski/designer-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill tells an agent to build distinctive, production-quality frontend interfaces by first scanning the existing codebase for components, design tokens, Tailwind config, and UI libraries, then committing to a named aesthetic direction such as Swiss, Scandinavian, or Brutalist.",
+      "bid": "r3lkx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "xy6pl"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers typography, color, layout, motion, dark mode, and mobile-first responsive rules, and asks for working code. The intended users are developers and designers who want interfaces that avoid generic AI-looking output.",
+      "bid": "y5al9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "zbdu9"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building the frontend of a product on the node, and it is stack-agnostic enough to fit Next.js, React and Tailwind 4 with little change. It makes no outside service calls and needs no keys.",
+      "bid": "wu0nj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "phdah"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`julianoczkowski/designer-skills@frontend-design`"
+        ],
+        [
+          "Source",
+          "[julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "5,519"
+        ],
+        [
+          "GitHub stars",
+          "597"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "d3rdp"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Frontend Design",
+      "bid": "rmn24"
+    }
+  ]
+}

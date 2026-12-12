@@ -1,0 +1,76 @@
+{
+  "title": "Enhance Prompt — design skill by google-labs-code",
+  "description": "This skill turns a rough request for a screen, such as a login page or a search bar, into a structured prompt for Stitch, Google's UI generator.",
+  "keywords": "enhance-prompt, google-labs-code/stitch-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill turns a rough request for a screen, such as a login page or a search bar, into a structured prompt for Stitch, Google's UI generator.",
+      "bid": "rzl6u"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "vo48a"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fills in missing platform, page type and colour details, swaps vague wording for specific UI component names, and lays out the page as numbered sections. If the project has a DESIGN.md file, it adds that design system to the prompt so several screens look consistent. Designers and developers building web or app screens would use it.",
+      "bid": "lpek1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "r9fmb"
+    },
+    {
+      "kind": "text-p",
+      "text": "It serves building and making UI for products, and it is stack-free prompt writing that does not call any service itself, so the agent can use it as written. Running the output in Stitch is the person's own choice and would need their Stitch account; I only read SKILL.md, not README.md or references/KEYWORDS.md.",
+      "bid": "k81rd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "sal8y"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`google-labs-code/stitch-skills@enhance-prompt`"
+        ],
+        [
+          "Source",
+          "[google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "58,934"
+        ],
+        [
+          "GitHub stars",
+          "8,662"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "y5045"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Enhance Prompt",
+      "bid": "gip7e"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "order": 170,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wondelai/skills@top-design",
+    "codeRepository": "https://github.com/wondelai/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/wondelai/skills/top-design",
+    "author": "wondelai"
+  }
+}

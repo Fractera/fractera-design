@@ -1,0 +1,76 @@
+{
+  "title": "Information Architecture — design skill by julianoczkowski",
+  "description": "This skill guides an agent through planning the structural skeleton of a product or site before visual design: site map, navigation model, content hierarchy…",
+  "keywords": "information-architecture, julianoczkowski/designer-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through planning the structural skeleton of a product or site before visual design: site map, navigation model, content hierarchy, user flows, naming, component reuse and URL strategy.",
+      "bid": "lg573"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "nx022"
+    },
+    {
+      "kind": "text-p",
+      "text": "It first reads any existing design brief and routing or layout code, then interviews the user with recommended answers, and finally writes an INFORMATION_ARCHITECTURE.md document. It is aimed at designers and developers starting a new app or site.",
+      "bid": "q60jn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "q3ft6"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free planning method that directly serves building a product or site on a node, and it tells the agent to extend existing routing rather than ignore it. Its main gap is that it does not state how to verify the finished IA beyond the template itself.",
+      "bid": "xhkgd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "t9tbr"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`julianoczkowski/designer-skills@information-architecture`"
+        ],
+        [
+          "Source",
+          "[julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "5,988"
+        ],
+        [
+          "GitHub stars",
+          "597"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "nx2mj"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Information Architecture",
+      "bid": "hdyfh"
+    }
+  ]
+}

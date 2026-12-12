@@ -1,0 +1,11 @@
+{
+  "order": 108,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "conardli/garden-skills@web-design-engineer",
+    "codeRepository": "https://github.com/conardli/garden-skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/conardli/garden-skills/web-design-engineer",
+    "author": "conardli"
+  }
+}

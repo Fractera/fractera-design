@@ -1,0 +1,78 @@
+{
+  "title": "Hallmark — design skill by nutlope",
+  "description": "Hallmark is a design skill that makes an agent build new websites and pages that look deliberately designed rather than generated.",
+  "keywords": "hallmark, nutlope/hallmark, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Hallmark is a design skill that makes an agent build new websites and pages that look deliberately designed rather than generated.",
+      "bid": "w0tbm"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "gjnpo"
+    },
+    {
+      "kind": "text-p",
+      "text": "It enforces a hard floor of anti-default rules, deals a theme and layout shape so consecutive builds differ, and runs lint and screenshot checks on the output. It is aimed at people building landing pages and sites who want their UI to look made by a designer.",
+      "bid": "vp7dc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "xrl6a"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building sites and landing pages on a Next.js node, and its image generation and photo library are optional paid or outside services the person chooses. It also installs an edit-time hook into the user's .claude/settings.json, which the person should know about. Its scripts use puppeteer and a Together AI call, which only send prompts and image requests out, not the person's dat",
+      "bid": "hk34o"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "q9cul"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nutlope/hallmark@hallmark`"
+        ],
+        [
+          "Source",
+          "[nutlope/hallmark](https://github.com/nutlope/hallmark)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "86,502"
+        ],
+        [
+          "GitHub stars",
+          "45,971"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "r2fug"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Hallmark",
+      "page": "/hallmark/",
+      "shot": "/hallmark/desktop.png",
+      "bid": "nr4nx"
+    }
+  ]
+}

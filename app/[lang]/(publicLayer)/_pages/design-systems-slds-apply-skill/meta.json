@@ -1,0 +1,11 @@
+{
+  "order": 176,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "forcedotcom/sf-skills@design-systems-slds-apply",
+    "codeRepository": "https://github.com/forcedotcom/sf-skills",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/forcedotcom/sf-skills/design-systems-slds-apply",
+    "author": "forcedotcom"
+  }
+}

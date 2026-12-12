@@ -1,0 +1,11 @@
+{
+  "order": 127,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max",
+    "codeRepository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "license": "MIT",
+    "listing": "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max",
+    "author": "nextlevelbuilder"
+  }
+}

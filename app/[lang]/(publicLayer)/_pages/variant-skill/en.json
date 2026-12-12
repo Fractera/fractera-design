@@ -1,0 +1,76 @@
+{
+  "title": "Variant — design skill by jakubkrehel",
+  "description": "The skill guides an agent through building three deliberately different versions of one UI component, each taking a distinct position on a single design axis…",
+  "keywords": "variant, jakubkrehel/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through building three deliberately different versions of one UI component, each taking a distinct position on a single design axis such as layout, density, emphasis, type or wording.",
+      "bid": "x2x86"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "qsd0j"
+    },
+    {
+      "kind": "text-p",
+      "text": "The variants are hosted on the real page that will contain the component, with a URL-parameter picker so a person can flip between them. It then sets out the tradeoffs for each and, once one is chosen, removes the harness and promotes the winner into the project. It is aimed at developers and designers building product interfaces.",
+      "bid": "h6q0l"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "zudte"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building the interface of a product, and it is stack-agnostic, adapting to whatever styling and component library the project already uses. Its references to other skills in the same collection (better-layout, better-interface and others) are not included in this folder, so those parts may be thin on a node unless those skills are also installed.",
+      "bid": "ivkpx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "qsj1w"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jakubkrehel/skills@variant`"
+        ],
+        [
+          "Source",
+          "[jakubkrehel/skills](https://github.com/jakubkrehel/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "16,937"
+        ],
+        [
+          "GitHub stars",
+          "10,361"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "munb2"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Variant",
+      "bid": "oiq9c"
+    }
+  ]
+}

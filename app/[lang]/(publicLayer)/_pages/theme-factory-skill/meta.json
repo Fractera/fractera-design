@@ -1,0 +1,11 @@
+{
+  "order": 135,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "anthropics/skills@theme-factory",
+    "codeRepository": "https://github.com/anthropics/skills",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/anthropics/skills/theme-factory",
+    "author": "anthropics"
+  }
+}

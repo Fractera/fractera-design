@@ -1,0 +1,11 @@
+{
+  "order": 139,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "google-labs-code/stitch-skills@shadcn-ui",
+    "codeRepository": "https://github.com/google-labs-code/stitch-skills",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/google-labs-code/stitch-skills/shadcn-ui",
+    "author": "google-labs-code"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Design Everyday Things — design skill by wondelai",
+  "description": "This skill gives an agent the core vocabulary and checklists of human-centered product design: affordances, signifiers, constraints, feedback, mappings and…",
+  "keywords": "design-everyday-things, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill gives an agent the core vocabulary and checklists of human-centered product design: affordances, signifiers, constraints, feedback, mappings and conceptual models.",
+      "bid": "vj7p7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "fwtzi"
+    },
+    {
+      "kind": "text-p",
+      "text": "It helps an agent diagnose why an interface confuses people, prevent and recover from user errors, and score a design with a short audit. It is written for designers and product builders working on any interface.",
+      "bid": "tc5zo"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "tpvqi"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design habit guide that directly serves building and polishing the interfaces of sites and apps on a Fractera node. Nothing in it calls a cloud service or needs a key, and no risks were found in the visible files.",
+      "bid": "kh8di"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "tmw50"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@design-everyday-things`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,806"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "hjaob"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Everyday Things",
+      "bid": "bzmsi"
+    }
+  ]
+}

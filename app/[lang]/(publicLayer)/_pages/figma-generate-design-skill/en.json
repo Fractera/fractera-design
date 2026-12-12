@@ -1,0 +1,76 @@
+{
+  "title": "Figma Generate Design — design skill by figma",
+  "description": "This skill guides an agent through turning an application page, modal, drawer or other multi-section view into a Figma screen by reusing the published design…",
+  "keywords": "figma-generate-design, figma/mcp-server-guide, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through turning an application page, modal, drawer or other multi-section view into a Figma screen by reusing the published design system's components, variables and styles instead of hardcoded values.",
+      "bid": "w2p60"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "mp4b4"
+    },
+    {
+      "kind": "text-p",
+      "text": "It walks through discovering components via Code Connect files, existing screens or library search, building the wrapper and sections incrementally with validation screenshots, and transferring images from a parallel capture. It is written for designers and developers who work with Figma through the MCP server.",
+      "bid": "vhd44"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "shaxn"
+    },
+    {
+      "kind": "text-p",
+      "text": "It serves design work for product UI rather than building or running a node's own site, and it targets Figma, a cloud design tool, so its workflow is not a fit for the node's local stack. Its use would need adapting to the node's Next.js and Tailwind codebase, which makes it an ideas source rather than an install.",
+      "bid": "zijcd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "txhhg"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`figma/mcp-server-guide@figma-generate-design`"
+        ],
+        [
+          "Source",
+          "[figma/mcp-server-guide](https://github.com/figma/mcp-server-guide)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "6,141"
+        ],
+        [
+          "GitHub stars",
+          "2,145"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "kwc10"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Figma Generate Design",
+      "bid": "eellh"
+    }
+  ]
+}

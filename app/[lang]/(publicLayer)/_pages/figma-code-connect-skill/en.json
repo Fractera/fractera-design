@@ -1,0 +1,76 @@
+{
+  "title": "Figma Code Connect — design skill by figma",
+  "description": "This skill guides an agent through writing Figma Code Connect parserless templates (.figma.ts files using figma.code tagged templates) that map published…",
+  "keywords": "figma-code-connect, figma/mcp-server-guide, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through writing Figma Code Connect parserless templates (.figma.ts files using figma.code tagged templates) that map published Figma components to code snippets.",
+      "bid": "byk8s"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "pbr1o"
+    },
+    {
+      "kind": "text-p",
+      "text": "It walks through parsing a Figma URL, discovering unmapped components through an MCP tool, fetching property definitions, matching them to a codebase component, and validating the resulting template. It is aimed at design-system and front-end developers who want designs and code kept in sync.",
+      "bid": "o8g5x"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "ty4jt"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is useful for teams that keep a Figma design system in sync with code, but it is not core to building or running a site, app or content on a node. It calls the Figma MCP service and needs a paid Figma plan, so the person must choose to use it.",
+      "bid": "ryk9l"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "yz7lo"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`figma/mcp-server-guide@figma-code-connect`"
+        ],
+        [
+          "Source",
+          "[figma/mcp-server-guide](https://github.com/figma/mcp-server-guide)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "3,528"
+        ],
+        [
+          "GitHub stars",
+          "2,145"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "i8f5d"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Figma Code Connect",
+      "bid": "u5l08"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "title": "User Research — design skill by anthropics",
+  "description": "The skill guides an agent through planning, running and analysing user research.",
+  "keywords": "user-research, anthropics/knowledge-work-plugins, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through planning, running and analysing user research.",
+      "bid": "hso1t"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "o2pci"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers choosing a method such as interviews, usability tests, surveys, card sorting, diary studies or A/B tests, with typical sample sizes and timings. It also gives a five-part interview guide structure, analysis frameworks like affinity mapping and journey mapping, and a list of deliverables. It is aimed at product teams who need to understand their users.",
+      "bid": "b2p0d"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "bphw4"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free method guide that helps a team plan research on a product built on a node, so it is useful now and then rather than core to building the product. It has no tool dependencies and needs no accounts.",
+      "bid": "s11gi"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "m67uk"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/knowledge-work-plugins@user-research`"
+        ],
+        [
+          "Source",
+          "[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "4,039"
+        ],
+        [
+          "GitHub stars",
+          "34,489"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "qejbc"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "User Research",
+      "bid": "gka92"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Design MD — design skill by google-labs-code",
+  "description": "This skill tells an agent to pull a design out of a Google Stitch project: it lists the project and screen through the Stitch MCP server, downloads the…",
+  "keywords": "design-md, google-labs-code/stitch-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill tells an agent to pull a design out of a Google Stitch project: it lists the project and screen through the Stitch MCP server, downloads the screen's HTML and screenshot, and reads the project's theme.",
+      "bid": "s9n2o"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "an2r5"
+    },
+    {
+      "kind": "text-p",
+      "text": "From that it writes a DESIGN.md that describes the mood, colour palette with hex codes, shapes, shadows, typography and layout in plain design language. The file is meant to guide Stitch when it generates new screens that match the existing look. It is aimed at designers and developers who make landing pages or app screens.",
+      "bid": "alus7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "lri3i"
+    },
+    {
+      "kind": "text-p",
+      "text": "It helps a site or app builder keep new screens on-brand, but it works only through Google's hosted Stitch service, so it is useful only for people who already design in Stitch; the DESIGN.md it writes stays as a local file. Its usefulness depends on Stitch access, which I could not verify from the files.",
+      "bid": "k56ki"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ykjq1"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`google-labs-code/stitch-skills@design-md`"
+        ],
+        [
+          "Source",
+          "[google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "65,451"
+        ],
+        [
+          "GitHub stars",
+          "8,662"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "p4pyi"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design MD",
+      "bid": "lnc98"
+    }
+  ]
+}

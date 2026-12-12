@@ -1,205 +1,773 @@
 {
-  "title": "A native element of your node",
-  "description": "Native elements come with the core at the first start and serve the core and every other element: sign-in, the database, the stores, the memory and the settings. This is the template each of them is built from.",
-  "keywords": "",
+  "title": "Design skills for AI agents — live previews",
+  "description": "A catalog of design skills for AI coding agents: what each skill does, Fractera's review, the source and licence, and a live preview of the design it produces.",
+  "keywords": "design skills, AI agent skills, Claude Code skills, frontend design skill, UI design skill, design previews",
   "body": [
     {
-      "kind": "widget-static-native-landing",
-      "bid": "nw001"
-    },
-    {
       "kind": "section-hero-centered",
-      "pill": "OpenSource Web4 agent & app starter kit",
-      "title": "A native element of your node",
-      "description": "Native elements come with the core at the first start and serve the core and every other element. This is the template each of them is built from.",
+      "pill": "Fractera design showcase",
+      "title": "Design skills for AI agents",
+      "description": "Every design skill the Fractera studio offers, in one place: what it does, our review, where it comes from — and the same landing page built by each skill, so you can compare styles side by side.",
       "cta": {
-        "label": "The twelve natives",
-        "href": "#hood"
-      },
-      "secondary": {
-        "label": "Open source",
-        "href": "#credits"
+        "label": "Browse the skills",
+        "href": "#skills-t"
       },
       "bid": "nh001"
     },
     {
-      "kind": "section-head",
-      "id": "route",
-      "title": "What a native element is",
-      "bid": "na000"
-    },
-    {
-      "kind": "text-h4",
-      "text": "It comes with the node",
-      "bid": "na001"
-    },
-    {
-      "kind": "text-p",
-      "text": "The installer puts every native element in place by its pinned tag at the first start.",
-      "bid": "na002"
-    },
-    {
-      "kind": "text-h4",
-      "text": "It serves the others",
-      "bid": "na003"
-    },
-    {
-      "kind": "text-p",
-      "text": "The core and the custom elements call its doors; it has no working process and takes no payments.",
-      "bid": "na004"
-    },
-    {
-      "kind": "text-h4",
-      "text": "It sees the whole node",
-      "bid": "na005"
-    },
-    {
-      "kind": "text-p",
-      "text": "Native elements open the stores with the node’s data key, each finding named by its element.",
-      "bid": "na006"
-    },
-    {
-      "kind": "text-h4",
-      "text": "It stays in its place",
-      "bid": "na007"
-    },
-    {
-      "kind": "text-p",
-      "text": "The core does not delete a native element or move its address; its code is open and yours to change.",
-      "bid": "na008"
-    },
-    {
-      "kind": "text-small",
-      "text": "Native elements are never sold and never join an outside network.",
-      "bid": "na009"
-    },
-    {
-      "kind": "section-head",
-      "id": "power",
-      "title": "On by default, except Stripe and Redis",
-      "bid": "q0000"
-    },
-    {
-      "kind": "text-p",
-      "text": "Every native element arrives turned on, except Stripe, which waits for its keys, and the fast store (Redis), which waits for an application that needs it. The node holds the switch of each.",
-      "bid": "q0001"
-    },
-    {
-      "kind": "section-head",
-      "id": "hood",
-      "title": "The twelve natives",
-      "bid": "nb000"
-    },
-    {
-      "kind": "text-table",
-      "head": [
-        "Element",
-        "What it does"
-      ],
-      "rows": [
-        [
-          "Sign-in",
-          "Who came and with which roles"
-        ],
-        [
-          "Database",
-          "Each element its own tables, the deploy journal, the agents’ conversations"
-        ],
-        [
-          "Storage",
-          "Files and pictures with addresses that never change"
-        ],
-        [
-          "Vectors",
-          "Search by meaning"
-        ],
-        [
-          "Embeddings",
-          "The numbers of meaning, counted on this computer"
-        ],
-        [
-          "Graph",
-          "The points and roads of what the node knows"
-        ],
-        [
-          "Deep memory",
-          "What was said and kept, with reminders at a time"
-        ],
-        [
-          "CONFIG",
-          "The settings of every application"
-        ],
-        [
-          "Stripe",
-          "Payments, turned on with its keys"
-        ],
-        [
-          "Cache",
-          "The fast store for the busy actions of applications"
-        ]
-      ],
-      "bid": "nb001"
-    },
-    {
-      "kind": "section-head",
-      "id": "builder",
-      "title": "Your own builder comes with it",
-      "bid": "q0002"
-    },
-    {
-      "kind": "text-p",
-      "text": "Every element of the node comes with its own Claude Code agent and can get its own Telegram bot. When something in this element should change, write to its bot from your phone, and the agent updates the logic or the design.",
-      "bid": "q0003"
-    },
-    {
-      "kind": "text-p",
-      "text": "The agent works only in its element's folder and never reads the whole node, so each change costs fewer tokens. Your Claude Code subscription pays for it.",
-      "bid": "q0004"
-    },
-    {
-      "kind": "text-list",
-      "items": [
-        "The element's bot is connected in the core, on its «Telegram» page.",
-        "The agent returns a commit; you look at it in «Preview» and accept it or turn it down.",
-        "At the computer, the agent's terminal is in the core, in this element's «Build»."
-      ],
-      "bid": "q0005"
-    },
-    {
-      "kind": "section-head",
-      "id": "credits",
-      "title": "Open source",
-      "bid": "nc000"
-    },
-    {
-      "kind": "text-p",
-      "text": "Built by Fractera for the [Lagrix](https://lagrix.dev) protocol. MIT license, the template is at [github.com/Fractera/fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter).",
-      "bid": "nc001"
-    },
-    {
-      "kind": "section-head",
-      "id": "faq",
-      "title": "Questions and answers",
-      "bid": "q0006"
-    },
-    {
-      "kind": "section-faq",
-      "title": "Questions and answers",
+      "kind": "section-skill-catalog",
+      "bid": "udeis",
       "items": [
         {
-          "q": "What is a native element?",
-          "a": "An element that comes with the core at the first start and serves the core and the other elements: sign-in, data, the stores, settings, payments."
+          "name": "Impeccable",
+          "by": "pbakaus/impeccable",
+          "href": "/en/impeccable-skill",
+          "ready": true,
+          "note": "Impeccable is a frontend design skill by Paul Bakaus that gives an AI coding agent a working design vocabulary: typography, colour, spatial…"
         },
         {
-          "q": "Can a native element be removed?",
-          "a": "Sign-in, data and root can be replaced but not deleted."
+          "name": "Frontend Design",
+          "by": "cline/skills",
+          "href": "/en/cline-frontend-design-skill",
+          "ready": false,
+          "note": "Guides an agent to design and build frontend pages, components and applications with a bold, deliberate aesthetic direction rather than…"
         },
         {
-          "q": "Does a native element sell work to others?",
-          "a": "No. A native element has no working process and no payments of its own."
+          "name": "Visual Design Foundations",
+          "by": "wshobson/agents",
+          "href": "/en/visual-design-foundations-skill",
+          "ready": false,
+          "note": "The skill gives an agent a compact set of rules for visual design foundations: a type scale, a spacing grid, semantic color tokens…"
+        },
+        {
+          "name": "Design Brief",
+          "by": "nexu-io/open-design",
+          "href": "/en/nexu-io-design-brief-skill",
+          "ready": false,
+          "note": "Turns a short design request, either a structured key-value brief or plain English, into a fixed set of design dimensions such as palette…"
+        },
+        {
+          "name": "Design",
+          "by": "tw93/waza",
+          "href": "/en/tw93-design-skill",
+          "ready": false,
+          "note": "This skill guides an agent through building or repairing user interfaces, from pages and components to typography and spacing."
+        },
+        {
+          "name": "Design DNA",
+          "by": "zanwei/design-dna",
+          "href": "/en/design-dna-skill",
+          "ready": false,
+          "note": "This skill guides an agent through extracting a structured three-part design profile from reference images, screenshots or URLs: measurable…"
+        },
+        {
+          "name": "Design Taste Frontend",
+          "by": "leonxlnx/taste-skill",
+          "href": "/en/design-taste-frontend-skill",
+          "ready": true,
+          "note": "This skill guides an agent through designing or redesigning public web pages such as landing pages, portfolios and product sites, and app…"
+        },
+        {
+          "name": "Web Design Engineer",
+          "by": "conardli/garden-skills",
+          "href": "/en/web-design-engineer-skill",
+          "ready": false,
+          "note": "The skill guides an agent to design and build polished browser-rendered visual artifacts such as landing pages, dashboards, prototypes…"
+        },
+        {
+          "name": "Design MD",
+          "by": "google-labs-code/stitch-skills",
+          "href": "/en/design-md-skill",
+          "ready": false,
+          "note": "This skill tells an agent to pull a design out of a Google Stitch project: it lists the project and screen through the Stitch MCP server…"
+        },
+        {
+          "name": "Frontend Design",
+          "by": "nexu-io/open-design",
+          "href": "/en/nexu-io-frontend-design-skill",
+          "ready": true,
+          "note": "This skill guides an agent to design and build production-grade frontend interfaces such as websites, landing pages, dashboards, app…"
+        },
+        {
+          "name": "Bencium Controlled UX Designer",
+          "by": "bencium/bencium-marketplace",
+          "href": "/en/bencium-controlled-ux-designer-skill",
+          "ready": false,
+          "note": "This skill gives an agent a design-first way to build web interfaces: it makes the agent propose colour, type, layout and motion options…"
+        },
+        {
+          "name": "Frontend Design",
+          "by": "anthropics/skills",
+          "href": "/en/anthropics-frontend-design-skill",
+          "ready": false,
+          "note": "This skill guides an agent through designing distinctive, intentional user interfaces rather than generic templated ones."
+        },
+        {
+          "name": "Frontend Design Deslop",
+          "by": "samber/cc-skills",
+          "href": "/en/frontend-design-deslop-skill",
+          "ready": false,
+          "note": "This skill steers an agent through designing web interfaces that avoid the generic AI look."
+        },
+        {
+          "name": "Frontend Design",
+          "by": "bytedance/deer-flow",
+          "href": "/en/bytedance-frontend-design-skill",
+          "ready": false,
+          "note": "The skill guides an agent to build distinctive, production-quality frontend interfaces such as pages, dashboards, React components and…"
+        },
+        {
+          "name": "Bencium Impact Designer",
+          "by": "bencium/bencium-marketplace",
+          "href": "/en/bencium-impact-designer-skill",
+          "ready": false,
+          "note": "The skill guides an agent through designing and building frontend pages and components with a deliberate visual direction, so the result…"
+        },
+        {
+          "name": "UI Designer",
+          "by": "daniel-dan-conrad/ui-designer-skill",
+          "href": "/en/ui-designer-skill",
+          "ready": false,
+          "note": "This skill guides an agent to design and build frontend interfaces such as landing pages, dashboards, components and posters with a…"
+        },
+        {
+          "name": "Stitch Generate Design",
+          "by": "google-labs-code/stitch-skills",
+          "href": "/en/stitch-generate-design-skill",
+          "ready": false,
+          "note": "This skill guides an agent through generating new Stitch design screens from text or image prompts, editing existing screens, and producing…"
+        },
+        {
+          "name": "Design Brief",
+          "by": "julianoczkowski/designer-skills",
+          "href": "/en/julianoczkowski-design-brief-skill",
+          "ready": false,
+          "note": "This skill guides an agent through a structured interview with the person to define a new feature or page before building it."
+        },
+        {
+          "name": "Frontend Design",
+          "by": "smithery.ai",
+          "href": "/en/smithery-ai-frontend-design-skill",
+          "ready": false,
+          "note": "This skill tells an agent to design and build distinctive, production-grade frontend interfaces (components, pages, apps) with a deliberate…"
+        },
+        {
+          "name": "Web Typography",
+          "by": "wondelai/skills",
+          "href": "/en/web-typography-skill",
+          "ready": false,
+          "note": "The skill guides an agent through choosing, pairing and coding web typefaces: picking body and heading faces, setting readable sizes, line…"
+        },
+        {
+          "name": "Better Typography",
+          "by": "jakubkrehel/skills",
+          "href": "/en/better-typography-skill",
+          "ready": false,
+          "note": "Gives an agent a set of rules for reviewing and setting how text renders in a web project: type scale, weights, line-height…"
+        },
+        {
+          "name": "Grill With Docs",
+          "by": "mattpocock/skills",
+          "href": "/en/grill-with-docs-skill",
+          "ready": false,
+          "note": "This skill is a short wrapper that tells the agent to invoke two other skills, one for relentless questioning of a plan and one for domain…"
+        },
+        {
+          "name": "Design Mobile Apps",
+          "by": "designed-by-ai/skills",
+          "href": "/en/design-mobile-apps-skill",
+          "ready": false,
+          "note": "This skill lets an agent drive the Sleek design service over its REST API: it creates a project, sends a written brief, and gets back…"
+        },
+        {
+          "name": "Prototype",
+          "by": "mattpocock/skills",
+          "href": "/en/mattpocock-prototype-skill",
+          "ready": false,
+          "note": "This skill guides an agent to build a throwaway prototype that answers one design question."
+        },
+        {
+          "name": "UI Taste",
+          "by": "uizze.sh",
+          "href": "/en/ui-taste-skill",
+          "ready": false,
+          "note": "This skill gives a coding agent a set of design playbooks for building, redesigning, polishing, and reviewing web and iOS interfaces."
+        },
+        {
+          "name": "Web Design Guidelines",
+          "by": "vercel-labs/agent-skills",
+          "href": "/en/web-design-guidelines-skill",
+          "ready": false,
+          "note": "This skill tells an agent to review UI code against a set of web interface guidelines."
+        },
+        {
+          "name": "UI UX Pro Max",
+          "by": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "href": "/en/nextlevelbuilder-ui-ux-pro-max-skill",
+          "ready": true,
+          "note": "This skill gives an agent a searchable local library of UI and UX guidance: styles, colour palettes, font pairings, accessibility and UX…"
+        },
+        {
+          "name": "Shadcn",
+          "by": "shadcn/ui",
+          "href": "/en/shadcn-shadcn-skill",
+          "ready": false,
+          "note": "This skill teaches an agent to manage shadcn/ui inside a project: adding, searching, updating, and debugging components, and applying style…"
+        },
+        {
+          "name": "Uizze UI",
+          "by": "uizze/uizze",
+          "href": "/en/uizze-ui-skill",
+          "ready": false,
+          "note": "This skill guides an agent through improving the layout, hierarchy, spacing and states of an existing interface using the project's own…"
+        },
+        {
+          "name": "Prototype",
+          "by": "emilkowalski/skills",
+          "href": "/en/emilkowalski-prototype-skill",
+          "ready": false,
+          "note": "Guides an agent through a design exploration for one described UI piece: it scopes the request to a single component, maps the project's…"
+        },
+        {
+          "name": "Shadcn",
+          "by": "shadcn-ui/ui",
+          "href": "/en/shadcn-ui-shadcn-skill",
+          "ready": false,
+          "note": "This skill guides an agent through adding, finding, fixing and styling shadcn/ui components in a project, using the project's own config to…"
+        },
+        {
+          "name": "Extract Design System",
+          "by": "arvindrk/extract-design-system",
+          "href": "/en/extract-design-system-skill",
+          "ready": false,
+          "note": "This skill guides an agent to visit a public website with a headless browser and pull out its visual building blocks, such as colours…"
+        },
+        {
+          "name": "Canvas Design",
+          "by": "anthropics/skills",
+          "href": "/en/canvas-design-skill",
+          "ready": false,
+          "note": "This skill tells an agent to design a static poster or artwork as a PNG or PDF."
+        },
+        {
+          "name": "Image To UI",
+          "by": "uizze/uizze",
+          "href": "/en/image-to-ui-skill",
+          "ready": false,
+          "note": "Guides an agent to recreate a screenshot, mockup, or visual reference as a faithful 1:1 UI implementation in the project's existing stack."
+        },
+        {
+          "name": "Theme Factory",
+          "by": "anthropics/skills",
+          "href": "/en/theme-factory-skill",
+          "ready": false,
+          "note": "The skill gives an agent ten ready-made visual themes, each with a colour palette and a font pairing, that can be applied to slide decks…"
+        },
+        {
+          "name": "Hallmark",
+          "by": "nutlope/hallmark",
+          "href": "/en/hallmark-skill",
+          "ready": true,
+          "note": "Hallmark is a design skill that makes an agent build new websites and pages that look deliberately designed rather than generated."
+        },
+        {
+          "name": "Tailwind Design System",
+          "by": "wshobson/agents",
+          "href": "/en/wshobson-tailwind-design-system-skill",
+          "ready": false,
+          "note": "Guides an agent through building a Tailwind CSS v4 design system: CSS-first theme tokens in @theme, OKLCH semantic colours, class-based…"
+        },
+        {
+          "name": "Enhance Prompt",
+          "by": "google-labs-code/stitch-skills",
+          "href": "/en/enhance-prompt-skill",
+          "ready": false,
+          "note": "This skill turns a rough request for a screen, such as a login page or a search bar, into a structured prompt for Stitch, Google's UI…"
+        },
+        {
+          "name": "Shadcn UI",
+          "by": "google-labs-code/stitch-skills",
+          "href": "/en/google-labs-code-shadcn-ui-skill",
+          "ready": false,
+          "note": "This skill teaches an agent to find, install and customize shadcn/ui components, which are copied into the project as editable source…"
+        },
+        {
+          "name": "Huashu Design",
+          "by": "alchaincyf/huashu-design",
+          "href": "/en/huashu-design-skill",
+          "ready": true,
+          "note": "This skill turns an agent into a design studio that makes high-fidelity HTML prototypes, 1920×1080 slide decks, timeline-driven animations…"
+        },
+        {
+          "name": "Design System",
+          "by": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "href": "/en/nextlevelbuilder-design-system-skill",
+          "ready": false,
+          "note": "This skill gives an agent a three-layer design token system (primitive, semantic, component) that compiles to CSS variables, plus rules for…"
+        },
+        {
+          "name": "UI Styling",
+          "by": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "href": "/en/ui-styling-skill",
+          "ready": false,
+          "note": "This skill guides an agent through building user interfaces with shadcn/ui components on Radix primitives, Tailwind utility classes…"
+        },
+        {
+          "name": "Banner Design",
+          "by": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "href": "/en/banner-design-skill",
+          "ready": false,
+          "note": "This skill guides an agent through designing banners for social networks, ads, website heroes and print."
+        },
+        {
+          "name": "Brand Landingpage",
+          "by": "wshobson/agents",
+          "href": "/en/brand-landingpage-skill",
+          "ready": true,
+          "note": "This skill walks a builder through a short brand interview covering the product, its feel, and its colors, fonts and shapes."
+        },
+        {
+          "name": "Better Colors",
+          "by": "jakubkrehel/skills",
+          "href": "/en/better-colors-skill",
+          "ready": false,
+          "note": "Guides an agent through building and auditing a color system: generating ramps, mapping steps to semantic roles, naming tokens by hue for…"
+        },
+        {
+          "name": "Firecrawl Website Design Clone",
+          "by": "firecrawl/firecrawl-workflows",
+          "href": "/en/firecrawl-website-design-clone-skill",
+          "ready": false,
+          "note": "This skill tells an agent to scrape a reference website with the Firecrawl CLI, capture a full-page screenshot, and read its branding data…"
+        },
+        {
+          "name": "Interface Design",
+          "by": "dammyjay93/interface-design",
+          "href": "/en/interface-design-skill",
+          "ready": false,
+          "note": "The skill guides an agent through designing product interfaces such as dashboards, admin panels, SaaS apps, settings pages and data tools…"
+        },
+        {
+          "name": "Firecrawl Demo Walkthrough",
+          "by": "firecrawl/firecrawl-workflows",
+          "href": "/en/firecrawl-demo-walkthrough-skill",
+          "ready": false,
+          "note": "This skill has an agent open a product's website in a hosted browser, move through its main flows such as signup, pricing, docs and…"
+        },
+        {
+          "name": "Shadcn UI",
+          "by": "giuseppe-trisciuoglio/developer-kit",
+          "href": "/en/giuseppe-trisciuoglio-shadcn-ui-skill",
+          "ready": false,
+          "note": "The skill guides an agent through setting up shadcn/ui in a Next.js project, adding components with the CLI, and building forms with React…"
+        },
+        {
+          "name": "Variant",
+          "by": "jakubkrehel/skills",
+          "href": "/en/variant-skill",
+          "ready": false,
+          "note": "The skill guides an agent through building three deliberately different versions of one UI component, each taking a distinct position on a…"
+        },
+        {
+          "name": "Design System Patterns",
+          "by": "wshobson/agents",
+          "href": "/en/design-system-patterns-skill",
+          "ready": false,
+          "note": "This skill guides an agent through designing the foundations of a UI system: layered design tokens (raw values, meaning-based names, and…"
+        },
+        {
+          "name": "Building Components",
+          "by": "vercel/components.build",
+          "href": "/en/building-components-skill",
+          "ready": false,
+          "note": "This skill guides an agent through designing and building UI components that are accessible, composable and easy to style."
+        },
+        {
+          "name": "Bmad UX",
+          "by": "bmad-code-org/bmad-method",
+          "href": "/en/bmad-ux-skill",
+          "ready": false,
+          "note": "This skill guides an agent through capturing a product's UX vision as two linked documents: DESIGN.md for visual identity and EXPERIENCE.md…"
+        },
+        {
+          "name": "Penpot Uiux Design",
+          "by": "github/awesome-copilot",
+          "href": "/en/penpot-uiux-design-skill",
+          "ready": false,
+          "note": "The skill guides an agent through designing user interfaces inside Penpot, a design tool, by calling a locally running Penpot MCP server."
+        },
+        {
+          "name": "Refero Design",
+          "by": "referodesign/refero_skill",
+          "href": "/en/refero-design-skill",
+          "ready": false,
+          "note": "Turns an agent into a research-first design assistant for UI, landing pages, dashboards, redesigns and visual polish."
+        },
+        {
+          "name": "Mobile App UI Design",
+          "by": "ceorkm/mobile-app-ui-design",
+          "href": "/en/mobile-app-ui-design-skill",
+          "ready": false,
+          "note": "The skill guides an agent through designing mobile app screens, user flows, navigation and reusable components with a mobile-first approach."
+        },
+        {
+          "name": "Superdesign",
+          "by": "superdesigndev/superdesign-skill",
+          "href": "/en/superdesign-skill",
+          "ready": false,
+          "note": "This skill lets an agent design, redesign, and iterate frontend UI, slide decks, and marketing graphics on the Superdesign canvas, using a…"
+        },
+        {
+          "name": "Stitch Extract Design MD",
+          "by": "google-labs-code/stitch-skills",
+          "href": "/en/stitch-extract-design-md-skill",
+          "ready": false,
+          "note": "The skill reads a frontend project's source files, including stylesheets, Tailwind configs, theme and token files, and component code, and…"
+        },
+        {
+          "name": "Stitch Manage Design System",
+          "by": "google-labs-code/stitch-skills",
+          "href": "/en/stitch-manage-design-system-skill",
+          "ready": false,
+          "note": "This skill guides an agent through creating a shared design system in Google Stitch, starting from existing Stitch screens or from a…"
+        },
+        {
+          "name": "Design System",
+          "by": "affaan-m/ecc",
+          "href": "/en/affaan-m-design-system-skill",
+          "ready": false,
+          "note": "This skill lets an agent look at an existing codebase and produce a design system: tokens for colour, type, spacing, radius and shadows…"
+        },
+        {
+          "name": "Mies",
+          "by": "deeflect/mies",
+          "href": "/en/mies-skill",
+          "ready": false,
+          "note": "This skill guides an agent through designing, redesigning, critiquing, and tightening user-facing interfaces, such as product screens…"
+        },
+        {
+          "name": "UX Heuristics",
+          "by": "wondelai/skills",
+          "href": "/en/ux-heuristics-skill",
+          "ready": false,
+          "note": "This skill guides an agent through reviewing an interface for usability problems."
+        },
+        {
+          "name": "Refactoring UI",
+          "by": "wondelai/skills",
+          "href": "/en/refactoring-ui-skill",
+          "ready": false,
+          "note": "This skill gives an agent a set of visual design rules for web interfaces: build hierarchy with size, weight and color, keep spacing and…"
+        },
+        {
+          "name": "Antislop",
+          "by": "miqdadbadjuber/anti-slop",
+          "href": "/en/antislop-skill",
+          "ready": false,
+          "note": "This skill is a design filter for AI coding agents building interfaces."
+        },
+        {
+          "name": "Improve UI",
+          "by": "ibelick/ui-skills",
+          "href": "/en/improve-ui-skill",
+          "ready": false,
+          "note": "This skill audits one existing product surface, such as a page or app flow, against the design rules that actually govern it."
+        },
+        {
+          "name": "Tailwind V4 Shadcn",
+          "by": "secondsky/claude-skills",
+          "href": "/en/tailwind-v4-shadcn-skill",
+          "ready": false,
+          "note": "The skill guides an agent through setting up Tailwind CSS v4 with shadcn/ui in a React project built with Vite."
+        },
+        {
+          "name": "Bencium Innovative UX Designer",
+          "by": "bencium/bencium-marketplace",
+          "href": "/en/bencium-innovative-ux-designer-skill",
+          "ready": true,
+          "note": "This skill makes an agent develop a distinct visual identity for a subject by first producing ten typography-only HTML design directions…"
+        },
+        {
+          "name": "UI Skills Root",
+          "by": "ibelick/ui-skills",
+          "href": "/en/ui-skills-root-skill",
+          "ready": false,
+          "note": "This skill acts as a router for UI work: when an agent gets a clear UI goal, it decides whether the task is UI-related, picks a category…"
+        },
+        {
+          "name": "Antislop UI",
+          "by": "miqdadbadjuber/anti-slop",
+          "href": "/en/antislop-ui-skill",
+          "ready": true,
+          "note": "This skill guides an agent through building or editing any user interface, covering color, layout, components, decorative elements, app…"
+        },
+        {
+          "name": "Top Design",
+          "by": "wondelai/skills",
+          "href": "/en/top-design-skill",
+          "ready": true,
+          "note": "The skill guides an agent to design award-level websites with dramatic typography, custom easing motion, scroll-driven storytelling, and…"
+        },
+        {
+          "name": "Shadcn Svelte",
+          "by": "huntabyte/shadcn-svelte",
+          "href": "/en/shadcn-svelte-skill",
+          "ready": false,
+          "note": "Guides an agent through managing shadcn-svelte components in a Svelte project: adding, updating, debugging and styling UI pieces through…"
+        },
+        {
+          "name": "Microinteractions",
+          "by": "wondelai/skills",
+          "href": "/en/microinteractions-skill",
+          "ready": false,
+          "note": "This skill guides an agent through designing small, contained interaction moments such as toggles, buttons, loading states, form validation…"
+        },
+        {
+          "name": "Baoyu Design",
+          "by": "jimliu/baoyu-design",
+          "href": "/en/baoyu-design-skill",
+          "ready": false,
+          "note": "The skill guides an agent through a full design workflow for producing visual deliverables as self-contained HTML, including mockups…"
+        },
+        {
+          "name": "Figma Implement Design",
+          "by": "openai/skills",
+          "href": "/en/figma-implement-design-skill",
+          "ready": false,
+          "note": "The skill guides an agent through turning a Figma design into production UI code: it reads a Figma URL or the selected node, fetches design…"
+        },
+        {
+          "name": "Figma Generate Design",
+          "by": "figma/mcp-server-guide",
+          "href": "/en/figma-generate-design-skill",
+          "ready": false,
+          "note": "This skill guides an agent through turning an application page, modal, drawer or other multi-section view into a Figma screen by reusing…"
+        },
+        {
+          "name": "Design Systems Slds Apply",
+          "by": "forcedotcom/sf-skills",
+          "href": "/en/design-systems-slds-apply-skill",
+          "ready": false,
+          "note": "This skill teaches an agent to build Salesforce Lightning Design System (SLDS) user interfaces correctly: choose the right blueprint or…"
+        },
+        {
+          "name": "Design Tokens",
+          "by": "julianoczkowski/designer-skills",
+          "href": "/en/design-tokens-skill",
+          "ready": false,
+          "note": "This skill makes an agent generate a full set of design tokens, as CSS custom properties or a Tailwind config, for a project."
+        },
+        {
+          "name": "Information Architecture",
+          "by": "julianoczkowski/designer-skills",
+          "href": "/en/information-architecture-skill",
+          "ready": false,
+          "note": "This skill guides an agent through planning the structural skeleton of a product or site before visual design: site map, navigation model…"
+        },
+        {
+          "name": "Shadcn Vue",
+          "by": "unovue/shadcn-vue",
+          "href": "/en/shadcn-vue-skill",
+          "ready": false,
+          "note": "This skill guides an agent through adding, searching, fixing and styling shadcn-vue components, which are copied as source code into a Vue…"
+        },
+        {
+          "name": "Prototype",
+          "by": "vinvcn/mattpocock-skills-zh-cn",
+          "href": "/en/vinvcn-prototype-skill",
+          "ready": false,
+          "note": "Guides an agent to build a disposable prototype that answers one design question before real code is written."
+        },
+        {
+          "name": "Build Design",
+          "by": "jakubkrehel/skills",
+          "href": "/en/build-design-skill",
+          "ready": false,
+          "note": "This skill guides an agent to turn a Figma file or a design image into UI code that matches the design, reusing the project's existing…"
+        },
+        {
+          "name": "Design Everyday Things",
+          "by": "wondelai/skills",
+          "href": "/en/design-everyday-things-skill",
+          "ready": false,
+          "note": "This skill gives an agent the core vocabulary and checklists of human-centered product design: affordances, signifiers, constraints…"
+        },
+        {
+          "name": "Lean UX",
+          "by": "wondelai/skills",
+          "href": "/en/lean-ux-skill",
+          "ready": false,
+          "note": "This skill guides an agent to replace heavy UX deliverables with lean practice: state assumptions, write testable hypotheses with…"
+        },
+        {
+          "name": "Design Sprint",
+          "by": "wondelai/skills",
+          "href": "/en/design-sprint-skill",
+          "ready": false,
+          "note": "The skill walks an agent through a five-day design sprint (Monday to Friday) to test a product idea with real users before any production…"
+        },
+        {
+          "name": "Design Critique",
+          "by": "anthropics/knowledge-work-plugins",
+          "href": "/en/design-critique-skill",
+          "ready": false,
+          "note": "The skill guides an agent through a structured design critique of a screen, mockup or Figma file, covering first impression, usability…"
+        },
+        {
+          "name": "Frontend Design",
+          "by": "julianoczkowski/designer-skills",
+          "href": "/en/julianoczkowski-frontend-design-skill",
+          "ready": false,
+          "note": "This skill tells an agent to build distinctive, production-quality frontend interfaces by first scanning the existing codebase for…"
+        },
+        {
+          "name": "Grill Me",
+          "by": "julianoczkowski/designer-skills",
+          "href": "/en/grill-me-skill",
+          "ready": false,
+          "note": "This skill makes an agent act as a relentless interviewer: it questions the person about a plan or design, walks each branch of the…"
+        },
+        {
+          "name": "Drive Motivation",
+          "by": "wondelai/skills",
+          "href": "/en/drive-motivation-skill",
+          "ready": false,
+          "note": "The skill guides an agent through designing motivation systems for products, teams and gamification, built on autonomy, mastery and purpose."
+        },
+        {
+          "name": "Design Flow",
+          "by": "julianoczkowski/designer-skills",
+          "href": "/en/design-flow-skill",
+          "ready": false,
+          "note": "This skill acts as a guide that walks a designer through a fixed sequence of design phases: clarifying thinking, writing a design brief…"
+        },
+        {
+          "name": "Brief To Tasks",
+          "by": "julianoczkowski/designer-skills",
+          "href": "/en/brief-to-tasks-skill",
+          "ready": false,
+          "note": "The skill reads a design brief stored in a feature subfolder, inspects the existing codebase for components, tokens and conventions, and…"
+        },
+        {
+          "name": "Product Designer",
+          "by": "borghei/claude-skills",
+          "href": "/en/product-designer-skill",
+          "ready": false,
+          "note": "This skill makes an agent work as a product designer: it plans user research, builds journey maps, sets up information architecture, writes…"
+        },
+        {
+          "name": "Principle Exhaust The Design Space",
+          "by": "cursor/plugins",
+          "href": "/en/principle-exhaust-the-design-space-skill",
+          "ready": false,
+          "note": "This skill tells an agent to pause before settling on a new UI interaction or architecture choice that the codebase has no precedent for."
+        },
+        {
+          "name": "Userinterface Wiki",
+          "by": "raphaelsalaja/userinterface-wiki",
+          "href": "/en/userinterface-wiki-skill",
+          "ready": false,
+          "note": "This skill gives an agent a large set of UI and UX rules for web interfaces: animation timing and easing, exit animations, CSS…"
+        },
+        {
+          "name": "Principle Experience First",
+          "by": "cursor/plugins",
+          "href": "/en/principle-experience-first-skill",
+          "ready": false,
+          "note": "This skill nudges an agent to favour user delight over implementation convenience when product, UX, or feature-scope tradeoffs arise."
+        },
+        {
+          "name": "Tailwind Design System",
+          "by": "giuseppe-trisciuoglio/developer-kit",
+          "href": "/en/giuseppe-trisciuoglio-tailwind-design-system-skill",
+          "ready": false,
+          "note": "The skill guides an agent through building a design system on Tailwind CSS v4 and shadcn/ui: defining color and other design tokens as CSS…"
+        },
+        {
+          "name": "UI",
+          "by": "tw93/waza",
+          "href": "/en/tw93-ui-skill",
+          "ready": false,
+          "note": "This skill guides an agent through building new pages, components and visual systems, or fixing existing screens, with a stated visual…"
+        },
+        {
+          "name": "Design System",
+          "by": "anthropics/knowledge-work-plugins",
+          "href": "/en/anthropics-design-system-skill",
+          "ready": false,
+          "note": "The skill guides an agent through auditing a design system for naming drift and hardcoded values, documenting a component's variants…"
+        },
+        {
+          "name": "Design Audit",
+          "by": "bencium/bencium-marketplace",
+          "href": "/en/design-audit-skill",
+          "ready": false,
+          "note": "This skill makes an agent act as a UI/UX reviewer for an existing app."
+        },
+        {
+          "name": "Wpds",
+          "by": "wordpress/agent-skills",
+          "href": "/en/wpds-skill",
+          "ready": false,
+          "note": "This skill guides an agent building or reviewing user interfaces that follow the WordPress Design System."
+        },
+        {
+          "name": "User Research",
+          "by": "anthropics/knowledge-work-plugins",
+          "href": "/en/user-research-skill",
+          "ready": false,
+          "note": "The skill guides an agent through planning, running and analysing user research."
+        },
+        {
+          "name": "Design Handoff",
+          "by": "anthropics/knowledge-work-plugins",
+          "href": "/en/design-handoff-skill",
+          "ready": false,
+          "note": "This skill makes an agent write a developer handoff spec for a finished design, covering layout, design tokens, component props…"
+        },
+        {
+          "name": "Coss Particles",
+          "by": "cosscom/coss",
+          "href": "/en/coss-particles-skill",
+          "ready": false,
+          "note": "This skill is a searchable index of over five hundred copy-paste UI patterns built on the coss component library, covering things like…"
+        },
+        {
+          "name": "Shadcn UI",
+          "by": "jezweb/claude-skills",
+          "href": "/en/jezweb-shadcn-ui-skill",
+          "ready": false,
+          "note": "This skill guides an agent through adding shadcn/ui components to a React project that already has its theme set up."
+        },
+        {
+          "name": "UI UX Pro Max",
+          "by": "sickn33/agentic-awesome-skills",
+          "href": "/en/sickn33-ui-ux-pro-max-skill",
+          "ready": false,
+          "note": "This skill gives an agent a local search tool over bundled design datasets: styles, color palettes, font pairings, UX rules, chart types…"
+        },
+        {
+          "name": "Figma Code Connect",
+          "by": "figma/mcp-server-guide",
+          "href": "/en/figma-code-connect-skill",
+          "ready": false,
+          "note": "This skill guides an agent through writing Figma Code Connect parserless templates (.figma.ts files using figma.code tagged templates) that…"
+        },
+        {
+          "name": "Creative Director",
+          "by": "nexu-io/open-design",
+          "href": "/en/creative-director-skill",
+          "ready": false,
+          "note": "This entry describes a creative-direction helper that is meant to guide an agent through a design project, from defining what good looks…"
+        },
+        {
+          "name": "Material 3",
+          "by": "hamen/material-3-skill",
+          "href": "/en/material-3-skill",
+          "ready": false,
+          "note": "The skill guides an agent through implementing Google's Material Design 3 interface system, with Jetpack Compose Material3 as the primary…"
         }
-      ],
-      "bid": "q0007"
+      ]
     }
   ]
 }

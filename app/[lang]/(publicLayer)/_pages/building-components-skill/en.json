@@ -1,0 +1,76 @@
+{
+  "title": "Building Components — design skill by vercel",
+  "description": "This skill guides an agent through designing and building UI components that are accessible, composable and easy to style.",
+  "keywords": "building-components, vercel/components.build, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through designing and building UI components that are accessible, composable and easy to style.",
+      "bid": "p7rt0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "v4ldb"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers choosing the right artifact level (primitive, component, block or template), keyboard and ARIA behaviour, controlled and uncontrolled state, as-child and polymorphic element patterns, and design tokens. It also covers publishing through npm or a shadcn-style registry and writing component docs. It is aimed at developers who are building a component library or reusable interface pieces.",
+      "bid": "i2v47"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "ql5t6"
+    },
+    {
+      "kind": "text-p",
+      "text": "Component design, accessibility and styling guidance is directly useful for building the UI of sites and apps on a node, and the topic is stack-neutral enough to be read as written. The reference files were not visible, so their depth and any framework assumptions are unverified.",
+      "bid": "np6j3"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "k4mzg"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`vercel/components.build@building-components`"
+        ],
+        [
+          "Source",
+          "[vercel/components.build](https://github.com/vercel/components.build)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "14,928"
+        ],
+        [
+          "GitHub stars",
+          "802"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "tdr31"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Building Components",
+      "bid": "xanra"
+    }
+  ]
+}

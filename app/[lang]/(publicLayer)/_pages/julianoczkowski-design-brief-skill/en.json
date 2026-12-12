@@ -1,0 +1,76 @@
+{
+  "title": "Design Brief — design skill by julianoczkowski",
+  "description": "This skill guides an agent through a structured interview with the person to define a new feature or page before building it.",
+  "keywords": "design-brief, julianoczkowski/designer-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through a structured interview with the person to define a new feature or page before building it.",
+      "bid": "msqwc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "oy6br"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent first scans the project for existing design tokens, UI themes, component folders and fonts, then works through the user's goals, tone, constraints and content. It ends by writing a standard design brief, with problem, principles, aesthetic direction, component inventory, interactions, responsive behavior, accessibility and out-of-scope sections, into a per-feature folder in the project. It is aimed at product builders and designers who want a clear direction b",
+      "bid": "pgzwb"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "e4eqo"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free planning method that reads the project's existing styles and components and writes a markdown file into the project, which directly serves building a product's interface. It works with any UI stack, and its scan list covers common ones, so no adaptation is needed.",
+      "bid": "pug1h"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "cgf36"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`julianoczkowski/designer-skills@design-brief`"
+        ],
+        [
+          "Source",
+          "[julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "5,383"
+        ],
+        [
+          "GitHub stars",
+          "597"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "zhirb"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Brief",
+      "bid": "aushg"
+    }
+  ]
+}

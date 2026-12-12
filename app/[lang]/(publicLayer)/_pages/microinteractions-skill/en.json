@@ -1,0 +1,76 @@
+{
+  "title": "Microinteractions — design skill by wondelai",
+  "description": "This skill guides an agent through designing small, contained interaction moments such as toggles, buttons, loading states, form validation and confirmations.",
+  "keywords": "microinteractions, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through designing small, contained interaction moments such as toggles, buttons, loading states, form validation and confirmations.",
+      "bid": "r8kif"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "ies05"
+    },
+    {
+      "kind": "text-p",
+      "text": "It frames each moment as trigger, rules, feedback and loops/modes, and scores it against an eight-row diagnostic. It is written for designers and front-end developers who want interfaces to feel responsive and polished.",
+      "bid": "i7o7b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "yjsko"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design framework, useful now and then for UI polish in a node's apps, but it does not build anything directly. No outside service or key is required.",
+      "bid": "usvq9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "toc0k"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@microinteractions`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "6,944"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "kgj16"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Microinteractions",
+      "bid": "tr0sw"
+    }
+  ]
+}

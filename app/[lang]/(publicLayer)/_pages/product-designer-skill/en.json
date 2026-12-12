@@ -1,0 +1,76 @@
+{
+  "title": "Product Designer — design skill by borghei",
+  "description": "This skill makes an agent work as a product designer: it plans user research, builds journey maps, sets up information architecture, writes design tokens and…",
+  "keywords": "product-designer, borghei/claude-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill makes an agent work as a product designer: it plans user research, builds journey maps, sets up information architecture, writes design tokens and component specs, and runs usability tests.",
+      "bid": "t6mu0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "jrios"
+    },
+    {
+      "kind": "text-p",
+      "text": "Its three Python scripts score a UI against Nielsen's heuristics and accessibility checks, produce journey maps from templates, and calculate System Usability Scale and task metrics. It is written for product teams and their designers.",
+      "bid": "ggcj5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "l63ak"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is stack-free design method and tooling that directly helps a team build and improve a product's interface, and the scripts use only the Python standard library. The scripts were only partly visible, so their full contents are unverified, and the MIT + Commons Clause licence restricts commercial resale of the skill itself.",
+      "bid": "gezmt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "addnh"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`borghei/claude-skills@product-designer`"
+        ],
+        [
+          "Source",
+          "[borghei/claude-skills](https://github.com/borghei/claude-skills)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "4,880"
+        ],
+        [
+          "GitHub stars",
+          "1,034"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "tq7qo"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Product Designer",
+      "bid": "s76ks"
+    }
+  ]
+}

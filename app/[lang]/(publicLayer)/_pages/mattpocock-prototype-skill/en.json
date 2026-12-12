@@ -1,0 +1,76 @@
+{
+  "title": "Prototype — design skill by mattpocock",
+  "description": "This skill guides an agent to build a throwaway prototype that answers one design question.",
+  "keywords": "prototype, mattpocock/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent to build a throwaway prototype that answers one design question.",
+      "bid": "k535i"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "zym9n"
+    },
+    {
+      "kind": "text-p",
+      "text": "For questions about logic or state, it produces a single HTML file with buttons and guided walkthroughs that a non-developer can drive. For questions about appearance, it generates several contrasting UI variants on one route, switched by a URL parameter and a floating bar. It is aimed at product builders who want to learn something quickly before committing to production code.",
+      "bid": "qbvu8"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "dz2ke"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly supports building UI and product logic, and it is mostly stack-free process guidance that fits a Next.js node. I only read SKILL.md, so the referenced LOGIC.md and UI.md files, and the agents/openai.yaml file, are unverified; the UI branch's routing advice needs checking against the node's own App Router conventions.",
+      "bid": "nwyan"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "e4e8v"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`mattpocock/skills@prototype`"
+        ],
+        [
+          "Source",
+          "[mattpocock/skills](https://github.com/mattpocock/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "1,029,960"
+        ],
+        [
+          "GitHub stars",
+          "310,203"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "wrv1q"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Prototype",
+      "bid": "uunbz"
+    }
+  ]
+}

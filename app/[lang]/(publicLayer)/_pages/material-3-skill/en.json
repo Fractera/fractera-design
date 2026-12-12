@@ -1,0 +1,76 @@
+{
+  "title": "Material 3 — design skill by hamen",
+  "description": "The skill guides an agent through implementing Google's Material Design 3 interface system, with Jetpack Compose Material3 as the primary target and limited…",
+  "keywords": "material-3, hamen/material-3-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through implementing Google's Material Design 3 interface system, with Jetpack Compose Material3 as the primary target and limited support for Flutter and web components.",
+      "bid": "ih79k"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "ppl58"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers design tokens, color and typography roles, shape and elevation, 30-plus components, adaptive layouts, navigation, theming with dynamic color, and an accessibility-oriented compliance audit. It is aimed at app and UI developers who need MD3-correct screens or a review of existing ones.",
+      "bid": "c4o07"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "yly3c"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design guide for UI work, but its primary target is Android Compose and its web support is explicitly in maintenance mode, so the agent should apply the Compose parts to a Fractera Next.js project only as ideas and use the web guidance carefully. It does not call external services and has no risky instructions in the reviewed file.",
+      "bid": "eb2i0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "i8jbz"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`hamen/material-3-skill@material-3`"
+        ],
+        [
+          "Source",
+          "[hamen/material-3-skill](https://github.com/hamen/material-3-skill)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "3,445"
+        ],
+        [
+          "GitHub stars",
+          "1,540"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "k0x2u"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Material 3",
+      "bid": "mtgxu"
+    }
+  ]
+}

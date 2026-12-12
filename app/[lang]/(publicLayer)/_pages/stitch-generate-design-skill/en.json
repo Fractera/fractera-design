@@ -1,0 +1,76 @@
+{
+  "title": "Stitch Generate Design — design skill by google-labs-code",
+  "description": "This skill guides an agent through generating new Stitch design screens from text or image prompts, editing existing screens, and producing design variants…",
+  "keywords": "stitch generate-design, google-labs-code/stitch-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through generating new Stitch design screens from text or image prompts, editing existing screens, and producing design variants via the Stitch MCP tools.",
+      "bid": "n51yn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "x9qxt"
+    },
+    {
+      "kind": "text-p",
+      "text": "It requires the agent to enhance prompts with professional UI/UX terminology while keeping colors and fonts out of generation prompts, since a project-level design system handles styling. Downloaded HTML and screenshots are saved into a local .stitch/designs folder. It is aimed at designers and product builders who want screen mockups produced quickly.",
+      "bid": "b68zb"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "xosp9"
+    },
+    {
+      "kind": "text-p",
+      "text": "It helps a node's builders produce UI mockups for landing pages and apps, but it is a design-mockup tool rather than a core part of building or running a site, and it depends on the outside Stitch service to generate screens. It also depends on the manage-design-system and upload-to-stitch skills that are not included here.",
+      "bid": "k3nz6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "jcvju"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`google-labs-code/stitch-skills@stitch::generate-design`"
+        ],
+        [
+          "Source",
+          "[google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "11,207"
+        ],
+        [
+          "GitHub stars",
+          "8,662"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "ty72b"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Stitch Generate Design",
+      "bid": "etd8q"
+    }
+  ]
+}

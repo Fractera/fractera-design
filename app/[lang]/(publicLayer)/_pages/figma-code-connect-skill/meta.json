@@ -1,0 +1,10 @@
+{
+  "order": 205,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "figma/mcp-server-guide@figma-code-connect",
+    "codeRepository": "https://github.com/figma/mcp-server-guide",
+    "listing": "https://skills.sh/figma/mcp-server-guide/figma-code-connect",
+    "author": "figma"
+  }
+}

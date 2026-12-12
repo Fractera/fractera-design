@@ -1,0 +1,72 @@
+{
+  "title": "Frontend Design — design skill by smithery.ai",
+  "description": "This skill tells an agent to design and build distinctive, production-grade frontend interfaces (components, pages, apps) with a deliberate aesthetic…",
+  "keywords": "frontend-design, smithery.ai, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill tells an agent to design and build distinctive, production-grade frontend interfaces (components, pages, apps) with a deliberate aesthetic direction rather than generic AI-looking styling.",
+      "bid": "zflxi"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "s9kig"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to choose a clear tone, pick distinctive typography, use CSS variables for color, add atmospheric backgrounds and purposeful motion, and avoid overused fonts and layouts. It is written in Chinese (Traditional) and is aimed at people who want visually memorable front-end work.",
+      "bid": "vhvkl"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "ye6lw"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building front-end pages and components for a product on a node, and is stack-free enough to apply to Next.js, Tailwind and shadcn/ui; it references a LICENSE.txt that is not included, so licence terms are unclear. Its guidance is style-focused and would need the agent to apply it within the node's existing components.",
+      "bid": "gpyob"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "j7uvq"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`smithery.ai@frontend-design`"
+        ],
+        [
+          "Source",
+          "smithery.ai"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "6,377"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "pvihb"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Frontend Design",
+      "bid": "v88dw"
+    }
+  ]
+}

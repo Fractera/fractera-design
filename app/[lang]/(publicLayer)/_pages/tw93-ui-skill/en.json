@@ -1,0 +1,72 @@
+{
+  "title": "UI — design skill by tw93",
+  "description": "This skill guides an agent through building new pages, components and visual systems, or fixing existing screens, with a stated visual direction before any…",
+  "keywords": "ui, tw93/waza, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through building new pages, components and visual systems, or fixing existing screens, with a stated visual direction before any code is written.",
+      "bid": "l747t"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "prz1d"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks the agent to take colour, type and layout from the current product first, then to check the rendered result at several viewport sizes against a list of generic-looking patterns to avoid. It also covers screenshot-based polish and generated image assets, and it sends document typesetting to another skill. The intended users are developers and designers who want interfaces that do not look machine-generated.",
+      "bid": "xi68q"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "u8a2o"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design method that directly serves building and polishing product interfaces, so it fits a node. The reference files it depends on were not visible, and the licence is not stated, so those are unknowns to check before relying on it.",
+      "bid": "sjhqd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ojl20"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`tw93/waza@ui`"
+        ],
+        [
+          "Source",
+          "[tw93/waza](https://github.com/tw93/waza)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "4,585"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "k95nu"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UI",
+      "bid": "fxudq"
+    }
+  ]
+}

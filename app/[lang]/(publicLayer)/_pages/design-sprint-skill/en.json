@@ -1,0 +1,76 @@
+{
+  "title": "Design Sprint — design skill by wondelai",
+  "description": "The skill walks an agent through a five-day design sprint (Monday to Friday) to test a product idea with real users before any production code is written.",
+  "keywords": "design-sprint, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill walks an agent through a five-day design sprint (Monday to Friday) to test a product idea with real users before any production code is written.",
+      "bid": "khv4r"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "f5aer"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers mapping the problem, individual sketching, a single decider vote, building a realistic clickable prototype, and interviewing five target customers. It is aimed at product leads and founders facing a costly or stuck product decision.",
+      "bid": "cjur7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "l9oob"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a method for a product team rather than code, so it is useful now and then for planning what to build, but nothing in it writes to a node's stack; the prototyping steps point at Figma and Keynote, not the node's Next.js and Tailwind stack, so it should be read for its process and applied by hand. No risks found in the visible files.",
+      "bid": "jccs7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "hrap3"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@design-sprint`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,604"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "vxgar"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Sprint",
+      "bid": "wqcz9"
+    }
+  ]
+}

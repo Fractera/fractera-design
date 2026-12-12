@@ -1,0 +1,76 @@
+{
+  "title": "Bencium Impact Designer — design skill by bencium",
+  "description": "The skill guides an agent through designing and building frontend pages and components with a deliberate visual direction, so the result avoids generic…",
+  "keywords": "bencium-impact-designer, bencium/bencium-marketplace, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through designing and building frontend pages and components with a deliberate visual direction, so the result avoids generic AI-looking styling.",
+      "bid": "ricrk"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "wrr1h"
+    },
+    {
+      "kind": "text-p",
+      "text": "It has the agent ask about purpose, audience and constraints, pick a bold aesthetic direction, and then write production React and Tailwind code. It also covers typography, colour, motion, responsive layout and accessibility. It is aimed at developers and designers who want distinctive, memorable interfaces.",
+      "bid": "a3xbw"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "ev6th"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and styling the sites and apps a Fractera node hosts, and its stack (React, Tailwind, shadcn/ui) matches the node's own. Its interactive design-approval steps may slow one-shot builds, but nothing in it needs an outside service or account.",
+      "bid": "o2vz9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "oz9dl"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`bencium/bencium-marketplace@bencium-impact-designer`"
+        ],
+        [
+          "Source",
+          "[bencium/bencium-marketplace](https://github.com/bencium/bencium-marketplace)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,740"
+        ],
+        [
+          "GitHub stars",
+          "476"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "jbnp8"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Bencium Impact Designer",
+      "bid": "sanv1"
+    }
+  ]
+}

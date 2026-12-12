@@ -1,0 +1,76 @@
+{
+  "title": "Firecrawl Demo Walkthrough — design skill by firecrawl",
+  "description": "This skill has an agent open a product's website in a hosted browser, move through its main flows such as signup, pricing, docs and dashboard, and take…",
+  "keywords": "firecrawl-demo-walkthrough, firecrawl/firecrawl-workflows, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill has an agent open a product's website in a hosted browser, move through its main flows such as signup, pricing, docs and dashboard, and take snapshots along the way.",
+      "bid": "k3rqn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "p3cba"
+    },
+    {
+      "kind": "text-p",
+      "text": "It then writes a structured walkthrough that describes each screen, the available actions, the friction it found, and the pages visited. The output is aimed at product teams, founders and UX reviewers who need a first-run analysis or demo preparation.",
+      "bid": "grt6u"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "hfl77"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is useful for reviewing and documenting a product's user experience, which helps occasionally when building or marketing a product, but it does not build, run or sell anything on the node itself. It depends on the hosted Firecrawl service, which the person chooses to use and pays for, and the target URL is sent there; the instructions are thin, so an agent would need to work out the browser ste",
+      "bid": "xdbh1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "t05ha"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`firecrawl/firecrawl-workflows@firecrawl-demo-walkthrough`"
+        ],
+        [
+          "Source",
+          "[firecrawl/firecrawl-workflows](https://github.com/firecrawl/firecrawl-workflows)"
+        ],
+        [
+          "Licence",
+          "ISC"
+        ],
+        [
+          "Installs",
+          "31,262"
+        ],
+        [
+          "GitHub stars",
+          "214"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "irhb2"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Firecrawl Demo Walkthrough",
+      "bid": "kh6ly"
+    }
+  ]
+}

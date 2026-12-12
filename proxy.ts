@@ -377,6 +377,7 @@ function previewRoute(request: NextRequest): NextResponse | null {
     if (request.method === "GET" || request.method === "HEAD") {
       const res = NextResponse.next();
       for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+      res.headers.set("X-Robots-Tag", "noindex, nofollow");
       return res;
     }
     if (request.method === "OPTIONS") return new NextResponse(null, { status: 204, headers: { ...cors, "Access-Control-Max-Age": "86400" } });
@@ -387,7 +388,10 @@ function previewRoute(request: NextRequest): NextResponse | null {
     // https://localhost:<port> failed with EPROTO (500 live, 2026-12-12). A fresh URL also drops the trailing slash
     // nextUrl.clone() kept after index.html.
     const port = process.env.PORT || request.nextUrl.port || "3000";
-    return NextResponse.rewrite(new URL(`${pathname}index.html`, `http://127.0.0.1:${port}`));
+    const res = NextResponse.rewrite(new URL(`${pathname}index.html`, `http://127.0.0.1:${port}`));
+    // Step 3: the preview stays out of search here too, whatever next.config's headers do with a rewritten answer.
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return res;
   }
   // `/<slug>` → `/<slug>/`: the pages load `../assets/…` relatively. A plain URL, not nextUrl.clone(), and not next.config
   // `redirects()` — its source ignores the trailing slash and would redirect `/<slug>/` to itself.

@@ -1,0 +1,11 @@
+{
+  "order": 137,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wshobson/agents@tailwind-design-system",
+    "codeRepository": "https://github.com/wshobson/agents",
+    "license": "MIT",
+    "listing": "https://skills.sh/wshobson/agents/tailwind-design-system",
+    "author": "wshobson"
+  }
+}

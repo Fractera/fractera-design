@@ -1,0 +1,76 @@
+{
+  "title": "Frontend Design Deslop — design skill by samber",
+  "description": "This skill steers an agent through designing web interfaces that avoid the generic AI look.",
+  "keywords": "frontend-design-deslop, samber/cc-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill steers an agent through designing web interfaces that avoid the generic AI look.",
+      "bid": "m4vdr"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "rl1jp"
+    },
+    {
+      "kind": "text-p",
+      "text": "It begins by fixing the artifact type, audience and three to five brand adjectives, then turns them into a typography, OKLCH colour and design-token system recorded in a DESIGN.md file. It then applies layout, component state, motion, icon, imagery, dark mode and accessibility rules, and finishes with a self-audit against a slop checklist. It is aimed at people building landing pages, apps, dashboards, decks and other frontends.",
+      "bid": "hk2qh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "px8xj"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and styling frontends for products, which is what nodes are for, and it is stack-agnostic with ready Tailwind v4 and plain-CSS adapters. It asks questions through the environment's question tool and does not depend on any cloud service.",
+      "bid": "qeawt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "t7opd"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`samber/cc-skills@frontend-design-deslop`"
+        ],
+        [
+          "Source",
+          "[samber/cc-skills](https://github.com/samber/cc-skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,505"
+        ],
+        [
+          "GitHub stars",
+          "242"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "xaj3n"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Frontend Design Deslop",
+      "bid": "fzsu9"
+    }
+  ]
+}

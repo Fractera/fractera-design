@@ -1,0 +1,76 @@
+{
+  "title": "Drive Motivation — design skill by wondelai",
+  "description": "The skill guides an agent through designing motivation systems for products, teams and gamification, built on autonomy, mastery and purpose.",
+  "keywords": "drive-motivation, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through designing motivation systems for products, teams and gamification, built on autonomy, mastery and purpose.",
+      "bid": "oy66z"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "lclix"
+    },
+    {
+      "kind": "text-p",
+      "text": "It gives a scoring rubric and diagnostic for existing engagement loops, and warns against if-then reward schemes that crowd out intrinsic drive. It is aimed at product designers, managers and founders whose users or staff have gone disengaged.",
+      "bid": "pkcpi"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "xar4l"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a stack-free design framework, so it fits a node for planning engagement features in apps and sites, but it is not a build tool and will not produce code or content directly. No risks found in the files.",
+      "bid": "h6sp3"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "xeu0k"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@drive-motivation`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "5,349"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "ljn41"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Drive Motivation",
+      "bid": "vlk31"
+    }
+  ]
+}

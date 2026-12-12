@@ -1,0 +1,76 @@
+{
+  "title": "Design Critique — design skill by anthropics",
+  "description": "The skill guides an agent through a structured design critique of a screen, mockup or Figma file, covering first impression, usability, visual hierarchy…",
+  "keywords": "design-critique, anthropics/knowledge-work-plugins, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through a structured design critique of a screen, mockup or Figma file, covering first impression, usability, visual hierarchy, consistency and accessibility.",
+      "bid": "pe2r6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "k2jsa"
+    },
+    {
+      "kind": "text-p",
+      "text": "It asks for context such as audience and project stage, then returns a findings table with severity levels, positives and prioritized fixes. It is aimed at designers and product teams reviewing interfaces.",
+      "bid": "jmd88"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "to7q3"
+    },
+    {
+      "kind": "text-p",
+      "text": "Useful for reviewing interface designs a node builds, but it is a design-review habit rather than a node-specific tool; the Figma connector is optional and only needed if the person chooses to use it.",
+      "bid": "tj3ec"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wuah5"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/knowledge-work-plugins@design-critique`"
+        ],
+        [
+          "Source",
+          "[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "5,532"
+        ],
+        [
+          "GitHub stars",
+          "34,489"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "g0tmz"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Critique",
+      "bid": "wh1on"
+    }
+  ]
+}

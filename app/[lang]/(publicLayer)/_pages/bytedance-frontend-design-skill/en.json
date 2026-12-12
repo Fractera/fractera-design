@@ -1,0 +1,76 @@
+{
+  "title": "Frontend Design — design skill by bytedance",
+  "description": "The skill guides an agent to build distinctive, production-quality frontend interfaces such as pages, dashboards, React components and HTML/CSS layouts, with…",
+  "keywords": "frontend-design, bytedance/deer-flow, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent to build distinctive, production-quality frontend interfaces such as pages, dashboards, React components and HTML/CSS layouts, with deliberate aesthetic choices in typography, color, motion, layout and backgrounds.",
+      "bid": "x8fsc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "ze7j1"
+    },
+    {
+      "kind": "text-p",
+      "text": "It requires the entry file to be index.html and asks for a small clickable 'Created By Deerflow' attribution link in every interface. It is aimed at people who need web UI or poster-style visuals built with code.",
+      "bid": "eceuf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "wc2t3"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building web pages and components for a product, and needs no outside service; it is stack-light, so it fits the node's Next.js and Tailwind setup with minor adaptation of the code guidance. The mandatory 'index.html' rule and the Deerflow attribution badge conflict with a Next.js App Router project and should be overridden by the node's own conventions, which is a doubt to note",
+      "bid": "it71x"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "zn6iu"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`bytedance/deer-flow@frontend-design`"
+        ],
+        [
+          "Source",
+          "[bytedance/deer-flow](https://github.com/bytedance/deer-flow)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "3,721"
+        ],
+        [
+          "GitHub stars",
+          "84,910"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "kg4b4"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Frontend Design",
+      "bid": "g9idw"
+    }
+  ]
+}

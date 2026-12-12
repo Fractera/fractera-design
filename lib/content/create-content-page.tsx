@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import type { ServiceMeta } from '@/lib/page-tree'
+import type { ServiceMeta, SourceCodeMeta } from '@/lib/page-tree'
 import type { ReactNode } from 'react'
 import type { PageItem, FaqPair } from '@/lib/content/page-items'
 import { buildAlternates } from '@/lib/seo/alternates'
@@ -102,6 +102,8 @@ export type ContentPageConfig<C extends ContentPageContent> = {
     tags?: readonly string[]
     /** 431: страница-услуга (`meta.json` → `service`) — разметка `Service` вместо `Article`. */
     service?: ServiceMeta
+    /** Step 3 (designs): `meta.json` → `sourceCode` — `SoftwareSourceCode` instead of `Article`. */
+    sourceCode?: SourceCodeMeta
   }
   /** Structured-data type for the primary entity. Defaults to 'Article'. */
   jsonLdType?: 'Article' | 'NewsArticle'
@@ -272,6 +274,28 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
         provider: { '@type': 'Organization', name: s.provider || brand().name, url: SITE },
         ...(s.areaServed ? { areaServed: { '@type': 'Place', name: s.areaServed } } : {}),
         ...(s.price && s.priceCurrency ? { offers: { '@type': 'Offer', price: s.price, priceCurrency: s.priceCurrency, url } } : {}),
+        image: ogImageUrl,
+      }
+    }
+
+    // Step 3 (designs): a design-skill page — the main entity is the skill's source code: its repository, licence and author.
+    if (meta.sourceCode) {
+      const sc = meta.sourceCode
+      jsonLd[0] = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        name: c.title,
+        description: c.description,
+        url,
+        identifier: sc.id,
+        ...(sc.codeRepository ? { codeRepository: sc.codeRepository } : {}),
+        ...(sc.license ? { license: `https://spdx.org/licenses/${sc.license}` } : {}),
+        ...(sc.listing ? { sameAs: [sc.listing] } : {}),
+        ...(sc.author ? { author: { '@type': 'Person', name: sc.author } } : {}),
+        applicationCategory: 'Design skill for AI coding agents',
+        keywords: c.keywords,
+        inLanguage: lang,
+        isPartOf: { '@type': 'WebSite', name: brand().name, url: SITE },
         image: ogImageUrl,
       }
     }

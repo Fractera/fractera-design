@@ -1,0 +1,72 @@
+{
+  "title": "Shadcn — design skill by shadcn-ui",
+  "description": "This skill guides an agent through adding, finding, fixing and styling shadcn/ui components in a project, using the project's own config to pick the right…",
+  "keywords": "shadcn, shadcn-ui/ui, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through adding, finding, fixing and styling shadcn/ui components in a project, using the project's own config to pick the right imports and primitives.",
+      "bid": "acqp6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "qgh0a"
+    },
+    {
+      "kind": "text-p",
+      "text": "It also covers forms, chat interfaces, icons, and building a themed design system from a DESIGN.md brand spec. It is written for developers and designers building web apps and sites.",
+      "bid": "z20yj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "el26n"
+    },
+    {
+      "kind": "text-p",
+      "text": "It serves the node's own stack (Next.js, Tailwind, shadcn/ui) for building product UI, and it needs no key or account. Its load-time command runs the latest shadcn package from npm, and community registries it mentions would pull third-party code, so the agent should keep to the registries the person names.",
+      "bid": "utufq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wdsou"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`shadcn-ui/ui@shadcn`"
+        ],
+        [
+          "Source",
+          "[shadcn-ui/ui](https://github.com/shadcn-ui/ui)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "133,964"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "x4jrc"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Shadcn",
+      "bid": "octw3"
+    }
+  ]
+}

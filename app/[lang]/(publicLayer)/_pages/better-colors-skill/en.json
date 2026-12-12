@@ -1,0 +1,76 @@
+{
+  "title": "Better Colors — design skill by jakubkrehel",
+  "description": "Guides an agent through building and auditing a color system: generating ramps, mapping steps to semantic roles, naming tokens by hue for primitives and by…",
+  "keywords": "better-colors, jakubkrehel/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Guides an agent through building and auditing a color system: generating ramps, mapping steps to semantic roles, naming tokens by hue for primitives and by role for semantics, converting between color notations, and measuring rendered contrast.",
+      "bid": "uz5j1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "j52kz"
+    },
+    {
+      "kind": "text-p",
+      "text": "Aimed at front-end developers and designers who maintain theme tokens in a product. It is a detailed set of design rules plus a severity-based reporting format.",
+      "bid": "bq4n4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "liotj"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and auditing the look of a product's interface on a local project, with no cloud service involved. It is written for Tailwind and CSS token work, which fits the node's Tailwind 4 stack, and it defers accessibility thresholds and surfaces to other skills; the referenced color-library steps are not fully explicit, so some ramp generation may need care.",
+      "bid": "xfpaq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "lkegh"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jakubkrehel/skills@better-colors`"
+        ],
+        [
+          "Source",
+          "[jakubkrehel/skills](https://github.com/jakubkrehel/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "35,836"
+        ],
+        [
+          "GitHub stars",
+          "10,361"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "xr6zm"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Better Colors",
+      "bid": "r3v0x"
+    }
+  ]
+}

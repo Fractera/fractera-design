@@ -1,0 +1,76 @@
+{
+  "title": "Tailwind Design System — design skill by giuseppe-trisciuoglio",
+  "description": "The skill guides an agent through building a design system on Tailwind CSS v4 and shadcn/ui: defining color and other design tokens as CSS variables in…",
+  "keywords": "tailwind-design-system, giuseppe-trisciuoglio/developer-kit, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through building a design system on Tailwind CSS v4 and shadcn/ui: defining color and other design tokens as CSS variables in globals.css, bridging them to Tailwind utilities, adding light and dark or brand themes, and wrapping shadcn/ui components in constrained design-system primitives.",
+      "bid": "l9dwl"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "aw8fn"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is written for frontend developers who want consistent UI across a whole application.",
+      "bid": "o0ffi"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "nf9fj"
+    },
+    {
+      "kind": "text-p",
+      "text": "It matches the node's stack (Tailwind CSS 4 and shadcn/ui) and directly serves building consistent app UI; an agent should fix the v3/v4 mixing and the wrong paths before relying on the commands.",
+      "bid": "tldd5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "nqabv"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`giuseppe-trisciuoglio/developer-kit@tailwind-design-system`"
+        ],
+        [
+          "Source",
+          "[giuseppe-trisciuoglio/developer-kit](https://github.com/giuseppe-trisciuoglio/developer-kit)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "4,596"
+        ],
+        [
+          "GitHub stars",
+          "366"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "f2zq8"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Tailwind Design System",
+      "bid": "wmes7"
+    }
+  ]
+}

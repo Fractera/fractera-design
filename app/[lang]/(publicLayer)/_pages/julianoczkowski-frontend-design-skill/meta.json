@@ -1,0 +1,11 @@
+{
+  "order": 186,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "julianoczkowski/designer-skills@frontend-design",
+    "codeRepository": "https://github.com/julianoczkowski/designer-skills",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/julianoczkowski/designer-skills/frontend-design",
+    "author": "julianoczkowski"
+  }
+}

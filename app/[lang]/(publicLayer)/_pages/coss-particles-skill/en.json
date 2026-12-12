@@ -1,0 +1,72 @@
+{
+  "title": "Coss Particles — design skill by cosscom",
+  "description": "This skill is a searchable index of over five hundred copy-paste UI patterns built on the coss component library, covering things like buttons, forms…",
+  "keywords": "coss-particles, cosscom/coss, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill is a searchable index of over five hundred copy-paste UI patterns built on the coss component library, covering things like buttons, forms, dialogs, tables, and calendars.",
+      "bid": "sb83r"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "xht5s"
+    },
+    {
+      "kind": "text-p",
+      "text": "An agent uses it to find a matching example by component type or description, fetch its JSON manifest, and adapt the source code to the project. It is aimed at front-end developers building interface features.",
+      "bid": "y9rou"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "rdqyc"
+    },
+    {
+      "kind": "text-p",
+      "text": "The index helps find UI patterns for the node's Next.js and Tailwind stack, but it is a link catalogue that depends on the coss UI components being installed and fetches code from coss.com, which the agent should check before use. The skill's own text describes no data or network risk beyond fetching manifest URLs.",
+      "bid": "t5yyo"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "vzxpz"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`cosscom/coss@coss-particles`"
+        ],
+        [
+          "Source",
+          "[cosscom/coss](https://github.com/cosscom/coss)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "3,616"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "tofre"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Coss Particles",
+      "bid": "tr8s5"
+    }
+  ]
+}

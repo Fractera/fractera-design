@@ -1,0 +1,11 @@
+{
+  "order": 142,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
+    "codeRepository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-styling",
+    "author": "nextlevelbuilder"
+  }
+}

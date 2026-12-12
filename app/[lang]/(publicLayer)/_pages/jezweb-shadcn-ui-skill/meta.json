@@ -1,0 +1,11 @@
+{
+  "order": 203,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "jezweb/claude-skills@shadcn-ui",
+    "codeRepository": "https://github.com/jezweb/claude-skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/jezweb/claude-skills/shadcn-ui",
+    "author": "jezweb"
+  }
+}

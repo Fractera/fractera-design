@@ -1,0 +1,76 @@
+{
+  "title": "Refero Design — design skill by referodesign",
+  "description": "Turns an agent into a research-first design assistant for UI, landing pages, dashboards, redesigns and visual polish.",
+  "keywords": "refero-design, referodesign/refero_skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Turns an agent into a research-first design assistant for UI, landing pages, dashboards, redesigns and visual polish.",
+      "bid": "f5n46"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "zrrvp"
+    },
+    {
+      "kind": "text-p",
+      "text": "It requires gathering visual direction from reference styles, concrete patterns from screens, and journey logic from flows before any implementation, and asks for a reference lock and decision ledger. It is aimed at people building product interfaces and marketing pages.",
+      "bid": "xxvit"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "iohqe"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and polishing product UI and landing pages, which is central to what nodes are for. Live research needs a Refero account via an external MCP server, and some parts are not tied to the node's stack.",
+      "bid": "u24dz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "oop64"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`referodesign/refero_skill@refero-design`"
+        ],
+        [
+          "Source",
+          "[referodesign/refero_skill](https://github.com/referodesign/refero_skill)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "12,514"
+        ],
+        [
+          "GitHub stars",
+          "335"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "sma6z"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Refero Design",
+      "bid": "q6vpf"
+    }
+  ]
+}

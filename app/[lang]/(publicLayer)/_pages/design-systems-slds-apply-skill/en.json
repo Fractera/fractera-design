@@ -1,0 +1,76 @@
+{
+  "title": "Design Systems Slds Apply — design skill by forcedotcom",
+  "description": "This skill teaches an agent to build Salesforce Lightning Design System (SLDS) user interfaces correctly: choose the right blueprint or base component, style…",
+  "keywords": "design-systems-slds-apply, forcedotcom/sf-skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill teaches an agent to build Salesforce Lightning Design System (SLDS) user interfaces correctly: choose the right blueprint or base component, style with SLDS styling hooks instead of hard-coded values, apply utility classes for layout and spacing, and pick icons.",
+      "bid": "zbojn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "mi30y"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at developers writing UI for Salesforce-style apps, and it bundles search scripts and a linter step to check that generated artifacts actually exist.",
+      "bid": "eswg6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "pes2q"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a UI styling guide for Salesforce's own design system; a Fractera node builds with Next.js, Tailwind and shadcn/ui, so the blueprints, LWC base components and SLDS class names must be adapted to that stack rather than installed as written, and it is useful only for the occasional SLDS-styled UI.",
+      "bid": "ho4e9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "sf543"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`forcedotcom/sf-skills@design-systems-slds-apply`"
+        ],
+        [
+          "Source",
+          "[forcedotcom/sf-skills](https://github.com/forcedotcom/sf-skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "6,072"
+        ],
+        [
+          "GitHub stars",
+          "1,140"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "ao9kc"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Systems Slds Apply",
+      "bid": "hps4p"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "order": 154,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "github/awesome-copilot@penpot-uiux-design",
+    "codeRepository": "https://github.com/github/awesome-copilot",
+    "license": "MIT",
+    "listing": "https://skills.sh/github/awesome-copilot/penpot-uiux-design",
+    "author": "github"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Top Design — design skill by wondelai",
+  "description": "The skill guides an agent to design award-level websites with dramatic typography, custom easing motion, scroll-driven storytelling, and performance budgets.",
+  "keywords": "top-design, wondelai/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent to design award-level websites with dramatic typography, custom easing motion, scroll-driven storytelling, and performance budgets.",
+      "bid": "zmhqh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "buz4w"
+    },
+    {
+      "kind": "text-p",
+      "text": "It scores a page 0-10 across typography, composition, motion, color and details, then lists fixes. It is aimed at designers and developers building landing pages, portfolios and brand sites who want an Awwwards-grade look.",
+      "bid": "eaeb9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "mrpfi"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits directly into building and styling web pages on a Fractera node and runs without any outside account. Its style is opinionated (banned easings, mandatory 10:1 type scale), so an agent should treat its rules as guidance and check them against the node's Tailwind and shadcn/ui tokens rather than follow them blindly.",
+      "bid": "a17md"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "m3o62"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@top-design`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "7,381"
+        ],
+        [
+          "GitHub stars",
+          "2,563"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "jpceg"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Top Design",
+      "page": "/top-design/",
+      "shot": "/top-design/desktop.png",
+      "bid": "mlbhu"
+    }
+  ]
+}

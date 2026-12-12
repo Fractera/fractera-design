@@ -1,0 +1,11 @@
+{
+  "order": 200,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "anthropics/knowledge-work-plugins@user-research",
+    "codeRepository": "https://github.com/anthropics/knowledge-work-plugins",
+    "license": "Apache-2.0",
+    "listing": "https://skills.sh/anthropics/knowledge-work-plugins/user-research",
+    "author": "anthropics"
+  }
+}

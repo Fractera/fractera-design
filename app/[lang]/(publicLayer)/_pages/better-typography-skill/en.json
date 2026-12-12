@@ -1,0 +1,76 @@
+{
+  "title": "Better Typography — design skill by jakubkrehel",
+  "description": "Gives an agent a set of rules for reviewing and setting how text renders in a web project: type scale, weights, line-height, letter-spacing, wrapping…",
+  "keywords": "better-typography, jakubkrehel/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Gives an agent a set of rules for reviewing and setting how text renders in a web project: type scale, weights, line-height, letter-spacing, wrapping, truncation, tabular numbers, mobile input sizing and punctuation.",
+      "bid": "i2273"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "who3v"
+    },
+    {
+      "kind": "text-p",
+      "text": "It also includes a severity-ranked reporting format for typography audits. The guidance is aimed at front-end developers and designers building sites, apps or content pages.",
+      "bid": "jz4ru"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "fa1bj"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and reviewing the look of product sites and apps, and it is stack-free apart from Tailwind and CSS, which the node uses. The skill calls better-writing, better-accessibility, better-layout, better-colors and better-ui for adjacent concerns, so those would need to be present for full coverage. I only read SKILL.md, not the other seven files.",
+      "bid": "nibk8"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "oflwn"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jakubkrehel/skills@better-typography`"
+        ],
+        [
+          "Source",
+          "[jakubkrehel/skills](https://github.com/jakubkrehel/skills)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "37,482"
+        ],
+        [
+          "GitHub stars",
+          "10,361"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "hier9"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Better Typography",
+      "bid": "x6l9o"
+    }
+  ]
+}

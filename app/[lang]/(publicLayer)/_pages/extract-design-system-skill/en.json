@@ -1,0 +1,76 @@
+{
+  "title": "Extract Design System — design skill by arvindrk",
+  "description": "This skill guides an agent to visit a public website with a headless browser and pull out its visual building blocks, such as colours, fonts, spacing, radius…",
+  "keywords": "extract-design-system, arvindrk/extract-design-system, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent to visit a public website with a headless browser and pull out its visual building blocks, such as colours, fonts, spacing, radius and shadow scales.",
+      "bid": "iti1h"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "e1py6"
+    },
+    {
+      "kind": "text-p",
+      "text": "It then turns those findings into starter token files (JSON and CSS variables) inside the user's project. The skill is aimed at developers who want a quick starting point for a new project's styling, not a finished design system. It also tells the agent to ask before touching existing app code or styles and to treat the output as something to review.",
+      "bid": "rnsr3"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "lg5lj"
+    },
+    {
+      "kind": "text-p",
+      "text": "It runs locally and writes token files into the project, so it helps when starting a site or app, but it only covers the initial styling step and is situational. The npx command runs an unpinned third-party npm package, so the person should check that package before relying on it, and extracted results need review before use.",
+      "bid": "xkijz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "ssh56"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`arvindrk/extract-design-system@extract-design-system`"
+        ],
+        [
+          "Source",
+          "[arvindrk/extract-design-system](https://github.com/arvindrk/extract-design-system)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "130,961"
+        ],
+        [
+          "GitHub stars",
+          "267"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "jyo98"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Extract Design System",
+      "bid": "jw1je"
+    }
+  ]
+}

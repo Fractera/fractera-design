@@ -1,0 +1,76 @@
+{
+  "title": "Visual Design Foundations — design skill by wshobson",
+  "description": "The skill gives an agent a compact set of rules for visual design foundations: a type scale, a spacing grid, semantic color tokens, contrast checks…",
+  "keywords": "visual-design-foundations, wshobson/agents, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill gives an agent a compact set of rules for visual design foundations: a type scale, a spacing grid, semantic color tokens, contrast checks, dark-mode variables, and an icon sizing system.",
+      "bid": "zie3j"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "a8991"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at people building a design system or style guide for a product's interface. The agent can turn these into Tailwind config or CSS custom properties. The skill is a short overview with code snippets rather than a full procedure.",
+      "bid": "fbhu2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "t1fih"
+    },
+    {
+      "kind": "text-p",
+      "text": "Design tokens, type and spacing scales, and contrast rules are directly used when building and styling site or app interfaces on a Next.js and Tailwind node. The skill is stack-free apart from the Tailwind config example, and it needs no outside service. The contrast helper is incomplete as written, so the agent should add hexToRgb itself.",
+      "bid": "g9csd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "idrqg"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wshobson/agents@visual-design-foundations`"
+        ],
+        [
+          "Source",
+          "[wshobson/agents](https://github.com/wshobson/agents)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "13,927"
+        ],
+        [
+          "GitHub stars",
+          "42,117"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "qwy0t"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Visual Design Foundations",
+      "bid": "pn1tn"
+    }
+  ]
+}

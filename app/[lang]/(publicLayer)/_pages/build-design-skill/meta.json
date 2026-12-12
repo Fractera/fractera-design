@@ -1,0 +1,11 @@
+{
+  "order": 181,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "jakubkrehel/skills@build-design",
+    "codeRepository": "https://github.com/jakubkrehel/skills",
+    "license": "MIT",
+    "listing": "https://skills.sh/jakubkrehel/skills/build-design",
+    "author": "jakubkrehel"
+  }
+}

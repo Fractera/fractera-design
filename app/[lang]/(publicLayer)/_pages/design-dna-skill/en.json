@@ -1,0 +1,76 @@
+{
+  "title": "Design DNA — design skill by zanwei",
+  "description": "This skill guides an agent through extracting a structured three-part design profile from reference images, screenshots or URLs: measurable design tokens…",
+  "keywords": "design-dna, zanwei/design-dna, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through extracting a structured three-part design profile from reference images, screenshots or URLs: measurable design tokens, qualitative style, and visual effects.",
+      "bid": "v823t"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "pt33p"
+    },
+    {
+      "kind": "text-p",
+      "text": "It can also generate HTML pages from such a profile and check colours against the reference with a measurement script. It is aimed at designers and site builders who want consistent visual identity for landing pages or content.",
+      "bid": "smkuu"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "iolqy"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building sites and making content by turning references into a design profile and applying it to HTML output. It runs locally: it installs npm dependencies into its own scripts folder and measures colours on the person's own image files, so no cloud service is required. Its scripts and referenced files were not supplied, so the exact behaviour of measure-colors.mjs and verify.mj",
+      "bid": "xrrw8"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "wu4ix"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`zanwei/design-dna@design-dna`"
+        ],
+        [
+          "Source",
+          "[zanwei/design-dna](https://github.com/zanwei/design-dna)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "6,882"
+        ],
+        [
+          "GitHub stars",
+          "2,071"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "run7q"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design DNA",
+      "bid": "hmno3"
+    }
+  ]
+}

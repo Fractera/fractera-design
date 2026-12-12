@@ -1,0 +1,76 @@
+{
+  "title": "Design System Patterns — design skill by wshobson",
+  "description": "This skill guides an agent through designing the foundations of a UI system: layered design tokens (raw values, meaning-based names, and component-level…",
+  "keywords": "design-system-patterns, wshobson/agents, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through designing the foundations of a UI system: layered design tokens (raw values, meaning-based names, and component-level values), light and dark theme switching built on CSS custom properties, and component APIs with variants, sizes and composition.",
+      "bid": "haa60"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "clyti"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is aimed at developers and designers who are setting up or extending a component library for a web or mobile product. The visible text is an overview with a short token example, and it points to reference files for deeper patterns.",
+      "bid": "lmjdn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "wjkau"
+    },
+    {
+      "kind": "text-p",
+      "text": "Token layering and theme patterns directly serve building and styling a product's UI, and the guidance is mostly stack-neutral planning, so an agent on a node can apply it with Tailwind 4 and shadcn/ui. Figma sync and Style Dictionary are optional and would need the person's own Figma account or tooling, and the reference files were not checked.",
+      "bid": "dvjmt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "f6p8f"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wshobson/agents@design-system-patterns`"
+        ],
+        [
+          "Source",
+          "[wshobson/agents](https://github.com/wshobson/agents)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "16,453"
+        ],
+        [
+          "GitHub stars",
+          "42,117"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "h7qau"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design System Patterns",
+      "bid": "awyis"
+    }
+  ]
+}

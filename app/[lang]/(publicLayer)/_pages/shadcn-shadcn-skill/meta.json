@@ -1,0 +1,10 @@
+{
+  "order": 128,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "shadcn/ui@shadcn",
+    "codeRepository": "https://github.com/shadcn/ui",
+    "listing": "https://skills.sh/site/shadcn.ui/shadcn",
+    "author": "shadcn"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Shadcn UI — design skill by giuseppe-trisciuoglio",
+  "description": "The skill guides an agent through setting up shadcn/ui in a Next.js project, adding components with the CLI, and building forms with React Hook Form and Zod…",
+  "keywords": "shadcn-ui, giuseppe-trisciuoglio/developer-kit, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through setting up shadcn/ui in a Next.js project, adding components with the CLI, and building forms with React Hook Form and Zod, dialogs, toasts, tables and Recharts-based charts.",
+      "bid": "qbnm1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "fpc8x"
+    },
+    {
+      "kind": "text-p",
+      "text": "It also covers Tailwind CSS theming through CSS variables and dark mode. It is aimed at developers building the interface of a web app or site.",
+      "bid": "y0kyx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "th7ac"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building the interface of sites and apps on a Next.js 16 node, but the skill's install and setup steps target a generic project and the node's own stack and Blocks catalogue differ, so the patterns must be adapted to the node's own setup before use. Its data-table example also depends on a DataTable component and a user type that it never defines.",
+      "bid": "gssuj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "z3uw4"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`giuseppe-trisciuoglio/developer-kit@shadcn-ui`"
+        ],
+        [
+          "Source",
+          "[giuseppe-trisciuoglio/developer-kit](https://github.com/giuseppe-trisciuoglio/developer-kit)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "22,474"
+        ],
+        [
+          "GitHub stars",
+          "366"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "dojcj"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Shadcn UI",
+      "bid": "mvkj9"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Design — design skill by tw93",
+  "description": "This skill guides an agent through building or repairing user interfaces, from pages and components to typography and spacing.",
+  "keywords": "design, tw93/waza, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill guides an agent through building or repairing user interfaces, from pages and components to typography and spacing.",
+      "bid": "bf9hp"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "m99sq"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before coding, it asks for the audience, an aesthetic direction, a signature detail, and hard constraints, then checks the real rendered result at desktop and narrow widths. It also covers screenshot-driven fixes, where the agent names the specific visual defect before changing anything. It is aimed at people building product screens, landing pages, and dashboards on a node.",
+      "bid": "aov3p"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "mfqdj"
+    },
+    {
+      "kind": "text-p",
+      "text": "It directly serves building and polishing UI for a product, and it is stack-free, so it fits a node without adaptation. Doubts: it cites ../../scripts/check-update.sh and rules/durable-context.md, which are not in the bundle, so those steps may fail when installed alone.",
+      "bid": "vsgii"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "asl0i"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`tw93/waza@design`"
+        ],
+        [
+          "Source",
+          "[tw93/waza](https://github.com/tw93/waza)"
+        ],
+        [
+          "Licence",
+          "not stated by the author"
+        ],
+        [
+          "Installs",
+          "8,682"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "gvk4f"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design",
+      "bid": "dvzfw"
+    }
+  ]
+}

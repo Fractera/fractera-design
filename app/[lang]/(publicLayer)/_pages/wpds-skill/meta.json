@@ -1,0 +1,10 @@
+{
+  "order": 199,
+  "ogImage": "/og-default.png",
+  "sourceCode": {
+    "id": "wordpress/agent-skills@wpds",
+    "codeRepository": "https://github.com/wordpress/agent-skills",
+    "listing": "https://skills.sh/wordpress/agent-skills/wpds",
+    "author": "wordpress"
+  }
+}

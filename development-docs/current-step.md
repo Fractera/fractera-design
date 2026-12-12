@@ -1,15 +1,24 @@
 # Current step
 
-**Active step:** none — step 2 closed (merge `showcase-import` and serve the previews, `steps-done/2.md`); step 1 set aside
-(`steps-done/1.md`).
+**Active step:** 3 — the English SEO catalog of all design skills (`steps-new/3-skill-catalog.md`). Started 2026-12-12.
 
-**Last change:** 2026-12-12 — step 2 reopened and closed again: the preview rewrite answered 500 behind nginx (https scheme kept);
-fixed in `proxy.ts`, committed, pushed, hash sent to the core.
+**Now:** 3-1…3-4 in code (one build for all of it). Next: prebuild → ask Roma for the build → deploy → outside check.
 
-**Next action:** wait for the core's second outside check. Card 7f79eacc (deploy?) to Roma is now moot — the core deploys.
+## The person's decisions (verbatim)
 
-**Queue:** empty.
+- 2026-12-12, Telegram 24: «Пока соберём до минималках. Язык только английский … Кнопки создаем сразу все на все имеющиеся навыки
+  описания создаем сразу все … те страницы которые уже получили дизайн получают этот дизайн а те которые не получили дизайн пока
+  получают надпись дизайн скоро будет добавлен … дизайнерскую часть страницы нужно заблокировать индексацию».
+- 2026-12-12, Telegram 31: «Ты всё понял верно Приступай к работе».
+- 2026-12-12, Telegram 26: «Домен design.fractera.ai ок» — asked (Telegram 28) whether it means the current designs.fractera.ai;
+  no answer yet → building on designs.fractera.ai.
 
-## The person's latest decisions (verbatim)
+## Decisions of mine
 
-- 2026-12-12: «Делай до конца» — Roma's go for the builder's step 954-4, relayed by Roma as a file.
+- Addresses: `/en/<slug>-skill` — the page tree allows one level in the public branch, and `-skill` keeps them clear of the previews
+  `/<slug>/` even if the core's CONFIG later turns on single-language mode (no prefix). Languages are the core CONFIG's env: ru stays
+  enabled but untranslated → noindex by the built rule; the switcher is hidden.
+- Descriptions: the catalog's own words (summary = «What it does», why = «Fractera's review») + facts; impeccable (base item, no catalog
+  text) gets a hand-written override. A texts pass may polish them later.
+
+**Queue:** empty. Dropped card a6960e9c (superseded).

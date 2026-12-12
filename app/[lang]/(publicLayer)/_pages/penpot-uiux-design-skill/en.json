@@ -1,0 +1,76 @@
+{
+  "title": "Penpot Uiux Design — design skill by github",
+  "description": "The skill guides an agent through designing user interfaces inside Penpot, a design tool, by calling a locally running Penpot MCP server.",
+  "keywords": "penpot-uiux-design, github/awesome-copilot, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The skill guides an agent through designing user interfaces inside Penpot, a design tool, by calling a locally running Penpot MCP server.",
+      "bid": "mz59k"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it does",
+      "bid": "z7bvz"
+    },
+    {
+      "kind": "text-p",
+      "text": "It covers checking whether the server is connected, reading or inferring an existing design system, building boards, components and layouts with Penpot's JavaScript plugin API, and reviewing designs against usability and accessibility checks. It is aimed at designers and developers making web, mobile or desktop interface mockups.",
+      "bid": "liokk"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fractera's review",
+      "bid": "j0zrb"
+    },
+    {
+      "kind": "text-p",
+      "text": "Design work in Penpot is useful for product builders, but it is a design tool, not part of the node's own stack, so it helps only now and then. It is an interface design aid rather than a build tool for the node's Next.js app, so the agent should read it for design ideas and build the UI the node's way.",
+      "bid": "ujh99"
+    },
+    {
+      "kind": "text-h2",
+      "text": "At a glance",
+      "bid": "kka73"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`github/awesome-copilot@penpot-uiux-design`"
+        ],
+        [
+          "Source",
+          "[github/awesome-copilot](https://github.com/github/awesome-copilot)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "12,843"
+        ],
+        [
+          "GitHub stars",
+          "40,731"
+        ],
+        [
+          "Preview",
+          "coming soon"
+        ]
+      ],
+      "bid": "uikub"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Penpot Uiux Design",
+      "bid": "pd7o5"
+    }
+  ]
+}
