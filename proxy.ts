@@ -383,9 +383,11 @@ function previewRoute(request: NextRequest): NextResponse | null {
     return NextResponse.json({ error: "MethodNotAllowed", message: "index.json is read-only: GET." }, { status: 405, headers: { Allow: "GET, HEAD, OPTIONS" } });
   }
   if (PREVIEW_DIRS.has(pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = `${pathname}index.html`;
-    return NextResponse.rewrite(url);
+    // Our own origin, never the request's scheme or host: behind nginx the request is https, and a rewrite to
+    // https://localhost:<port> failed with EPROTO (500 live, 2026-12-12). A fresh URL also drops the trailing slash
+    // nextUrl.clone() kept after index.html.
+    const port = process.env.PORT || request.nextUrl.port || "3000";
+    return NextResponse.rewrite(new URL(`${pathname}index.html`, `http://127.0.0.1:${port}`));
   }
   // `/<slug>` → `/<slug>/`: the pages load `../assets/…` relatively. A plain URL, not nextUrl.clone(), and not next.config
   // `redirects()` — its source ignores the trailing slash and would redirect `/<slug>/` to itself.
