@@ -1,0 +1,43 @@
+{
+  "vision": {
+    "text": "A native showcase of design-skill previews: one static page per catalog design skill with its pictures, and index.json that every node's «Превью» studio reads.",
+    "status": "draft"
+  },
+  "actors": [
+    {
+      "id": "A-01",
+      "name": "Roma",
+      "text": "The architect; asks for the next preview by the element's bot."
+    },
+    {
+      "id": "A-02",
+      "name": "Other nodes' cores",
+      "text": "Read index.json by GET."
+    }
+  ],
+  "modules": [],
+  "openQuestions": [],
+  "notNow": [
+    {
+      "id": "N-01",
+      "text": "Any heavy job without Roma's explicit request."
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "name": "Serve the imported showcase",
+      "works": "designs.fractera.ai/<slug>/ serves each preview; index.json with CORS GET; noindex everywhere.",
+      "ready": "designs.fractera.ai/antislop-ui/ answers 200 from outside; index.json lists 11 previews.",
+      "items": [],
+      "status": "draft"
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-12",
+      "said": "«Делай до конца»",
+      "gist": "Roma's go for the builder's step 954-4, relayed by Roma as a file."
+    }
+  ]
+}
