@@ -1,14 +1,20 @@
 # Current step
 
-**Active step:** 3 reopened (`steps-new/3-skill-catalog.md`), substep **3-7** — cards, page frame, the skeleton guard, `skillPage`;
-yes: Telegram 70 (card 48adce68 closed by his words), the build of 3-7 included.
+**Active step:** 3 reopened (`steps-new/3-skill-catalog.md`). **3-7 done** — commit dee0918, deployed 2026-12-12 by `deploy:self` on
+Telegram 70 «запускай в работу» (built in 99 s, «собран в .next-a без остановки службы»), pushed (`===GITHUB_PUSH_OK===`).
+Evidence, curl of https://designs.fractera.ai after the deploy: the home lists the 10 previews first (impeccable … top-design, then
+cline-frontend-design), the three sort buttons are in the HTML, 106 GitHub links, home transfer 36.6 KB compressed; `/en/impeccable-skill`
+— `noindex, follow`, og:image `/impeccable/og.png`, the hero img (alt «The first screen of the Impeccable design preview», 1440x900),
+BreadcrumbList; a sync page (`/en/cline-frontend-design-skill`) — `noindex, follow`; the sitemap — 5 URLs, 0 skill pages;
+`/impeccable/desktop.png` and `og.png` — 200 without `X-Robots-Tag`, `/impeccable/` and `/index.json` keep `noindex, nofollow` (CORS `*`);
+`index.json` — `skillPage` on 10 of 11 previews (open-design-dithered has no skill page). Not seen: the look and clicks of the sort and
+the cards (no eyes on this node) — Roma sees them.
 
-**Next action:** prebuild → commit 3-7 → `deploy:self` on Telegram 70 «запускай в работу» → curl checks → github:self → then agree
-the hand-over of the home page with the core's main agent (Telegram 92).
-In this build: the catalog (previews first, sort, GitHub stars and link, the whole card clickable), the hero picture and `og.png` of the
-10 previews, the shots open to search, `noindex` + out of the sitemap for every skill page without hand words (Telegram 76),
-`check:skill-pages` + its test in prebuild, `index.json` → `previews[].skillPage` (10 linked). Breadcrumbs Home → skill with
-BreadcrumbList were already live before 3-7.
+**Next action:** 3-8, the texts pass (Sonnet): ten descriptions by the skeleton — `steps-new/3-skill-catalog.md`, «3-8», with the
+studio's facts listed there. A hand page: `meta.json` gets `"words": "hand"` and loses `noindex`; `npm run blocks:ids`,
+`npm run check:skill-pages`, `npm run check:page-sequence`, `npm run pages:refresh`. Words are data: no build needed for them.
+**Waiting:** the core's answer to the home hand-over question (asked 2026-12-12 ~13:10 UTC, ask-core) — if it arrives in the texts
+session, record it here under 3-11 and go on with the texts; 3-11 is built in the main pass.
 
 **Cases of the 3-7 build (skill before-a-build):** plane — this server behind nginx (the only one); address — designs.fractera.ai as
 it is (the rename is the core's act; `skillPage` links are relative, so they survive it); callers — a visitor's browser (the sort

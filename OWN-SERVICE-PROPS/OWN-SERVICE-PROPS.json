@@ -32,16 +32,15 @@
   },
   "development": {
     "steps": [
-      "3.7",
-      "3.11",
       "3.8",
+      "3.11",
       "3.9",
       "3.10"
     ],
-    "current": "3.7",
-    "state": "building",
-    "next": "prebuild, then the build and deploy of 3-7 with 3-11",
-    "at": "2026-12-12T11:17:31.695Z"
+    "current": "3.8",
+    "state": "planning",
+    "next": "texts pass: ten descriptions by the skeleton",
+    "at": "2026-12-12T13:10:53.719Z"
   },
   "telegramBots": {
     "h2a": {

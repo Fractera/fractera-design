@@ -35,7 +35,7 @@ sitemap; a hand page is indexed and listed.
 **The list of ready pages for the studio** (Telegram 65): `public/index.json` → each preview gets `skillPage` (relative,
 `/en/<slug>-skill`) — the file every studio already reads. The core passes it to the studio only on the architect's word.
 
-- **3-7 Cards, page frame, the skeleton guard, `skillPage`** (Pass: main, one build): previews first by default; sort control on top
+- **3-7 Cards, page frame, the skeleton guard, `skillPage`** — DONE dee0918, deployed and checked live 2026-12-12 (Pass: main, one build): previews first by default; sort control on top
   (Previews first / My stars / GitHub stars); GitHub star count and link on the card; the whole card clickable (star and GitHub link
   separate). Skill pages: the preview's first-screen screenshot as the hero picture and a 1200x630 `og.png` (the shots leave noindex;
   the preview HTML stays noindex); breadcrumbs Home → skill with BreadcrumbList (already live); `skills:sync` keeps hand-written words
@@ -46,9 +46,23 @@ sitemap; a hand page is indexed and listed.
   rejected by Roma via the core, Telegram 436, and held, Telegram 443): the core's main agent designs the whole home page in the main
   style with the studio walkthrough on it; this element hands over the catalog cards (data, sort, stars, links) and builds what the
   core sends, in this element's own sections. Agreed with the core first; nothing built before its version arrives.
-- **3-8 Ten descriptions** (Pass: texts, Sonnet): the 10 skills with a preview — each repository's README and SKILL.md (and other
-  sources) read, a description by the skeleton, humanizer on all; 5 FAQ each. Check: `check:skill-pages` passes on the ten (words and
-  headings counted per page), FAQPage live.
+- **3-8 Ten descriptions** (Pass: texts, Sonnet — Roma, Telegram 54: «на модели Sonnet Medium»): the 10 skills with a preview
+  (`public/index.json` → `skillPage`) — each repository's README and SKILL.md (and other sources) read, a description by the skeleton,
+  humanizer on all; 5 FAQ each, open (`section-faq`); the H2 on its use in Fractera says how THIS skill fares in the studio, from the
+  facts below only. Keep the facts table (head «Fact») and the preview part as they are — `skills:sync` refreshes them. Then
+  `meta.json`: `"words": "hand"`, no `noindex`. Check: `check:skill-pages` passes on the ten (words and headings counted per page),
+  FAQPage live, each page in the sitemap and without `noindex`.
+  **The studio's facts** (the core, need-20261212-82bd3f, 2026-12-12, from the studio's own screens and code) — the only source for
+  the Fractera part: every custom element of a node has its own design studio (the panel's Build → Design and the element's Telegram
+  Mini App), each site its own look; three steps — skills, an optional brief, generate and compare; the library holds 100+ design
+  skills by third-party developers, each with its GitHub link, searched by meaning in the person's own words; up to five skills are
+  saved for one round, rounds are unlimited, the last winner keeps its place in the next round; the brief — who the site is for, its
+  character in up to five words, what to avoid — goes into every test page; a reference (a screenshot or a link with a note) makes
+  the agent repeat that style by means of the skill; for each saved skill the element's agent builds the same test home page, one at
+  a time, usually in about ten minutes, compared on a computer and a phone while the live site stays as it is; the approved winner's
+  colours, fonts and shapes become the element's design, the others go to the archive, then the agent builds every important page
+  in it. Free: «The design studio and every skill in its library are free; each test page is built by the element's own agent on your
+  Claude subscription» — never shortened to «all free».
 - **3-9 SEO audit** (Pass: main): an SEO analysis skill found with skills_find, the live site audited by it, fixes.
 - **3-10 The recipe as a skill** (Pass: main): `next-design-preview` grows the page stage — study the repo and sources, the description
   by the skeleton through humanizer, the FAQ, `skillPage`, publish with every search attribute and the first-screen screenshot, audit
