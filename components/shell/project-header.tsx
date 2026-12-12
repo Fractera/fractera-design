@@ -49,7 +49,7 @@ export function ProjectHeader({ data, surface = {}, leftSlot, rightSlot, navSlot
         // eslint-disable-next-line @next/next/no-img-element
         <img src={data.logo} alt="" className="h-7 w-auto object-contain" />
       )}
-      <span className="text-sm font-semibold tracking-tight text-foreground">{data.brand}</span>
+      <span className="text-sm font-semibold tracking-tight text-foreground">{data.siteName ?? data.brand}</span>
     </>
   )
   const brandClass = "flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0"

@@ -9,6 +9,7 @@ import { brand } from '@/lib/brand'
 import { StandardContentPage, type Breadcrumb } from '@/components/content-page/standard-content-page'
 import type { KindSet } from '@/components/sections/page-body'
 import { featureOn } from '@/config/platform-config'
+import { siteName } from '@/lib/showcase/site-name'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // createContentPage — the page factory. It turns a content descriptor into a
@@ -173,7 +174,8 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
       // содержимого пока нет вовсе. Прежняя склейка давала при этом `<title> |
       // Fractera</title>` — вид испорченной разметки, по которому поисковик судит
       // о качестве сайта. Пусто → остаётся одно имя сайта.
-      title: { absolute: seoTitle ? `${seoTitle} | ${brand().name}` : brand().name },
+      // The site's own name, not the project's (lib/showcase/site-name.ts; Roma 605): the publisher stays brand().
+      title: { absolute: seoTitle ? `${seoTitle} | ${siteName(lang)}` : siteName(lang) },
       description: c.description,
       keywords: c.keywords,
       alternates: buildAlternates(lang, meta.subPath, config.noindex || config.closedBranch ? [] : alternatesLanguages(lang, config.data)),
@@ -192,7 +194,7 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
         // 431: главная — сайт, а не статья; страница-услуга — тоже не статья. Остальные страницы — статьи.
         type: meta.subPath === '' || meta.service ? 'website' : 'article',
         url: `${SITE}/${lang}${meta.subPath}`,
-        siteName: brand().name,
+        siteName: siteName(lang),
         title: seoTitle,
         description: c.description,
         images: [{ url: ogImageUrl, width: 1200, height: 630, alt: c.title }],
@@ -297,7 +299,7 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
         applicationCategory: 'Design skill for AI coding agents',
         keywords: c.keywords,
         inLanguage: lang,
-        isPartOf: { '@type': 'WebSite', name: brand().name, url: SITE },
+        isPartOf: { '@type': 'WebSite', name: siteName(lang), url: SITE },
         image: ogImageUrl,
       }
     }

@@ -1,6 +1,7 @@
 import "server-only"
 import { siteShellData } from "@/lib/shell/site-shell-data"
 import type { ShellData, ShellGroup } from "@/components/shell/shell-types"
+import { siteName } from "@/lib/showcase/site-name"
 
 // THE SHOWCASE'S HEADER AND FOOTER — ONE PLACE TO EDIT THEM (step 3-11; the core's task for Roma, 2026-12-12). The template's own
 // header and footer (`components/shell/`), drawn from this data instead of the project's menu: the header as on fractera.ai — the
@@ -32,6 +33,8 @@ export function showcaseShell(lang: string): ShellData {
   return {
     ...base,
     brand: "Fractera",
+    // The header names the site (Roma 605: «должно быть название дизайн»); the footer's © stays Fractera.
+    siteName: siteName(lang),
     home: `${PROJECT}/${lang}`,
     menuOn: true,
     top: TOP.map(([slug, path, m], i) => group(slug, word(m), `${PROJECT}/${lang}/${path}`, i)),

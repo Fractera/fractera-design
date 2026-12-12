@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 import { SUPPORTED_LANGUAGES } from "@/config/translations/translations.config"
 import { resolveTopGroups, resolveFooterGroups } from "@/lib/menu/site-menu"
 import { getAppConfig } from "@/config/app-config"
+import { siteName } from "@/lib/showcase/site-name"
 
 // МЕНЮ ПРОЕКТА ДЛЯ ВСЕХ СЛУЖБ УЗЛА (шаг 283-1).
 //
@@ -24,6 +25,7 @@ export function generateStaticParams() {
 
 export async function GET(_req: Request, { params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  const brand = getAppConfig().short_name ?? ""
+  // This site names itself (lib/showcase/site-name.ts; Roma 605): the menu door gives the same name its header shows.
+  const brand = siteName(lang) || (getAppConfig().short_name ?? "")
   return NextResponse.json({ lang, brand, top: resolveTopGroups(lang), footer: resolveFooterGroups(lang) })
 }

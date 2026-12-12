@@ -6,6 +6,7 @@ import { appConfigSchema } from "./app-config.schema";
 import { validateConfig } from "./config-validate";
 import { projectSettingsPatch } from "@/lib/project-settings";
 import { ownSiteUrl } from "@/lib/own-site";
+import { ownValueForLang } from "@/lib/showcase/site-name";
 
 // Server-only loader for the live site config. The config is a REAL JSON file on disk
 // (APP-CONFIG/app-config.json at the project working dir = /opt/fractera/app), edited via
@@ -151,6 +152,9 @@ function atPath(obj: unknown, path: string): unknown {
  * Правило то же, что у панели: нет перевода — берётся основной язык, а не пустота.
  */
 export function configValueForLang(path: string, lang: string): string {
+  // This site's own name wins over CONFIG and its translations (lib/showcase/site-name.ts; Roma 605, agreed with config).
+  const own = ownValueForLang(path, lang);
+  if (own !== null) return own;
   const cfg = getAppConfig() as AppConfig & { i18n?: I18nMap };
   const translated = cfg.i18n?.[path]?.[lang];
   if (typeof translated === "string" && translated.trim() !== "") return translated;

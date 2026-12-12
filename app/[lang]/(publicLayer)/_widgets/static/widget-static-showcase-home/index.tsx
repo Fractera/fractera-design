@@ -7,6 +7,7 @@ import { cards, cardHtml, type Lang } from './cards'
 import { HomeIsland } from './home-island.client'
 import { blurred, filmTag, noHotfix, HOME_IMG_CSS, HOME_SNAP_CSS } from './home-html'
 import { versioned } from '@/lib/showcase/versioned'
+import { siteName } from '@/lib/showcase/site-name'
 
 // THE HOME IS THE CORE'S DRAWING, NOT OURS (RECIPE.md of from-core/home): its HTML parts (hero, story, library, recipe) stand here word
 // for word, scoped under `.dp.home` by the package's how.css and home.css; only the cards are ours — this element's catalog in the
@@ -42,7 +43,8 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: w.metaTitle,
+    // The package's title ends «| Fractera»; this site names itself (lib/showcase/site-name.ts; Roma 605).
+    name: w.metaTitle.replace(/\s\|\s[^|]+$/, '') + ` | ${siteName(l)}`,
     description: w.metaText,
     url: `${site}/${l}`,
     inLanguage: l,

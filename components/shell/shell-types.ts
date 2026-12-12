@@ -56,6 +56,8 @@ export type ShellSide = "left" | "right"
 export type ShellData = {
   lang: string
   brand: string
+  /** The header's wordmark when the site names itself apart from the project (the footer's © keeps `brand`). */
+  siteName?: string
   logo: string | null
   /** Корень проекта: `/<язык>` у сайта, абсолютный адрес сайта у служб. */
   home: string

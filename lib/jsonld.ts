@@ -42,14 +42,15 @@ export function buildOrganizationSchema(cfg: AppConfig): Schema {
   };
 }
 
-export function buildWebSiteSchema(cfg: AppConfig): Schema {
+/** The site as a WebSite; `site` — the page's own name, description and language (this showcase names itself: lib/showcase/site-name.ts). */
+export function buildWebSiteSchema(cfg: AppConfig, site?: { name?: string; description?: string; lang?: string }): Schema {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: cfg.name,
+    name: site?.name || cfg.name,
     url: cfg.url,
-    description: cfg.description,
-    inLanguage: cfg.lang,
+    description: site?.description || cfg.description,
+    inLanguage: site?.lang || cfg.lang,
   };
 }
 
