@@ -1,19 +1,19 @@
-// The film of the first screen: a light picture is there at once, the film comes after the page is ready and takes its place. The library: sorting, your stars.
+// The film of the first screen starts from its own tag (build.mjs, film()); here are its button and its rest out of sight. The library: sorting, your stars.
 (() => {
   const root = document.querySelector('.dp.home'); if (!root) return
   const v = root.querySelector('.hero video'), b = root.querySelector('.pp')
   if (v) {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData
-    let held = calm, ready = false
-    const load = () => { if (ready) return; ready = true; for (const [x, t] of [['.av1.mp4', 'video/mp4; codecs="av01.0.05M.10"'], ['.mp4', 'video/mp4; codecs="avc1.64001f"']]) { const s = document.createElement('source'); s.src = v.dataset.film + x; s.type = t; v.append(s) } v.load() }
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData // the film plays by itself on every screen (Roma 571)
+    let held = calm
     const say = () => { b.classList.toggle('off', v.paused); b.setAttribute('aria-label', v.paused ? b.dataset.play : b.dataset.pause) }
-    const go = () => { load(); v.play().catch(() => {}) }
+    const go = () => v.play().catch(() => {})
     for (const e of ['play', 'pause']) v.addEventListener(e, say)
-    v.addEventListener('playing', () => v.classList.add('on'), { once: true })
-    b.hidden = false; b.classList.add('off'); b.onclick = () => { held = !v.paused; held ? v.pause() : go() }
-    const soon = () => (window.requestIdleCallback ?? setTimeout)(() => { if (!held) go() })
-    document.readyState === 'complete' ? soon() : addEventListener('load', soon, { once: true })
-    new IntersectionObserver(([e]) => { if (ready && !held) e.isIntersecting ? v.play().catch(() => {}) : v.pause() }).observe(v)
+    v.addEventListener('playing', () => v.classList.add('on'))
+    if (!v.paused && v.readyState > 2) v.classList.add('on') // it began before this script came
+    b.hidden = false; b.onclick = () => { held = !v.paused; held ? v.pause() : go() }
+    if (!held && v.paused) go() // came here without a full load of the page: the tag's own script did not run
+    say()
+    new IntersectionObserver(([e]) => { if (!held) e.isIntersecting ? go() : v.pause() }).observe(v)
   }
   root.classList.add('ready')
   const grid = root.querySelector('.grid'), all = [...grid.children], KEY = 'design-stars'

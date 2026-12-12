@@ -8,6 +8,8 @@
    "lead": "Pick a look from 108 design skills, see your own site drawn in it and approve the one you like. The whole path runs in Telegram, on your phone.",
    "choose": "Choose a skill",
    "how": "See how it works",
+   "open": "Open source",
+   "code": "Source code on GitHub",
    "film": "One bakery walks the whole path in the design studio, filmed on a phone",
    "pause": "Pause the film",
    "play": "Play the film",
@@ -187,7 +189,7 @@
    "end": {
     "title": "The bakery is open",
     "text": "It all started with one sentence in a chat. Now Cherry has a site, and you can send the link to your first customer.",
-    "free": "The studio and every skill in it are free. Prototypes are built by your own agent on your Claude subscription.",
+    "free": "The studio and every skill in it are free, and the source code is open. Prototypes are built by your own agent on your Claude subscription.",
     "cta": "Make your own site"
    },
    "site": {
@@ -363,6 +365,8 @@
    "lead": "Выберите облик из 108 навыков дизайна, посмотрите в нём свой сайт и утвердите тот, что понравился. Весь путь проходит в Telegram, на вашем телефоне.",
    "choose": "Выбрать навык",
    "how": "Как это работает",
+   "open": "Открытый исходный код",
+   "code": "Исходный код на GitHub",
    "film": "Одна пекарня проходит весь путь в дизайн-студии, снято на телефоне",
    "pause": "Остановить фильм",
    "play": "Включить фильм",
@@ -542,7 +546,7 @@
    "end": {
     "title": "Пекарня открыта",
     "text": "Всё началось с одной фразы в чате. Теперь у «Вишни» есть сайт, и ссылку на него можно отправить первому покупателю.",
-    "free": "Студия и все навыки в ней бесплатны. Прототипы строит ваш агент на вашей подписке Claude.",
+    "free": "Студия и все навыки в ней бесплатны, исходный код открыт. Прототипы строит ваш агент на вашей подписке Claude.",
     "cta": "Сделать свой сайт"
    },
    "site": {

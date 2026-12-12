@@ -6,6 +6,8 @@
 .dp .hero .lead{margin-top:12px}
 .dp .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.dp .acts .cta{margin:0;min-height:56px;padding:0 24px;font-size:1.0938rem}
 .dp .cta.gh{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.500px rgb(255 255 255/.34);color:#fff}.dp .cta.gh:hover{background:rgb(255 255 255/.2)}.dp .hero .cta:focus-visible{outline-color:#ffd9a4}
+.dp .os{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px 14px;padding:7px 14px 7px 11px;border-radius:99px;vertical-align:top;font-weight:600;font-size:.9063rem;line-height:1.2;color:#d7ffe9;text-decoration:none;background:rgb(52 211 153/.12);box-shadow:inset 0 0 0 1px rgb(110 231 183/.45),0 0 24px rgb(52 211 153/.3);transition:background-color .2s}.dp .os:hover{background:rgb(52 211 153/.24)}.dp .os:focus-visible{outline:3px solid #ffd9a4;outline-offset:3px}
+.dp .acts .cta.ico{width:56px;padding:0;justify-content:center}.dp .cta.ico .ghl{display:none}
 .dp .hero .eg{margin-top:28px}
 .dp .hero .g{scale:1.04}
 .dp .fm{position:absolute;inset:0;background:#0b0c26}.dp .fm>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}.dp .fm video{opacity:0;transition:opacity .5s}.dp .fm video.on{opacity:1}
@@ -67,6 +69,7 @@ html:not(.dark) .dp .ft{--hd:#2b0f16;background:#ffe3bd;color:#5a3a40}html:not(.
 @media (max-width:68rem){.dp .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dp .hd2{grid-template-columns:minmax(0,1fr);gap:18px}.dp .hero .g{scale:1}.dp.ready .grid:not(.all) .c:nth-child(n+22){display:none}}
 @media (max-width:44rem){
   .dp h1{font-size:clamp(2.375rem,11.200vw,3.125rem)}
+  .dp .in .w>.os{align-self:flex-start;margin:-8px 0 16px}.dp .acts .cta.ico{width:100%;gap:10px}.dp .cta.ico .ghl{display:inline}
   .dp .hero .in .w>:is(.acts){order:2;margin-top:0}.dp .hero .in .w>.eg{order:3}.dp .acts .cta{width:100%}.dp .hero .v{margin-bottom:-44px}.dp .pp{right:54px;bottom:8px}
   .dp .cat{padding:0 16px 64px;background:linear-gradient(#fff,#fff3dd 60px,#ffdfae 130px,#ffb16b 210px,#f2704f 290px,#b23a5c 370px,#6d2b7c 450px,#33207a 540px,#171a5c 700px,#0d1140 1000px,#060919 1500px)}
   .dp .cat .sun{width:820px;height:820px;margin:-410px 0 0 -410px;top:230px}.dp .turn{height:372px}.dp .turn .eg{margin:34px 0 0}.dp .sky.low{top:380px;-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}

@@ -186,7 +186,6 @@
   .dp .lp .pe:nth-of-type(8){display:block;transform:translate(-4px,2px)}
 }
 @media (prefers-reduced-motion:reduce){.dp *{animation:none!important;transition:none!important}}
-
 /* Roma 2026-12-12 (Telegram, photo): the final phone 30% lower, its top fixed, so it no longer cuts the laptop keyboard */
 .dp .end .g{transform-origin:50% 0;scale:.7}
 @media (max-width:68rem){.dp .end .g{scale:.532}}
