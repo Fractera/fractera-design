@@ -26,29 +26,35 @@ export function HomeIsland() {
     // how.js, Roma 594: «анимация срабатывает только тогда когда курсор мыши попадает на изображение … пока мы прокручиваем картинки
     // статические … без зависимости от позиционирования». Every scene always stands in its final picture: the island never adds `js`,
     // so how.css hides or offsets nothing, and no scroll position, settling or visibility gives anything. A scene comes alive only while
-    // the pointer is over its picture (.v): `live` plays its micro-animations (HOME_SNAP_CSS) and the phone leans to the pointer;
+    // the pointer is over its picture (.v): `live` plays its micro-animations (how.css) and the phone leans to the pointer;
     // leaving it eases the lean back to rest. While the page scrolls nothing starts (the browser's snap stays).
     const S = [...root.querySelectorAll<HTMLElement>('.s')]
     const start = () => {
+      // Roma 611, 613: what goes with a phone flies in on the first hover and stays — `fly` is given once and never taken back (how.css
+      // hides it until then, on a computer only). While the page scrolls `.dp.home` carries `roll`, which holds a flight still.
       let rest = 0
       let scrolling = false
-      const wake = (s: HTMLElement) => s.classList.add('live')
+      let at: [number, number] | null = null
+      const wake = (s: HTMLElement) => s.classList.add('live', 'fly')
       const calmDown = (s: HTMLElement) => { s.classList.remove('live'); s.style.setProperty('--mx', '0'); s.style.setProperty('--my', '0') }
       const settle = () => {
         clearTimeout(rest)
         scrolling = false
-        // The pointer may rest on a picture the scroll brought under it: that one comes alive now, the page standing still.
-        for (const s of S) { const v = s.querySelector<HTMLElement>('.v'); if (v?.matches(':hover')) wake(s); else calmDown(s) }
+        root.classList.remove('roll')
+        // The picture under the last place of the pointer, not `:hover` — it is stale when the page moved under a still pointer.
+        const v = at && document.elementFromPoint(at[0], at[1])?.closest('.v')
+        for (const s of S) { if (v && s.contains(v)) wake(s); else calmDown(s) }
       }
       on(window, 'scrollend', settle)
+      on(window, 'pointermove', ((e: PointerEvent) => { at = [e.clientX, e.clientY] }) as EventListener, { passive: true })
       on(window, 'scroll', () => {
         // The micro-animations stop at once; the lean stays frozen until the page stands still, so no transition runs during the scroll.
-        if (!scrolling) for (const s of S) s.classList.remove('live')
+        if (!scrolling) { root.classList.add('roll'); for (const s of S) s.classList.remove('live') }
         scrolling = true
         clearTimeout(rest)
         rest = window.setTimeout(settle, 150)
       }, { passive: true })
-      off.push(() => clearTimeout(rest))
+      off.push(() => { clearTimeout(rest); root.classList.remove('roll') })
       for (const s of S) {
         const v = s.querySelector<HTMLElement>('.v')
         if (!v) continue
@@ -56,7 +62,7 @@ export function HomeIsland() {
         on(v, 'pointerleave', () => { if (!scrolling) calmDown(s) })
         on(v, 'pointermove', ((e: PointerEvent) => {
           if (scrolling) return
-          if (!s.classList.contains('live')) wake(s)
+          wake(s)
           s.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3))
           s.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3))
         }) as EventListener, { passive: true })

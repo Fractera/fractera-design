@@ -85,7 +85,7 @@ export function noHotfix(html: string): string {
 }
 
 /**
- * Native scroll snap and the hover life of the scenes on a computer (Roma 590, 594; core tasks 2026-12-12): only when the island has marked the scenes (`.snap`), never on a
+ * Native scroll snap on a computer (Roma 590; the scenes' motion — live, fly, roll — lives in the package's how.css since Roma 611): only when the island has marked the scenes (`.snap`), never on a
  * phone, a tablet or with calm motion. A scene that fits lands centered and stops there; a taller one (compare, end) snaps at its
  * start and scrolls inside; the library snaps at its start and scrolls freely, the footer at its end, so End reaches it.
  */
@@ -95,13 +95,4 @@ export const HOME_SNAP_CSS =
   '.dp.home.snap .s[data-snap=center]{scroll-snap-align:center;scroll-snap-stop:always}' +
   '.dp.home.snap .s[data-snap=start]{scroll-snap-align:start}' +
   '.dp.home.snap .cat{scroll-snap-align:start}' +
-  'html:has(.dp.home.snap) [data-project-footer]{scroll-snap-align:end}' +
-  // Roma 594: a scene's own micro-animations play only while the pointer is over its picture (the island's `live`); the keyframes
-  // are the package's (how.css), which runs them only under `.js .on` — a class this element never gives.
-  // The laptop eases its lean like the phones (how.css gives it a transition only under `.js`).
-  '.dp.home .s .lp{transition:transform .5s var(--out)}' +
-  '.dp.home .s.live .sp{animation:dp-spin 1.1s linear infinite}' +
-  '.dp.home .s.live .cu{animation:dp-blink 1.1s steps(1) infinite}' +
-  '.dp.home .s.live .hit{animation:dp-press 2.6s .9s var(--out) both}' +
-  '.dp.home .s.live .ts{animation:dp-toast .7s 1.5s var(--out) both}' +
-  '.dp.home .s.live .go2{animation:dp-star .8s .7s var(--out) both}}'
+  'html:has(.dp.home.snap) [data-project-footer]{scroll-snap-align:end}}'
