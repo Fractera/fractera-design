@@ -34,4 +34,14 @@ html:not(.dark) [data-showcase-shell] [data-project-footer] :is(button, [role="c
 
 /* The header: Blog and Starters stand on the header itself — no boxes of their own when the page scrolls under it. */
 [data-showcase-shell] [data-project-header] nav :is(a, button) { background: transparent; }
-[data-showcase-shell] [data-project-header] nav :is(a, button):hover { background: var(--accent); }
+@media (hover: hover) { [data-showcase-shell] [data-project-header] nav :is(a, button):hover { background: var(--accent); } }
+
+/* Phones and tablets: nothing on the whole page moves (Roma 568 from his iPhone: «анимация на iPhone это признак дурного тона»; core task
+   2026-12-12). No transition, no animation, no gliding scroll; a hover that moves a thing stays still where a finger «hovers». */
+@media (hover: none), (max-width: 68rem) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media (hover: none) {
+  .dp .my:hover, .dp .cta:hover { transform: none !important; }
+}

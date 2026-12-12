@@ -5,6 +5,7 @@ import { useEffect } from 'react'
 
 const KEY = 'design-stars'
 const OLD = 'designs:stars'
+const DESK = '(hover:hover) and (min-width:68.01rem)'
 
 export function HomeIsland() {
   useEffect(() => {
@@ -16,12 +17,23 @@ export function HomeIsland() {
       off.push(() => t.removeEventListener(e, f, o))
     }
 
-    // how.js — the phones lean after the scroll and the pointer; a scene opens when it comes into view.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Motion only on a computer (core task «optimization» a, d): a hovering pointer and a wide window, not calm. Phones and tablets
+    // never get `js` — nothing moves there and how.css keeps their edges flat (6f7f478).
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const desk = matchMedia(DESK).matches && !calm
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+
+    // how.js — the phones lean after the scroll and the pointer; a scene opens when its picture is in view, after the page has loaded.
+    const S = [...root.querySelectorAll<HTMLElement>('.s')]
+    const start = () => {
+      // Scenes the visitor already sees open in the same frame, before `js`, so nothing seen disappears and flies in again.
+      const h = innerHeight
+      for (const s of S) { const r = (s.querySelector<HTMLElement>('.v') ?? s).getBoundingClientRect(); if (r.top < h && r.bottom > 0) s.classList.add('on') }
       root.classList.add('js')
-      const S = [...root.querySelectorAll<HTMLElement>('.s')]
-      const eye = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); eye.unobserve(e.target) } }), { rootMargin: '-18% 0px -18% 0px' })
-      S.forEach((s) => eye.observe(s))
+      const eye = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.intersectionRatio >= 0.6 || e.intersectionRect.height >= innerHeight * 0.6) { e.target.closest('.s')?.classList.add('on'); eye.unobserve(e.target) }
+      }), { threshold: [0, 0.2, 0.4, 0.6] })
+      S.forEach((s) => { if (!s.classList.contains('on')) eye.observe(s.querySelector<HTMLElement>('.v') ?? s) })
       off.push(() => eye.disconnect())
       let want = 0
       const lean = () => {
@@ -34,53 +46,39 @@ export function HomeIsland() {
       }
       on(window, 'scroll', () => { want ||= requestAnimationFrame(lean) }, { passive: true })
       lean()
-      if (matchMedia('(hover: hover)').matches) {
-        on(root, 'pointermove', ((e: PointerEvent) => {
-          const s = (e.target as HTMLElement).closest?.<HTMLElement>('.s')
-          if (!s) return
-          s.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3))
-          s.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3))
-        }) as EventListener, { passive: true })
-      }
+      on(root, 'pointermove', ((e: PointerEvent) => {
+        const s = (e.target as HTMLElement).closest?.<HTMLElement>('.s')
+        if (!s) return
+        s.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3))
+        s.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3))
+      }) as EventListener, { passive: true })
+    }
+    if (desk) {
+      if (document.readyState === 'complete') start()
+      else on(window, 'load', start, { once: true })
     }
 
-    // home.js — the film: the poster is there at once, the film comes after the page is ready and plays only while it is seen.
+    // home.js — the film plays from its own tag on every screen (Roma 570-571), unless calm or saving data; the button pauses it.
     const v = root.querySelector<HTMLVideoElement>('.hero video')
     const b = root.querySelector<HTMLButtonElement>('.pp')
     if (v && b) {
-      const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!conn?.saveData
-      let held = calm
-      let ready = false
-      const load = () => {
-        if (ready) return
-        ready = true
-        for (const [x, t] of [['.av1.mp4', 'video/mp4; codecs="av01.0.05M.10"'], ['.mp4', 'video/mp4; codecs="avc1.64001f"']]) {
-          const s = document.createElement('source')
-          s.src = v.dataset.film + x
-          s.type = t
-          v.append(s)
-        }
-        v.load()
-      }
+      const auto = !calm && !conn?.saveData
+      let held = !auto
+      let started = auto
       const say = () => { b.classList.toggle('off', v.paused); b.setAttribute('aria-label', (v.paused ? b.dataset.play : b.dataset.pause) ?? '') }
-      const go = () => { load(); v.play().catch(() => {}) }
+      const go = () => { started = true; v.play().catch(() => {}) }
       on(v as unknown as HTMLElement, 'play', say)
       on(v as unknown as HTMLElement, 'pause', say)
       on(v as unknown as HTMLElement, 'playing', () => v.classList.add('on'), { once: true })
       b.hidden = false
-      b.classList.add('off')
+      say()
       b.onclick = () => { held = !v.paused; if (held) v.pause(); else go() }
-      let idle = 0
-      const soon = () => {
-        const ric = (window as Window & { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback
-        idle = ric ? ric(() => { if (!held) go() }) : window.setTimeout(() => { if (!held) go() }, 1)
-      }
-      if (document.readyState === 'complete') soon()
-      else on(window, 'load', soon, { once: true })
-      const seen = new IntersectionObserver(([e]) => { if (ready && !held) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() } })
+      // A soft navigation does not run the tag's script: the island plays it then.
+      if (!v.paused) v.classList.add('on')
+      else if (auto) go()
+      const seen = new IntersectionObserver(([e]) => { if (started && !held) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() } })
       seen.observe(v)
-      off.push(() => { seen.disconnect(); window.cancelIdleCallback?.(idle); clearTimeout(idle); v.pause(); b.onclick = null })
+      off.push(() => { seen.disconnect(); v.pause(); b.onclick = null })
     }
     root.classList.add('ready')
 

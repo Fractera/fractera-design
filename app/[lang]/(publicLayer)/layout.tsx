@@ -3,6 +3,7 @@ import { ProjectHeader } from "@/components/shell/project-header"
 import { ProjectFooter } from "@/components/shell/project-footer"
 import { buttonVariants } from "@/components/ui/button"
 import { showcaseShell, SIGN_IN, SIGN_IN_WORD, LANGUAGES } from "@/lib/showcase/shell"
+import { versioned } from "@/lib/showcase/versioned"
 
 // THE PUBLIC FACE OF THIS SHOWCASE (step 3-11; the core's task for Roma, 2026-12-12). Core step 925 left a native element's public page
 // without a header and a footer, because a sign-in button there led into the author's own accounts. Roma's approved home asks for the
@@ -14,7 +15,7 @@ export default async function PublicLayerLayout({ children, params }: { children
   const word = SIGN_IN_WORD[lang] ?? SIGN_IN_WORD.en
   return (
     <>
-      <link rel="stylesheet" href="/home/shell.css" precedence="default" />
+      <link rel="stylesheet" href={versioned("/home/shell.css")} precedence="default" />
       <div className="contents" data-showcase-shell data-block="hs001">
         <ProjectHeader
           data={data}

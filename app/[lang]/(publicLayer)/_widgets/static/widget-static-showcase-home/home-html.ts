@@ -1,0 +1,85 @@
+// @local — the build-time pass over the home's HTML (core task «optimization», 2026-12-12): the package's parts stay as `home:import`
+// writes them; here every picture gets its blurred placeholder, the film its own tag, and the stylesheets their version.
+import { statSync } from 'node:fs'
+import { join } from 'node:path'
+import sharp from 'sharp'
+import { getImageBlurSvg } from 'next/dist/shared/lib/image-blur-svg'
+
+// The element's folder: the standalone server moves into `.next/standalone`, ELEMENT_DIR names the real one (lib/page-tree.ts).
+const PUBLIC = join(process.env.ELEMENT_DIR?.trim() || process.cwd(), 'public')
+// 8 px of WebP: about 100 bytes a picture (a 12 px PNG was 670, +56 KB gzip on the page) — a blur needs no more.
+const BLUR_W = 8
+
+type Shot = { w: number; h: number; style: string; opaque: boolean }
+const shots = new Map<string, Promise<Shot | null>>()
+
+/** One picture of `public/`: its size and an 8 px copy inside next/image's blur SVG; cached by the file's change time. */
+function shot(src: string): Promise<Shot | null> {
+  const file = join(PUBLIC, decodeURI(src.split(/[?#]/)[0]))
+  let key: string
+  try { key = `${file}:${statSync(file).mtimeMs}` } catch { return Promise.resolve(null) }
+  let p = shots.get(key)
+  if (!p) {
+    p = (async () => {
+      const img = sharp(file)
+      const [meta, stats] = await Promise.all([img.metadata(), img.stats()])
+      if (!meta.width || !meta.height) return null
+      const bh = Math.max(1, Math.round((BLUR_W * meta.height) / meta.width))
+      const tiny = await sharp(file).resize(BLUR_W, bh, { fit: 'fill' }).webp({ quality: 40 }).toBuffer()
+      const svg = getImageBlurSvg({
+        widthInt: meta.width,
+        heightInt: meta.height,
+        blurWidth: BLUR_W,
+        blurHeight: bh,
+        blurDataURL: `data:image/webp;base64,${tiny.toString('base64')}`,
+      })
+      const style = `background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,${svg}&quot;)`
+      return { w: meta.width, h: meta.height, style, opaque: stats.isOpaque }
+    })().catch(() => null)
+    shots.set(key, p)
+  }
+  return p
+}
+
+/**
+ * Every <img> of `public/` gets its blurred placeholder as an inline background, before any script. Width and height already in the
+ * HTML stay; where an <img> has none it gets the file's, marked `data-wh` — `HOME_IMG_CSS` keeps those at their natural size, so the
+ * computer's look does not change. A picture with transparency drops the placeholder once it has loaded.
+ */
+export async function blurred(html: string): Promise<string> {
+  const tags = [...new Set(html.match(/<img\b[^>]*>/g) ?? [])]
+  const done = new Map<string, string>()
+  await Promise.all(tags.map(async (tag) => {
+    const src = /\ssrc="(\/[^"]+)"/.exec(tag)?.[1]
+    if (!src || /\sstyle="/.test(tag)) return
+    const s = await shot(src)
+    if (!s) return
+    let add = ` style="${s.style}"`
+    if (!/\swidth="/.test(tag) && !/\sheight="/.test(tag)) add += ` width="${s.w}" height="${s.h}" data-wh=""`
+    if (!s.opaque) add += ` onload="this.style.backgroundImage='none'"`
+    done.set(tag, tag.replace(/^<img\b/, `<img${add}`))
+  }))
+  return html.replace(/<img\b[^>]*>/g, (t) => done.get(t) ?? t)
+}
+
+/** A size given only to hold the placeholder never overrides the drawing: zero specificity, any rule of the package wins. */
+export const HOME_IMG_CSS = ':where(.dp img[data-wh]){width:auto;height:auto}'
+
+// Roma 570-571: «Видео это очень хорошо когда само запускается» — the film plays by itself on every screen, unless calm or saving data.
+const PLAY = `(v=>{const n=navigator.connection;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(n&&n.saveData))v.play().catch(()=>{})})(document.currentScript.previousElementSibling)`
+
+/** The package's film placeholder becomes the film's own tag: two sources from 1.4 s, played by the script right after it. */
+export function filmTag(html: string): string {
+  return html.replace(
+    /<video\b([^>]*?)\sdata-film="([^"]+)"([^>]*)><\/video>/g,
+    (_m, a: string, base: string, z: string) => {
+      const attrs = `${a}${z}`.replace(/\sonplaying="[^"]*"/, '')
+      return `<video${attrs} onplaying="this.classList.add('on')"><source src="${base}.av1.mp4#t=1.4" type="video/mp4; codecs=&quot;av01.0.05M.10&quot;"><source src="${base}.mp4#t=1.4" type="video/mp4; codecs=&quot;avc1.64001f&quot;"></video><script>${PLAY}</script>`
+    },
+  )
+}
+
+/** The core's emergency rules of 6f7f478 (an inline <style> and <script> before the hero) leave: how.css and the island carry them. */
+export function noHotfix(html: string): string {
+  return html.replace(/^<style>[\s\S]*?<\/style><script>[\s\S]*?<\/script>(?=<header)/, '')
+}

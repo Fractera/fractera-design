@@ -5,6 +5,8 @@ import { PARTS } from './parts'
 import words from './words.json'
 import { cards, cardHtml, type Lang } from './cards'
 import { HomeIsland } from './home-island.client'
+import { blurred, filmTag, noHotfix, HOME_IMG_CSS } from './home-html'
+import { versioned } from '@/lib/showcase/versioned'
 
 // THE HOME IS THE CORE'S DRAWING, NOT OURS (RECIPE.md of from-core/home): its HTML parts (hero, story, library, recipe) stand here word
 // for word, scoped under `.dp.home` by the package's how.css and home.css; only the cards are ours — this element's catalog in the
@@ -19,17 +21,19 @@ function addressed(html: string, from: number): string {
   return html.replace(/<(header|section|article) class="/g, (_m, tag) => `<${tag} data-block="h${(i++).toString(36).padStart(4, '0')}" class="`)
 }
 
-export function ShowcaseHome({ lang }: { lang: string }) {
+export async function ShowcaseHome({ lang }: { lang: string }) {
   const l: Lang = lang === 'ru' ? 'ru' : 'en'
   const part = PARTS[l]
   const w = (words as unknown as Record<Lang, { home: { metaTitle: string; metaText: string; film: string; cat: string } }>)[l].home
   const all = cards(l)
   const n = String(all.length)
   const grid = all.map((c, i) => cardHtml(c, i, l)).join('')
-  const html =
-    addressed(part.hero, 100) +
+  // The build-time pass (home-html.ts): the hotfix leaves, the film gets its own tag, every picture its blurred placeholder.
+  const html = await blurred(filmTag(
+    addressed(noHotfix(part.hero), 100) +
     addressed(part.story, 200) +
-    addressed(part.library.replace('{{CARDS}}', grid), 300)
+    addressed(part.library.replace('{{CARDS}}', grid), 300),
+  ))
   const site = brand().siteUrl
   const at = (p: string) => (/^https?:/.test(p) ? p : `${site}${p}`)
   const poster = `/home/film/poster-${l}.webp`
@@ -62,8 +66,9 @@ export function ShowcaseHome({ lang }: { lang: string }) {
 
   return (
     <>
-      <link rel="stylesheet" href="/home/how.css" precedence="default" />
-      <link rel="stylesheet" href="/home/home.css" precedence="default" />
+      <link rel="stylesheet" href={versioned('/home/how.css')} precedence="default" />
+      <link rel="stylesheet" href={versioned('/home/home.css')} precedence="default" />
+      <style href="home-img" precedence="default">{HOME_IMG_CSS}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <div className="dp home" data-block="hm001" dangerouslySetInnerHTML={{ __html: html.replace(COUNT, n) }} />
       <HomeIsland />
