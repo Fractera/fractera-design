@@ -194,7 +194,10 @@ export function buildDesignCss(cfg: DesignConfig = getDesignConfig(), scope: Des
   const speed = cfg.motion?.speed
   if (speed && SPEED[speed]) root.push(`  --default-transition-duration: ${SPEED[speed]};`)
   const weight = cfg.type?.headingWeight
-  if (typeof weight === "number" && weight >= 300 && weight <= 900 && weight % 100 === 0) root.push(`  --heading-weight: ${weight};`)
+  // 3-11: a variable font takes any whole weight (Geologica: headings 740, text 350 — the showcase's approved home).
+  if (typeof weight === "number" && weight >= 100 && weight <= 900 && Number.isInteger(weight)) root.push(`  --heading-weight: ${weight};`)
+  const bodyWeight = cfg.type?.bodyWeight
+  if (typeof bodyWeight === "number" && bodyWeight >= 100 && bodyWeight <= 900 && Number.isInteger(bodyWeight)) root.push(`  --body-weight: ${bodyWeight};`)
 
   // Настройки первого экрана (308-1; ветка CONFIG `blocks` — имя данных CONFIG, сменится вместе с ним): первый экран по центру. Пиксели владельца — в rem с общим множителем шрифтов, чтобы
   // `--type-scale` продолжал двигать и этот заголовок. Границы — вне их страница ломается, а не «становится другой».

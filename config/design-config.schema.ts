@@ -45,6 +45,8 @@ export const designConfigSchema = z.looseObject({
     scale: z.number().optional(),
     leading: z.number().optional(),
     headingWeight: z.number().optional(),
+    // 3-11: the weight of running text (a variable font takes any 100–900, e.g. Geologica 350).
+    bodyWeight: z.number().optional(),
   }),
   shape: z.looseObject({
     radius: z.string().optional(),

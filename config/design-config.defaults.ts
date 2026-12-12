@@ -92,6 +92,8 @@ export type DesignConfig = {
     leading?: number
     /** 711-7: weight of the page headings (H1, hero, content H2), 300…900 in hundreds; the theme's is 700. */
     headingWeight?: number
+    // 3-11: the weight of running text (a variable font takes any 100–900).
+    bodyWeight?: number
   }
 
   /** Формы и отступы: скругление, рамка, плотность, ширина ленты и первого экрана. */

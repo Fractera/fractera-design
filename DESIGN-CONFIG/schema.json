@@ -158,6 +158,9 @@
         },
         "headingWeight": {
           "type": "number"
+        },
+        "bodyWeight": {
+          "type": "number"
         }
       },
       "additionalProperties": {}

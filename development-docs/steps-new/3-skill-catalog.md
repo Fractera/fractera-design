@@ -55,6 +55,13 @@ sitemap; a hand page is indexed and listed.
   24799, removed): one H1, 108 cards, Dithered `data-i="1"`, CollectionPage + ItemList + VideoObject, title/og/canonical/hreflang
   en+ru, `class="dark"` in the HTML, 308, `Range` → 206, Cache-Control a day, sitemap `/` and `/ru`, `/en/index.md` the words.
   Not seen: the browser test (playwright is the core's; the core runs it after its deploy).
+  FIX after 945ffa7 went live (the core, 2026-12-12): the cards and the recipe were written inside the package's comment
+  `<!-- <ul class="grid"> … -->` — curl counted 108, a browser showed 0 (React #418). `home:import` now replaces the whole comment and
+  refuses any comment left; `check:home` (prebuild; `--url` live) counts after taking comments out — the live 945ffa7 page fails it
+  (0 cards), the side build passes en and ru (108 · 11 live · one .made · one .more). Geologica is the site's font by tokens (heading
+  and body, `type.headingWeight` 740, new `type.bodyWeight` 350; files from `public/home/fonts` via `local-fonts.json` `dir`), so the
+  header, footer and skill pages get it; the footer in the cards' column with round buttons, ordinary label, the mark at 14 px; no
+  boxes behind Blog and Starters (`public/home/shell.css`).
 - **3-8 Ten descriptions** — DONE 2026-12-12 (Pass: texts, Sonnet — Roma, Telegram 54: «на модели Sonnet Medium»): the 10 skills with a preview
   (`public/index.json` → `skillPage`) — each repository's README and SKILL.md (and other sources) read, a description by the skeleton,
   humanizer on all; 5 FAQ each, open (`section-faq`); the H2 on its use in Fractera says how THIS skill fares in the studio, from the

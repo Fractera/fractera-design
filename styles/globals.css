@@ -82,6 +82,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* 3-11: the weight of running text is a design token (`type.bodyWeight`); no token — the font's regular. */
+    font-weight: var(--body-weight, 400);
     margin: 0;
     padding: 0;
   }

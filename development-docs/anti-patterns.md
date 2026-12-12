@@ -10,3 +10,6 @@ precaution: the template hands every new element this table empty.
 | `/<slug>/` redirected to itself (step 2) | a next.config `redirects()` source ignores the trailing slash: `/antislop-ui` → `/antislop-ui/` matched the slashed address too | a slash-only redirect lives in `proxy.ts` (with `skipTrailingSlashRedirect: true`), built from `new URL(request.url)` |
 | Preview pages 500 live, 200 locally (2026-12-12, step 2) | a proxy rewrite built from `request.nextUrl` kept the https scheme set behind nginx; Next proxied to its own plain-HTTP port over TLS (EPROTO) | an internal rewrite target never takes scheme or host from the request: `new URL(path, 'http://127.0.0.1:' + PORT)`; a local http probe proves nothing about it |
 | `check-static` refused the build twice for the same thing (steps 3 and 3-7, 2026-12-12) | a client island (`"use client"`) written inside `components/sections/<kind>/` next to its section | a section folder holds only server files; its island lives in `components/<area>/` (`favorites/`, `media/`, `catalog/`) and the section imports it |
+
+- 2026-12-12 (step 3-11): a placeholder inside an HTML comment was filled from inside — the browser read the cards as a comment while
+  curl counted them. Replace a marked comment whole, and count what a browser sees: take `<!--…-->` out before counting (`check:home`).

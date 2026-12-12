@@ -37,6 +37,21 @@ mkdirSync(OUT, { recursive: true })
 
 let bytes = 0
 for (const f of fonts) {
+  // 3-11: a font whose files live in this repository (`dir`, `faces`) — Geologica of the approved home, from the core's package.
+  if (f.dir) {
+    const dir = join(OUT, f.slug)
+    mkdirSync(dir, { recursive: true })
+    let css = ""
+    for (const face of f.faces ?? []) {
+      const from = join(ROOT, f.dir, face.file)
+      if (!existsSync(from)) { fail(`${f.family}: нет файла ${f.dir}/${face.file}`); continue }
+      copyFileSync(from, join(dir, face.file))
+      bytes += readFileSync(from).length
+      css += `@font-face {\n  font-family: '${f.family}';\n  font-style: normal;\n  font-display: swap;\n  font-weight: ${face.weight};\n  src: url(/fonts/${f.slug}/${face.file}) format('woff2');\n  unicode-range: ${face.range};\n}\n`
+    }
+    writeFileSync(join(OUT, `${f.slug}.css`), css)
+    continue
+  }
   let pkgDir
   try {
     pkgDir = dirname(require.resolve(`${f.pkg}/package.json`))

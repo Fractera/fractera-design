@@ -18,5 +18,17 @@
       "border": "#1e3a8a",
       "destructive": "#f87171"
     }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Geologica"
+    },
+    "body": {
+      "family": "Geologica"
+    }
+  },
+  "type": {
+    "headingWeight": 740,
+    "bodyWeight": 350
   }
 }
