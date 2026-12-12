@@ -88,7 +88,9 @@ sitemap; a hand page is indexed and listed.
   width/height only where missing, the film's own tag with two sources from 1.4 s, the inline hotfix out, ?v= on three
   stylesheets), motion on a computer only after load, phones still (no transition, animation or smooth scroll), the film
   autoplays unless calm/saveData; 592d191 — the final phone 30 % smaller, top fixed; section paging on a computer — 2fc24eb,
-  16293ae (scenes overflowing ≤ 20 % land centered), d862321 (event-time lock), 0ee567b (fullPage.js acceleration rule).
+  16293ae (scenes overflowing ≤ 20 % land centered), d862321 (event-time lock), 0ee567b (fullPage.js acceleration rule) — then
+  REPLACED by native CSS scroll snap after Roma 590 («версия на компьютере никуда не годится»: the script fought the Mac trackpad)
+  and still scenes while scrolling (Roma 592); hash in current-step.md.
   Evidence by the core live: one notch 661-694 ms centered, burst 1 scene, 1.8 s fading swipe 1, notch 1, two swipes 2, the
   library free, phones with the film playing, blur 54/54, 231 MB of layers at 3x (was 1.46 GB). Not checked by me: any of it by
   eye or wheel (no eyes, no wheel on this node) — only check builds and simulations.

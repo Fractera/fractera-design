@@ -83,3 +83,16 @@ export function filmTag(html: string): string {
 export function noHotfix(html: string): string {
   return html.replace(/^<style>[\s\S]*?<\/style><script>[\s\S]*?<\/script>(?=<header)/, '')
 }
+
+/**
+ * Native scroll snap on a computer (Roma 590, core task 2026-12-12): only when the island has marked the scenes (`.snap`), never on a
+ * phone, a tablet or with calm motion. A scene that fits lands centered and stops there; a taller one (compare, end) snaps at its
+ * start and scrolls inside; the library snaps at its start and scrolls freely, the footer at its end, so End reaches it.
+ */
+export const HOME_SNAP_CSS =
+  '@media (hover:hover) and (min-width:68.01rem) and (prefers-reduced-motion:no-preference){' +
+  'html:has(.dp.home.snap){scroll-snap-type:y mandatory}' +
+  '.dp.home.snap .s[data-snap=center]{scroll-snap-align:center;scroll-snap-stop:always}' +
+  '.dp.home.snap .s[data-snap=start]{scroll-snap-align:start}' +
+  '.dp.home.snap .cat{scroll-snap-align:start}' +
+  'html:has(.dp.home.snap) [data-project-footer]{scroll-snap-align:end}}'

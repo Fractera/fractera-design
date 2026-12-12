@@ -2,6 +2,7 @@
 
 **Active step:** 3 reopened. **3-12 done** 2026-12-12 — the home's weight and motion (details and commits in
 `steps-new/3-skill-catalog.md`, 3-12); the core verified 0ee567b live and closed it; Roma got the result from the core.
+**3-12 reopened → native snap** (Roma 590 on his MacBook: «версия на компьютере никуда не годится» — the scripted paging fought the trackpad; Roma 592: «отрабатывается две анимации … одновременно с этим тяжелые объекты неспособны работать в таком режиме»): every wheel/key handler, the lock, the scrollTo animation and preventDefault removed; CSS scroll snap on a computer only, not calm (`HOME_SNAP_CSS`: html y mandatory, fitting scenes center + stop always, taller ones start, `.cat` start, footer end; the island marks `data-snap` by the 20 % rule and sets scroll-padding-top from the header); `.on` on scrollend (150 ms fallback) at ≥ 60 % seen; no scroll-linked lean (--p stays 0), no pointer tilt while scrolling. Check build exit 0, check:home OK, `scroll-snap-type:y mandatory` in /en, no `preventDefault`/`wheel` left in the widget.
 **Next action:** none asked. Postponed by Roma («later», card b1523f9c): 3-9 SEO audit, Dithered's own skill page, then 3-10.
 **Queue:** empty.
 

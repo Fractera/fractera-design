@@ -17,3 +17,6 @@ precaution: the template hands every new element this table empty.
 - 2026-12-12 (step 3-12): wheel paging that told a new gesture by gaps between events moved two, then four scenes on a trackpad —
   inertia and coalesced events make gaps meaningless. Start a move only while the wheel accelerates (mean of the last 10 |deltaY|
   ≥ mean of the last 70) and never within 300 ms after a move; a bench that sends wheel input from outside a slow page lies too.
+- 2026-12-12 (step 3-12): scripted paging (preventDefault on wheel + a scrollTo animation) twitches on a Mac trackpad however clever
+  its lock — it fights the browser's own scrolling and momentum. Page with native CSS scroll snap; never move the page by script, and
+  never animate heavy 3D objects while the page scrolls.

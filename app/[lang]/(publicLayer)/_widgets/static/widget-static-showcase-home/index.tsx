@@ -5,7 +5,7 @@ import { PARTS } from './parts'
 import words from './words.json'
 import { cards, cardHtml, type Lang } from './cards'
 import { HomeIsland } from './home-island.client'
-import { blurred, filmTag, noHotfix, HOME_IMG_CSS } from './home-html'
+import { blurred, filmTag, noHotfix, HOME_IMG_CSS, HOME_SNAP_CSS } from './home-html'
 import { versioned } from '@/lib/showcase/versioned'
 
 // THE HOME IS THE CORE'S DRAWING, NOT OURS (RECIPE.md of from-core/home): its HTML parts (hero, story, library, recipe) stand here word
@@ -68,7 +68,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
     <>
       <link rel="stylesheet" href={versioned('/home/how.css')} precedence="default" />
       <link rel="stylesheet" href={versioned('/home/home.css')} precedence="default" />
-      <style href="home-img" precedence="default">{HOME_IMG_CSS}</style>
+      <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <div className="dp home" data-block="hm001" dangerouslySetInnerHTML={{ __html: html.replace(COUNT, n) }} />
       <HomeIsland />
