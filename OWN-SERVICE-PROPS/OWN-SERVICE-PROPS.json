@@ -38,5 +38,11 @@
     "state": "planning",
     "next": "analyse the product quiz; enough - plan step 2, not enough - questions to the main agent",
     "at": "2026-12-12T08:16:40.161Z"
+  },
+  "telegramBots": {
+    "h2a": {
+      "username": "vitrina_dizaynov_a37e_bot",
+      "name": "Витрина дизайнов"
+    }
   }
 }
