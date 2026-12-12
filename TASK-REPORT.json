@@ -1,7 +1,15 @@
 {
-  "task": "",
-  "done": [],
-  "check": [],
-  "path": "",
-  "anchor": ""
+  "task": "Roma (Telegram 24, 37): an English SEO catalog of every design skill of the Mini App, a page per skill with an indexable description and the design behind a View design button; stars on the cards kept in the visitor's browser",
+  "done": [
+    "107 skill pages /en/<slug>-skill from the core's door (npm run skills:sync), SoftwareSourceCode JSON-LD",
+    "home: all skills as cards - star, name, Open skill, Preview badge",
+    "skill page: wide View design button, the preview opens below in an iframe; without a preview - Design coming soon",
+    "noindex only on the previews, boards, shared assets and index.json"
+  ],
+  "check": [
+    "curl -I /en/impeccable-skill has no X-Robots-Tag; curl -I /impeccable/ has X-Robots-Tag: noindex, nofollow",
+    "a star stays lit after a reload"
+  ],
+  "path": "/en",
+  "anchor": "sk1ca"
 }

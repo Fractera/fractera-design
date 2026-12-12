@@ -2,9 +2,13 @@
 
 **Active step:** 3 — the English SEO catalog of all design skills (`steps-new/3-skill-catalog.md`). Started 2026-12-12.
 
-**Now:** 3-1…3-4 in code (one build for all of it). Next: prebuild → ask Roma for the build → deploy → outside check.
+**Now:** 3-6 stars written, prebuild OK; Roma's yes to the build: «ok go to build» (card 06dc9365, 2026-12-12 11:09). Deploying.
+Next: deploy:self → status → curl + eyes → close step 3.
 
 ## The person's decisions (verbatim)
+
+- 2026-12-12, Telegram 37: «Добавь в этот проект возможность устанавливать звёздочки для тех дизайнов которые нравятся пользователю хранилище в браузере … карточки дизайн должны содержать в себе звезду, название навыка, ссылку открыть навык, бейдж привью если привью уже существуют».
+- 2026-12-12, Telegram 35: «скрипт нужен только один раз чтобы создать статику при сборке … лёгкие и дешёвые статические страницы».
 
 - 2026-12-12, Telegram 24: «Пока соберём до минималках. Язык только английский … Кнопки создаем сразу все на все имеющиеся навыки
   описания создаем сразу все … те страницы которые уже получили дизайн получают этот дизайн а те которые не получили дизайн пока

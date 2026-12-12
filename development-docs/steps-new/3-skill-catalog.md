@@ -19,3 +19,5 @@ catalog «Design & UI» minus «not for the node». 108 items today; the base tw
   only on press; no preview → «Design coming soon»). Check: eyes desktop + phone.
 - **3-4 JSON-LD** (Pass: main): `meta.sourceCode` → schema.org `SoftwareSourceCode`. Check: curl shows it.
 - **3-5 Build, deploy, outside check**: prebuild, Roma's yes to the build, deploy, curl from outside, sitemap lists all pages.
+- **3-6 Stars** (Pass: main; Roma, Telegram 37): each home card — a star (toggle, kept in the visitor's browser), the skill's name,
+  «Open skill», the «Preview» badge when a preview exists. A client island; no server, no database. Check: eyes — star on, reload, still on.
