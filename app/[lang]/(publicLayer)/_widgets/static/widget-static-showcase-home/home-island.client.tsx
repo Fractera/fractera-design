@@ -117,29 +117,26 @@ export function HomeIsland() {
         raf = requestAnimationFrame(step)
       }
       off.push(() => { cancelAnimationFrame(raf); html.style.scrollBehavior = '' })
-      // One gesture moves one scene (core measure 2026-12-12: a Mac trackpad burst moved two). Time is the EVENT's own time, so events
-      // that waited behind a busy frame still count as part of their gesture: everything made while a move runs, and every event of
-      // the same gesture after it (gaps under 150 ms, momentum included), is swallowed; a running move is never retargeted.
-      let sum = 0
+      // One gesture moves one scene (core measures 2026-12-12: a Mac trackpad burst moved two scenes, a long momentum swipe four). Gaps
+      // cannot tell inertia from a new swipe — Chrome coalesces events behind a busy frame. The rule fullPage.js uses: keep the last 70
+      // |deltaY|; a move starts only while the wheel ACCELERATES (mean of the last 10 >= mean of all 70, the last 10 together >= 50 px)
+      // and never within 300 ms after the previous move ended. A fading tail never accelerates; a fresh swipe or a mouse notch does.
+      const buf: number[] = []
       let last = -1e9
-      let spent = false
+      const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length
       on(window, 'wheel', ((e: WheelEvent) => {
         if (e.ctrlKey) return
         const t = e.timeStamp
-        const gap = t - last
+        if (t - last > 1000) buf.length = 0
         last = t
-        if (moving || t < endAt) { e.preventDefault(); spent = true; return }
-        if (gap > 150) { sum = 0; spent = false }
-        if (spent) { e.preventDefault(); return }
-        const d = e.deltaY > 0 ? 1 : -1
-        const to = target(d)
-        if (to === null) { sum = 0; return }
+        buf.push(Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1))
+        if (buf.length > 70) buf.shift()
+        if (moving || t < endAt + 300) { e.preventDefault(); return }
+        const to = target(e.deltaY > 0 ? 1 : -1)
+        if (to === null) return
         e.preventDefault()
-        sum += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)
-        if (Math.abs(sum) < 50) return
-        spent = true
-        sum = 0
-        go(to)
+        const ten = buf.slice(-10)
+        if (mean(ten) >= mean(buf) && mean(ten) * ten.length >= 50) go(to)
       }) as EventListener, { passive: false })
       on(window, 'keydown', ((e: KeyboardEvent) => {
         if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return
