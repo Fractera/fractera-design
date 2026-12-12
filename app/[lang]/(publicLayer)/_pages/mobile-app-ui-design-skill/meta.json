@@ -1,5 +1,6 @@
 {
   "order": 156,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "ceorkm/mobile-app-ui-design@mobile-app-ui-design",

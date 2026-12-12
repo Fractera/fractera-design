@@ -1,5 +1,6 @@
 {
   "order": 121,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "jakubkrehel/skills@better-typography",

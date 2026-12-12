@@ -529,7 +529,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-native-landing/index.tsx",
         "components/ai-elements/chain-of-thought.tsx",
         "components/ai-elements/tool.tsx",
-        "components/sections/section-skill-catalog/index.tsx",
+        "components/catalog/skill-catalog-list.client.tsx",
         "components/shell/shell-account.client.tsx"
       ]
     },
@@ -585,6 +585,7 @@
         "components/auth/resend-setup.client.tsx",
         "components/auth/setup-ladder.client.tsx",
         "components/block-highlight/block-highlight.client.tsx",
+        "components/catalog/skill-catalog-list.client.tsx",
         "components/dev/viewport-badge.client.tsx",
         "components/favorites/star-toggle.client.tsx",
         "components/media/design-preview.client.tsx",
@@ -594,7 +595,6 @@
         "components/menu/shared/drawer-toggle.client.tsx",
         "components/pwa/install-prompt.client.tsx",
         "components/request/pre-step-request.client.tsx",
-        "components/sections/section-skill-catalog/index.tsx",
         "components/shell/language-switcher.client.tsx",
         "components/shell/shell-account.client.tsx",
         "components/shell/shell-attention.client.tsx",
@@ -623,7 +623,8 @@
         ]
       },
       "usedBy": [
-        "components/ai-elements/message.tsx"
+        "components/ai-elements/message.tsx",
+        "components/catalog/skill-catalog-list.client.tsx"
       ]
     },
     {

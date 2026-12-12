@@ -1,5 +1,6 @@
 {
   "order": 165,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "ibelick/ui-skills@improve-ui",

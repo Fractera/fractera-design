@@ -1,6 +1,9 @@
 {
   "order": 110,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/open-design-frontend-design/og.png",
+  "heroImage": "/open-design-frontend-design/desktop.png",
+  "heroAlt": "The first screen of the Frontend Design design preview",
   "sourceCode": {
     "id": "nexu-io/open-design@frontend-design",
     "codeRepository": "https://github.com/nexu-io/open-design",

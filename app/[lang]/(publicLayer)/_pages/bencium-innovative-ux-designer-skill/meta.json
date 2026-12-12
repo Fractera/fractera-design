@@ -1,6 +1,9 @@
 {
   "order": 167,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/bencium-innovative-ux-designer/og.png",
+  "heroImage": "/bencium-innovative-ux-designer/desktop.png",
+  "heroAlt": "The first screen of the Bencium Innovative UX Designer design preview",
   "sourceCode": {
     "id": "bencium/bencium-marketplace@bencium-innovative-ux-designer",
     "codeRepository": "https://github.com/bencium/bencium-marketplace",

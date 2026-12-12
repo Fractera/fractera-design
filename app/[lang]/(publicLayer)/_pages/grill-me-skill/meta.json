@@ -1,5 +1,6 @@
 {
   "order": 187,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "julianoczkowski/designer-skills@grill-me",

@@ -1,5 +1,6 @@
 {
   "order": 158,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "google-labs-code/stitch-skills@stitch::extract-design-md",

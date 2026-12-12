@@ -1,5 +1,6 @@
 {
   "order": 180,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "vinvcn/mattpocock-skills-zh-cn@prototype",

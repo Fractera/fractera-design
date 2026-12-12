@@ -1,5 +1,6 @@
 {
   "order": 173,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "jimliu/baoyu-design@baoyu-design",

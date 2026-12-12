@@ -1,5 +1,6 @@
 {
   "order": 119,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "smithery.ai@frontend-design",

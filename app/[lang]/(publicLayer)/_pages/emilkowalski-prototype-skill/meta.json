@@ -1,5 +1,6 @@
 {
   "order": 130,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "emilkowalski/skills@prototype",

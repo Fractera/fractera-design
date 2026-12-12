@@ -1,5 +1,6 @@
 {
   "order": 191,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "borghei/claude-skills@product-designer",

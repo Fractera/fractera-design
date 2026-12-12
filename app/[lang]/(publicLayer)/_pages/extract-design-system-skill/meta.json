@@ -1,5 +1,6 @@
 {
   "order": 132,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "arvindrk/extract-design-system@extract-design-system",

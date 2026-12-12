@@ -1,5 +1,6 @@
 {
   "order": 116,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "daniel-dan-conrad/ui-designer-skill@ui-designer",

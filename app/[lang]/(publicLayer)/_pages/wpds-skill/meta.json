@@ -1,5 +1,6 @@
 {
   "order": 199,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "wordpress/agent-skills@wpds",

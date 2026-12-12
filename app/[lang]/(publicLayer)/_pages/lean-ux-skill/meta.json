@@ -1,5 +1,6 @@
 {
   "order": 183,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "wondelai/skills@lean-ux",

@@ -43,7 +43,12 @@ const nextConfig: NextConfig = {
     }
     return [
       { source: "/index.json", headers: noindex },
-      ...[...dirs].flatMap((d) => [{ source: d, headers: noindex }, { source: `${d}/:path*`, headers: noindex }]),
+      // Step 3-7 (Roma 2026-12-12, Telegram 58): the preview's first screen is the hero picture and the social picture of its skill page,
+      // so its shots and `og.png` stay open to search; the preview's page and the rest of its folder stay closed.
+      ...[...dirs].flatMap((d) => [
+        { source: d, headers: noindex },
+        { source: `${d}/:path((?!desktop\\.png$|phone\\.png$|og\\.png$).*)`, headers: noindex },
+      ]),
     ]
   },
 

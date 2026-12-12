@@ -1,5 +1,6 @@
 {
   "order": 142,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",

@@ -1,5 +1,6 @@
 {
   "order": 145,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "jakubkrehel/skills@better-colors",

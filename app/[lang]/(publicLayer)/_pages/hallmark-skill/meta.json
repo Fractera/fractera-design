@@ -1,6 +1,9 @@
 {
   "order": 136,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/hallmark/og.png",
+  "heroImage": "/hallmark/desktop.png",
+  "heroAlt": "The first screen of the Hallmark design preview",
   "sourceCode": {
     "id": "nutlope/hallmark@hallmark",
     "codeRepository": "https://github.com/nutlope/hallmark",

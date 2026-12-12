@@ -1,5 +1,6 @@
 {
   "order": 192,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "cursor/plugins@principle-exhaust-the-design-space",

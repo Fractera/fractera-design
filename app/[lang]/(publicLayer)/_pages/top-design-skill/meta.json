@@ -1,6 +1,9 @@
 {
   "order": 170,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/top-design/og.png",
+  "heroImage": "/top-design/desktop.png",
+  "heroAlt": "The first screen of the Top Design design preview",
   "sourceCode": {
     "id": "wondelai/skills@top-design",
     "codeRepository": "https://github.com/wondelai/skills",

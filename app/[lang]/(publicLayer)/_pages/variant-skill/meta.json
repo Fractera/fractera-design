@@ -1,5 +1,6 @@
 {
   "order": 150,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "jakubkrehel/skills@variant",

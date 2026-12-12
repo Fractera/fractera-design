@@ -1,5 +1,6 @@
 {
   "order": 151,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "wshobson/agents@design-system-patterns",

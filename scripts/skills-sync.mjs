@@ -8,12 +8,19 @@
 //   - the home's catalog — the `section-skill-catalog` item of `app/[lang]/(publicLayer)/_data/en.json`.
 // A folder whose `meta.json` carries `sourceCode` belongs to this script: a skill that left the list loses its folder.
 // The preview of a skill is its entry in `public/index.json` (by catalog id) — the same list the cores of other nodes read.
+// Step 3-7 (Roma 2026-12-12, Telegram 47, 58, 62, 65, 76):
+//   - a page whose `meta.json` says `words: "hand"` keeps its hand-written words and FAQ: only the facts table and the preview part are
+//     refreshed; every other skill page carries `noindex` and stays out of the sitemap until its words are written;
+//   - a skill with a preview gets its first screen as the hero picture and a 1200x630 social picture (`<preview>/og.png`, made once);
+//   - the home lists previews first, each card with its GitHub stars and repository;
+//   - each preview of `public/index.json` names its skill page (`skillPage`), the list of ready pages for the studio.
 //
 //   npm run skills:sync            write
 //   npm run skills:sync -- --dry   print what would change, write nothing
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
 import { coreUrlOf } from '../lib/neighbour.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -115,7 +122,9 @@ function build(items, previews) {
       stars: x.stars ?? null,
       summary: clean(words.summary),
       why: clean(words.why),
-      preview: preview ? { page: preview.page, shot: preview.shots?.desktop ?? null } : null,
+      preview: preview
+        ? { page: preview.page, shot: preview.shots?.desktop ?? null, og: preview.shots?.desktop ? preview.shots.desktop.replace(/[^/]+$/, 'og.png') : null }
+        : null,
     }
   })
 }
@@ -144,6 +153,30 @@ function pageWords(s) {
   }
 }
 
+/** A hand-written page (step 3-7): its words and FAQ stay; the facts table (head «Fact») and the preview part are the sync's, each
+ *  keeping its `bid`. */
+function refreshHand(prev, s) {
+  const fresh = pageWords(s).body
+  const table = fresh.find((b) => b.kind === 'text-table')
+  const preview = fresh.find((b) => b.kind === 'section-design-preview')
+  const body = prev.body.map((b) => {
+    if (b.kind === 'text-table' && b.head?.[0] === 'Fact') return { ...table, ...(b.bid ? { bid: b.bid } : {}) }
+    if (b.kind === 'section-design-preview') return { ...preview, ...(b.bid ? { bid: b.bid } : {}) }
+    return b
+  })
+  return { ...prev, body }
+}
+
+/** The social picture of a skill with a preview: its first screen cut to 1200x630 from the top, made once next to the shots. */
+async function ogOf(s) {
+  if (!s.preview?.shot || !s.preview.og) return null
+  const src = join(ROOT, 'public', s.preview.shot)
+  const out = join(ROOT, 'public', s.preview.og)
+  if (!existsSync(src)) return null
+  if (!existsSync(out) && !DRY) await sharp(src).resize(1200, 630, { fit: 'cover', position: 'top' }).png().toFile(out)
+  return s.preview.og
+}
+
 /** Keep the `bid` of an item that stands at the same place with the same kind, so the addresses do not move between syncs. */
 function keepBids(next, prev) {
   if (!prev?.body) return next
@@ -166,11 +199,18 @@ for (const dir of readdirSync(PAGES, { withFileTypes: true })) {
   if (readJson(join(PAGES, dir.name, 'meta.json'))?.sourceCode) { removed++; if (!DRY) rmSync(join(PAGES, dir.name), { recursive: true }) }
 }
 
+let hand = 0
 for (const s of skills) {
   const dir = join(PAGES, s.page)
+  const isHand = readJson(join(dir, 'meta.json'))?.words === 'hand'
+  if (isHand) hand++
+  const og = await ogOf(s)
   write(join(dir, 'meta.json'), {
     order: 100 + s.order,
-    ogImage: '/og-default.png',
+    // Roma 2026-12-12, Telegram 76: «Те которые по умолчанию сейчас созданы и имеют компактные описание пока должны быть закрыты от индексации».
+    ...(isHand ? { words: 'hand' } : { noindex: true }),
+    ogImage: og ?? '/og-default.png',
+    ...(s.preview?.shot ? { heroImage: s.preview.shot, heroAlt: `The first screen of the ${s.display} design preview` } : {}),
     sourceCode: {
       id: s.id,
       ...(s.repo ? { codeRepository: s.repo } : {}),
@@ -179,7 +219,8 @@ for (const s of skills) {
       author: s.owner,
     },
   })
-  write(join(dir, 'en.json'), keepBids(pageWords(s), readJson(join(dir, 'en.json'))))
+  const prev = readJson(join(dir, 'en.json'))
+  write(join(dir, 'en.json'), isHand && prev?.body ? refreshHand(prev, s) : keepBids(pageWords(s), prev))
 }
 
 const home = readJson(HOME)
@@ -188,7 +229,18 @@ if (home) {
   const item = {
     kind: 'section-skill-catalog',
     ...(at >= 0 && home.body[at].bid ? { bid: home.body[at].bid } : {}),
-    items: skills.map((s) => ({ name: s.display, by: s.source, href: `/en/${s.page}`, ready: Boolean(s.preview), note: trimTo(firstSentence(s.summary), 140) })),
+    // Roma, Telegram 47: «по умолчанию вверху должны быть карточки которые уже имеют привью» — then the Mini App's order.
+    items: [...skills]
+      .sort((a, b) => Number(Boolean(b.preview)) - Number(Boolean(a.preview)) || a.order - b.order)
+      .map((s) => ({
+        name: s.display,
+        by: s.source,
+        href: `/en/${s.page}`,
+        ready: Boolean(s.preview),
+        note: trimTo(firstSentence(s.summary), 140),
+        ...(s.stars != null ? { stars: s.stars } : {}),
+        ...(s.repo ? { repo: s.repo } : {}),
+      })),
   }
   if (at >= 0) home.body[at] = item
   else home.body.push(item)
@@ -198,6 +250,21 @@ if (home) {
   for (const f of readdirSync(dirname(HOME))) if (/^[a-z]{2}\.json$/.test(f) && f !== 'en.json') write(join(dirname(HOME), f), home)
 }
 
+// Roma, Telegram 65: the studio links only the skill pages that have a preview — each preview of the list every studio reads names its page.
+const indexPath = join(ROOT, 'public', 'index.json')
+const index = readJson(indexPath)
+let linked = 0
+if (Array.isArray(index?.previews)) {
+  let changed = false
+  for (const p of index.previews) {
+    const s = skills.find((x) => x.id === p.id)
+    const want = s ? `/en/${s.page}` : undefined
+    if (want) linked++
+    if (p.skillPage !== want) { changed = true; if (want) p.skillPage = want; else delete p.skillPage }
+  }
+  if (changed) write(indexPath, index)
+}
+
 const ready = skills.filter((s) => s.preview).length
-console.log(`${DRY ? '[dry] ' : ''}===SKILLS_SYNC_OK=== ${skills.length} skills from the door (${raw.length} items), ${ready} with a preview, ${removed} folder(s) removed`)
+console.log(`${DRY ? '[dry] ' : ''}===SKILLS_SYNC_OK=== ${skills.length} skills from the door (${raw.length} items), ${ready} with a preview, ${hand} hand-written, ${linked} preview(s) linked to their page, ${removed} folder(s) removed`)
 if (!existsSync(PAGES)) process.exit(1)

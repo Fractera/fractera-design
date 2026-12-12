@@ -1,6 +1,9 @@
 {
   "order": 144,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/brand-landingpage/og.png",
+  "heroImage": "/brand-landingpage/desktop.png",
+  "heroAlt": "The first screen of the Brand Landingpage design preview",
   "sourceCode": {
     "id": "wshobson/agents@brand-landingpage",
     "codeRepository": "https://github.com/wshobson/agents",

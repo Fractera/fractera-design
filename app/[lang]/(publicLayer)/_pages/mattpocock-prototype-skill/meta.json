@@ -1,5 +1,6 @@
 {
   "order": 124,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "mattpocock/skills@prototype",

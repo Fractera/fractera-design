@@ -1,5 +1,6 @@
 {
   "order": 193,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "raphaelsalaja/userinterface-wiki@userinterface-wiki",

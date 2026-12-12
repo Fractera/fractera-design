@@ -1,5 +1,6 @@
 {
   "order": 163,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "wondelai/skills@refactoring-ui",

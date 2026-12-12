@@ -132,7 +132,7 @@ export function rootPage(opts: { segments: string[]; subPath: string; titleInBod
       // набор hreflang, который поисковик не учтёт (сторож: noindex-with-hreflang).
       closedBranch: !isPublic(opts.segments),
       noindex: page.meta.noindex === true,
-      meta: { subPath: opts.subPath, ogImage: ogImageOf(page.meta.ogImage, opts.segments, opts.subPath), service: page.meta.service, sourceCode: page.meta.sourceCode },
+      meta: { subPath: opts.subPath, ogImage: ogImageOf(page.meta.ogImage, opts.segments, opts.subPath), service: page.meta.service, sourceCode: page.meta.sourceCode, heroImage: page.meta.heroImage, heroAlt: page.meta.heroAlt },
       resolve: (lang) => contentOf(page, lang, opts.segments),
       // 423: виджеты ветки рисуются там, где стоят в последовательности `body`.
       widgets: opts.widgets,
@@ -181,7 +181,7 @@ export function childRoute(opts: { segments: string[]; subPath: string; widgets?
       data: { overrides: page.overrides },
       closedBranch: !isPublic(opts.segments),
       noindex: page.meta.noindex === true,
-      meta: { subPath: `${opts.subPath}/${slug}`, ogImage: ogImageOf(page.meta.ogImage, opts.segments, `${opts.subPath}/${slug}`), service: page.meta.service, sourceCode: page.meta.sourceCode },
+      meta: { subPath: `${opts.subPath}/${slug}`, ogImage: ogImageOf(page.meta.ogImage, opts.segments, `${opts.subPath}/${slug}`), service: page.meta.service, sourceCode: page.meta.sourceCode, heroImage: page.meta.heroImage, heroAlt: page.meta.heroAlt },
       resolve: (lang) => contentOf(page, lang, opts.segments),
       widgets: opts.widgets,
       moreSections: opts.moreSections?.(slug),

@@ -1,5 +1,6 @@
 {
   "order": 138,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "google-labs-code/stitch-skills@enhance-prompt",

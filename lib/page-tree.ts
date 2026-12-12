@@ -28,6 +28,11 @@ export type PageMeta = {
   bare?: boolean
   /** Картинка для соцсетей. */
   ogImage?: string
+  /** Step 3-7 (designs): the picture under the page's title — a skill's preview, its first screen — and its alt text. */
+  heroImage?: string
+  heroAlt?: string
+  /** Step 3-7 (designs): the page's words are written by hand (`check:skill-pages` holds their skeleton); `skills:sync` keeps them. */
+  words?: 'hand'
   /** 868-3: the page is closed to search engines (`robots: noindex, follow`, no hreflang) whatever the site settings say — a page of
    *  an element with no public face (a helper of the node, its start page for the architect). */
   noindex?: boolean

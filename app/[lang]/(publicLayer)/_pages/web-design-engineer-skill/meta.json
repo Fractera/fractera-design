@@ -1,5 +1,6 @@
 {
   "order": 108,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "conardli/garden-skills@web-design-engineer",

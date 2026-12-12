@@ -1,5 +1,6 @@
 {
   "order": 202,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "cosscom/coss@coss-particles",

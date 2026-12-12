@@ -1,5 +1,6 @@
 {
   "order": 135,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "anthropics/skills@theme-factory",

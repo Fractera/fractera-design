@@ -1,5 +1,6 @@
 {
   "order": 134,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "uizze/uizze@image-to-ui",

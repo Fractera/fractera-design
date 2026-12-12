@@ -1,5 +1,6 @@
 {
   "order": 178,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "julianoczkowski/designer-skills@information-architecture",

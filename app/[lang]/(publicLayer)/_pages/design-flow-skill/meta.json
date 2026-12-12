@@ -1,5 +1,6 @@
 {
   "order": 189,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "julianoczkowski/designer-skills@design-flow",

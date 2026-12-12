@@ -1,5 +1,6 @@
 {
   "order": 196,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "tw93/waza@ui",

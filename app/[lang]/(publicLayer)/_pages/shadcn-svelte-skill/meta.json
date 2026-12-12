@@ -1,5 +1,6 @@
 {
   "order": 171,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "huntabyte/shadcn-svelte@shadcn-svelte",

@@ -1,6 +1,9 @@
 {
   "order": 140,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/huashu-design/og.png",
+  "heroImage": "/huashu-design/desktop.png",
+  "heroAlt": "The first screen of the Huashu Design design preview",
   "sourceCode": {
     "id": "alchaincyf/huashu-design@huashu-design",
     "codeRepository": "https://github.com/alchaincyf/huashu-design",

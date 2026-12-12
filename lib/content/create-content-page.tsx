@@ -99,6 +99,8 @@ export type ContentPageConfig<C extends ContentPageContent> = {
     subPath: string
     ogImage: string
     heroImage?: string
+    /** Step 3-7 (designs): the hero's alt text; the page's title when absent. */
+    heroAlt?: string
     tags?: readonly string[]
     /** 431: страница-услуга (`meta.json` → `service`) — разметка `Service` вместо `Article`. */
     service?: ServiceMeta
@@ -311,7 +313,7 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
           subtitle={c.subtitle}
           titleInBody={titleInBody}
           heroImage={meta.heroImage}
-          heroAlt={c.title}
+          heroAlt={meta.heroAlt ?? c.title}
           hero={hero?.(lang)}
           afterHero={afterHero?.(lang)}
           afterHeader={afterHeader?.(lang)}

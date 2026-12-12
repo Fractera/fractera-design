@@ -1,5 +1,6 @@
 {
   "order": 153,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "bmad-code-org/bmad-method@bmad-ux",

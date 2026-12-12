@@ -1,6 +1,9 @@
 {
   "order": 127,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/ui-ux-pro-max/og.png",
+  "heroImage": "/ui-ux-pro-max/desktop.png",
+  "heroAlt": "The first screen of the UI UX Pro Max design preview",
   "sourceCode": {
     "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max",
     "codeRepository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",

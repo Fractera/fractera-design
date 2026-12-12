@@ -4,6 +4,6 @@ import type { Shape } from './index'
 export function markdown(section: Shape): string[] {
   return [
     `## ${section.title ?? 'All design skills'}`,
-    section.items.map((i) => `- [${i.name}](${i.href}) — ${i.by}${i.ready ? ' · preview ready' : ' · preview coming soon'}${i.note ? `. ${i.note}` : ''}`).join('\n'),
+    section.items.map((i) => `- [${i.name}](${i.href}) — ${i.by}${i.ready ? ' · preview ready' : ' · preview coming soon'}${typeof i.stars === 'number' ? ` · ${i.stars.toLocaleString('en-US')} GitHub stars` : ''}${i.note ? `. ${i.note}` : ''}`).join('\n'),
   ]
 }

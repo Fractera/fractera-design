@@ -1,5 +1,6 @@
 {
   "order": 174,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "openai/skills@figma-implement-design",

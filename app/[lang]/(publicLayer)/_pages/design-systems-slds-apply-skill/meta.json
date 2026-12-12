@@ -1,5 +1,6 @@
 {
   "order": 176,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "forcedotcom/sf-skills@design-systems-slds-apply",

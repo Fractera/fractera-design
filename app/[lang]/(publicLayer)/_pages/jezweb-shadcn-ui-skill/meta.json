@@ -1,5 +1,6 @@
 {
   "order": 203,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "jezweb/claude-skills@shadcn-ui",

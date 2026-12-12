@@ -74,6 +74,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   for (const page of branchChildren("(publicLayer)")) {
+    // Step 3-7 (Roma 2026-12-12, Telegram 76): a page that carries `noindex` (a skill page with the short words of the sync) is not
+    // promised here — the map and the page's own robots tag must say the same thing.
+    if (page.meta.noindex) continue
     for (const lang of indexableLanguages(page)) {
       out.push({ url: urlFor(lang, `/${page.slug}`), changeFrequency: "weekly", priority: 0.5 })
     }

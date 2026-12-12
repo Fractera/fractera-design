@@ -1,5 +1,6 @@
 {
   "order": 157,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "superdesigndev/superdesign-skill@superdesign",

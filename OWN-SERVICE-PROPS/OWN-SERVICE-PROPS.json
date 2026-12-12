@@ -32,12 +32,16 @@
   },
   "development": {
     "steps": [
-      "1"
+      "3.7",
+      "3.11",
+      "3.8",
+      "3.9",
+      "3.10"
     ],
-    "current": "1",
-    "state": "planning",
-    "next": "analyse the product quiz; enough - plan step 2, not enough - questions to the main agent",
-    "at": "2026-12-12T08:16:40.161Z"
+    "current": "3.7",
+    "state": "building",
+    "next": "prebuild, then the build and deploy of 3-7 with 3-11",
+    "at": "2026-12-12T11:17:31.695Z"
   },
   "telegramBots": {
     "h2a": {

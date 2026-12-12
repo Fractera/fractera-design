@@ -1,5 +1,6 @@
 {
   "order": 131,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "shadcn-ui/ui@shadcn",

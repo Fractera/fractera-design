@@ -1,5 +1,6 @@
 {
   "order": 147,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "dammyjay93/interface-design@interface-design",

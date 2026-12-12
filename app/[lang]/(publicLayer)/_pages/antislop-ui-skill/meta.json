@@ -1,6 +1,9 @@
 {
   "order": 169,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/antislop-ui/og.png",
+  "heroImage": "/antislop-ui/desktop.png",
+  "heroAlt": "The first screen of the Antislop UI design preview",
   "sourceCode": {
     "id": "miqdadbadjuber/anti-slop@antislop-ui",
     "codeRepository": "https://github.com/miqdadbadjuber/anti-slop",

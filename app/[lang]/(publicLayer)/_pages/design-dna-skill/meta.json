@@ -1,5 +1,6 @@
 {
   "order": 106,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "zanwei/design-dna@design-dna",

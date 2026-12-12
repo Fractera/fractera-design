@@ -1,5 +1,6 @@
 {
   "order": 197,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "anthropics/knowledge-work-plugins@design-system",

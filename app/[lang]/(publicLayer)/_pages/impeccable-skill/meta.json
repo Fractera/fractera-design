@@ -1,6 +1,9 @@
 {
   "order": 101,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/impeccable/og.png",
+  "heroImage": "/impeccable/desktop.png",
+  "heroAlt": "The first screen of the Impeccable design preview",
   "sourceCode": {
     "id": "pbakaus/impeccable@impeccable",
     "codeRepository": "https://github.com/pbakaus/impeccable",

@@ -1,5 +1,6 @@
 {
   "order": 166,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "secondsky/claude-skills@tailwind-v4-shadcn",

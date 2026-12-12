@@ -1,5 +1,6 @@
 {
   "order": 184,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "wondelai/skills@design-sprint",

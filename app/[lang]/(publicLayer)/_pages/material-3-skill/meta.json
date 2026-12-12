@@ -1,5 +1,6 @@
 {
   "order": 207,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "hamen/material-3-skill@material-3",

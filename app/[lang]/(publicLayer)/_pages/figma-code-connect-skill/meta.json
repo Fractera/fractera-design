@@ -1,5 +1,6 @@
 {
   "order": 205,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "figma/mcp-server-guide@figma-code-connect",

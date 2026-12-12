@@ -1,5 +1,6 @@
 {
   "order": 122,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "mattpocock/skills@grill-with-docs",

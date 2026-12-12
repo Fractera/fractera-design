@@ -1,5 +1,6 @@
 {
   "order": 160,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "affaan-m/ecc@design-system",

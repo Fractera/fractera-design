@@ -1,5 +1,6 @@
 {
   "order": 137,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "wshobson/agents@tailwind-design-system",

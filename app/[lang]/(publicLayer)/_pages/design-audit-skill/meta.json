@@ -1,5 +1,6 @@
 {
   "order": 198,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "bencium/bencium-marketplace@design-audit",

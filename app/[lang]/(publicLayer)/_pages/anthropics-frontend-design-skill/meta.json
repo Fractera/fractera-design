@@ -1,5 +1,6 @@
 {
   "order": 112,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "anthropics/skills@frontend-design",

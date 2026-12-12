@@ -1,5 +1,6 @@
 {
   "order": 177,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "julianoczkowski/designer-skills@design-tokens",

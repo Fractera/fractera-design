@@ -1,5 +1,6 @@
 {
   "order": 204,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "sickn33/agentic-awesome-skills@ui-ux-pro-max",

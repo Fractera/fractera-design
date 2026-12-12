@@ -1,5 +1,6 @@
 {
   "order": 126,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "vercel-labs/agent-skills@web-design-guidelines",

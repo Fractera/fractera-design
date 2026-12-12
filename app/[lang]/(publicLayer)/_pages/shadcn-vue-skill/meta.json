@@ -1,5 +1,6 @@
 {
   "order": 179,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "unovue/shadcn-vue@shadcn-vue",

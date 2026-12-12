@@ -1,5 +1,6 @@
 {
   "order": 194,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "cursor/plugins@principle-experience-first",

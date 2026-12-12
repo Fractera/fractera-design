@@ -19,7 +19,8 @@
         "fonts": "heavy slab serif display + sans",
         "palette": "deep teal, amber CTA, tag colours",
         "visual": "key rack of topic tags, chat card"
-      }
+      },
+      "skillPage": "/en/impeccable-skill"
     },
     {
       "id": "wondelai/skills@top-design",
@@ -39,7 +40,8 @@
         "fonts": "condensed grotesque display",
         "palette": "night navy to orange sunset, amber CTA",
         "visual": "town skyline at dawn, chat note"
-      }
+      },
+      "skillPage": "/en/top-design-skill"
     },
     {
       "id": "nutlope/hallmark@hallmark",
@@ -59,7 +61,8 @@
         "fonts": "grotesque",
         "palette": "warm white, green CTA, pastel tabs",
         "visual": "chat card with voice note and yes buttons"
-      }
+      },
+      "skillPage": "/en/hallmark-skill"
     },
     {
       "id": "leonxlnx/taste-skill@design-taste-frontend",
@@ -79,7 +82,8 @@
         "fonts": "neutral grotesque",
         "palette": "white, red thread, red CTA",
         "visual": "a spool of red thread"
-      }
+      },
+      "skillPage": "/en/design-taste-frontend-skill"
     },
     {
       "id": "nexu-io/open-design@frontend-design",
@@ -99,7 +103,8 @@
         "fonts": "heavy geometric display + mono body",
         "palette": "acid lime, black, orange key",
         "visual": "isometric gadget with YES key"
-      }
+      },
+      "skillPage": "/en/nexu-io-frontend-design-skill"
     },
     {
       "id": "nexu-io/open-design#design-systems/dithered",
@@ -140,7 +145,8 @@
         "palette": "mint paper #F0FDFA, black 3 px borders, teal #0D9488 blocks, action orange #EA580C only on calls and yes",
         "visual": "brutalism: hard offset shadows, hard-cut motion; the living scene = memory lookup (topic list scanned) → note with date and source → visitor presses Yes → reminder set"
       },
-      "rebuilt": "v2 under 75/25 + living scene + loud; its engine search.py --design-system run (variance 10, motion 10, density 2) with Roma's yes, card 073e5ee8"
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine search.py --design-system run (variance 10, motion 10, density 2) with Roma's yes, card 073e5ee8",
+      "skillPage": "/en/nextlevelbuilder-ui-ux-pro-max-skill"
     },
     {
       "id": "alchaincyf/huashu-design@huashu-design",
@@ -161,7 +167,8 @@
         "palette": "soot wall #17110F, topic boards red #B8281F, yellow #F2C230, green #15703C, blue #1F4FA3, cream enamel borders with glow; warm-white neon only on the visitor's Open",
         "visual": "a street walked by scrolling: benefits as shop signs, the real mini app in a shop window, a building's tenant directory, a chalk price board for the comparison, FAQ as notices on a roller shutter; the living scene = the assistant writes a shop's name on a dark board, the visitor presses Open and the sign lights on their domain"
       },
-      "rebuilt": "v2 under 75/25 + living scene + loud; its engine run with Roma's yes (card e0b74f56): learn/ledger/capabilities, six direction cards (roulette S=53 → east #6 HK street signs), three full drafts through polish.py, design_lint check/compare/ledger; Roma chose «Ночная улица вывесок» (card c9703d18)"
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine run with Roma's yes (card e0b74f56): learn/ledger/capabilities, six direction cards (roulette S=53 → east #6 HK street signs), three full drafts through polish.py, design_lint check/compare/ledger; Roma chose «Ночная улица вывесок» (card c9703d18)",
+      "skillPage": "/en/huashu-design-skill"
     },
     {
       "id": "bencium/bencium-marketplace@bencium-innovative-ux-designer",
@@ -182,7 +189,8 @@
         "palette": "near-black #101418, cream entries #E8E4D8, coral #F06A4C only on keys, teal-grey #7FA7A0 on what you press, gold #C9A35B on closing lines",
         "visual": "no pictures but one mini app screen; sections filed in alphabetical order of their keys (ask … yours) with a key line as navigation; the living scene = a voice note split into two topics (groceries, launch), the visitor presses File it"
       },
-      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: ten typography-only directions A-J (fonts from independent open libraries, never rendered by Claude - its law 14), sent to Roma as HTML files; Roma picked B (card 99a82c51) and locked it (card 4813bd42); Round 2 from ROUND-2-CONTEXT.md, no SVG; Roma approved the landing (card a2b3cb33) - frozen, notes/bencium-innovative-ux-designer/STYLEGUIDE.html"
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: ten typography-only directions A-J (fonts from independent open libraries, never rendered by Claude - its law 14), sent to Roma as HTML files; Roma picked B (card 99a82c51) and locked it (card 4813bd42); Round 2 from ROUND-2-CONTEXT.md, no SVG; Roma approved the landing (card a2b3cb33) - frozen, notes/bencium-innovative-ux-designer/STYLEGUIDE.html",
+      "skillPage": "/en/bencium-innovative-ux-designer-skill"
     },
     {
       "id": "wshobson/agents@brand-landingpage",
@@ -203,7 +211,8 @@
         "palette": "light lavender #F8F5FF, royal blue #1E40AF fields, violet #4F4EB6 on the visitor's panel, pink #F993E5 as the highlight and the result, teal only on step 3 — Stitch VIBRANT",
         "visual": "pill shapes everywhere, giant step numerals, a pink FAQ block; the living scene = a book PDF sent in # Learning → a course outline prepared on your computer from memory → the visitor presses «Yes, build it» and the course is ready"
       },
-      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: the brand interview (adjectives Roma's own, Telegram 710; the rest delegated by him, card 77fa9dad), Google Stitch run in Roma's Chrome after he accepted its terms himself (card 6b621af7): design system + first screen, the skill's «looks like a template» → REIMAGINE 3 variants, «The Command Flow» picked; rebuilt self-contained with the truth table"
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: the brand interview (adjectives Roma's own, Telegram 710; the rest delegated by him, card 77fa9dad), Google Stitch run in Roma's Chrome after he accepted its terms himself (card 6b621af7): design system + first screen, the skill's «looks like a template» → REIMAGINE 3 variants, «The Command Flow» picked; rebuilt self-contained with the truth table",
+      "skillPage": "/en/brand-landingpage-skill"
     },
     {
       "id": "miqdadbadjuber/anti-slop@antislop-ui",
@@ -224,7 +233,8 @@
         "palette": "light #F6F8FB, navy ink #0B2240, one accent #5B50F0 only on install and the visitor's Approve; the gradient as the motif; one slanted dark navy band",
         "visual": "Stripe-style at Roma's word: product windows straighten on scroll, a data-flow diagram Telegram → your computer → Claude in the dark band, a jobs list, a rail for the three moves; the living scene = Competitor A cut prices → chart + table on your computer → the visitor presses «Approve 2 changes» and the shop prices update"
       },
-      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: the R-37 direction gate went to Roma (card 7ae558b1 «В стиле страйп») → DESIGN.md from his words, the Design Read, R-31 reasons and the full Delivery Gate report (notes/antislop-ui/v2/GATE.md, PASS); no scripts in the skill"
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: the R-37 direction gate went to Roma (card 7ae558b1 «В стиле страйп») → DESIGN.md from his words, the Design Read, R-31 reasons and the full Delivery Gate report (notes/antislop-ui/v2/GATE.md, PASS); no scripts in the skill",
+      "skillPage": "/en/antislop-ui-skill"
     }
   ],
   "boards": [

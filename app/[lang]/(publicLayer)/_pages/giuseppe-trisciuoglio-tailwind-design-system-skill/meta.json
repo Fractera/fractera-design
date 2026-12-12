@@ -1,5 +1,6 @@
 {
   "order": 195,
+  "noindex": true,
   "ogImage": "/og-default.png",
   "sourceCode": {
     "id": "giuseppe-trisciuoglio/developer-kit@tailwind-design-system",

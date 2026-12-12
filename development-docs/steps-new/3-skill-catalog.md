@@ -1,0 +1,57 @@
+# Step 3 — the English SEO catalog of all design skills
+
+Request: Roma, Telegram 24 (2026-12-12); «yes»: Telegram 31 «Ты всё понял верно Приступай к работе».
+Serves: no product quiz (a native's service job; the quiz is not run for it).
+
+The list is the core's door `GET /api/node/my-design?target=site&library=1` (core answer 2026-12-12): the Mini App's order, the
+catalog «Design & UI» minus «not for the node». 108 items today; the base twin of a catalog item is dropped.
+
+## Substeps
+
+- **3-1 Indexing** (Pass: main): the element-wide `X-Robots-Tag: noindex, nofollow` narrows to the previews, the boards, the shared
+  preview assets and `index.json`; the language switcher off (English only; full single-language mode is the core CONFIG's setting).
+  Check: curl a description page → no noindex; curl `/<slug>/` → `X-Robots-Tag: noindex`.
+- **3-2 Sync script** (Pass: main): `npm run skills:sync` reads the door and writes one data folder per skill,
+  `_pages/<slug>-skill/` (`meta.json` with `sourceCode`, `en.json` in one typed sequence), and the home's catalog; folders of
+  skills that left the list are removed. Check: 107 folders, `check:page-sequence`.
+- **3-3 Sections** (Pass: main, by Roma's go — plain shadcn, no design skill): `section-skill-catalog` (the home's list, a button per
+  skill, «Design ready» / «Coming soon»), `section-design-preview` (a wide «View design» button; the preview loads in an iframe below
+  only on press; no preview → «Design coming soon»). Check: eyes desktop + phone.
+- **3-4 JSON-LD** (Pass: main): `meta.sourceCode` → schema.org `SoftwareSourceCode`. Check: curl shows it.
+- **3-5 Build, deploy, outside check**: prebuild, Roma's yes to the build, deploy, curl from outside, sitemap lists all pages.
+- **3-6 Stars** — done (47eb716), live.
+
+## Reopened 2026-12-12 (Roma, Telegram 47, 50, 54, 55, 58, 62, 65, 76, 92) — yes: Telegram 70
+
+**The skeleton of a skill description** (Telegram 62, verbatim in `current-step.md`) — a hand page (`meta.words: "hand"`): at least
+1000 words of description; at least five `text-h2`, each followed by at least two `text-h3`; one of them on how this skill is used in
+Fractera; the FAQ (`section-faq`, 5 open Q&A, FAQPage JSON-LD); written through `humanizer`; «free» said exactly as the core states it
+(the studio and the skills are free, each test page runs on the person's own Claude subscription). Telegram 92: the page holds only
+the skill — no shared walkthrough of the studio.
+
+**Indexing until the words are written** (Telegram 76): every skill page without `words: "hand"` carries `noindex` and stays out of the
+sitemap; a hand page is indexed and listed.
+
+**The list of ready pages for the studio** (Telegram 65): `public/index.json` → each preview gets `skillPage` (relative,
+`/en/<slug>-skill`) — the file every studio already reads. The core passes it to the studio only on the architect's word.
+
+- **3-7 Cards, page frame, the skeleton guard, `skillPage`** (Pass: main, one build): previews first by default; sort control on top
+  (Previews first / My stars / GitHub stars); GitHub star count and link on the card; the whole card clickable (star and GitHub link
+  separate). Skill pages: the preview's first-screen screenshot as the hero picture and a 1200x630 `og.png` (the shots leave noindex;
+  the preview HTML stays noindex); breadcrumbs Home → skill with BreadcrumbList (already live); `skills:sync` keeps hand-written words
+  and FAQ and refreshes only the facts and the preview; `noindex` + sitemap as above; `check:skill-pages` + its test in `prebuild`;
+  `skillPage` in `index.json`. Check: prebuild; the guard's test refuses every broken rule; curl — hero img, og:image, BreadcrumbList,
+  the home's order, a sync page with `noindex`, the sitemap without them, `index.json` with `skillPage`, a shot without `X-Robots-Tag`.
+- **3-11 The home page in the main style** (Telegram 92; was «the studio walkthrough on every skill page» — its first version was
+  rejected by Roma via the core, Telegram 436, and held, Telegram 443): the core's main agent designs the whole home page in the main
+  style with the studio walkthrough on it; this element hands over the catalog cards (data, sort, stars, links) and builds what the
+  core sends, in this element's own sections. Agreed with the core first; nothing built before its version arrives.
+- **3-8 Ten descriptions** (Pass: texts, Sonnet): the 10 skills with a preview — each repository's README and SKILL.md (and other
+  sources) read, a description by the skeleton, humanizer on all; 5 FAQ each. Check: `check:skill-pages` passes on the ten (words and
+  headings counted per page), FAQPage live.
+- **3-9 SEO audit** (Pass: main): an SEO analysis skill found with skills_find, the live site audited by it, fixes.
+- **3-10 The recipe as a skill** (Pass: main): `next-design-preview` grows the page stage — study the repo and sources, the description
+  by the skeleton through humanizer, the FAQ, `skillPage`, publish with every search attribute and the first-screen screenshot, audit
+  and confirm live; it names `check:skill-pages` — so every next skill page comes out the same.
+
+Order: 3-7 (build) → 3-11 with the core → 3-8 (texts pass) → build → 3-9 → 3-10.

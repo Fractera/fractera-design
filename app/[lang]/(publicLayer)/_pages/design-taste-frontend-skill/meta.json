@@ -1,6 +1,9 @@
 {
   "order": 107,
-  "ogImage": "/og-default.png",
+  "noindex": true,
+  "ogImage": "/design-taste-frontend/og.png",
+  "heroImage": "/design-taste-frontend/desktop.png",
+  "heroAlt": "The first screen of the Design Taste Frontend design preview",
   "sourceCode": {
     "id": "leonxlnx/taste-skill@design-taste-frontend",
     "codeRepository": "https://github.com/leonxlnx/taste-skill",
