@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "previews": [
+    {
+      "id": "pbakaus/impeccable@impeccable",
+      "slug": "impeccable",
+      "skill": "impeccable",
+      "source": "pbakaus/impeccable",
+      "page": "/impeccable/",
+      "shots": {
+        "desktop": "/impeccable/desktop.png",
+        "phone": "/impeccable/phone.png"
+      },
+      "made": "2026-12-10",
+      "by": "fractera.ai",
+      "was": "/landings/1-key-rack.html",
+      "fingerprint": {
+        "hero": "split: verbatim headline left, key-rack of topic tags right",
+        "fonts": "heavy slab serif display + sans",
+        "palette": "deep teal, amber CTA, tag colours",
+        "visual": "key rack of topic tags, chat card"
+      }
+    },
+    {
+      "id": "wondelai/skills@top-design",
+      "slug": "top-design",
+      "skill": "top-design",
+      "source": "wondelai/skills",
+      "page": "/top-design/",
+      "shots": {
+        "desktop": "/top-design/desktop.png",
+        "phone": "/top-design/phone.png"
+      },
+      "made": "2026-12-10",
+      "by": "fractera.ai",
+      "was": "/landings/2-one-day.html",
+      "fingerprint": {
+        "hero": "giant verbatim headline across, sunset over a town silhouette, note card",
+        "fonts": "condensed grotesque display",
+        "palette": "night navy to orange sunset, amber CTA",
+        "visual": "town skyline at dawn, chat note"
+      }
+    },
+    {
+      "id": "nutlope/hallmark@hallmark",
+      "slug": "hallmark",
+      "skill": "hallmark",
+      "source": "nutlope/hallmark",
+      "page": "/hallmark/",
+      "shots": {
+        "desktop": "/hallmark/desktop.png",
+        "phone": "/hallmark/phone.png"
+      },
+      "made": "2026-12-10",
+      "by": "fractera.ai",
+      "was": "/landings/3-your-yes.html",
+      "fingerprint": {
+        "hero": "split: verbatim headline left, phone chat with yes/change/not-now right, topic tabs",
+        "fonts": "grotesque",
+        "palette": "warm white, green CTA, pastel tabs",
+        "visual": "chat card with voice note and yes buttons"
+      }
+    },
+    {
+      "id": "leonxlnx/taste-skill@design-taste-frontend",
+      "slug": "design-taste-frontend",
+      "skill": "design-taste-frontend",
+      "source": "leonxlnx/taste-skill",
+      "page": "/design-taste-frontend/",
+      "shots": {
+        "desktop": "/design-taste-frontend/desktop.png",
+        "phone": "/design-taste-frontend/phone.png"
+      },
+      "made": "2026-12-10",
+      "by": "fractera.ai",
+      "was": "/landings/4-red-thread.html",
+      "fingerprint": {
+        "hero": "split: verbatim headline left, red thread spool right",
+        "fonts": "neutral grotesque",
+        "palette": "white, red thread, red CTA",
+        "visual": "a spool of red thread"
+      }
+    },
+    {
+      "id": "nexu-io/open-design@frontend-design",
+      "slug": "open-design-frontend-design",
+      "skill": "frontend-design",
+      "source": "nexu-io/open-design",
+      "page": "/open-design-frontend-design/",
+      "shots": {
+        "desktop": "/open-design-frontend-design/desktop.png",
+        "phone": "/open-design-frontend-design/phone.png"
+      },
+      "made": "2026-12-10",
+      "by": "fractera.ai",
+      "was": "/landings/5-the-device.html",
+      "fingerprint": {
+        "hero": "split: verbatim headline left, isometric device with a YES key right",
+        "fonts": "heavy geometric display + mono body",
+        "palette": "acid lime, black, orange key",
+        "visual": "isometric gadget with YES key"
+      }
+    },
+    {
+      "id": "nexu-io/open-design#design-systems/dithered",
+      "slug": "open-design-dithered",
+      "skill": "dithered (design system)",
+      "source": "nexu-io/open-design",
+      "page": "/open-design-dithered/",
+      "shots": {
+        "desktop": "/open-design-dithered/desktop.png",
+        "phone": "/open-design-dithered/phone.png"
+      },
+      "made": "2026-12-10",
+      "by": "fractera.ai",
+      "was": "/landings/7-somebody-home.html",
+      "fingerprint": {
+        "hero": "split: verbatim headline left, dithered retro computer right",
+        "fonts": "grotesque",
+        "palette": "dithered blue on navy",
+        "visual": "1-bit dithered computer with a smile"
+      }
+    },
+    {
+      "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max",
+      "slug": "ui-ux-pro-max",
+      "skill": "ui-ux-pro-max",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "licence": "MIT",
+      "page": "/ui-ux-pro-max/",
+      "shots": {
+        "desktop": "/ui-ux-pro-max/desktop.png",
+        "phone": "/ui-ux-pro-max/phone.png"
+      },
+      "made": "2026-12-12",
+      "by": "fractera.ai",
+      "fingerprint": {
+        "hero": "giant stepped headline in its own words «Ask in Telegram. / It works on your computer. / You say YES.», lines offset on a visible 12-column grid, no picture",
+        "fonts": "Inter 900 only (the engine's pick) + system monospace labels",
+        "palette": "mint paper #F0FDFA, black 3 px borders, teal #0D9488 blocks, action orange #EA580C only on calls and yes",
+        "visual": "brutalism: hard offset shadows, hard-cut motion; the living scene = memory lookup (topic list scanned) → note with date and source → visitor presses Yes → reminder set"
+      },
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine search.py --design-system run (variance 10, motion 10, density 2) with Roma's yes, card 073e5ee8"
+    },
+    {
+      "id": "alchaincyf/huashu-design@huashu-design",
+      "slug": "huashu-design",
+      "skill": "huashu-design",
+      "source": "alchaincyf/huashu-design",
+      "licence": "MIT",
+      "page": "/huashu-design/",
+      "shots": {
+        "desktop": "/huashu-design/desktop.png",
+        "phone": "/huashu-design/phone.png"
+      },
+      "made": "2026-12-12",
+      "by": "fractera.ai",
+      "fingerprint": {
+        "hero": "a night wall of signboards: the verbatim headline on a tall red vertical board, the Fractera sign in cream enamel, a red LED marquee «asks before it acts», the living scene beside it",
+        "fonts": "Big Shoulders Display 900 (signs) / Atkinson Hyperlegible (text)",
+        "palette": "soot wall #17110F, topic boards red #B8281F, yellow #F2C230, green #15703C, blue #1F4FA3, cream enamel borders with glow; warm-white neon only on the visitor's Open",
+        "visual": "a street walked by scrolling: benefits as shop signs, the real mini app in a shop window, a building's tenant directory, a chalk price board for the comparison, FAQ as notices on a roller shutter; the living scene = the assistant writes a shop's name on a dark board, the visitor presses Open and the sign lights on their domain"
+      },
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine run with Roma's yes (card e0b74f56): learn/ledger/capabilities, six direction cards (roulette S=53 → east #6 HK street signs), three full drafts through polish.py, design_lint check/compare/ledger; Roma chose «Ночная улица вывесок» (card c9703d18)"
+    },
+    {
+      "id": "bencium/bencium-marketplace@bencium-innovative-ux-designer",
+      "slug": "bencium-innovative-ux-designer",
+      "skill": "bencium-innovative-ux-designer",
+      "source": "bencium/bencium-marketplace",
+      "licence": "MIT",
+      "page": "/bencium-innovative-ux-designer/",
+      "shots": {
+        "desktop": "/bencium-innovative-ux-designer/desktop.png",
+        "phone": "/bencium-innovative-ux-designer/phone.png"
+      },
+      "made": "2026-12-12",
+      "by": "fractera.ai",
+      "fingerprint": {
+        "hero": "the page as a memory index: lowercase coral keys in a right-aligned column, the verbatim headline as the first entry; the living scene is rows of the same index being filed",
+        "fonts": "Commit Mono 400/700 only",
+        "palette": "near-black #101418, cream entries #E8E4D8, coral #F06A4C only on keys, teal-grey #7FA7A0 on what you press, gold #C9A35B on closing lines",
+        "visual": "no pictures but one mini app screen; sections filed in alphabetical order of their keys (ask … yours) with a key line as navigation; the living scene = a voice note split into two topics (groceries, launch), the visitor presses File it"
+      },
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: ten typography-only directions A-J (fonts from independent open libraries, never rendered by Claude - its law 14), sent to Roma as HTML files; Roma picked B (card 99a82c51) and locked it (card 4813bd42); Round 2 from ROUND-2-CONTEXT.md, no SVG; Roma approved the landing (card a2b3cb33) - frozen, notes/bencium-innovative-ux-designer/STYLEGUIDE.html"
+    },
+    {
+      "id": "wshobson/agents@brand-landingpage",
+      "slug": "brand-landingpage",
+      "skill": "brand-landingpage",
+      "source": "wshobson/agents",
+      "licence": "MIT",
+      "page": "/brand-landingpage/",
+      "shots": {
+        "desktop": "/brand-landingpage/desktop.png",
+        "phone": "/brand-landingpage/phone.png"
+      },
+      "made": "2026-12-12",
+      "by": "fractera.ai",
+      "fingerprint": {
+        "hero": "a royal-blue rounded poster across the page: the verbatim headline in Geist 800 at poster size with «in Telegram» in pink, lead + two pill CTAs in one row; under it the living scene as three panels in a row (Stitch's concept «The Command Flow»)",
+        "fonts": "Geist 800 (headlines) / Plus Jakarta Sans (text) — the Stitch design system",
+        "palette": "light lavender #F8F5FF, royal blue #1E40AF fields, violet #4F4EB6 on the visitor's panel, pink #F993E5 as the highlight and the result, teal only on step 3 — Stitch VIBRANT",
+        "visual": "pill shapes everywhere, giant step numerals, a pink FAQ block; the living scene = a book PDF sent in # Learning → a course outline prepared on your computer from memory → the visitor presses «Yes, build it» and the course is ready"
+      },
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: the brand interview (adjectives Roma's own, Telegram 710; the rest delegated by him, card 77fa9dad), Google Stitch run in Roma's Chrome after he accepted its terms himself (card 6b621af7): design system + first screen, the skill's «looks like a template» → REIMAGINE 3 variants, «The Command Flow» picked; rebuilt self-contained with the truth table"
+    },
+    {
+      "id": "miqdadbadjuber/anti-slop@antislop-ui",
+      "slug": "antislop-ui",
+      "skill": "antislop-ui",
+      "source": "miqdadbadjuber/anti-slop",
+      "licence": "MIT",
+      "page": "/antislop-ui/",
+      "shots": {
+        "desktop": "/antislop-ui/desktop.png",
+        "phone": "/antislop-ui/phone.png"
+      },
+      "made": "2026-12-11",
+      "by": "fractera.ai",
+      "fingerprint": {
+        "hero": "headline across a slanted multi-hue gradient band (coral, rose, violet, sky) in its own words «Your own AI assistant. On your computer, in your Telegram.», lead left, the living scene as a product window in 3D perspective rising into the band",
+        "fonts": "Hanken Grotesk 650 + 300 in one headline, no mono",
+        "palette": "light #F6F8FB, navy ink #0B2240, one accent #5B50F0 only on install and the visitor's Approve; the gradient as the motif; one slanted dark navy band",
+        "visual": "Stripe-style at Roma's word: product windows straighten on scroll, a data-flow diagram Telegram → your computer → Claude in the dark band, a jobs list, a rail for the three moves; the living scene = Competitor A cut prices → chart + table on your computer → the visitor presses «Approve 2 changes» and the shop prices update"
+      },
+      "rebuilt": "v2 under 75/25 + living scene + loud; its engine for real: the R-37 direction gate went to Roma (card 7ae558b1 «В стиле страйп») → DESIGN.md from his words, the Design Read, R-31 reasons and the full Delivery Gate report (notes/antislop-ui/v2/GATE.md, PASS); no scripts in the skill"
+    }
+  ],
+  "boards": [
+    {
+      "slug": "boards/five-styles",
+      "page": "/boards/five-styles/",
+      "what": "one first screen in five design systems of nexu-io/open-design"
+    }
+  ],
+  "fingerprintsCommon": "all nine: the verbatim headline «Your personal AI assistant in Telegram» top-left, two buttons, the four-chip line, Yulia's nine sections in order"
+}

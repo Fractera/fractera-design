@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera: your personal AI assistant in Telegram</title>
+<meta name="description" content="AI agents that run on your own computer or server and talk to you in Telegram. Free and open source.">
+<meta name="theme-color" content="#ededee">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/thread/spool.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:Onest;src:url(../assets/fonts/onest-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --page:#ededee;--panel:#fafafb;--deep:#dcdde0;--ink:#17181b;--soft:#4b4e55;--thread:#c2182b;--thread-lit:#ef6a77;--on-thread:#fdf7f7;
+  --blend:multiply;--img-r:0px;
+  --r:16px;--out:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,64px);
+  color-scheme:light;
+}
+:root[data-theme=dark]{--page:#17181b;--panel:#222429;--deep:#2c2f35;--ink:#ededee;--soft:#b3b6bd;--thread:#d4233a;--thread-lit:#ff8d99;--blend:normal;--img-r:16px;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:40px;scrollbar-color:var(--thread) var(--page)}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.55 Onest,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--thread);color:var(--on-thread)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,5.2vw,84px)}
+p{text-wrap:pretty;max-width:60ch}
+a{color:inherit;text-underline-offset:.24em;text-decoration-color:var(--thread);text-decoration-thickness:2px}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--thread);outline-offset:4px;border-radius:8px}
+.box{max-width:1480px;margin-inline:auto;padding-inline:var(--pad);position:relative;z-index:1}
+section{position:relative}
+.ico{width:1.35em;height:1.35em;fill:currentColor;flex:none}
+
+/* the thread: one line through the whole page, its tip follows the reader */
+.thread{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+.thread path{fill:none;stroke:var(--thread);stroke-width:3.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.thread path.lit{stroke:var(--thread-lit);stroke-width:1.2;stroke-dasharray:3 6;opacity:.85}
+.thread .m{display:none}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .thread{animation:sew linear both;animation-timeline:view(block 64% 36%)}
+    .settle{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 46%}
+  }
+}
+@keyframes sew{from{clip-path:inset(0 -2% 100% -2%)}to{clip-path:inset(0 -2% 0 -2%)}}
+@keyframes settle{from{transform:scale(1.09)}to{transform:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:999px;font-weight:600;font-size:18px;line-height:1;text-decoration:none;white-space:nowrap;transition:transform .4s var(--out),background-color .3s var(--out)}
+.btn:active{transform:scale(.98)}
+.go{background:var(--thread);color:var(--on-thread)}.go:hover{background:color-mix(in oklab,var(--thread) 84%,#000)}
+.calm{background:var(--panel)}.calm:hover{background:var(--deep)}
+
+.nav{display:flex;align-items:center;gap:30px;min-height:76px}
+.nav .name{font-size:25px;font-weight:700;letter-spacing:-.045em;text-decoration:none;margin-right:auto}
+.nav ul{display:flex;gap:28px;font-weight:500}.nav li a{text-decoration:none;padding-block:10px}.nav li a:hover{text-decoration:underline}
+.theme{width:46px;height:46px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}.theme:hover{background:var(--deep)}
+.theme .sun{display:none}[data-theme=dark] .theme .sun{display:block}[data-theme=dark] .theme .moon{display:none}
+
+/* hero */
+.hero{min-height:100dvh;display:flex;flex-direction:column;overflow:clip;isolation:isolate;background:var(--page)}
+.hero .box{width:100%}
+.hero .in{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:13vh}
+h1{font-size:clamp(40px,5.15vw,80px);line-height:1;max-width:12em}
+h1 span{display:block}
+.sub{margin-top:26px;font-size:clamp(19px,1.55vw,25px);line-height:1.42;max-width:24em;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.spool{position:absolute;z-index:0;right:calc(-5.5vw - max(0px,(100vw - 1480px)*.29));top:50%;width:63vw;max-width:1280px;transform:translateY(-49%);mix-blend-mode:var(--blend)}
+.spool img{width:100%;height:auto}
+.hero .thread{animation:lay 2.2s .55s var(--out) both;animation-timeline:auto}
+@keyframes lay{from{clip-path:inset(-2% -2% -2% 70%)}to{clip-path:inset(-2% -2% -2% -2%)}}
+.up{animation:up .9s calc(var(--i)*90ms) var(--out) both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.turn{animation:up 1.3s .1s var(--out) both}
+[data-theme=dark] .spool{right:var(--pad);width:42vw}[data-theme=dark] .spool img{border-radius:var(--img-r);filter:brightness(.9)}
+
+/* four facts */
+.facts{padding-block:26px 30px}
+.facts ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px 48px;font-weight:500;font-size:19px}
+.facts li{display:flex;align-items:center;gap:12px}
+
+/* benefits */
+.bento{padding-block:clamp(60px,8vw,130px) clamp(80px,10vw,170px)}
+.cells{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.2vw,36px)}
+.cell{border-radius:var(--r);overflow:hidden;background:var(--panel);display:grid}
+.cell h2{font-size:clamp(30px,3vw,48px);letter-spacing:-.035em}.cell p{margin-top:14px}
+.cell .t{padding:clamp(24px,2.6vw,42px)}
+.pic{overflow:hidden;min-height:0;position:relative}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c1{grid-column:span 7;grid-template-rows:minmax(clamp(260px,28vw,460px),1fr) auto}.c1 img{object-position:72% 55%}
+.c2{grid-column:span 5;grid-template-rows:auto minmax(0,1fr)}.c2 .pic{min-height:clamp(300px,30vw,480px)}.c2{background:linear-gradient(180deg,var(--panel) 0 34%,#a3a5a8 34%)}.c2 img{object-position:50% 36%}
+.c2 .t{background:var(--panel)}
+.c3{grid-column:span 5;background:#10131f;color:#eceef4;grid-template-rows:auto minmax(0,1fr)}
+.c3 .shot{width:min(78%,360px);margin:6px auto 0;height:clamp(300px,31vw,470px);overflow:hidden;border-radius:28px 28px 0 0;outline:1px solid #39405c}
+.c3 .shot img{width:100%;height:auto}
+.c4{grid-column:span 7;background:var(--thread);color:var(--on-thread);grid-template-rows:auto minmax(0,1fr)}
+.c4 .pic{min-height:clamp(300px,31vw,480px)}.c4 img{object-position:50% 46%}
+
+/* office hours */
+.talk{padding-block:clamp(40px,5vw,90px) clamp(70px,8vw,140px)}
+.talk h2{font-size:clamp(46px,8.3vw,140px);line-height:.97;max-width:9.6em}
+.talk p{margin-top:24px;font-size:clamp(20px,1.7vw,27px);line-height:1.42;max-width:34em}
+.stack{position:relative;z-index:1}
+.leaf{position:sticky;top:calc(var(--i)*12px);height:calc(100dvh - 36px);min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);border-radius:26px 26px 0 0;overflow:hidden;background:var(--panel);box-shadow:0 -14px 34px -22px rgba(23,24,27,.5)}
+.leaf .say{align-self:center;padding:40px var(--pad)}
+.leaf h3{font-size:clamp(40px,5.3vw,88px)}.leaf p{margin-top:22px;font-size:clamp(19px,1.55vw,25px);line-height:1.42;max-width:23em;color:var(--soft)}
+.leaf .pic{height:100%}
+
+/* what it does */
+.does{padding-block:clamp(110px,13vw,220px) clamp(90px,11vw,180px)}
+.does .head{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.turns{display:flex;gap:10px}.turns button{width:58px;height:58px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background-color .3s var(--out)}.turns button:hover{background:var(--deep)}.turns button:disabled{opacity:.4;cursor:default}
+.rail{position:relative;z-index:1;display:flex;gap:clamp(16px,2vw,32px);margin-top:clamp(34px,4vw,64px);padding-inline:max(var(--pad),calc((100% - 1480px)/2 + var(--pad)));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--pad),calc((100% - 1480px)/2 + var(--pad)));scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail li{flex:none;width:var(--w);scroll-snap-align:start}
+.rail .pic{height:clamp(300px,33vw,500px);border-radius:var(--r)}
+.rail h3{margin-top:20px;font-size:clamp(22px,1.9vw,30px);letter-spacing:-.03em;line-height:1.14}
+
+/* three steps */
+.how{padding-block:clamp(60px,7vw,120px) clamp(120px,15vw,250px)}
+.how ol{margin-top:clamp(50px,7vw,120px);display:grid;gap:clamp(56px,8.5vw,150px)}
+.how h3{font-size:clamp(46px,8.3vw,140px);line-height:.95}
+.how li{width:fit-content;max-width:100%}.how li:nth-child(2){margin-left:34%}.how li:nth-child(3){margin-left:10%}
+.how li p{margin-top:20px;font-size:clamp(19px,1.55vw,25px);line-height:1.42;max-width:24em;color:var(--soft)}
+.guide{margin-top:clamp(60px,7vw,110px);display:flex;flex-wrap:wrap;gap:14px 36px;font-weight:500}.guide a{display:inline-flex;align-items:center;gap:12px}
+
+/* lives with you */
+.home .box{z-index:auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,4vw,80px);align-items:center}
+.keys{margin-left:-6vw;mix-blend-mode:var(--blend)}.keys img{width:100%;height:auto;border-radius:var(--img-r)}
+[data-theme=dark] .keys{margin-left:0}[data-theme=dark] .keys img{filter:brightness(.85)}
+.home .lead{margin-top:24px;font-size:clamp(19px,1.55vw,24px);line-height:1.45;color:var(--soft)}
+.home dl{display:grid;grid-template-columns:1fr 1fr;gap:34px 32px;margin-top:48px}
+.home dt{font-size:clamp(22px,1.8vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.1}.home dd{margin-top:8px;color:var(--soft)}
+
+/* comparison */
+.vs{padding-block:clamp(100px,12vw,200px) clamp(90px,11vw,180px)}
+.vs table{width:100%;border-collapse:separate;border-spacing:0 10px;margin-top:clamp(30px,4vw,60px);table-layout:fixed}
+.vs th,.vs td{text-align:left;padding:22px 28px;vertical-align:baseline}
+.vs thead th{font-size:clamp(20px,1.7vw,26px);font-weight:600;letter-spacing:-.025em;padding-block:0 10px}
+.vs tbody tr>*{background:var(--panel)}.vs tbody tr>:first-child{border-radius:var(--r) 0 0 var(--r);font-weight:500;color:var(--soft)}.vs tbody tr>:last-child{border-radius:0 var(--r) var(--r) 0;color:var(--soft)}
+.vs th:first-child{width:24%}.vs th:nth-child(2){width:42%}
+.vs .us{font-weight:600;font-size:clamp(19px,1.6vw,25px);letter-spacing:-.02em}
+
+/* questions */
+.ask{padding-block:clamp(60px,7vw,120px) clamp(100px,12vw,200px)}
+.ask .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);margin-top:clamp(36px,4vw,70px);align-items:start}
+.ask h3{font-size:clamp(22px,1.8vw,28px);letter-spacing:-.03em;margin-bottom:18px}
+details{background:var(--panel);border-radius:var(--r);margin-top:10px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px;cursor:pointer;list-style:none;font-weight:500;font-size:20px;line-height:1.25}
+summary::-webkit-details-marker{display:none}summary .ico{color:var(--thread);transition:transform .35s var(--out)}details[open] summary .ico{transform:rotate(45deg)}
+[data-theme=dark] summary .ico{color:var(--thread-lit)}
+details p{padding:0 60px 26px 26px;color:var(--soft)}
+
+/* close */
+.end h2{font-size:clamp(46px,8.3vw,140px);line-height:.97}.end h2 span{display:block}
+.end .btn{margin-top:40px;min-height:68px;padding-inline:40px;font-size:21px}
+.last{position:relative;padding-bottom:clamp(50px,6vw,100px)}
+.sea{position:relative;aspect-ratio:1920/1100;max-height:none;overflow:visible}
+.sea img{width:100%;height:100%;object-fit:cover}
+.sea .thread{z-index:2}
+footer{padding-block:34px 44px}
+footer .box{display:flex;flex-wrap:wrap;gap:10px 30px;font-weight:500}footer .box>span{margin-right:auto}
+.credits{flex-basis:100%;max-width:none;margin-top:16px;font-size:14px;line-height:1.6;color:var(--soft);font-weight:400}
+
+@media (max-width:1020px){
+  .thread .d{display:none}.thread .m{display:block}
+  .hero{min-height:0}.hero .in{order:1;padding-block:26px 0}.hero>.box:not(.in){order:0}
+  h1{font-size:clamp(38px,8.4vw,76px)}
+  .spool,[data-theme=dark] .spool{order:2;position:relative;top:auto;right:auto;transform:none;width:112vw;max-width:none;margin:10px -2vw 0 -10vw}
+  [data-theme=dark] .spool{width:auto;margin:34px var(--pad) 0}
+  .facts ul{justify-content:start;padding-left:4vw}
+  .how li:nth-child(2),.how li:nth-child(3){margin-left:0}.how ol{padding-left:9vw}
+  .c1,.c2,.c3,.c4{grid-column:1/-1}
+  .leaf{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.2fr) auto}.leaf .pic{order:-1}.leaf .say{align-self:start;padding-block:28px 40px}
+  .home .box{grid-template-columns:minmax(0,1fr)}.keys{margin:0 auto;width:min(100%,620px)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .nav{min-height:66px;gap:10px}.nav ul{display:none}.nav .btn{min-height:44px;padding-inline:18px;font-size:16px}
+  h1{font-size:clamp(38px,11.4vw,54px)}h1 span{display:inline}
+  .facts ul{padding-left:8vw}
+  .acts .btn{width:100%}
+  .facts ul{justify-content:start;gap:12px 26px;font-size:17px;padding-left:8vw}
+  .rail li{width:78vw}.rail .pic{height:74vw}.turns{display:none}
+  .home dl{grid-template-columns:1fr;gap:24px}
+  .vs table,.vs tbody,.vs tr,.vs td,.vs tbody th{display:block;width:auto!important}.vs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .vs tbody tr{background:var(--panel);border-radius:var(--r);padding:20px 22px;margin-top:10px}.vs tbody tr>*,.vs tbody tr>:first-child,.vs tbody tr>:last-child{background:none;padding:0 0 4px;border-radius:0}.vs .them::before{content:"Hosted: "}
+  .ask .two{grid-template-columns:1fr}details p{padding-right:26px}
+  .end .btn{width:100%}.sea{aspect-ratio:3/4}.sea img{object-position:51.500% 50%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>try{const t=localStorage.getItem("landing-4-theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 256 256"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 256 256"><path d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 256 256"><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 256 256"><path d="M228.88,26.19a9,9,0,0,0-9.16-1.57L17.06,103.93a14.22,14.22,0,0,0,2.43,27.21L72,141.45V200a15.92,15.92,0,0,0,10,14.83,15.91,15.91,0,0,0,17.51-3.73l25.32-26.26L165,220a15.88,15.88,0,0,0,10.51,4,16.3,16.3,0,0,0,5-.79,15.85,15.85,0,0,0,10.67-11.63L231.77,35A9,9,0,0,0,228.88,26.19Zm-61.14,36L78.15,126.35l-49.6-9.73ZM88,200V152.52l24.79,21.74Zm87.53,8L92.85,135.5l119-85.29Z"/></symbol>
+  <symbol id="i-git" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
+</svg>
+
+<main>
+<section class="hero" id="top">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M67 60C66 79 60 86 49 86S27 78 17 84 10 93 10 100"/><path class="lit" d="M67 60C66 79 60 86 49 86S27 78 17 84 10 93 10 100"/></g><g class="m"><path d="M40 86C38 97 26 98 16 98S2.5 97 2.5 100"/><path class="lit" d="M40 86C38 97 26 98 16 98S2.5 97 2.5 100"/></g></svg>
+  <figure class="spool"><img class="turn" src="../assets/thread/spool.webp" width="1600" height="1098" fetchpriority="high" alt="A spool of deep red thread"></figure>
+  <div class="box"><header class="nav">
+    <a class="name" href="#top">Fractera</a>
+    <ul><li><a href="#how">How it works</a></li><li><a href="#questions">Questions</a></li><li><a href="https://github.com/Fractera/web4-node-starter-kit">GitHub</a></li></ul>
+    <button class="theme" type="button" id="theme" aria-label="Switch between light and dark"><svg class="ico moon"><use href="#i-moon"/></svg><svg class="ico sun"><use href="#i-sun"/></svg></button>
+    <a class="btn go" href="https://t.me/hello_agentic_world">Get Fractera free</a>
+  </header></div>
+  <div class="box in">
+    <h1 class="up" style="--i:1"><span>Your personal AI</span> <span>assistant in Telegram</span></h1>
+    <p class="sub up" style="--i:2">Fractera runs AI agents privately, on your own computer or server.</p>
+    <div class="acts up" style="--i:3"><a class="btn go" href="https://t.me/hello_agentic_world">Get Fractera free</a><a class="btn calm" href="#how">See how it works</a></div>
+  </div>
+</section>
+
+<section class="facts">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M10 0C10 60 2 50 2 100"/><path class="lit" d="M10 0C10 60 2 50 2 100"/></g><g class="m"><path d="M2.5 0V100"/><path class="lit" d="M2.5 0V100"/></g></svg>
+  <div class="box"><ul><li><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Open source</li><li><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Your data stays yours</li><li><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Works with your Claude plan</li><li><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Free</li></ul></div>
+</section>
+
+<section class="bento">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M2 0C2 20 1.500 30 2 40 3 53 30 52 55 51S97 46 98 60 98 88 98 100"/><path class="lit" d="M2 0C2 20 1.500 30 2 40 3 53 30 52 55 51S97 46 98 60 98 88 98 100"/></g><g class="m"><path d="M2.500 0V100"/><path class="lit" d="M2.500 0V100"/></g></svg>
+  <div class="box cells">
+    <article class="cell c1"><div class="pic"><img class="settle" src="../assets/thread/barn.webp" width="1280" height="853" loading="lazy" alt="A red barn behind a field of hay bales in evening light"></div><div class="t"><h2>Your data stays yours.</h2><p>Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server.</p></div></article>
+    <article class="cell c2"><div class="t"><h2>Smart memory. Focused AI.</h2><p>Fractera comes with a built-in memory. It remembers what matters, finds it by meaning and gives the AI only what the task needs. It works with the Claude subscription you may already pay for.</p></div><div class="pic"><img class="settle" src="../assets/thread/desk.webp" width="960" height="1280" loading="lazy" alt="A slender writing desk, its front open on a red leather inside"></div></article>
+    <article class="cell c3"><div class="t"><h2>Lives in Telegram.</h2><p>Text it or send a voice note. Each topic gets its own section in a Telegram mini app, created by the Fractera agent once you install it. Files, tasks and notes are one tap away.</p></div><div class="shot"><img src="../assets/phone-screen-project.webp" width="780" height="1688" loading="lazy" alt="The Fractera mini app in Telegram: projects for business, audience, knowledge and life, one calendar and reminders by place"></div></article>
+    <article class="cell c4"><div class="t"><h2>Knows you. Acts for you.</h2><p>It learns your habits, people and priorities and keeps the right context for every task. It brings things up before you ask, and asks before it acts.</p></div><div class="pic"><img class="settle" src="../assets/thread/buns.webp" width="1280" height="881" loading="lazy" alt="Cardamom buns on a red checked cloth"></div></article>
+  </div>
+</section>
+
+<section class="talk">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M98 0C98 40 88 34 78 52S96 80 96 100"/><path class="lit" d="M98 0C98 40 88 34 78 52S96 80 96 100"/></g><g class="m"><path d="M2.500 0V100"/><path class="lit" d="M2.500 0V100"/></g></svg>
+  <div class="box"><h2>Your best ideas don’t keep office hours.</h2>
+  <p>Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch.</p>
+  <p>Fractera is built for that rhythm, so you can switch in a second and never lose the thread.</p></div>
+</section>
+<div class="stack">
+  <article class="leaf" style="--i:0"><div class="say"><h3>Think anywhere.</h3><p>Talk an idea through on a walk. It’s waiting, organised, when you sit down.</p></div><div class="pic"><img src="../assets/thread/forest.webp" width="1280" height="853" loading="lazy" alt="A forest track covered in red leaves, sun rays between tall beeches"></div></article>
+  <article class="leaf" style="--i:1"><div class="say"><h3>Switch without friction.</h3><p>Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</p></div><div class="pic"><img src="../assets/thread/books.webp" width="960" height="1440" loading="lazy" alt="A dark green bookcase, its shelves full of red and gilt spines"></div></article>
+  <article class="leaf" style="--i:2"><div class="say"><h3>Carry less in your head.</h3><p>It remembers, so you can focus on creating.</p></div><div class="pic"><img src="../assets/thread/wine.webp" width="1280" height="851" loading="lazy" alt="Hands pouring red wine into a glass"></div></article>
+  <article class="leaf" style="--i:3"><div class="say"><h3>Spend smarter.</h3><p>The AI reads what the task needs and skips the rest.</p></div><div class="pic"><img src="../assets/thread/tools.webp" width="1280" height="855" loading="lazy" alt="A red carpenter’s pencil beside a chisel and two wooden squares"></div></article>
+</div>
+
+<section class="does">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M96 0C96 8 78 9 60 9S20 9 9 11 2 22 2 32 2 84 3 90 8 96 8 100"/><path class="lit" d="M96 0C96 8 78 9 60 9S20 9 9 11 2 22 2 32 2 84 3 90 8 96 8 100"/></g><g class="m"><path d="M2.5 0V100"/><path class="lit" d="M2.5 0V100"/></g></svg>
+  <div class="box head"><h2>What it does</h2><div class="turns"><button type="button" id="prev" aria-label="Previous" disabled><svg class="ico"><use href="#i-left"/></svg></button><button type="button" id="next" aria-label="Next"><svg class="ico"><use href="#i-right"/></svg></button></div></div>
+  <ul class="rail" id="rail" tabindex="0" aria-label="What it does, six things">
+    <li style="--w:clamp(300px,42vw,660px)"><div class="pic"><img src="../assets/thread/train.webp" width="1280" height="854" loading="lazy" alt="A red train waiting at a rainy platform at dusk"></div><h3>Reminds you at the right time and place</h3></li>
+    <li style="--w:clamp(260px,27vw,420px)"><div class="pic"><img src="../assets/thread/silk.webp" width="960" height="717" loading="lazy" alt="Bolts of raw silk stacked in a shop"></div><h3>Builds sites and shops on your domain</h3></li>
+    <li style="--w:clamp(280px,35vw,550px)"><div class="pic"><img src="../assets/thread/print.webp" width="1280" height="853" loading="lazy" alt="A silkscreen frame lifted from a fresh red print"></div><h3>Writes posts, tracks competitors, crunches data</h3></li>
+    <li style="--w:clamp(300px,42vw,660px)"><div class="pic"><img src="../assets/thread/loom.webp" width="1280" height="853" loading="lazy" alt="Two hands leading many red threads at a loom"></div><h3>Runs your projects and to-dos</h3></li>
+    <li style="--w:clamp(250px,24vw,380px)"><div class="pic"><img src="../assets/thread/sofa.webp" width="960" height="1440" loading="lazy" style="object-position:50% 92%" alt="An open paperback on a red sofa"></div><h3>Turns books into courses</h3></li>
+    <li style="--w:clamp(280px,33vw,520px)"><div class="pic"><img src="../assets/thread/apples.webp" width="1280" height="1113" loading="lazy" alt="A wicker basket full of red apples"></div><h3>Shops for you, and you press the pay button</h3></li>
+  </ul>
+</section>
+
+<section class="how" id="how">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M8 0C8 4 1.5 2 1.5 9S1.3 26 2.5 31 8 36 18 35.4 44 32.4 62 32.4 96 33 96 42 94 60 80 61.8 30 61.6 14 62 3 64 3 71 10 80.4 26 80.6 62 77 70 83 58 94 50 100"/><path class="lit" d="M8 0C8 4 1.5 2 1.5 9S1.3 26 2.5 31 8 36 18 35.4 44 32.4 62 32.4 96 33 96 42 94 60 80 61.8 30 61.6 14 62 3 64 3 71 10 80.4 26 80.6 62 77 70 83 58 94 50 100"/></g><g class="m"><path d="M2.5 0C2.5 8 2 11 3 14S8 24 7 32 2.5 44 3 52 9 62 7 70 2.5 76 2.5 82V100"/><path class="lit" d="M2.5 0C2.5 8 2 11 3 14S8 24 7 32 2.5 44 3 52 9 62 7 70 2.5 76 2.5 82V100"/></g></svg>
+  <div class="box"><h2>Ready in 3 steps.</h2>
+  <ol><li><h3>Install.</h3><p>Give Claude on your computer one link. It sets Fractera up for you.</p></li><li><h3>Connect your AI.</h3><p>Your Claude subscription, Pro or higher, and a Telegram bot of your own.</p></li><li><h3>Chat in Telegram.</h3><p>That’s it.</p></li></ol>
+  <p class="guide"><a href="https://t.me/hello_agentic_world"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Open the step-by-step guide in Telegram</a><a href="https://github.com/Fractera/web4-node-starter-kit"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg>Read the code on GitHub</a></p></div>
+</section>
+
+<section class="home">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M50 0C46 6 30 3 18 6S5 14 7 22 18 34 22 50 16 80 26 91 60 93 60 100"/><path class="lit" d="M50 0C46 6 30 3 18 6S5 14 7 22 18 34 22 50 16 80 26 91 60 93 60 100"/></g><g class="m"><path d="M2.5 0C3 3 16 2 22 6S14 18 20 24 8 33 2.5 37V100"/><path class="lit" d="M2.5 0C3 3 16 2 22 6S14 18 20 24 8 33 2.5 37V100"/></g></svg>
+  <div class="box">
+    <figure class="keys"><img src="../assets/thread/keys.webp" width="1280" height="1280" loading="lazy" alt="A full bunch of keys with a red pocket knife"></figure>
+    <div><h2>Your assistant lives with you.</h2><p class="lead">Most AI assistants run in their company’s cloud. Fractera runs on yours: your home computer, or a server you rent.</p>
+    <dl><div><dt>Open code.</dt><dd>Anyone can check what it does.</dd></div><div><dt>Asks first.</dt><dd>Nothing is paid, posted or sent without your yes.</dd></div><div><dt>Your keys.</dt><dd>AI accounts and passwords stay with you.</dd></div><div><dt>Your memory.</dt><dd>See what it remembers, with the date and the source.</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="vs">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M60 0C60 7 84 4 93 9S98 22 98 32V86C98 94 97 94 97 100"/><path class="lit" d="M60 0C60 7 84 4 93 9S98 22 98 32V86C98 94 97 94 97 100"/></g><g class="m"><path d="M2.5 0V100"/><path class="lit" d="M2.5 0V100"/></g></svg>
+  <div class="box"><h2>Why not a hosted assistant?</h2>
+  <table>
+    <thead><tr><th scope="col">&nbsp;</th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your data</th><td class="us">Stays with you</td><td class="them">In their cloud</td></tr>
+      <tr><th scope="row">Code</th><td class="us">Open</td><td class="them">Usually closed</td></tr>
+      <tr><th scope="row">AI model</th><td class="us">You pick, from the Claude family</td><td class="them">What the service offers</td></tr>
+      <tr><th scope="row">Price</th><td class="us">Free, on your own Claude plan</td><td class="them">Usually a monthly fee</td></tr>
+      <tr><th scope="row">Your topics</th><td class="us">Each in its own space</td><td class="them">Depends on the service</td></tr>
+      <tr><th scope="row">Access</th><td class="us">Install today</td><td class="them">An account with the company</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="ask" id="questions">
+  <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M97 0C97 20 70 8 56 14S50 40 50 56 48 88 30 90 3 92 3 100"/><path class="lit" d="M97 0C97 20 70 8 56 14S50 40 50 56 48 88 30 90 3 92 3 100"/></g><g class="m"><path d="M2.500 0V100"/><path class="lit" d="M2.500 0V100"/></g></svg>
+  <div class="box"><h2>Questions</h2>
+  <div class="two">
+    <div><h3>Setting it up</h3>
+      <details open><summary>Do I need a server?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. A home computer works. Use a server if you want it on 24/7.</p></details>
+      <details><summary>Do I need to code?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. You give Claude one link to install, then it’s just Telegram.</p></details>
+      <details><summary>Which AI models work?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Claude: Haiku, Sonnet and Opus. Pick a different one for each kind of task.</p></details>
+      <details><summary>What computer do I need?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>8 GB of memory. 16 GB is better.</p></details>
+    </div>
+    <div><h3>Living with it</h3>
+      <details open><summary>Is it really free?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. You pay only for your Claude subscription, and for a server if you rent one.</p></details>
+      <details><summary>Can my team use it?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Shared work spaces with roles.</p></details>
+      <details><summary>What does Telegram see?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>What you send in the chat. The memory and your project files are stored on your computer, and Claude receives what a task needs.</p></details>
+    </div>
+  </div></div>
+</section>
+
+<section class="end">
+  <div class="last"><svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M3 0C3 30 1.8 40 1.8 60S3 90 3 100"/><path class="lit" d="M3 0C3 30 1.8 40 1.8 60S3 90 3 100"/></g><g class="m"><path d="M2.5 0V100"/><path class="lit" d="M2.5 0V100"/></g></svg>
+  <div class="box"><h2><span>Your assistant.</span><span>Finally yours.</span></h2><a class="btn go" href="https://t.me/hello_agentic_world">Get Fractera free</a></div></div>
+  <div class="sea"><img src="../assets/thread/boat.webp" width="1920" height="1280" loading="lazy" alt="A small red boat on a mirror-calm lagoon in the evening">
+    <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="d"><path d="M3 0C3 12 12 16 24 28S44 53 49.8 59.5"/><path class="lit" d="M3 0C3 12 12 16 24 28S44 53 49.8 59.5"/></g><g class="m"><path d="M2.5 0C2.5 14 14 22 26 36S44 54 47 58"/><path class="lit" d="M2.5 0C2.5 14 14 22 26 36S44 54 47 58"/></g></svg>
+  </div>
+</section>
+</main>
+
+<footer><div class="box"><span>Fractera, open source under MIT</span><a href="https://t.me/hello_agentic_world">Telegram</a><a href="https://github.com/Fractera/web4-node-starter-kit">GitHub</a>
+<p class="credits">Photographs from Wikimedia Commons, cropped, two grounds lightened: <a href="https://commons.wikimedia.org/wiki/File:Red_thread_(yarn).jpg">多多123</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Red_Barn_Ontario_(2231)-Relic38.jpg">Darren Swim</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:%22Tibattant%22_Desk_MET_DP291946.jpg">Jacques-Émile Ruhlmann</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Cardamom_buns.jpg">W.carter</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Slezsk%C3%A9_Beskydy_-_Ryt%C3%AD%C5%99sk%C3%A1_stezka_(cesta_N%C3%BDdek_-_Velk%C3%A1_%C4%8Cantoryje).JPG">Pudelek (Marcin Szala)</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Rome_(Italy),_Shop_--_2013_--_3802.jpg">Dietmar Rabich</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Wine_being_poured_into_a_glass.jpg">Fabio Ingrosso</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Carpenter-tools_Beveled-edge-chisel-two-angle-gauges-and-carpenters-pencil-01.jpg">CEphoto, Uwe Aranas</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Re_460_058-1_%2B_IC_2000_St._Gallen,_2014_(1).JPG">Bahnfrend</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Indian-dupioni-silk-fabrics.JPG">Smriti tripathi</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:OSCAL_2017_silkscreen_printed_materials_29.jpg">Manolis Angelakis</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Hands_and_threads.jpg">Alberto Buscató Vázquez</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Levy_Strauss_Race_et_Histoire,_bass_guitar,_red_sofa.jpg">Olivier Issaly</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G1.jpg">George Chernilevsky</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Key_ring.jpg">Basile Morin</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:A_boat_rests_unused_near_the_Acheloos_river_delta.jpg">Dimitrios Tzortzis</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p></div></footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  document.getElementById("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme !== "dark";
+    if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+    try { localStorage.setItem("landing-4-theme", dark ? "dark" : "light"); } catch {}
+  });
+  const rail = document.getElementById("rail"), prev = document.getElementById("prev"), next = document.getElementById("next"), items = [...rail.children];
+  const go = (d) => {
+    const left = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
+    const at = items.findIndex((n) => n.offsetLeft - left >= rail.scrollLeft - 4);
+    const to = items[Math.max(0, Math.min(items.length - 1, (at < 0 ? items.length : at) + d))];
+    rail.scrollTo({ left: to.offsetLeft - left, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  };
+  prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+  const ends = new IntersectionObserver((es) => es.forEach((e) => { (e.target === items[0] ? prev : next).disabled = e.intersectionRatio > 0.95; }), { root: rail, threshold: [0, 0.95, 1] });
+  ends.observe(items[0]); ends.observe(items.at(-1));
+})();
+</script>
+</body>
+</html>

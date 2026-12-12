@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera: your personal AI assistant in Telegram</title>
+<meta name="description" content="AI agents that run on your own computer or server and talk to you in Telegram. Free and open source.">
+<meta name="theme-color" content="#c8f031">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* frontend-design (nexu-io/open-design) | one direction: the assistant is a device you own | lime ground, black device, steel, one orange key that always means «your yes» */
+@font-face{font-family:Unbounded;src:url(../assets/fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{
+  --lime:#c8f031;--lime-deep:#8fb011;--glow:#f1ffbd;--ink:#0e110d;--body:#171a15;--rim:#343a30;--steel:#aab3ad;--steel-2:#c6cfca;--steel-3:#4b5650;--pale:#eef1ec;--white:#fbfdfa;--yes:#ff5a1f;--yes-deep:#b23503;
+  --head:Unbounded,ui-sans-serif,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --h1:clamp(2.6rem,5.35vw,5.35rem);--h2:clamp(1.95rem,3.55vw,3.5rem);--h3:clamp(1.15rem,1.5vw,1.45rem);--lead:clamp(1.0625rem,1.35vw,1.3rem);--text:1.0625rem;--small:.9375rem;
+  --gut:clamp(20px,4.45vw,72px);--out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--ink) var(--lime)}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--lime);color:var(--ink);font:450 var(--text)/1.6 var(--mono);font-feature-settings:"calt" 0;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.u{font-family:var(--head);font-weight:700;letter-spacing:-.035em;word-spacing:.12em;line-height:1.06}
+h1{font-size:var(--h1);font-weight:800;line-height:1.01;letter-spacing:-.045em}h2{font-size:var(--h2);text-wrap:balance}h3{font-size:var(--h3);line-height:1.22;letter-spacing:-.025em}
+p{text-wrap:pretty}.lead{font-size:var(--lead);line-height:1.55;font-weight:500}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.28em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+::selection{background:var(--ink);color:var(--lime)}
+.in{width:min(100%,1600px);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.m{font-family:var(--mono);font-weight:600}svg .u{letter-spacing:-.02em;font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border-radius:16px;background:#23281f;color:var(--white);font:600 1.0625rem/1 var(--mono);text-decoration:none;white-space:nowrap;box-shadow:inset 0 2px 0 #4a5244,0 7px 0 #060705;transition:transform .12s var(--out),box-shadow .12s var(--out),background-color .2s}
+.btn:hover{background:#30362b}
+.btn:active{transform:translateY(6px);box-shadow:inset 0 2px 0 #4a5244,0 1px 0 #060705}
+.btn.pale{background:var(--white);color:var(--ink);box-shadow:inset 0 2px 0 #fff,0 7px 0 #a3aca6}
+.btn.pale:hover{background:var(--pale)}
+.btn.pale:active{box-shadow:inset 0 2px 0 #fff,0 1px 0 #a3aca6}
+
+dt,.big,.last,.power,.us,thead th{word-spacing:.12em}
+
+/* nav */
+.nav{position:absolute;z-index:4;inset:0 0 auto}
+.nav .in{display:flex;align-items:center;gap:32px;min-height:92px}
+.word{display:flex;align-items:center;gap:12px;font:700 1.35rem/1 var(--head);letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+.word img{width:36px;height:36px;border-radius:50%}
+.nav ul{display:flex;gap:30px;font-weight:600;font-size:var(--small)}.nav li a{display:block;padding-block:12px;text-decoration:none}.nav li a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.nav .btn{min-height:46px;padding-inline:20px;font-size:var(--small);border-radius:13px;box-shadow:inset 0 2px 0 #4a5244,0 5px 0 #060705}
+
+/* one scene: the words pass by, the device stays and comes apart */
+.scene{position:relative;background:var(--lime);overflow:clip}
+.scene .in{display:grid;grid-template-columns:minmax(0,5.3fr) minmax(0,6.7fr);column-gap:clamp(16px,2vw,40px)}
+.hero{grid-column:1;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:104px 56px}
+.hero .lead{margin-top:28px;max-width:25em}
+.acts{display:flex;flex-wrap:wrap;gap:20px 16px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:40px;font-size:var(--small);font-weight:600}
+.stage{grid-column:2;grid-row:1/span 6;position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.dev{position:relative;width:min(100%,calc((100svh - 48px)*.86));aspect-ratio:800/640}
+.dev>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;will-change:transform}
+.ground{filter:blur(12px);opacity:.8}
+.occ{opacity:0}
+.part{grid-column:1;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}
+.part p{margin-top:22px;max-width:29em;font-size:var(--lead);font-weight:500;line-height:1.58}
+.tail{grid-column:1;height:48svh}
+.hint{position:absolute;left:0;top:94%;white-space:nowrap;display:flex;align-items:center;gap:10px;font-size:var(--small);font-weight:600;transition:opacity .3s}
+.hint::before{content:"";width:26px;height:16px;border-radius:5px;background:var(--yes);box-shadow:0 3px 0 var(--yes-deep)}
+.dev:not([data-on="0"]) .hint{opacity:0}
+
+.floor{transition:fill .45s}.w{fill:#c9d2cd;transition:fill .45s}
+[data-on="1"] .floor{fill:var(--glow)}[data-on="1"] .w{fill:var(--ink)}
+.lit{fill:#2a302a;transition:fill .3s}[data-on="2"] .lit{fill:var(--lime);transition-delay:calc(var(--i)*.07s)}[data-on="3"] .lit,[data-on="4"] .lit{fill:var(--lime)}
+.glass{transition:fill .35s}.lines text{fill:var(--lime);transition:fill .35s}.lines .tag{fill:#98a29c}
+[data-on="3"] .glass{fill:var(--glow)}[data-on="3"] .lines text{fill:var(--ink)}
+.yes{pointer-events:auto;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.cap{transition:transform .14s var(--out)}.yes:hover .cap{transform:translate(3px,3px)}.yes:active .cap,.yes.down .cap{transform:translate(14px,14px)}
+.ring{fill:none;stroke:var(--yes);stroke-width:5;opacity:0;transition:opacity .25s}.yes:focus-visible .ring{opacity:1}
+[data-on="4"] .ring{opacity:1;animation:ring 1.5s var(--out) 2 both}
+@keyframes ring{0%{stroke-width:2;opacity:0}35%{stroke-width:7;opacity:1}100%{stroke-width:2;opacity:0}}
+
+/* a long display: real text, cut into lamps by a mask */
+.night{background:var(--ink);color:var(--pale);padding-block:clamp(64px,8vw,120px) clamp(72px,8.500vw,132px)}
+.lamps{--p:6px;--dot:2.35px;background:#20261d;padding-block:clamp(26px,3.4vw,54px);-webkit-mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .5px)) 0 0/var(--p) var(--p);mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + .5px)) 0 0/var(--p) var(--p)}
+.lamps h2{color:var(--lime);font-weight:800;font-size:clamp(2.95rem,8.700vw,9.200rem);line-height:1.04;letter-spacing:-.04em;text-wrap:initial}
+.lamps h2 span{display:block}
+.wait .lamps h2 span{clip-path:inset(-10% 100% -10% 0)}
+.wait .lamps.on h2 span{clip-path:inset(-10% -4% -10% 0);transition:clip-path 1s cubic-bezier(.3,.1,.3,1) calc(var(--i)*.42s)}
+.tell{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;margin-top:clamp(40px,4.500vw,72px)}
+.tell>div{grid-column:1/6;display:grid;gap:18px;align-content:start;font-size:var(--lead);line-height:1.58}
+.tell dl{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:44px 36px}
+.tell dt{font:600 var(--h3)/1.22 var(--head);letter-spacing:-.025em;color:var(--lime)}.tell dd{margin-top:10px}
+
+/* the console: six cartridges and one big display */
+.does{background:var(--pale);padding-block:clamp(80px,9vw,140px)}
+.console{--b:clamp(390px,30.500vw,480px);position:relative;isolation:isolate;margin-top:clamp(32px,4vw,60px)}
+.console::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:var(--b);border-radius:46px;background:linear-gradient(#22271f,var(--body) 30%);box-shadow:inset 0 2px 0 #4a5244,0 18px 0 #060705,0 60px 50px -34px rgb(14 17 13/.5)}
+.bays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;padding:calc(var(--b) + 48px) 40px 0}
+.bays input{position:absolute;opacity:0;pointer-events:none}
+.cart{position:relative;display:flex;flex-direction:column;height:236px;padding:46px 12px 12px;border-radius:12px 12px 22px 22px;background:linear-gradient(90deg,#2c3229,#1d211a 12%,#1d211a 88%,#12150f);box-shadow:inset 0 2px 0 #4a5244,0 9px 0 #060705;cursor:pointer;transition:transform .42s var(--out)}
+.cart::before{content:"";position:absolute;inset:9px 18px auto;height:24px;background:repeating-linear-gradient(90deg,#d9bb5c 0 9px,transparent 9px 16px)}
+.cart span{flex:1;display:block;padding:14px 13px;border-radius:9px 9px 13px 13px;background:var(--white);font:650 .9375rem/1.4 var(--mono);letter-spacing:-.02em;word-spacing:0;color:var(--ink);transition:background-color .25s}
+.cart:hover{transform:translateY(-12px)}
+.bays :checked+h3 .cart{transform:translateY(-64px)}.bays :checked+h3 .cart span{background:var(--lime)}
+.bays :focus-visible+h3 .cart{outline:3px solid var(--yes);outline-offset:4px}
+.disp{position:absolute;z-index:2;inset:26px 26px auto;height:calc(var(--b) - 62px);border-radius:26px;padding:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center;color:var(--white);background:radial-gradient(circle,#1a2015 1px,transparent 1.4px) 0 0/7px 7px,#060805;box-shadow:inset 0 3px 10px #000;overflow:clip}
+.bays input:not(:checked)~.disp{visibility:hidden}
+.bays :checked~.disp>*{animation:show .5s var(--out) both}.bays :checked~.disp>:nth-child(2){animation-delay:.09s}
+@keyframes show{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.big{display:block;font:700 clamp(1.5rem,3.05vw,3.05rem)/1.1 var(--head);letter-spacing:-.035em;color:var(--lime);text-wrap:balance}
+.num{display:block;font:700 clamp(2.7rem,6.300vw,6.300rem)/1 var(--head);letter-spacing:-.055em;color:var(--lime)}
+.disp p{font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.5}.disp small,.disp .sub{display:block;font-size:clamp(.9375rem,1.1vw,1.0625rem);line-height:1.5;color:#a9b4ac}
+.big+.sub,.num+p{margin-top:20px}.sub+.big{margin-top:14px}
+.goods{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:18px;max-width:380px}.goods svg{display:block;width:100%}
+.plans{display:grid;gap:12px}.plans i{display:block;height:38px;border-radius:9px;background:#39413a}.plans i.go{background:repeating-linear-gradient(115deg,transparent 0 7px,#39413a 7px 10px);box-shadow:inset 0 0 0 2px #39413a}.plans i.us{background:var(--lime)}.plans p{margin-bottom:8px}
+.todo{display:grid;gap:20px;font-size:clamp(1rem,1.4vw,1.3rem)}.todo li{display:grid;grid-template-columns:30px 1fr;gap:16px;align-items:center}.todo svg{width:30px;height:30px}.todo .was{color:#a9b4ac}
+.bar{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-bottom:26px}.bar i{height:56px;border-radius:9px;background:#2b322a}.bar i.on{background:var(--lime)}
+.last{display:grid;place-items:center;min-height:clamp(92px,9.500vw,140px);padding:0 20px;border-radius:26px;background:var(--yes);color:var(--ink);font:700 clamp(1.15rem,1.7vw,1.65rem)/1.15 var(--head);letter-spacing:-.03em;text-align:center;box-shadow:inset 0 2px 0 #ff9a70,0 12px 0 var(--yes-deep)}
+
+/* the assembly sheet */
+.how{background:var(--lime);padding-block:clamp(80px,9vw,140px)}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,4vw,60px);border:3px solid var(--ink);border-radius:30px;background:var(--white);overflow:clip}
+.sheet li{position:relative;padding:26px clamp(20px,2.4vw,38px) 36px;border-left:3px solid var(--ink)}.sheet li:first-child{border-left:0}
+.sheet b{position:absolute;left:clamp(20px,2.4vw,38px);top:26px;font:800 clamp(4rem,5.600vw,5.750rem)/.8 var(--head);letter-spacing:-.06em}
+.sheet svg{display:block;width:100%;max-width:440px;margin:62px auto 18px}
+.sheet h3{font-size:clamp(1.35rem,1.9vw,1.8rem)}.sheet p{margin-top:12px;max-width:27em}
+.guide{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:36px;font-weight:600}
+
+/* the back of the device */
+.where{background:var(--ink);color:var(--pale);padding-block:clamp(80px,9vw,140px) clamp(64px,8vw,120px);overflow:clip}
+.where :focus-visible{outline-color:var(--lime)}
+.top2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;align-items:end}.top2 h2{grid-column:1/8}.top2 .lead{grid-column:8/13}
+.rear{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(36px,4.400vw,68px);padding:clamp(26px,3.200vw,52px);border-radius:46px;background:linear-gradient(#262c23,#1b1f18 26%);box-shadow:inset 0 2px 0 #4a5244,0 16px 0 #040503}
+.cover{position:relative;padding:clamp(28px,3vw,46px) clamp(30px,3.600vw,60px);border-radius:24px;background:#2f362c;box-shadow:inset 0 2px 0 #566050,0 0 0 4px #0b0d0a}
+.cover::before,.cover::after{content:"";position:absolute;inset:14px;pointer-events:none;background:radial-gradient(circle,transparent 0 3px,#0b0d0a 3px 4px,transparent 4px),linear-gradient(40deg,transparent 46%,#0b0d0a 46% 54%,transparent 54%),radial-gradient(circle,#8b968f 0 8px,transparent 8.500px);background-size:17px 17px;background-repeat:no-repeat;background-position:0 0}
+.cover::before{background:radial-gradient(circle at 8px 8px,#8b968f 0 7.500px,transparent 8px),radial-gradient(circle at calc(100% - 8px) 8px,#8b968f 0 7.500px,transparent 8px),radial-gradient(circle at 8px calc(100% - 8px),#8b968f 0 7.500px,transparent 8px),radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#8b968f 0 7.500px,transparent 8px)}
+.cover::after{display:none}
+.cover h3,.jack h3{font-size:clamp(1.3rem,1.900vw,1.850rem);color:var(--white)}
+.cover ul{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,44px);margin-top:20px}.cover li{padding-block:18px;border-top:2px solid #49523f;font-size:clamp(1rem,1.250vw,1.150rem);font-weight:500;line-height:1.45}
+.jacks{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,32px)}
+.jack{display:flex;flex-direction:column;justify-content:space-between}.jack p{margin-top:10px;color:#c9d2cb}
+.jack svg{display:block;width:124px;height:124px;overflow:visible;margin-top:24px}
+.legal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:clamp(150px,13vw,200px)}
+.legal dt{font:600 var(--h3)/1.22 var(--head);letter-spacing:-.025em;color:var(--lime)}.legal dd{margin-top:10px;max-width:21em}
+
+/* the data sheet and the manual */
+.spec{background:var(--pale);padding-block:clamp(80px,9vw,140px) clamp(48px,6vw,90px)}
+table{width:100%;margin-top:clamp(28px,3.600vw,54px);border-collapse:separate;border-spacing:0;table-layout:fixed}
+th,td{text-align:left;vertical-align:middle;padding:19px 24px 19px 0;border-top:2px solid #c3cbc5}
+thead th{border-top:0;padding-bottom:20px;font:700 var(--h3)/1.2 var(--head);letter-spacing:-.03em}
+tbody th{font-weight:500;color:var(--steel-3)}th:first-child{width:24%}th:nth-child(2){width:42%}
+.us,thead th:nth-child(2){background:var(--lime);padding-left:30px}.us{font:600 clamp(1.05rem,1.450vw,1.350rem)/1.3 var(--head);letter-spacing:-.025em;border-top-color:#a9cc1f}
+thead th:nth-child(2){border-radius:24px 24px 0 0;padding-top:24px}tbody tr:last-child .us{border-radius:0 0 24px 24px;padding-bottom:26px}
+.them,thead th:nth-child(3){padding-left:34px}
+.man{background:var(--pale);padding-block:clamp(48px,5vw,80px) clamp(90px,10vw,160px)}
+.man .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+.man h2{grid-column:1/5;position:sticky;top:48px;align-self:start}.man dl{grid-column:5/13}
+.man dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.250fr);gap:8px 36px;padding-block:24px;border-top:2px solid var(--ink)}
+.man dl div:last-child{border-bottom:2px solid var(--ink)}
+.man dt{font:600 var(--h3)/1.25 var(--head);letter-spacing:-.025em}
+
+/* the last screen is the device itself, and the key is yours */
+.own{background:var(--pale)}
+.plate{border-radius:clamp(36px,5.500vw,88px) clamp(36px,5.500vw,88px) 0 0;background:linear-gradient(#262c23,var(--body) 180px);box-shadow:inset 0 3px 0 #566050;color:var(--pale);padding-block:clamp(20px,3.600vw,56px) 44px}
+.glassy{border-radius:clamp(24px,3.400vw,52px);padding:clamp(40px,7vw,116px) clamp(24px,5vw,84px);background:radial-gradient(circle,#1a2015 1px,transparent 1.400px) 0 0/7px 7px,#060805;box-shadow:inset 0 4px 14px #000}
+.glassy h2{font-size:clamp(2.200rem,7.200vw,7.600rem);font-weight:800;line-height:1.02;letter-spacing:-.05em;color:var(--lime)}.glassy span{display:block}
+.slot{margin-top:clamp(18px,2.400vw,38px);padding:clamp(9px,1vw,16px) clamp(9px,1vw,16px) clamp(27px,2.800vw,42px);border-radius:clamp(30px,3.400vw,54px);background:#040503}
+.power{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:clamp(112px,15vw,236px);padding-inline:clamp(24px,4.600vw,76px);border-radius:clamp(22px,2.600vw,40px);background:var(--yes);color:var(--ink);font:800 clamp(1.700rem,5vw,5.300rem)/1.04 var(--head);letter-spacing:-.045em;text-decoration:none;box-shadow:inset 0 3px 0 #ff9a70,0 clamp(16px,1.700vw,26px) 0 var(--yes-deep);transition:transform .16s var(--out),box-shadow .16s var(--out)}
+.power svg{width:clamp(44px,8vw,128px);flex:none}
+.power:hover{transform:translateY(6px);box-shadow:inset 0 3px 0 #ff9a70,0 clamp(10px,1.300vw,20px) 0 var(--yes-deep)}
+.power:active{transform:translateY(16px);box-shadow:inset 0 3px 0 #ff9a70,0 clamp(0px,.700vw,10px) 0 var(--yes-deep)}
+.power:focus-visible{outline:4px solid var(--lime);outline-offset:5px;border-radius:clamp(22px,2.600vw,40px)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:40px;font-size:var(--small);font-weight:500;color:#c9d2cb}.foot :focus-visible{outline-color:var(--lime)}
+.foot .word{color:var(--white)}
+
+@media (max-width:74rem){
+  .bays{grid-template-columns:1fr 1fr;gap:26px;padding:0}.console::before{display:none}
+  .bays input{display:none}.bays>li{display:flex;flex-direction:column;border-radius:34px;padding:14px 14px 20px;background:linear-gradient(#22271f,var(--body) 30%);box-shadow:inset 0 2px 0 #4a5244,0 12px 0 #060705}
+  .bays .disp,.bays input:not(:checked)~.disp{position:static;visibility:visible;order:-1;flex:1;height:auto;min-height:250px;grid-template-columns:minmax(0,1fr);gap:22px;align-content:center;padding:28px 24px;border-radius:22px}
+  .bays .disp>*{animation:none!important}
+  .bays .cart,.bays .cart:hover,.bays :checked+h3 .cart{transform:none;height:auto;min-height:0;padding:0;background:none;box-shadow:none;cursor:default}.cart::before{display:none}
+  .bays .cart span,.bays :checked+h3 .cart span{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--lime);font-size:1.0625rem}
+  .num{font-size:3.200rem}.big{font-size:1.700rem}.goods{max-width:300px}.bar i{height:34px}
+}
+@media (max-width:56.200rem){
+  .nav .in{min-height:72px;gap:12px}.nav ul{display:none}.nav .btn{padding-inline:15px;font-size:.875rem}.word{font-size:1.15rem;gap:9px}.word img{width:32px;height:32px}
+  .scene .in{display:block;padding-inline:0}
+  .hero{min-height:0;padding:96px var(--gut) 12px}
+  .stage{height:52svh;z-index:2;background:var(--lime);margin-bottom:0}
+  .stage::after{content:"";position:absolute;inset:100% 0 auto;height:26px;background:linear-gradient(var(--lime),transparent)}
+  .dev{width:min(96%,calc(52svh*.86))}
+  .hint{left:3%;top:99%;font-size:.875rem}
+  .part{min-height:62svh;padding:34px var(--gut)}.part p{max-width:36em}
+  .tail{height:38svh}
+  .tell>div{grid-column:1/13}.tell dl{grid-column:1/13;margin-top:48px}
+  .sheet{grid-template-columns:minmax(0,1fr)}.sheet li{border-left:0;border-top:3px solid var(--ink)}.sheet li:first-child{border-top:0}.sheet svg{margin-top:30px}
+  .top2 h2,.top2 .lead{grid-column:1/13}.top2 .lead{margin-top:22px}
+  .rear{grid-template-columns:minmax(0,1fr);border-radius:36px}.legal{grid-template-columns:1fr 1fr}
+  .man h2{grid-column:1/13;position:static;margin-bottom:32px}.man dl{grid-column:1/13}
+}
+@media (max-width:40rem){
+  .lamps{--p:4px;--dot:1.600px}
+  .acts .btn{width:100%}.facts{margin-top:32px;gap:2px 20px}
+  .tell dl,.bays,.legal,.cover ul{grid-template-columns:minmax(0,1fr)}.tell dl{gap:30px}
+  .cover ul{margin-top:14px}.cover li{padding-block:14px}
+  .jack svg{width:96px;height:96px}
+  table,tbody,tr,td,tbody th{display:block;width:auto!important}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{padding-block:18px;border-top:2px solid #c3cbc5}tbody tr>*,tbody tr:last-child .us{border:0;padding:0;border-radius:0}.us{display:table!important;margin:6px 0 10px;padding:6px 12px!important;border-radius:9px!important}.them{padding:0}.them::before{content:"Hosted: ";color:var(--steel-3)}
+  .man dl div{grid-template-columns:minmax(0,1fr);padding-block:20px}
+  .glassy{padding-block:56px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav" id="top"><div class="in">
+  <a class="word" href="#top" aria-label="Fractera, to the top"><img src="../assets/fractera-mark.webp" width="160" height="160" alt="">Fractera</a>
+  <ul><li><a href="#how">How it works</a></li><li><a href="#where">Your data</a></li><li><a href="#ask">Questions</a></li></ul>
+  <a class="btn" href="https://t.me/hello_agentic_world">Get Fractera free</a>
+</div></header>
+
+<main>
+<section class="scene" id="scene"><div class="in">
+  <div class="hero">
+    <h1>Your<br>personal&nbsp;AI<br>assistant<br>in&nbsp;Telegram</h1>
+    <p class="lead">Fractera runs AI agents privately, on your own computer or server.</p>
+    <div class="acts"><a class="btn" href="https://t.me/hello_agentic_world">Get Fractera free</a><a class="btn pale" href="#how">See how it works</a></div>
+    <ul class="facts"><li>Open source</li><li>Your data stays yours</li><li>Works with your Claude plan</li><li>Free</li></ul>
+  </div>
+  <div class="stage">
+    <div class="dev" id="dev" data-on="0" role="group" aria-label="Your assistant as a device of four parts: your computer, your memory, your Telegram and the key that says yes">
+<svg class="ground" viewBox="0 0 800 640" ><g transform="matrix(.866 .5 -.866 .5 353 160)"><rect x="26" y="26" width="480" height="372" rx="48" fill="#8fb011"/></g></svg>
+<svg class="base" viewBox="0 0 800 640" ><g transform="matrix(.866 .5 -.866 .5 353 110)"><defs><linearGradient id="wb" gradientUnits="userSpaceOnUse" x1="14.06" y1="357.94" x2="411.94" y2="-39.94"><stop offset="0" stop-color="#8b9490"/><stop offset="0.02" stop-color="#a9b4af"/><stop offset="0.51" stop-color="#a9b4af"/><stop offset="0.57" stop-color="#dfe6e2"/><stop offset="0.63" stop-color="#7b8681"/><stop offset="0.98" stop-color="#7b8681"/><stop offset="1" stop-color="#626b67"/></linearGradient></defs><path d="M14.06 357.94A48 48 0 0 0 48 372H432A48 48 0 0 0 480 324V48A48 48 0 0 0 465.94 14.06l50 50A48 48 0 0 1 530 98V374A48 48 0 0 1 482 422H98A48 48 0 0 1 64.06 407.94z" fill="url(#wb)"/><rect x="0" y="0" width="480" height="372" rx="48" fill="#c6cfca"/><rect x="1.5" y="1.5" width="477" height="369" rx="46.5" fill="none" stroke="#e3e9e6" stroke-width="3"/></g><g transform="matrix(.866 .5 -.866 .5 353 110)"><clipPath id="p1"><rect x="26" y="274" width="124" height="72" rx="14" /></clipPath><g clip-path="url(#p1)"><rect x="26" y="274" width="124" height="72" rx="14" fill="#8c9792"/><path d="M26 274l12 12v72h-12z" fill="#6f7a75"/><g transform="translate(12 12)"><rect x="26" y="274" width="124" height="72" rx="14" fill="#39413d" class="floor"/><text class="m w" x="30" y="310" font-size="21" >files</text></g></g><clipPath id="p2"><rect x="164" y="274" width="124" height="72" rx="14" /></clipPath><g clip-path="url(#p2)"><rect x="164" y="274" width="124" height="72" rx="14" fill="#8c9792"/><path d="M164 274l12 12v72h-12z" fill="#6f7a75"/><g transform="translate(12 12)"><rect x="164" y="274" width="124" height="72" rx="14" fill="#39413d" class="floor"/><text class="m w" x="168" y="310" font-size="21" >calendar</text></g></g><clipPath id="p3"><rect x="302" y="274" width="124" height="72" rx="14" /></clipPath><g clip-path="url(#p3)"><rect x="302" y="274" width="124" height="72" rx="14" fill="#8c9792"/><path d="M302 274l12 12v72h-12z" fill="#6f7a75"/><g transform="translate(12 12)"><rect x="302" y="274" width="124" height="72" rx="14" fill="#39413d" class="floor"/><text class="m w" x="306" y="310" font-size="21" >keys</text></g></g><clipPath id="p4"><rect x="384" y="26" width="72" height="234" rx="14" /></clipPath><g clip-path="url(#p4)"><rect x="384" y="26" width="72" height="234" rx="14" fill="#8c9792"/><path d="M384 26l12 12v234h-12z" fill="#6f7a75"/><g transform="translate(12 12)"><rect x="384" y="26" width="72" height="234" rx="14" fill="#39413d" class="floor"/><text class="m w" x="0" y="0" font-size="21" transform="translate(424 228) rotate(-90)">sites, shops</text></g></g></g><g transform="matrix(.866 .5 0 1 30.85 296)"><text class="u" x="52" y="33.28" font-size="23" fill="#1b211e">Your computer</text></g><g transform="matrix(.866 -.5 0 1 446.53 536)"><rect x="72" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="93" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="114" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="135" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="156" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="177" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="198" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="219" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="240" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="261" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/><rect x="282" y="13" width="9" height="24" rx="4.500" fill="#2b322e"/></g></svg>
+<svg class="occ o0" viewBox="0 0 800 640" ><g transform="matrix(.866 .5 -.866 .5 353 110)"><rect x="0" y="0" width="480" height="372" rx="48" fill="#0e110d"/></g></svg>
+<svg class="mem" viewBox="0 0 800 640" ><g transform="matrix(.866 .5 -.866 .5 353 82)"><defs><linearGradient id="wm" gradientUnits="userSpaceOnUse" x1="14.06" y1="357.94" x2="411.94" y2="-39.94"><stop offset="0" stop-color="#b5bbb5"/><stop offset="0.02" stop-color="#dde4dd"/><stop offset="0.51" stop-color="#dde4dd"/><stop offset="0.57" stop-color="#ffffff"/><stop offset="0.63" stop-color="#aeb8b0"/><stop offset="0.98" stop-color="#aeb8b0"/><stop offset="1" stop-color="#8b938d"/></linearGradient></defs><path d="M14.06 357.94A48 48 0 0 0 48 372H432A48 48 0 0 0 480 324V48A48 48 0 0 0 465.94 14.06l28 28A48 48 0 0 1 508 76V352A48 48 0 0 1 460 400H76A48 48 0 0 1 42.06 385.94z" fill="url(#wm)"/><rect x="0" y="0" width="480" height="372" rx="48" fill="#f1f5ef"/><rect x="1.5" y="1.5" width="477" height="369" rx="46.5" fill="none" stroke="#ffffff" stroke-width="3"/></g><g transform="matrix(.866 .5 -.866 .5 353 82)"><defs><g id="cell"><path d="M2.34 39.66A8 8 0 0 0 8 42H34A8 8 0 0 0 42 34V8A8 8 0 0 0 39.66 2.34l7 7A8 8 0 0 1 49 15V41A8 8 0 0 1 41 49H15A8 8 0 0 1 9.34 46.66z" fill="#7d8881"/><rect x="0" y="0" width="42" height="42" rx="8" fill="#2a302a" /></g></defs><use href="#cell" x="33" y="31"/><use href="#cell" x="85" y="31"/><use href="#cell" x="137" y="31"/><use href="#cell" x="189" y="31"/><rect class="lit" style="--i:1" x="189" y="31" width="42" height="42" rx="8"/><use href="#cell" x="241" y="31"/><use href="#cell" x="293" y="31"/><use href="#cell" x="345" y="31"/><use href="#cell" x="397" y="31"/><use href="#cell" x="33" y="83"/><use href="#cell" x="85" y="83"/><use href="#cell" x="137" y="83"/><use href="#cell" x="189" y="83"/><use href="#cell" x="241" y="83"/><rect class="lit" style="--i:2" x="241" y="83" width="42" height="42" rx="8"/><use href="#cell" x="293" y="83"/><use href="#cell" x="345" y="83"/><use href="#cell" x="397" y="83"/><use href="#cell" x="33" y="135"/><use href="#cell" x="85" y="135"/><use href="#cell" x="137" y="135"/><use href="#cell" x="189" y="135"/><use href="#cell" x="241" y="135"/><use href="#cell" x="293" y="135"/><rect class="lit" style="--i:3" x="293" y="135" width="42" height="42" rx="8"/><use href="#cell" x="345" y="135"/><use href="#cell" x="397" y="135"/><use href="#cell" x="33" y="187"/><use href="#cell" x="85" y="187"/><use href="#cell" x="137" y="187"/><use href="#cell" x="189" y="187"/><use href="#cell" x="241" y="187"/><use href="#cell" x="293" y="187"/><use href="#cell" x="345" y="187"/><use href="#cell" x="397" y="187"/><rect class="lit" style="--i:9" x="397" y="187" width="42" height="42" rx="8"/><use href="#cell" x="33" y="239"/><use href="#cell" x="85" y="239"/><rect class="lit" style="--i:4" x="85" y="239" width="42" height="42" rx="8"/><use href="#cell" x="137" y="239"/><use href="#cell" x="189" y="239"/><rect class="lit" style="--i:5" x="189" y="239" width="42" height="42" rx="8"/><use href="#cell" x="241" y="239"/><use href="#cell" x="293" y="239"/><rect class="lit" style="--i:6" x="293" y="239" width="42" height="42" rx="8"/><use href="#cell" x="345" y="239"/><use href="#cell" x="397" y="239"/><rect class="lit" style="--i:10" x="397" y="239" width="42" height="42" rx="8"/><use href="#cell" x="33" y="291"/><use href="#cell" x="85" y="291"/><use href="#cell" x="137" y="291"/><rect class="lit" style="--i:7" x="137" y="291" width="42" height="42" rx="8"/><use href="#cell" x="189" y="291"/><use href="#cell" x="241" y="291"/><use href="#cell" x="293" y="291"/><use href="#cell" x="345" y="291"/><rect class="lit" style="--i:8" x="345" y="291" width="42" height="42" rx="8"/><use href="#cell" x="397" y="291"/></g><g transform="matrix(.866 .5 0 1 30.85 268)"><text class="u" x="52" y="20.48" font-size="18" fill="#1b211e">Your memory</text></g></svg>
+<svg class="occ o1" viewBox="0 0 800 640" ><g transform="matrix(.866 .5 -.866 .5 353 82)"><rect x="0" y="0" width="480" height="372" rx="48" fill="#0e110d"/></g></svg>
+<svg class="face" viewBox="0 0 800 640" ><g transform="matrix(.866 .5 -.866 .5 353 36)"><defs><linearGradient id="wf" gradientUnits="userSpaceOnUse" x1="14.06" y1="357.94" x2="411.94" y2="-39.94"><stop offset="0" stop-color="#1f231d"/><stop offset="0.02" stop-color="#262b23"/><stop offset="0.51" stop-color="#262b23"/><stop offset="0.57" stop-color="#59624f"/><stop offset="0.63" stop-color="#0b0d0a"/><stop offset="0.98" stop-color="#0b0d0a"/><stop offset="1" stop-color="#090a08"/></linearGradient></defs><path d="M14.06 357.94A48 48 0 0 0 48 372H432A48 48 0 0 0 480 324V48A48 48 0 0 0 465.94 14.06l46 46A48 48 0 0 1 526 94V370A48 48 0 0 1 478 418H94A48 48 0 0 1 60.06 403.94z" fill="url(#wf)"/><rect x="0" y="0" width="480" height="372" rx="48" fill="#171a15"/><rect x="1.5" y="1.5" width="477" height="369" rx="46.5" fill="none" stroke="#343a30" stroke-width="3"/></g><g transform="matrix(.866 .5 -.866 .5 353 36)"><clipPath id="p5"><rect x="30" y="30" width="420" height="196" rx="22" /></clipPath><g clip-path="url(#p5)"><rect x="30" y="30" width="420" height="196" rx="22" fill="#2b3028"/><path d="M30 30l8 8v196h-8z" fill="#1d211b"/><g transform="translate(8 8)"><rect x="30" y="30" width="420" height="196" rx="22" fill="#070906" class="glass"/><g class="lines"><text class="m tag" x="54" y="66" font-size="19">Posts</text><text class="m l1" x="54" y="112" font-size="28">Your post is ready.</text><text class="m l2" x="54" y="150" font-size="28">Publish it?</text><text class="m l3" x="54" y="188" font-size="28"></text></g><path class="glare" d="M300 22h70l-190 204h-70z" fill="#fff" opacity=".05"/></g></g><rect x="23" y="243" width="214" height="106" rx="31" fill="#030403"/><rect x="249" y="249" width="96" height="96" rx="27" fill="#030403"/><rect x="355" y="249" width="96" height="96" rx="27" fill="#030403"/><g transform="translate(-10 -10)"><path d="M261.15 332.85A21 21 0 0 0 276 339H318A21 21 0 0 0 339 318V276A21 21 0 0 0 332.85 261.15l10 10A21 21 0 0 1 349 286V328A21 21 0 0 1 328 349H286A21 21 0 0 1 271.15 342.85z" fill="#14170f"/><rect x="255" y="255" width="84" height="84" rx="21" fill="#30362c" /><path d="M367.15 332.85A21 21 0 0 0 382 339H424A21 21 0 0 0 445 318V276A21 21 0 0 0 438.85 261.15l10 10A21 21 0 0 1 455 286V328A21 21 0 0 1 434 349H392A21 21 0 0 1 377.15 342.85z" fill="#14170f"/><rect x="361" y="255" width="84" height="84" rx="21" fill="#30362c" /><path transform="translate(297 293)" d="M0-18a8 8 0 0 1 8 8v12a8 8 0 0 1-16 0v-12a8 8 0 0 1 8-8zM-16 2a16 16 0 0 0 32 0M0 18v9" fill="none" stroke="#f1f5ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(403 297)" d="M20 0a20 20 0 1 1-40 0 20 20 0 0 1 40 0zM0-11V1l8 6" fill="none" stroke="#f1f5ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="matrix(.866 .5 0 1 30.85 222)"><text class="u" x="52" y="31.28" font-size="23" fill="#c8f031">Your Telegram</text></g><g transform="matrix(.866 -.5 0 1 446.53 462)"><text class="u" x="320" y="31" font-size="20" fill="#aab3ad" text-anchor="end">Fractera</text><circle cx="62" cy="23" r="5" fill="#c8f031"/></g></svg>
+<svg class="key" viewBox="0 0 800 640" ><g transform="matrix(.866 .5 -.866 .5 353 14)"><defs><linearGradient id="wk" gradientUnits="userSpaceOnUse" x1="37.03" y1="334.97" x2="168.97" y2="203.03"><stop offset="0" stop-color="#af360b"/><stop offset="0.04" stop-color="#d6420d"/><stop offset="0.61" stop-color="#d6420d"/><stop offset="0.7" stop-color="#ff9a70"/><stop offset="0.8" stop-color="#9c2a03"/><stop offset="0.96" stop-color="#9c2a03"/><stop offset="1" stop-color="#7d2202"/></linearGradient><clipPath id="krest"><path d="M37.03 334.97A24 24 0 0 0 54 342H206A24 24 0 0 0 230 318V274A24 24 0 0 0 222.97 257.03l22 22A24 24 0 0 1 252 296V340A24 24 0 0 1 228 364H76A24 24 0 0 1 59.03 356.97z"/><rect x="30" y="250" width="200" height="92" rx="24" /></clipPath></defs><g class="yes" id="yes" role="button" tabindex="0" aria-label="Yes, publish it"><rect class="ring" x="17" y="237" width="226" height="118" rx="37"/><g clip-path="url(#krest)"><g class="cap"><path d="M37.03 334.97A24 24 0 0 0 54 342H206A24 24 0 0 0 230 318V274A24 24 0 0 0 222.97 257.03l22 22A24 24 0 0 1 252 296V340A24 24 0 0 1 228 364H76A24 24 0 0 1 59.03 356.97z" fill="url(#wk)"/><rect x="30" y="250" width="200" height="92" rx="24" fill="#ff5a1f"/><rect x="31.5" y="251.5" width="197" height="89" rx="22.5" fill="none" stroke="#ff9a70" stroke-width="3"/><text class="u" x="130" y="313" font-size="48" text-anchor="middle" style="font-weight:800" fill="#0e110d">YES</text></g></g></g></g></svg>
+      <p class="hint">The orange key is you. Press it.</p>
+    </div>
+    <p class="sr" id="said" aria-live="polite"></p>
+  </div>
+  <article class="part"><h2>Your data stays yours.</h2><p>Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server.</p></article>
+  <article class="part"><h2>Smart memory. Focused AI.</h2><p>Fractera comes with a built-in memory. It remembers what matters, finds it by meaning and gives the AI only what the task needs. It works with the Claude subscription you may already pay for.</p></article>
+  <article class="part"><h2>Lives in Telegram.</h2><p>Text it or send a voice note. Each topic gets its own section in a Telegram mini app, created by the Fractera agent once you install it. Files, tasks and notes are one tap away.</p></article>
+  <article class="part"><h2>Knows you. Acts for you.</h2><p>It learns your habits, people and priorities and keeps the right context for every task. It brings things up before you ask, and asks before it acts.</p></article>
+  <div class="tail" id="tail" aria-hidden="true"></div>
+</div></section>
+
+<section class="night">
+  <div class="lamps" id="lamps"><div class="in"><h2><span style="--i:0">Your best ideas </span><span style="--i:1">don’t keep </span><span style="--i:2">office hours.</span></h2></div></div>
+  <div class="in tell">
+    <div><p>Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch.</p><p>Fractera is built for that rhythm, so you can switch in a second and never lose the thread.</p></div>
+    <dl>
+      <div><dt>Think anywhere.</dt><dd>Talk an idea through on a walk. It’s waiting, organised, when you sit down.</dd></div>
+      <div><dt>Switch without friction.</dt><dd>Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</dd></div>
+      <div><dt>Carry less in your head.</dt><dd>It remembers, so you can focus on creating.</dd></div>
+      <div><dt>Spend smarter.</dt><dd>The AI reads what the task needs and skips the rest.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="does"><div class="in">
+  <h2 id="does">What it does</h2>
+  <div class="console"><ul class="bays" aria-labelledby="does">
+    <li><input type="radio" name="bay" id="c1" checked><h3><label class="cart" for="c1"><span>Reminds you at the right time and place</span></label></h3>
+      <div class="disp"><div><b class="num">17:30</b><p>Call the plumber<small>Today</small></p></div><div><b class="num">300 m</b><p>Pick up the flyers<small>When you open the app near the print shop</small></p></div></div></li>
+    <li><input type="radio" name="bay" id="c2"><h3><label class="cart" for="c2"><span>Builds sites and shops on your domain</span></label></h3>
+      <div class="disp"><div><p class="sub">shop.example.com</p><b class="big">Autumn candles, poured by hand</b></div><div class="goods" aria-hidden="true"><svg viewBox="0 0 120 250"><path d="M60 78c11 13 15 20 15 28a15 15 0 0 1-30 0c0-8 4-15 15-28z" fill="#ff5a1f"/><path d="M60 118v14" stroke="#a9b4ac" stroke-width="5" stroke-linecap="round"/><path d="M18 138v98a42 13 0 0 0 84 0v-98z" fill="#c8f031"/><ellipse cx="60" cy="138" rx="42" ry="13" fill="#e6ff8a"/></svg><svg viewBox="0 0 120 250"><path d="M60 30c11 13 15 20 15 28a15 15 0 0 1-30 0c0-8 4-15 15-28z" fill="#ff5a1f"/><path d="M60 70v14" stroke="#a9b4ac" stroke-width="5" stroke-linecap="round"/><path d="M27 90v146a33 13 0 0 0 66 0v-146z" fill="#eef1ec"/><ellipse cx="60" cy="90" rx="33" ry="13" fill="#ffffff"/></svg><svg viewBox="0 0 120 250"><path d="M60 106c11 13 15 20 15 28a15 15 0 0 1-30 0c0-8 4-15 15-28z" fill="#ff5a1f"/><path d="M60 146v14" stroke="#a9b4ac" stroke-width="5" stroke-linecap="round"/><path d="M12 166v70a48 13 0 0 0 96 0v-70z" fill="#7d8881"/><ellipse cx="60" cy="166" rx="48" ry="13" fill="#aab3ad"/></svg></div></div></li>
+    <li><input type="radio" name="bay" id="c3"><h3><label class="cart" for="c3"><span>Writes posts, tracks competitors, crunches data</span></label></h3>
+      <div class="disp"><div><b class="big">Why we stopped doing discounts</b><p class="sub">A draft in your voice. It waits for your yes.</p></div><div class="plans"><p>A competitor changed prices<small>Three plans became two.</small></p><i style="width:46%"></i><i class="go" style="width:66%"></i><i class="us" style="width:92%"></i></div></div></li>
+    <li><input type="radio" name="bay" id="c4"><h3><label class="cart" for="c4"><span>Runs your projects and to-dos</span></label></h3>
+      <div class="disp"><div><b class="big">New studio</b><p class="sub">Two things done, one to go</p></div><ul class="todo"><li class="was"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f031"/><path d="m8 15.500 5 5 9-11" fill="none" stroke="#0e110d" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Sign the lease</li><li class="was"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c8f031"/><path d="m8 15.500 5 5 9-11" fill="none" stroke="#0e110d" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Book the electrician</li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1.500" y="1.500" width="27" height="27" rx="7" fill="none" stroke="#a9b4ac" stroke-width="3"/></svg>Choose the tiles, due Friday</li></ul></div></li>
+    <li><input type="radio" name="bay" id="c5"><h3><label class="cart" for="c5"><span>Turns books into courses</span></label></h3>
+      <div class="disp"><div><p class="sub">Lesson 3 of 9</p><b class="big">The first habit</b></div><div><div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>From chapter two of the book you sent. Ten minutes, then a short test.</p></div></div></li>
+    <li><input type="radio" name="bay" id="c6"><h3><label class="cart" for="c6"><span>Shops for you, and you press the pay button</span></label></h3>
+      <div class="disp"><div><b class="big">Coffee beans, two bags</b><p class="sub">The order is filled in and waiting in your browser.</p></div><p class="last">The last button is yours</p></div></li>
+  </ul></div>
+</div></section>
+
+<section class="how" id="how"><div class="in">
+  <h2>Ready in 3 steps.</h2>
+  <ol class="sheet">
+    <li><b aria-hidden="true">1</b><svg viewBox="0 0 400 330" role="img" aria-label="A laptop: one link is handed to Claude on your computer"><g transform="matrix(.866 .5 -.866 .5 160 134)"><defs><linearGradient id="s1" gradientUnits="userSpaceOnUse" x1="3.81" y1="132.19" x2="162.19" y2="-26.19"><stop offset="0" stop-color="#8b9490"/><stop offset="0.02" stop-color="#a9b4af"/><stop offset="0.55" stop-color="#a9b4af"/><stop offset="0.59" stop-color="#e6ece9"/><stop offset="0.64" stop-color="#7b8681"/><stop offset="0.98" stop-color="#7b8681"/><stop offset="1" stop-color="#626b67"/></linearGradient></defs><path d="M3.81 132.19A13 13 0 0 0 13 136H183A13 13 0 0 0 196 123V13A13 13 0 0 0 192.19 3.81l12 12A13 13 0 0 1 208 25V135A13 13 0 0 1 195 148H25A13 13 0 0 1 15.81 144.19z" fill="url(#s1)"/><rect x="0" y="0" width="196" height="136" rx="13" fill="#c6cfca"/><rect x="1" y="1" width="194" height="134" rx="12" fill="none" stroke="#e3e9e6" stroke-width="2"/><rect x="16" y="12" width="164" height="66" rx="7" fill="#2a302a"/><rect x="21" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="36.6" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="52.2" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="67.8" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="83.4" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="99" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="114.6" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="130.2" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="145.8" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="161.4" y="17" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="21" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="36.6" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="52.2" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="67.8" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="83.4" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="99" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="114.6" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="130.2" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="145.8" y="31.6" width="12.6" height="11" rx="2.5" fill="#c8f031"/><rect x="161.4" y="31.6" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="21" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="36.6" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="52.2" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="67.8" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="83.4" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="99" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="114.6" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="130.2" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="145.8" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="161.4" y="46.2" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="21" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="36.6" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="52.2" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="67.8" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="83.4" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="99" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="114.6" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="130.2" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="145.8" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="161.4" y="60.8" width="12.6" height="11" rx="2.5" fill="#59635b"/><rect x="66" y="88" width="64" height="38" rx="6" fill="#b1bbb6"/></g><g transform="matrix(.866 .5 0 1 160 12)"><g transform="translate(7.79 -4.50)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#5f6a65"/></g><g transform="translate(6.93 -4.00)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#7b8681"/></g><g transform="translate(6.06 -3.50)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#7b8681"/></g><g transform="translate(5.20 -3.00)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#7b8681"/></g><g transform="translate(4.33 -2.50)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#7b8681"/></g><g transform="translate(3.46 -2.00)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#7b8681"/></g><g transform="translate(2.60 -1.50)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#7b8681"/></g><g transform="translate(1.73 -1.00)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#7b8681"/></g><g transform="translate(0.87 -0.50)"><rect x="0" y="0" width="196" height="122" rx="11" fill="#7b8681"/></g><rect x="0" y="0" width="196" height="122" rx="11" fill="#14170f"/><rect x="8" y="8" width="180" height="106" rx="6" fill="#070906"/><text class="m" x="20" y="32" font-size="14" fill="#98a29c" >Claude</text><rect x="20" y="44" width="132" height="32" rx="10" fill="#c8f031"/><path d="M36 60h10M33 55h-1a5 5 0 0 0 0 10h2M49 55h1a5 5 0 0 1 0 10h-2" fill="none" stroke="#0e110d" stroke-width="2.600" stroke-linecap="round"/><text class="m" x="64" y="65" font-size="15" fill="#0e110d" >one link</text><text class="m" x="20" y="99" font-size="14" fill="#f1f5ef" >Setting it up…</text></g></svg><h3>Install.</h3><p>Give Claude on your computer one link. It sets Fractera up for you.</p></li>
+    <li><b aria-hidden="true">2</b><svg viewBox="0 0 400 330" role="img" aria-label="Two cards go into the device: your Claude subscription and your Telegram bot"><g transform="matrix(.866 .5 -.866 .5 122 82)"><defs><linearGradient id="s2" gradientUnits="userSpaceOnUse" x1="5.56" y1="122.44" x2="140.44" y2="-12.44"><stop offset="0" stop-color="#8b9490"/><stop offset="0.03" stop-color="#a9b4af"/><stop offset="0.5" stop-color="#a9b4af"/><stop offset="0.57" stop-color="#e6ece9"/><stop offset="0.64" stop-color="#7b8681"/><stop offset="0.97" stop-color="#7b8681"/><stop offset="1" stop-color="#626b67"/></linearGradient></defs><path d="M5.56 122.44A19 19 0 0 0 19 128H145A19 19 0 0 0 164 109V19A19 19 0 0 0 158.44 5.56l22 22A19 19 0 0 1 186 41V131A19 19 0 0 1 167 150H41A19 19 0 0 1 27.56 144.44z" fill="url(#s2)"/><rect x="0" y="0" width="164" height="128" rx="19" fill="#c6cfca"/></g><g transform="matrix(.866 .5 -.866 .5 122 71)"><defs><linearGradient id="s3" gradientUnits="userSpaceOnUse" x1="5.56" y1="122.44" x2="140.44" y2="-12.44"><stop offset="0" stop-color="#b5bbb5"/><stop offset="0.03" stop-color="#dde4dd"/><stop offset="0.5" stop-color="#dde4dd"/><stop offset="0.57" stop-color="#ffffff"/><stop offset="0.64" stop-color="#aeb8b0"/><stop offset="0.97" stop-color="#aeb8b0"/><stop offset="1" stop-color="#8b938d"/></linearGradient></defs><path d="M5.56 122.44A19 19 0 0 0 19 128H145A19 19 0 0 0 164 109V19A19 19 0 0 0 158.44 5.56l11 11A19 19 0 0 1 175 30V120A19 19 0 0 1 156 139H30A19 19 0 0 1 16.56 133.44z" fill="url(#s3)"/><rect x="0" y="0" width="164" height="128" rx="19" fill="#f1f5ef"/></g><g transform="matrix(.866 .5 -.866 .5 122 52)"><defs><linearGradient id="s4" gradientUnits="userSpaceOnUse" x1="5.56" y1="122.44" x2="140.44" y2="-12.44"><stop offset="0" stop-color="#1f231d"/><stop offset="0.03" stop-color="#262b23"/><stop offset="0.5" stop-color="#262b23"/><stop offset="0.57" stop-color="#59624f"/><stop offset="0.64" stop-color="#0b0d0a"/><stop offset="0.97" stop-color="#0b0d0a"/><stop offset="1" stop-color="#090a08"/></linearGradient></defs><path d="M5.56 122.44A19 19 0 0 0 19 128H145A19 19 0 0 0 164 109V19A19 19 0 0 0 158.44 5.56l19 19A19 19 0 0 1 183 38V128A19 19 0 0 1 164 147H38A19 19 0 0 1 24.56 141.44z" fill="url(#s4)"/><rect x="0" y="0" width="164" height="128" rx="19" fill="#171a15"/><rect x="1" y="1" width="162" height="126" rx="18" fill="none" stroke="#343a30" stroke-width="2"/><rect x="11" y="11" width="142" height="66" rx="9" fill="#070906"/><text class="m" x="22" y="34" font-size="13" fill="#c8f031" >Waiting for</text><text class="m" x="22" y="52" font-size="13" fill="#c8f031" >your AI.</text><defs><linearGradient id="s5" gradientUnits="userSpaceOnUse" x1="14.34" y1="111.66" x2="56.66" y2="69.34"><stop offset="0" stop-color="#af360b"/><stop offset="0.04" stop-color="#d6420d"/><stop offset="0.63" stop-color="#d6420d"/><stop offset="0.72" stop-color="#ff9a70"/><stop offset="0.82" stop-color="#9c2a03"/><stop offset="0.96" stop-color="#9c2a03"/><stop offset="1" stop-color="#7d2202"/></linearGradient></defs><path d="M14.34 111.66A8 8 0 0 0 20 114H70A8 8 0 0 0 78 106V94A8 8 0 0 0 75.66 88.34l5 5A8 8 0 0 1 83 99V111A8 8 0 0 1 75 119H25A8 8 0 0 1 19.34 116.66z" fill="url(#s5)"/><rect x="12" y="86" width="66" height="28" rx="8" fill="#ff5a1f"/><defs><linearGradient id="s6" gradientUnits="userSpaceOnUse" x1="90.34" y1="111.66" x2="113.66" y2="88.34"><stop offset="0" stop-color="#10130c"/><stop offset="0.07" stop-color="#14170f"/><stop offset="0.33" stop-color="#14170f"/><stop offset="0.5" stop-color="#30362c"/><stop offset="0.67" stop-color="#0b0d0a"/><stop offset="0.93" stop-color="#0b0d0a"/><stop offset="1" stop-color="#090a08"/></linearGradient></defs><path d="M90.34 111.66A8 8 0 0 0 96 114H108A8 8 0 0 0 116 106V94A8 8 0 0 0 113.66 88.34l4 4A8 8 0 0 1 120 98V110A8 8 0 0 1 112 118H100A8 8 0 0 1 94.34 115.66z" fill="url(#s6)"/><rect x="88" y="86" width="28" height="28" rx="8" fill="#30362c"/><defs><linearGradient id="s7" gradientUnits="userSpaceOnUse" x1="126.34" y1="111.66" x2="149.66" y2="88.34"><stop offset="0" stop-color="#10130c"/><stop offset="0.07" stop-color="#14170f"/><stop offset="0.33" stop-color="#14170f"/><stop offset="0.5" stop-color="#30362c"/><stop offset="0.67" stop-color="#0b0d0a"/><stop offset="0.93" stop-color="#0b0d0a"/><stop offset="1" stop-color="#090a08"/></linearGradient></defs><path d="M126.34 111.66A8 8 0 0 0 132 114H144A8 8 0 0 0 152 106V94A8 8 0 0 0 149.66 88.34l4 4A8 8 0 0 1 156 98V110A8 8 0 0 1 148 118H136A8 8 0 0 1 130.34 115.66z" fill="url(#s7)"/><rect x="124" y="86" width="28" height="28" rx="8" fill="#30362c"/></g><g transform="matrix(.866 -.5 0 1 153.18 198)"><rect x="16" y="29" width="42" height="8" rx="3" fill="#1b211e"/><rect x="76" y="29" width="42" height="8" rx="3" fill="#1b211e"/></g><g transform="matrix(.866 .5 -.866 .5 122 88)"><path d="M164 31h34" stroke="#0e110d" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/><defs><linearGradient id="s8" gradientUnits="userSpaceOnUse" x1="208.64" y1="55.36" x2="282.36" y2="-18.36"><stop offset="0" stop-color="#1f231d"/><stop offset="0.03" stop-color="#262b23"/><stop offset="0.61" stop-color="#262b23"/><stop offset="0.67" stop-color="#59624f"/><stop offset="0.73" stop-color="#0b0d0a"/><stop offset="0.97" stop-color="#0b0d0a"/><stop offset="1" stop-color="#090a08"/></linearGradient></defs><path d="M208.64 55.36A9 9 0 0 0 215 58H301A9 9 0 0 0 310 49V13A9 9 0 0 0 307.36 6.64l6 6A9 9 0 0 1 316 19V55A9 9 0 0 1 307 64H221A9 9 0 0 1 214.64 61.36z" fill="url(#s8)"/><rect x="206" y="4" width="104" height="54" rx="9" fill="#171a15"/><text class="m" x="220" y="38" font-size="18" fill="#f1f5ef" >Claude</text><rect x="206" y="16" width="8" height="30" rx="2" fill="#e2c15a"/></g><g transform="matrix(.866 .5 -.866 .5 122 88)"><path d="M164 95h34" stroke="#0e110d" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/><defs><linearGradient id="s9" gradientUnits="userSpaceOnUse" x1="208.64" y1="119.36" x2="282.36" y2="45.64"><stop offset="0" stop-color="#819d19"/><stop offset="0.03" stop-color="#9dbf1e"/><stop offset="0.61" stop-color="#9dbf1e"/><stop offset="0.67" stop-color="#e3ff6e"/><stop offset="0.73" stop-color="#7d991a"/><stop offset="0.97" stop-color="#7d991a"/><stop offset="1" stop-color="#647a15"/></linearGradient></defs><path d="M208.64 119.36A9 9 0 0 0 215 122H301A9 9 0 0 0 310 113V77A9 9 0 0 0 307.36 70.64l6 6A9 9 0 0 1 316 83V119A9 9 0 0 1 307 128H221A9 9 0 0 1 214.64 125.36z" fill="url(#s9)"/><rect x="206" y="68" width="104" height="54" rx="9" fill="#c8f031"/><text class="m" x="220" y="102" font-size="18" fill="#0e110d" >bot</text><rect x="206" y="80" width="8" height="30" rx="2" fill="#e2c15a"/></g></svg><h3>Connect your AI.</h3><p>Your Claude subscription, Pro or higher, and a Telegram bot of your own.</p></li>
+    <li><b aria-hidden="true">3</b><svg viewBox="0 0 400 330" role="img" aria-label="A phone with the chat: the assistant asks, and the orange key says yes"><g transform="matrix(.866 .5 -.866 .5 246 58)"><defs><linearGradient id="s10" gradientUnits="userSpaceOnUse" x1="7.03" y1="240.97" x2="189.97" y2="58.03"><stop offset="0" stop-color="#1f231d"/><stop offset="0.03" stop-color="#262b23"/><stop offset="0.3" stop-color="#262b23"/><stop offset="0.36" stop-color="#59624f"/><stop offset="0.43" stop-color="#0b0d0a"/><stop offset="0.97" stop-color="#0b0d0a"/><stop offset="1" stop-color="#090a08"/></linearGradient></defs><path d="M7.03 240.97A24 24 0 0 0 24 248H122A24 24 0 0 0 146 224V24A24 24 0 0 0 138.97 7.03l14 14A24 24 0 0 1 160 38V238A24 24 0 0 1 136 262H38A24 24 0 0 1 21.03 254.97z" fill="url(#s10)"/><rect x="0" y="0" width="146" height="248" rx="24" fill="#171a15"/><rect x="1" y="1" width="144" height="246" rx="23" fill="none" stroke="#343a30" stroke-width="2"/><rect x="9" y="9" width="128" height="230" rx="16" fill="#eef1ec"/><text class="m" x="22" y="33" font-size="13" fill="#0e110d" >Fractera</text><rect x="9" y="42" width="128" height="1.5" rx="0" fill="#aab3ad"/><rect x="18" y="54" width="96" height="43" rx="10" fill="#ffffff"/><text class="m" x="27" y="72" font-size="11.5" fill="#0e110d" >The site is</text><text class="m" x="27" y="87" font-size="11.5" fill="#0e110d" >ready. Open?</text><rect x="48" y="106" width="81" height="28" rx="10" fill="#c8f031"/><text class="m" x="57" y="124" font-size="11.5" fill="#0e110d" >Show me.</text><rect x="18" y="143" width="100" height="43" rx="10" fill="#ffffff"/><text class="m" x="27" y="161" font-size="11.5" fill="#0e110d" >Here it is.</text><text class="m" x="27" y="176" font-size="11.5" fill="#0e110d" >Publish it?</text><g transform="translate(-5 -5)"><defs><linearGradient id="s11" gradientUnits="userSpaceOnUse" x1="25.93" y1="231.07" x2="92.07" y2="164.93"><stop offset="0" stop-color="#af360b"/><stop offset="0.03" stop-color="#d6420d"/><stop offset="0.71" stop-color="#d6420d"/><stop offset="0.79" stop-color="#ff9a70"/><stop offset="0.86" stop-color="#9c2a03"/><stop offset="0.97" stop-color="#9c2a03"/><stop offset="1" stop-color="#7d2202"/></linearGradient></defs><path d="M25.93 231.07A10 10 0 0 0 33 234H123A10 10 0 0 0 133 224V210A10 10 0 0 0 130.07 202.93l7 7A10 10 0 0 1 140 217V231A10 10 0 0 1 130 241H40A10 10 0 0 1 32.93 238.07z" fill="url(#s11)"/><rect x="23" y="200" width="110" height="34" rx="10" fill="#ff5a1f"/><rect x="24" y="201" width="108" height="32" rx="9" fill="none" stroke="#ff9a70" stroke-width="2"/><text class="u" x="78" y="224" font-size="18" text-anchor="middle" fill="#0e110d" style="font-weight:800">YES</text></g></g></svg><h3>Chat in Telegram.</h3><p>That’s it.</p></li>
+  </ol>
+  <p class="guide"><a href="https://t.me/hello_agentic_world">Open the step-by-step guide in Telegram</a><a href="https://github.com/Fractera/web4-node-starter-kit">Read the code on GitHub</a></p>
+</div></section>
+
+<section class="where" id="where"><div class="in">
+  <div class="top2"><h2>Your assistant lives with you.</h2><p class="lead">Most AI assistants run in their company’s cloud. Fractera runs on yours: your home computer, or a server you rent.</p></div>
+  <div class="rear">
+    <div class="cover"><h3>Stays inside</h3><ul><li>Everything it remembers</li><li>Your projects and files</li><li>Your keys and passwords</li><li>Your sites and shops</li></ul></div>
+    <div class="jacks">
+      <div class="jack"><div><h3>Telegram</h3><p>gets what you send in the chat.</p></div><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="60" fill="#0b0d0a"/><circle cx="62" cy="62" r="50" fill="none" stroke="#5d675c" stroke-width="6"/><circle cx="62" cy="62" r="34" fill="#050604"/><g fill="none" stroke-linecap="round"><path d="M62 70V160C62 250 92 250 160 250H2200" stroke="#7d991a" stroke-width="22"/><path d="M62 70V160C62 250 92 250 160 250H2200" stroke="#c8f031" stroke-width="14" transform="translate(-2 -2)"/></g><rect x="38" y="34" width="48" height="76" rx="13" fill="#9dbf1e"/><rect x="38" y="34" width="44" height="72" rx="13" fill="#c8f031"/><path d="M48 86h24M48 94h24" stroke="#7d991a" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <div class="jack"><div><h3>Claude</h3><p>gets what a task needs.</p></div><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="60" fill="#0b0d0a"/><circle cx="62" cy="62" r="50" fill="none" stroke="#5d675c" stroke-width="6"/><circle cx="62" cy="62" r="34" fill="#050604"/><g fill="none" stroke-linecap="round"><path d="M62 70V114C62 204 92 204 160 204H2200" stroke="#7d991a" stroke-width="22"/><path d="M62 70V114C62 204 92 204 160 204H2200" stroke="#c8f031" stroke-width="14" transform="translate(-2 -2)"/></g><rect x="38" y="34" width="48" height="76" rx="13" fill="#9dbf1e"/><rect x="38" y="34" width="44" height="72" rx="13" fill="#c8f031"/><path d="M48 86h24M48 94h24" stroke="#7d991a" stroke-width="4" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+  <dl class="legal">
+    <div><dt>Open code.</dt><dd>Anyone can check what it does.</dd></div>
+    <div><dt>Asks first.</dt><dd>Nothing is paid, posted or sent without your yes.</dd></div>
+    <div><dt>Your keys.</dt><dd>AI accounts and passwords stay with you.</dd></div>
+    <div><dt>Your memory.</dt><dd>See what it remembers, with the date and the source.</dd></div>
+  </dl>
+</div></section>
+
+<section class="spec"><div class="in">
+  <h2>Why not a hosted assistant?</h2>
+  <table>
+    <thead><tr><th scope="col">&nbsp;</th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your data</th><td class="us">Stays with you</td><td class="them">In their cloud</td></tr>
+      <tr><th scope="row">Code</th><td class="us">Open</td><td class="them">Usually closed</td></tr>
+      <tr><th scope="row">AI model</th><td class="us">You pick, from the Claude family</td><td class="them">What the service offers</td></tr>
+      <tr><th scope="row">Price</th><td class="us">Free, on your own Claude plan</td><td class="them">Usually a monthly fee</td></tr>
+      <tr><th scope="row">Your topics</th><td class="us">Each in its own space</td><td class="them">Depends on the service</td></tr>
+      <tr><th scope="row">Access</th><td class="us">Install today</td><td class="them">An account with the company</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="man" id="ask"><div class="in">
+  <h2>Before you install</h2>
+  <dl>
+    <div><dt>Do I need a server?</dt><dd>No. A home computer works. Use a server if you want it on 24/7.</dd></div>
+    <div><dt>Do I need to code?</dt><dd>No. You give Claude one link to install, then it’s just Telegram.</dd></div>
+    <div><dt>Which AI models work?</dt><dd>Claude: Haiku, Sonnet and Opus. Pick a different one for each kind of task.</dd></div>
+    <div><dt>What computer do I need?</dt><dd>8&nbsp;GB of memory. 16&nbsp;GB is better.</dd></div>
+    <div><dt>Can my team use it?</dt><dd>Yes. Shared work spaces with roles.</dd></div>
+    <div><dt>Is it really free?</dt><dd>Yes. You pay only for your Claude subscription, and for a server if you rent one.</dd></div>
+    <div><dt>What does Telegram see?</dt><dd>What you send in the chat. The memory and your project files are stored on your computer, and Claude receives what a task needs.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<section class="own"><div class="plate"><div class="in">
+  <div class="glassy"><h2><span>Your assistant.</span><span>Finally yours.</span></h2></div>
+  <div class="slot"><a class="power" href="https://t.me/hello_agentic_world">Get Fractera free<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12v36M29 25a34 34 0 1 0 42 0" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg></a></div>
+  <footer class="foot"><span class="word">Fractera</span><span>Open source, MIT licence</span><a href="https://t.me/hello_agentic_world">Telegram</a><a href="https://github.com/Fractera/web4-node-starter-kit">GitHub</a></footer>
+</div></div></section>
+
+<script>
+(() => {
+  const $ = (q, r = document) => r.querySelector(q), all = (q, r = document) => [...r.querySelectorAll(q)];
+  const dev = $("#dev"), parts = all(".part"), tail = $("#tail"), still = matchMedia("(prefers-reduced-motion: reduce)"), low = matchMedia("(max-width: 56.2rem)");
+  const layer = Object.fromEntries(["ground", "base", "o0", "mem", "o1", "face", "key"].map((c) => [c, $("svg." + c, dev)]));
+  const clamp = (v) => Math.min(1, Math.max(0, v)), soft = (v) => v * v * (3 - 2 * v);
+
+  // the display: a question, the visitor's yes, an answer
+  const lines = all(".lines text", dev), yes = $("#yes"), said = $("#said");
+  const asks = [
+    { tag: "Posts", q: ["Your post is ready.", "Publish it?"], a: ["Published.", "I’ll tell you", "how it does."], act: "publish it" },
+    { tag: "Home", q: ["Mum’s birthday is", "on Saturday.", "Peonies again?"], a: ["The order is", "filled in.", "You press pay."], act: "peonies again" },
+    { tag: "Work", q: ["The contract is", "checked. Send it", "to the client?"], a: ["Sent. I’ll remind", "you on Thursday."], act: "send it" }
+  ];
+  let n = 0, busy = 0, now = -1;
+  const show = (tag, l) => [tag, ...l, "", "", ""].slice(0, 4).forEach((t, i) => { if (lines[i].textContent !== t) lines[i].textContent = t; });
+  const ask = () => { show(asks[n].tag, asks[n].q); yes.setAttribute("aria-label", "Yes, " + asks[n].act); };
+  const press = () => {
+    if (busy) return;
+    if (now === 3) { now = -1; ask(); }
+    yes.classList.add("down"); setTimeout(() => yes.classList.remove("down"), 170);
+    show(asks[n].tag, asks[n].a); said.textContent = asks[n].a.join(" ");
+    busy = setTimeout(() => { busy = 0; n = (n + 1) % asks.length; if (now !== 3) ask(); }, 2600);
+  };
+  yes.addEventListener("click", press);
+  yes.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(); } });
+
+  // the device comes apart under the visitor's own hand: every gap follows the block that tells about it
+  let cur = [0, 0, 0], aim = [0, 0, 0], raf = 0;
+  const draw = () => {
+    const k = dev.clientWidth / 800, [a, b, c] = cur, m = (a + b + c) / 2, y = { ground: m, base: m, o0: m, mem: m - a, o1: m - a, face: m - a - b, key: m - a - b - c };
+    for (const i in y) layer[i].style.transform = `translate3d(0,${(y[i] * k).toFixed(2)}px,0)`;
+    layer.o0.style.opacity = a < 1 ? 0 : (0.62 * (1 - Math.min(1, a / 110)) + 0.06).toFixed(3);
+    layer.o1.style.opacity = b < 1 ? 0 : (0.62 * (1 - Math.min(1, b / 110)) + 0.06).toFixed(3);
+  };
+  const step = () => {
+    let far = 0; cur = cur.map((v, i) => { const d = aim[i] - v; far = Math.max(far, Math.abs(d)); return still.matches || Math.abs(d) < 0.3 ? aim[i] : v + d * 0.2; });
+    draw(); raf = far > 0.3 && !still.matches ? requestAnimationFrame(step) : 0;
+  };
+  const read = () => {
+    const vh = innerHeight, [from, to, mid] = low.matches ? [1, 0.6, 0.86] : [0.88, 0.22, 0.62], top = parts.map((p) => p.getBoundingClientRect().top / vh);
+    const open = top.map((t) => soft(clamp((from - t) / (from - to)))), end = tail.getBoundingClientRect().top / vh;
+    const shut = 1 - soft(clamp(low.matches ? (0.98 - end) / 0.34 : (0.92 - end) / 0.38));
+    const g = (low.matches ? [112, 104, 84] : [140, 130, 104]), all4 = top[0] < mid && shut > 0.5;
+    aim = still.matches ? g.map((v) => all4 ? v : 0) : [g[0] * open[0] * shut, g[1] * open[1] * shut, g[2] * open[3] * shut];
+    const on = shut < 0.25 ? 5 : top.filter((t) => t < mid).length;
+    if (String(on) !== dev.dataset.on) dev.dataset.on = on;
+    const say = on === 3 ? 3 : 0;
+    if (say !== now && !busy) { now = say; say ? show("Work, a voice note", ["Noted. It’s in Work,", "ready when you", "sit down."]) : ask(); }
+    if (!raf) raf = requestAnimationFrame(step);
+  };
+  addEventListener("scroll", read, { passive: true }); addEventListener("resize", () => { read(); draw(); }); read(); draw();
+
+  // the long display writes its line once, when it comes into view
+  if (!still.matches && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("wait");
+    new IntersectionObserver((e, o) => e.some((x) => x.isIntersecting) && ($("#lamps").classList.add("on"), o.disconnect()), { threshold: 0.45 }).observe($("#lamps"));
+  }
+})();
+</script>
+</body>
+</html>
