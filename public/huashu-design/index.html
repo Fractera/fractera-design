@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera — your personal AI assistant in Telegram</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<!-- huashu-design v2 · direction F (roulette east #6, Hong Kong street signs): a night street of topic signs.
+     form from the content: «each topic gets its own section» — a street where every topic has its own lit sign.
+     colour: each board takes a topic of a person's day (family yellow, launch red, groceries green, health blue) on a soot wall;
+     cream enamel borders; the one warm-white neon is reserved for the person's own «Open». -->
+<style>
+@font-face{font-family:"Shoulders";src:url(../assets/fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --wall:#17110f; --wall2:#211815; --soot:#0d0908;
+  --cream:#f4e9d0; --ink:#1b1410;
+  --yellow:#f2c230; --red:#b8281f; --green:#15703c; --blue:#1f4fa3; --led:#ff3b2f;
+  --sign:"Shoulders", "Arial Narrow", Impact, sans-serif;
+  --text:"Atkinson", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--wall)}
+body{margin:0;color:var(--cream);font:400 17px/1.55 var(--text);overflow-x:hidden;
+  background:
+    linear-gradient(transparent 0 calc(100% - 1px), rgba(255,255,255,.035) 0) 0 0/100% 46px,
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(255,255,255,.03) 0) 0 0/92px 100%,
+    radial-gradient(120% 60% at 50% 0%, #2a1d18 0%, var(--wall) 60%);
+}
+a{color:inherit}
+.street{max-width:1240px;margin:0 auto;padding:0 20px;position:relative}
+/* wires */
+.wires{position:absolute;top:0;left:0;width:100%;height:900px;pointer-events:none;z-index:0}
+.wires path{stroke:#050303;stroke-width:2.2;fill:none;opacity:.9}
+
+/* a board */
+.board{position:relative;border:5px solid var(--cream);border-radius:3px;padding:14px 18px;
+  box-shadow:0 0 0 2px rgba(0,0,0,.6), 0 0 26px var(--glow, rgba(244,233,208,.25)), inset 0 0 18px rgba(0,0,0,.25);}
+.board h1,.board h2,.board h3,.board p{margin:0}
+.sign{font-family:var(--sign);font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.88;
+  text-shadow:4px 4px 0 rgba(0,0,0,.55)}
+.b-red{background:var(--red);--glow:rgba(216,52,42,.55)}
+.b-yellow{background:var(--yellow);color:var(--ink);--glow:rgba(242,194,48,.5)}
+.b-yellow .sign{text-shadow:3px 3px 0 rgba(255,255,255,.35)}
+.b-green{background:var(--green);--glow:rgba(30,138,76,.55)}
+.b-blue{background:var(--blue);--glow:rgba(31,79,163,.6)}
+.b-cream{background:var(--cream);color:var(--ink);--glow:rgba(244,233,208,.45)}
+.b-cream .sign{text-shadow:3px 3px 0 rgba(0,0,0,.12)}
+.b-dark{background:var(--soot);border-color:#3a2e28;--glow:rgba(0,0,0,0)}
+
+/* ===== hero: the building ===== */
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;padding:28px 0 40px;align-items:start}
+.tower{transform:rotate(-1.2deg);padding:20px 16px 22px;z-index:2;container-type:inline-size;min-width:0}
+.tower h1{font-size:19cqi}
+.tower h1 span{display:block}
+.tower .tag{font:700 15px/1.3 var(--text);margin-top:16px;letter-spacing:.02em;text-transform:none;text-shadow:none}
+.stack{display:flex;flex-direction:column;gap:16px;padding-top:10px;min-width:0}
+.brand{display:flex;align-items:center;gap:16px;transform:rotate(.8deg);margin-left:-40px;z-index:3}
+.brand img{width:58px;height:58px;border-radius:10px;background:var(--cream);padding:4px}
+.brand .sign{font-size:clamp(46px,6vw,78px)}
+.brand small{display:block;font:700 15px/1.25 var(--text);letter-spacing:.04em;text-transform:none;margin-top:6px}
+.led{max-width:100%;min-width:0;background:#120202;border:3px solid #3b0d0a;border-radius:3px;overflow:hidden;white-space:nowrap;padding:8px 0;
+  font:700 18px/1 var(--text);letter-spacing:.18em;color:var(--led);text-shadow:0 0 6px var(--led),0 0 14px rgba(255,59,47,.6);
+  background-image:radial-gradient(rgba(255,59,47,.08) 1px, transparent 1.5px);background-size:5px 5px}
+.led span{display:inline-block;padding-left:100%;animation:marquee 16s linear infinite}
+@keyframes marquee{to{transform:translateX(-100%)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips .board{padding:6px 12px;border-width:3px;font:700 15px/1.2 var(--text)}
+.door{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:3px;text-decoration:none;
+  font:900 24px/1 var(--sign);letter-spacing:.04em;text-transform:uppercase}
+.btn-main{background:var(--cream);color:var(--ink);box-shadow:0 0 0 3px var(--ink),0 0 30px rgba(244,233,208,.6)}
+.btn-ghost{border:3px solid var(--cream);color:var(--cream)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* ===== living scene: a shop on your domain ===== */
+.scene{position:relative;padding:16px;border:3px dashed #4a3a32;border-radius:4px;background:rgba(0,0,0,.28)}
+.scene .note{background:#efe6cf;color:var(--ink);font:400 16px/1.35 var(--text);padding:10px 12px;max-width:320px;transform:rotate(-1.5deg);
+  box-shadow:2px 3px 0 rgba(0,0,0,.4);position:relative;margin-bottom:14px}
+.scene .note::before{content:"";position:absolute;top:-8px;left:42%;width:58px;height:16px;background:rgba(244,233,208,.55);transform:rotate(3deg)}
+.scene .note b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.shopboard{border:5px solid #3a2e28;background:var(--soot);border-radius:3px;padding:16px;text-align:center;min-height:132px;transition:box-shadow .5s, border-color .5s}
+.shopname{display:block;font:900 clamp(44px,6.4vw,72px)/.9 var(--sign);letter-spacing:.02em;color:var(--cream);
+  text-shadow:0 0 6px #fff7e0,0 0 22px #ffd48a,0 0 44px rgba(255,180,90,.7)}
+.shopurl{display:block;margin-top:10px;font:700 17px/1.2 var(--text);color:var(--yellow)}
+.shopboard .letter{opacity:1}
+.prep{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:15px}
+.prep li{display:flex;gap:10px;align-items:baseline}
+.prep li::before{content:"";flex:0 0 11px;height:11px;border:2px solid var(--cream);border-radius:2px;transform:translateY(1px)}
+.prep li.done::before{background:var(--green);border-color:var(--green)}
+.scene-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+#openBtn{font:900 26px/1 var(--sign);letter-spacing:.05em;text-transform:uppercase;min-height:52px;padding:0 26px;border:0;border-radius:3px;cursor:pointer;
+  background:var(--yellow);color:var(--ink);box-shadow:0 0 0 3px var(--ink),0 0 24px rgba(242,194,48,.7)}
+#openBtn[disabled]{opacity:.7;cursor:default;box-shadow:none}
+.status{font-size:15px;color:#e4d6b8;margin:0}
+/* scene states (JS only — without JS the lit final frame shows) */
+.js .shopboard[data-state="dark"] .shopname,.js .shopboard[data-state="dark"] .shopurl{visibility:hidden}
+.js .shopboard[data-state="ready"] .shopname{color:#5d5048;text-shadow:none}
+.js .shopboard[data-state="ready"] .shopurl{color:#6b5a3a}
+.js .shopboard[data-state="writing"] .shopname{color:#5d5048;text-shadow:none}
+.js .shopboard[data-state="writing"] .shopurl{visibility:hidden}
+.shopboard[data-state="lit"]{border-color:var(--cream);box-shadow:0 0 0 2px #000,0 0 40px rgba(255,212,138,.55)}
+.js .shopboard[data-state="lit"] .shopname{animation:flick .9s steps(1) 1}
+@keyframes flick{0%{opacity:.2}12%{opacity:1}20%{opacity:.35}32%{opacity:1}44%{opacity:.6}52%,100%{opacity:1}}
+.no-js #openBtn{display:none}
+
+/* ===== the walk down the street ===== */
+section{position:relative;z-index:1;padding:56px 0}
+.lane-title{font:900 clamp(40px,7vw,96px)/.9 var(--sign);text-transform:uppercase;margin:0 0 26px;text-shadow:4px 4px 0 rgba(0,0,0,.55)}
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.signs .board:nth-child(1){transform:rotate(-1.4deg)}
+.signs .board:nth-child(2){transform:rotate(1deg) translateY(26px)}
+.signs .board:nth-child(3){transform:rotate(-.6deg) translateY(-8px)}
+.signs .board:nth-child(4){transform:rotate(1.6deg) translateY(18px)}
+.signs h3{font-size:clamp(34px,3.4vw,46px);margin-bottom:10px}
+.signs p{font-size:16px;line-height:1.45}
+.window{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:22px;align-items:center;margin-top:64px;padding:22px;border:5px solid #3a2e28;background:linear-gradient(#20160f,#120c0a);border-radius:3px;box-shadow:inset 0 0 60px rgba(255,200,120,.12)}
+.window img{display:block;width:180px;height:auto;border-radius:22px;border:6px solid #050303;box-shadow:0 0 30px rgba(255,212,138,.25)}
+.window img+img{transform:translateY(18px)}
+.window p{margin:0 0 10px;max-width:420px}
+.window .sign{font-size:40px;margin-bottom:10px}
+
+.hours{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.hours .big{transform:rotate(-.8deg);padding:22px}
+.hours .big h2{font-size:clamp(46px,6.6vw,92px)}
+.hours .big p{font-size:17px;margin-top:14px;max-width:560px}
+.hanging{display:grid;gap:14px}
+.hanging .board{padding:10px 14px;border-width:4px}
+.hanging .board:nth-child(odd){transform:rotate(1deg)}
+.hanging .board:nth-child(even){transform:rotate(-1deg);margin-left:22px}
+.hanging h3{font-size:30px;margin-bottom:4px}
+.hanging p{font-size:15px}
+
+.directory{border:6px solid #8a7a62;background:#0b0807;border-radius:4px;padding:18px;max-width:820px}
+.directory .head{display:flex;justify-content:space-between;align-items:baseline;font:900 30px/1 var(--sign);text-transform:uppercase;letter-spacing:.06em;color:#cbb994;border-bottom:2px solid #3a2e28;padding-bottom:12px;margin-bottom:6px}
+.directory ul{list-style:none;margin:0;padding:0}
+.directory li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 4px;border-bottom:1px dashed #3a2e28}
+.directory li b::before{content:"";display:inline-block;width:14px;height:14px;margin-right:12px;border-radius:2px;background:var(--c,var(--yellow));box-shadow:0 0 10px var(--c,var(--yellow));vertical-align:2px}
+.directory li b{font:800 clamp(24px,2.6vw,32px)/1.05 var(--sign);text-transform:uppercase;letter-spacing:.02em;color:#fff3d6}
+.directory li span{font-size:14px;color:#cbb994;text-align:right;flex:0 0 auto;max-width:44%}
+
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps3 .board{padding:16px}
+.steps3 .num{font:900 84px/.8 var(--sign);display:block;margin-bottom:8px}
+.steps3 h3{font-size:36px;margin-bottom:8px}
+.steps3 p{font-size:16px}
+
+.house{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.house .big h2{font-size:clamp(48px,6vw,86px)}
+.house .big p{margin-top:12px;font-size:17px}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.plate{background:#f1ead9;color:var(--ink);border-radius:10px;padding:14px 16px;border:3px solid #fff;box-shadow:0 0 0 3px #1f4fa3,4px 6px 0 rgba(0,0,0,.45)}
+.plate h3{font:900 28px/1 var(--sign);text-transform:uppercase;color:var(--blue);margin:0 0 6px}
+.plate p{margin:0;font-size:15px}
+
+.chalk{background:#1d2a22;border:12px solid #5a3d27;border-radius:4px;padding:22px 22px 26px;box-shadow:inset 0 0 50px rgba(0,0,0,.55),0 10px 0 rgba(0,0,0,.35);max-width:900px}
+.chalk h2{font:900 clamp(38px,5vw,64px)/.95 var(--sign);text-transform:uppercase;margin:0 0 16px;color:#f2efe4;text-shadow:0 0 2px rgba(255,255,255,.4)}
+.chalk{position:relative;background-image:radial-gradient(60% 40% at 30% 20%,rgba(255,255,255,.07),transparent 70%),radial-gradient(40% 30% at 80% 70%,rgba(255,255,255,.05),transparent 70%)}
+.chalk h2::after{content:"";display:block;height:6px;margin-top:10px;width:62%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8'%3E%3Cpath d='M2 5 C 60 1, 140 8, 298 3' stroke='%23f2efe4' stroke-width='3' fill='none' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.chalk .struck{position:relative;white-space:nowrap}
+.chalk .struck::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;background:#ff8a7a;transform:rotate(-4deg);border-radius:2px;opacity:.9}
+.chalk .price-tag{display:inline-block;margin-left:8px;font:900 30px/1 var(--sign);color:var(--yellow);transform:rotate(-6deg)}
+.chalk table{width:100%;border-collapse:collapse;font-size:16px;color:#ece8db}
+.chalk th,.chalk td{text-align:left;padding:10px 8px;border-bottom:2px dashed rgba(236,232,219,.28);vertical-align:top}
+.chalk thead th{font:800 24px/1 var(--sign);text-transform:uppercase;letter-spacing:.04em}
+.chalk td:nth-child(2){color:var(--yellow);font-weight:700}
+.chalk th[scope=row]{font-weight:700;color:#cfc9b6}
+
+.notices{padding:34px 22px 28px;border-radius:3px;background:repeating-linear-gradient(#3b3532 0 13px,#2a2522 13px 16px);box-shadow:inset 0 10px 0 #4c443f,inset 0 -6px 0 #1b1715;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.notices details{background:#f3ecd8;color:var(--ink);padding:14px 16px 12px;box-shadow:3px 4px 0 rgba(0,0,0,.45);position:relative}
+.notices details:nth-child(3n+1){transform:rotate(-1.2deg)}
+.notices details:nth-child(3n+2){transform:rotate(.9deg)}
+.notices details:nth-child(3n){transform:rotate(-.4deg)}
+.notices details::before{content:"";position:absolute;top:-9px;left:50%;width:62px;height:18px;margin-left:-31px;background:rgba(244,233,208,.6)}
+.notices summary{cursor:pointer;list-style:none;font:800 26px/1.02 var(--sign);text-transform:uppercase;min-height:44px}
+.notices summary::-webkit-details-marker{display:none}
+.notices p{margin:8px 0 0;font-size:15px}
+.final{text-align:center;padding:80px 0 60px}
+.final .neon{font:900 clamp(48px,10vw,150px)/.86 var(--sign);overflow-wrap:anywhere;text-transform:uppercase;color:#fff7e3;
+  text-shadow:0 0 6px #fff,0 0 22px #ffd48a,0 0 60px rgba(255,170,80,.75),0 0 110px rgba(255,120,60,.5);margin:0 0 30px}
+footer{border-top:2px solid #2c221d;padding:26px 0 40px;font-size:14px;color:#cbb994;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{width:28px;height:28px;vertical-align:middle;margin-right:8px;border-radius:6px;background:var(--cream);padding:2px}
+
+@media (prefers-reduced-motion: no-preference){
+  .flicker{animation:hum 6s steps(1) infinite}
+  @keyframes hum{0%,91%,100%{opacity:1}92%{opacity:.55}93%{opacity:1}96%{opacity:.75}97%{opacity:1}}
+}
+@media (prefers-reduced-motion: reduce){ .led span{animation:none;padding-left:12px} }
+
+@media (max-width:900px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .stack{display:contents}
+  .tower{order:1}.door{order:2}.scene{order:3}.chips{order:4}.brand{order:5}.led{order:6}
+  .brand{margin-left:0}
+  .signs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hours,.house{grid-template-columns:1fr}
+  .steps3{grid-template-columns:1fr}
+  .steps3 .board{display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-items:start}
+  .steps3 .num{grid-row:1/3;font-size:72px;margin:0}
+  .steps3 h3{font-size:30px;margin-bottom:4px}
+  .notices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .btn{font-size:21px;padding:0 16px}
+  .tower,.brand{transform:none}
+  .street{padding:0 14px}
+  .signs{grid-template-columns:1fr}
+  .signs .board{transform:none!important}
+  .signs .board:nth-child(even){margin-left:18px}
+  .window{grid-template-columns:1fr 1fr;padding:14px;gap:12px}
+  .window img{width:100%}
+  .window .copy{grid-column:1/-1}
+  .plates{grid-template-columns:1fr}
+  .notices{grid-template-columns:1fr}
+  .directory li{flex-direction:column;gap:4px}
+  .directory li span{text-align:left;max-width:none}
+  .chalk{border-width:8px;padding:16px 12px}
+  .chalk table{font-size:14px}
+  .chalk th,.chalk td{padding:8px 4px}
+  .chalk thead th{font-size:19px}
+  .hanging .board:nth-child(even){margin-left:12px}
+}
+</style>
+</head>
+<body>
+<div class="street">
+<svg class="wires" viewBox="0 0 1240 900" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-20 70 C 300 130, 700 40, 1260 110"/><path d="M-20 150 C 400 210, 900 120, 1260 190"/><path d="M200 -10 C 260 300, 240 500, 300 910"/>
+</svg>
+
+<header class="hero">
+  <div class="board b-red tower flicker">
+    <h1 class="sign"><span>Your</span><span>personal</span><span>AI</span><span>assistant</span><span>in</span><span>Telegram</span></h1>
+    <p class="tag">Fractera runs AI agents privately, on your own computer or server.</p>
+  </div>
+  <div class="stack">
+    <div class="board b-cream brand"><img src="../assets/fractera-mark.webp" alt="" width="58" height="58"><div><span class="sign">Fractera</span><small>Your assistant lives with you</small></div></div>
+    <div class="led" aria-label="Asks before it acts. Nothing is paid, posted or sent without your yes."><span>ASKS BEFORE IT ACTS. NOTHING IS PAID, POSTED OR SENT WITHOUT YOUR YES.</span></div>
+    <div class="door">
+      <a class="btn btn-main" href="https://t.me/hello_agentic_world">Get Fractera free</a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+    <div class="chips" aria-label="In short">
+      <span class="board b-green">Open source</span><span class="board b-blue">Your data stays yours</span><span class="board b-yellow">Works with your Claude subscription</span><span class="board b-dark">Free</span>
+    </div>
+
+    <div class="scene" id="scene" aria-label="A small scene: the assistant builds a shop on your domain">
+      <p class="note"><b>You, in Telegram</b>“Make a shop for my pottery, on my own domain.”</p>
+      <div class="shopboard" id="shopboard" data-state="lit">
+        <span class="shopname" id="shopname">Clay &amp; Salt</span>
+        <span class="shopurl">clayandsalt.com</span>
+      </div>
+      <ul class="prep" id="prep">
+        <li class="done">Pages drafted from your notes</li>
+        <li class="done">Prices taken from your list</li>
+        <li class="done">Put on your domain — waiting for your word</li>
+      </ul>
+      <div class="scene-act">
+        <button id="openBtn" type="button" disabled>Open the shop</button>
+        <p class="status" id="status" aria-live="polite">It prepares. You open the door.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section aria-labelledby="t-benefits">
+  <h2 class="lane-title" id="t-benefits">Four signs on one street</h2>
+  <div class="signs">
+    <article class="board b-blue"><h3 class="sign">Your data stays yours</h3><p>Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server.</p></article>
+    <article class="board b-yellow"><h3 class="sign">Smart memory</h3><p>A built-in memory remembers what matters and gives the AI only what the task needs — with the Claude subscription you already pay for.</p></article>
+    <article class="board b-green"><h3 class="sign">Lives in Telegram</h3><p>Text it or send a voice note. Each topic gets its own section in a Telegram mini app the Fractera agent creates once you install it.</p></article>
+    <article class="board b-red"><h3 class="sign">Knows you. Acts for you.</h3><p>It learns your habits, people and priorities, keeps the right context for every task, brings things up before you ask — and asks before it acts.</p></article>
+  </div>
+  <div class="window">
+    <img src="../assets/phone-screen-core.webp" alt="The Fractera mini app in Telegram: your topics, each in its own section" width="180" height="390">
+    <img src="../assets/phone-screen-project.webp" alt="One topic open in the mini app: its files, tasks and notes" width="180" height="390">
+    <div class="copy"><p class="sign">The shop window</p><p>This is the real mini app. Files, tasks and notes — one tap away, every topic behind its own door.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-hours">
+  <div class="hours">
+    <div class="board b-cream big"><h2 class="sign" id="t-hours">Your best ideas don’t keep office hours</h2>
+      <p>Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch. Fractera is built for that rhythm — so you can switch in a second and never lose the thread.</p></div>
+    <div class="hanging">
+      <div class="board b-yellow"><h3 class="sign">Think anywhere</h3><p>Talk an idea through on a walk. It’s waiting, organised, when you sit down.</p></div>
+      <div class="board b-blue"><h3 class="sign">Switch without friction</h3><p>Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</p></div>
+      <div class="board b-green"><h3 class="sign">Carry less in your head</h3><p>It remembers, so you can focus on creating.</p></div>
+      <div class="board b-red"><h3 class="sign">Spend smarter</h3><p>It gives the AI only what the task needs — sharper answers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-does">
+  <div class="directory">
+    <div class="head"><h2 id="t-does" style="font:inherit;margin:0">Who works in this building</h2></div>
+    <ul>
+      <li style="--c:var(--yellow)"><b>Reminders</b><span>at the right time — and at the right place when you open the mini app nearby</span></li>
+      <li style="--c:var(--red)"><b>Sites &amp; shops</b><span>built on your own domain</span></li>
+      <li style="--c:#4c86e8"><b>Posts &amp; research</b><span>writes posts, tracks competitors, crunches data</span></li>
+      <li style="--c:#2fbf6d"><b>Projects &amp; to-dos</b><span>runs them with you</span></li>
+      <li style="--c:var(--cream)"><b>Courses</b><span>turns books into courses</span></li>
+      <li style="--c:#ff7a3d"><b>Shopping</b><span>shops for you — and you press the pay button</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="t-how">
+  <h2 class="lane-title" id="t-how">Ready in 3 steps</h2>
+  <div class="steps3">
+    <div class="board b-cream"><span class="num sign">1</span><h3 class="sign">Install</h3><p>Give Claude on your computer one link. It sets Fractera up.</p></div>
+    <div class="board b-yellow"><span class="num sign">2</span><h3 class="sign">Connect your AI</h3><p>Works with your Claude subscription (Pro or higher).</p></div>
+    <div class="board b-green"><span class="num sign">3</span><h3 class="sign">Chat in Telegram</h3><p>That’s it.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-house">
+  <div class="house">
+    <div class="board b-blue big"><h2 class="sign" id="t-house">Your assistant lives with you</h2>
+      <p>Most AI assistants run in their company’s cloud. Fractera runs on yours — your home computer, or a server you rent.</p></div>
+    <div class="plates">
+      <div class="plate"><h3>Open code</h3><p>Anyone can check what it does.</p></div>
+      <div class="plate"><h3>Asks first</h3><p>Nothing is paid, posted or sent without your yes.</p></div>
+      <div class="plate"><h3>Your keys</h3><p>AI accounts and passwords stay with you.</p></div>
+      <div class="plate"><h3>Your memory</h3><p>See what it remembers, with the date and the source.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-compare">
+  <div class="chalk">
+    <h2 id="t-compare">Why not a hosted assistant?</h2>
+    <table>
+      <thead><tr><th scope="col"><span class="visually-hidden" style="position:absolute;left:-9999px">Topic</span></th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Your data</th><td>Stays with you</td><td>In their cloud</td></tr>
+        <tr><th scope="row">Code</th><td>Open</td><td>Usually closed</td></tr>
+        <tr><th scope="row">AI model</th><td>Claude — Haiku, Sonnet or Opus by kind of task</td><td>What the service offers</td></tr>
+        <tr><th scope="row">Price</th><td>Free <span class="price-tag" aria-hidden="true">$0</span></td><td>Usually a monthly fee</td></tr>
+        <tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+        <tr><th scope="row">Access</th><td>Install today</td><td>An account with the company</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="t-faq">
+  <h2 class="lane-title" id="t-faq">Notices on the wall</h2>
+  <div class="notices">
+    <details><summary>Do I need a server?</summary><p>No. A home computer works. Use a server if you want it on 24/7.</p></details>
+    <details><summary>Do I need to code?</summary><p>No. Give Claude one link to install, then just Telegram.</p></details>
+    <details><summary>Which AI models work?</summary><p>Your Claude subscription (Pro or higher): Haiku, Sonnet and Opus — a different one for each kind of task.</p></details>
+    <details><summary>What computer do I need?</summary><p>8 GB RAM. 16 GB is better.</p></details>
+    <details><summary>Can my team use it?</summary><p>Yes. Shared work spaces with roles.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. You pay only for your Claude subscription, and for a server if you rent one.</p></details>
+    <details><summary>What does Telegram see?</summary><p>What you send in the chat. Everything else is stored on your computer; Claude receives what a task needs.</p></details>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="t-final">
+  <h2 class="neon flicker" id="t-final">Your assistant.<br>Finally yours.</h2>
+  <a class="btn btn-main" href="https://t.me/hello_agentic_world">Get Fractera free</a>
+</section>
+
+<footer>
+  <span><img src="../assets/fractera-mark.webp" alt="" width="28" height="28">Fractera — open source</span>
+  <a href="https://github.com/Fractera/web4-node-starter-kit">See the code on GitHub</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.remove('no-js'); root.classList.add('js');
+  var board=document.getElementById('shopboard'), btn=document.getElementById('openBtn'), status=document.getElementById('status'),
+      prep=[].slice.call(document.querySelectorAll('#prep li')), scene=document.getElementById('scene');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ready(){ prep.forEach(function(li){li.classList.add('done')}); board.dataset.state='ready'; btn.disabled=false;
+    status.textContent='Ready. The sign stays dark until you say so.'; }
+  if(still){ ready(); }
+  else {
+    board.dataset.state='dark'; prep.forEach(function(li){li.classList.remove('done')}); status.textContent='Your assistant is working…';
+    var timers=[], started=false;
+    function run(){ if(started) return; started=true;
+      timers.push(setTimeout(function(){prep[0].classList.add('done')},700));
+      timers.push(setTimeout(function(){board.dataset.state='writing';prep[1].classList.add('done')},1500));
+      timers.push(setTimeout(function(){prep[2].classList.add('done');ready()},2500)); }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) run(); })},{threshold:.35}).observe(scene);
+    } else run();
+  }
+  btn.addEventListener('click',function(){
+    board.dataset.state='lit'; btn.disabled=true;
+    var d=new Date(), t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    status.textContent='Open since '+t+' — because you said so.';
+  });
+})();
+</script>
+</body>
+</html>

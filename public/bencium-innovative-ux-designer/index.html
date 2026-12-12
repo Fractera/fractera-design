@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera — your personal AI assistant in Telegram</title>
+<meta name="description" content="Fractera runs AI agents privately, on your own computer or server. It asks first: nothing is paid, posted or sent without your yes.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/commit-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/commit-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Commit Mono";src:url("../assets/fonts/commit-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Commit Mono";src:url("../assets/fonts/commit-mono-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ground:#101418;--entry:#E8E4D8;--act:#7FA7A0;--close:#C9A35B;--key:#F06A4C;--keycol:13ch;--gap:clamp(14px,3vw,48px)}
+html{background:var(--ground);color:var(--entry);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Commit Mono",ui-monospace,monospace;font-size:clamp(14px,.5vw + 11.5px,17px);line-height:1.55;font-variant-numeric:tabular-nums}
+a{color:var(--act);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--entry);outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px}
+p,h1,h2,h3,ul,ol,dl,dd,table{margin:0}
+.page{max-width:92rem;padding:clamp(18px,3vw,44px) clamp(16px,3vw,44px) clamp(48px,10vh,120px)}
+.row{display:grid;grid-template-columns:var(--keycol) minmax(0,1fr);column-gap:var(--gap)}
+.k{color:var(--key);font-weight:700;text-transform:lowercase;text-align:right;font-size:clamp(17px,1vw + 12px,26px);line-height:1.2;letter-spacing:.01em}
+.k a{color:inherit;text-decoration:none}
+.e{max-width:62ch}
+.mark{color:var(--act)}
+.gold{color:var(--close)}
+/* hero */
+.hero{padding-top:clamp(24px,7vh,90px)}
+h1{font-weight:700;font-size:clamp(40px,6vw,104px);line-height:.95;letter-spacing:-.05em;max-width:17ch}
+.lead{margin-top:clamp(18px,3vh,30px);font-size:clamp(18px,1.4vw + 11px,30px);line-height:1.3;letter-spacing:-.02em;max-width:34ch}
+.calls{margin-top:clamp(22px,4vh,40px);display:flex;flex-wrap:wrap;gap:12px 36px;font-size:clamp(17px,.8vw + 13px,22px)}
+.chips{margin-top:clamp(18px,3vh,28px);color:var(--close)}
+/* living scene: rows of the same index */
+.scene{margin-top:clamp(34px,6vh,64px)}
+.scene .row{margin-top:10px}
+.scene .k{font-size:clamp(15px,.6vw + 12px,20px)}
+.said{color:var(--close)}
+.said .t{color:var(--entry)}
+.filed .e{font-weight:700}
+.press{margin-top:16px}
+button{font:inherit;font-weight:700;color:var(--ground);background:var(--act);border:0;padding:.5em 1.1em;cursor:pointer;font-size:clamp(16px,.6vw + 13px,20px)}
+.result{color:var(--act);font-weight:700}
+.js .scene .wait{visibility:hidden}
+/* key line */
+.keys{margin-top:clamp(56px,11vh,130px)}
+.keys .e{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:clamp(16px,.7vw + 12px,21px)}
+.keys .e a{color:var(--key);text-decoration:none}
+.keys .e a:hover{text-decoration:underline}
+/* index */
+.index{margin-top:clamp(56px,11vh,130px)}
+.entry{margin-top:clamp(40px,8vh,96px);scroll-margin-top:24px}
+.entry h2{font-weight:700;font-size:clamp(24px,2.6vw + 12px,54px);line-height:1.04;letter-spacing:-.04em;max-width:22ch}
+.entry h2+*{margin-top:14px}
+.entry p+p{margin-top:12px}
+.sub{margin-top:22px}
+.sub .row{margin-top:12px}
+.sub .k{font-size:clamp(14px,.4vw + 12px,17px);color:var(--key)}
+.list{list-style:none;padding:0}
+table{border-collapse:collapse;width:100%;max-width:62ch}
+th,td{text-align:left;padding:7px 2ch 7px 0;vertical-align:top}
+thead th{color:var(--close);font-weight:400}
+tbody th{font-weight:400;color:var(--entry)}
+td.f{color:var(--entry);font-weight:700}
+td.h{color:var(--close)}
+.shot{margin-top:20px;width:min(240px,62vw);height:auto;display:block}
+.final h2{font-size:clamp(40px,6vw,104px);line-height:.95;letter-spacing:-.05em;max-width:12ch}
+.foot{margin-top:clamp(60px,12vh,140px);color:var(--close);font-size:.86em}
+@media (max-width:620px){
+.row{grid-template-columns:1fr}
+.k{text-align:left;margin-bottom:6px}
+.scene .row{margin-top:8px}.scene .k{margin-bottom:2px}
+.sub .k{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#index">Skip to the index</a>
+<script>document.documentElement.classList.add('js')</script>
+<main class="page">
+
+<header class="hero">
+<div class="row"><p class="k mark">fractera</p><div class="e">
+<h1>Your personal AI assistant in Telegram</h1>
+<p class="lead">Fractera runs AI agents privately, on your own computer or server.</p>
+</div></div>
+
+<section class="scene" aria-label="The assistant files a voice note" id="scene">
+<div class="row said"><p class="k">voice</p><p class="e">a voice note, 0:14, on a walk — <span class="t" id="said">“buy oat milk and eggs, and move the launch post to Thursday 10:00”</span></p></div>
+<div class="row filed wait"><p class="k">groceries</p><p class="e">buy oat milk and eggs</p></div>
+<div class="row filed wait"><p class="k">launch</p><p class="e">move the launch post to Thursday 10:00</p></div>
+<div class="row press" id="press" hidden><p class="k"></p><p class="e"><button type="button" id="file">File it</button></p></div>
+<div class="row wait" id="done"><p class="k"></p><p class="e result">Filed: each in its own topic. The post itself waits for your yes.</p></div>
+</section>
+
+<div class="row"><p class="k"></p><div class="e">
+<p class="calls"><a href="https://t.me/hello_agentic_world">Get Fractera free</a><a href="#how">See how it works</a></p>
+<p class="chips">Open source · Your data stays yours · Works with your Claude subscription · Free</p>
+</div></div>
+</header>
+
+<nav class="row keys" aria-label="Index of this page"><p class="k">keys</p><p class="e">
+<a href="#ask">ask</a><a href="#computer">computer</a><a href="#data">data</a><a href="#does">does</a><a href="#faq">faq</a><a href="#flow">flow</a><a href="#free">free</a><a href="#hosted">hosted</a><a href="#how">how</a><a href="#keys">keys</a><a href="#knows">knows</a><a href="#memory">memory</a><a href="#open">open</a><a href="#telegram">telegram</a><a href="#yours">yours</a>
+</p></nav>
+
+<div class="index" id="index">
+
+<section class="row entry" id="ask"><p class="k"><a href="#ask">ask</a></p><div class="e">
+<h2>Asks first.</h2>
+<p>Nothing is paid, posted or sent without your yes.</p>
+</div></section>
+
+<section class="row entry" id="computer"><p class="k"><a href="#computer">computer</a></p><div class="e">
+<h2>Your assistant lives with you.</h2>
+<p>Most AI assistants run in their company’s cloud. Fractera runs on yours — your home computer, or a server you rent.</p>
+</div></section>
+
+<section class="row entry" id="data"><p class="k"><a href="#data">data</a></p><div class="e">
+<h2>Your data stays yours.</h2>
+<p>Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server.</p>
+</div></section>
+
+<section class="row entry" id="does"><p class="k"><a href="#does">does</a></p><div class="e">
+<h2>What it does</h2>
+<div class="sub">
+<div class="row"><p class="k">remind</p><p>Reminds you at the right time — and at the right place, when you open the mini app nearby</p></div>
+<div class="row"><p class="k">build</p><p>Builds sites and shops on your domain</p></div>
+<div class="row"><p class="k">write</p><p>Writes posts, tracks competitors, crunches data</p></div>
+<div class="row"><p class="k">run</p><p>Runs your projects and to-dos</p></div>
+<div class="row"><p class="k">teach</p><p>Turns books into courses</p></div>
+<div class="row"><p class="k">shop</p><p>Shops for you, and you press the pay button</p></div>
+</div>
+</div></section>
+
+<section class="row entry" id="faq"><p class="k"><a href="#faq">faq</a></p><div class="e">
+<h2>Questions</h2>
+<div class="sub">
+<div class="row"><p class="k">server?</p><p><b>Do I need a server?</b> No. A home computer works. Use a server if you want it on 24/7.</p></div>
+<div class="row"><p class="k">code?</p><p><b>Do I need to code?</b> No. Give Claude on your computer one link; it sets Fractera up. Then just Telegram.</p></div>
+<div class="row"><p class="k">models?</p><p><b>Which AI models work?</b> It works with your Claude subscription (Pro or higher): Claude models — Haiku, Sonnet, Opus — by kind of task.</p></div>
+<div class="row"><p class="k">computer?</p><p><b>What computer do I need?</b> 8 GB RAM. 16 GB is better.</p></div>
+<div class="row"><p class="k">team?</p><p><b>Can my team use it?</b> Yes. Shared work spaces with roles.</p></div>
+<div class="row"><p class="k">free?</p><p><b>Is it really free?</b> Yes. You pay only for your Claude subscription, and for a server if you rent one.</p></div>
+<div class="row"><p class="k">telegram?</p><p><b>What does Telegram see?</b> Telegram gets what you send in the chat. Everything else is stored on your computer; Claude receives what a task needs.</p></div>
+</div>
+</div></section>
+
+<section class="row entry" id="flow"><p class="k"><a href="#flow">flow</a></p><div class="e">
+<h2>Your best ideas don’t keep office hours.</h2>
+<p>Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch.</p>
+<p>Fractera is built for that rhythm — so you can switch in a second and never lose the thread.</p>
+<div class="sub">
+<div class="row"><p class="k">walk</p><p><b>Think anywhere.</b> Talk an idea through on a walk. It’s waiting, organised, when you sit down.</p></div>
+<div class="row"><p class="k">switch</p><p><b>Switch without friction.</b> Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</p></div>
+<div class="row"><p class="k">carry</p><p><b>Carry less in your head.</b> It remembers, so you can focus on creating.</p></div>
+<div class="row"><p class="k">spend</p><p><b>Spend smarter.</b> It gives the AI only what the task needs — sharper answers.</p></div>
+</div>
+</div></section>
+
+<section class="row entry" id="free"><p class="k"><a href="#free">free</a></p><div class="e">
+<h2>Free.</h2>
+<p>Open source. You pay only for your Claude subscription, and for a server if you rent one.</p>
+</div></section>
+
+<section class="row entry" id="hosted"><p class="k"><a href="#hosted">hosted</a></p><div class="e">
+<h2>Why not a hosted assistant?</h2>
+<table>
+<thead><tr><th scope="col"><span class="skip">What</span></th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+<tbody>
+<tr><th scope="row">Your data</th><td class="f">Stays with you</td><td class="h">In their cloud</td></tr>
+<tr><th scope="row">Code</th><td class="f">Open</td><td class="h">Usually closed</td></tr>
+<tr><th scope="row">AI model</th><td class="f">You pick: Haiku, Sonnet or Opus</td><td class="h">What the service offers</td></tr>
+<tr><th scope="row">Price</th><td class="f">Free</td><td class="h">Usually a monthly fee</td></tr>
+<tr><th scope="row">Your topics</th><td class="f">Each in its own space</td><td class="h">Depends on the service</td></tr>
+<tr><th scope="row">Access</th><td class="f">Install today</td><td class="h">An account with the company</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="row entry" id="how"><p class="k"><a href="#how">how</a></p><div class="e">
+<h2>Ready in 3 steps.</h2>
+<div class="sub">
+<div class="row"><p class="k">1 install</p><p>Give Claude on your computer one link; it sets Fractera up.</p></div>
+<div class="row"><p class="k">2 connect</p><p>Connect your Claude subscription, Pro or higher.</p></div>
+<div class="row"><p class="k">3 chat</p><p>Chat in Telegram. That’s it.</p></div>
+</div>
+<p class="calls"><a href="https://t.me/hello_agentic_world">Get Fractera free</a></p>
+</div></section>
+
+<section class="row entry" id="keys"><p class="k"><a href="#keys">keys</a></p><div class="e">
+<h2>Your keys.</h2>
+<p>AI accounts and passwords stay with you.</p>
+</div></section>
+
+<section class="row entry" id="knows"><p class="k"><a href="#knows">knows</a></p><div class="e">
+<h2>Knows you. Acts for you.</h2>
+<p>It learns your habits, people and priorities, keeps the right context for every task, and brings things up before you ask — and asks before it acts.</p>
+</div></section>
+
+<section class="row entry" id="memory"><p class="k"><a href="#memory">memory</a></p><div class="e">
+<h2>Smart memory.</h2>
+<p>Fractera comes with a built-in memory. It remembers what matters, finds it and gives the AI only what the task needs. Better answers, with the Claude subscription you already pay for.</p>
+<p><b>Your memory.</b> See what it remembers, with the date and the source.</p>
+</div></section>
+
+<section class="row entry" id="open"><p class="k"><a href="#open">open</a></p><div class="e">
+<h2>Open code.</h2>
+<p>Anyone can check what it does: <a href="https://github.com/Fractera/web4-node-starter-kit">github.com/Fractera/web4-node-starter-kit</a></p>
+</div></section>
+
+<section class="row entry" id="telegram"><p class="k"><a href="#telegram">telegram</a></p><div class="e">
+<h2>Lives in Telegram.</h2>
+<p>Text it or send a voice note. Each topic gets its own section in a Telegram mini app created by the Fractera agent once you install it. Files, tasks and notes — one tap away.</p>
+<img class="shot" src="../assets/phone-screen-project.webp" alt="The Fractera mini app in Telegram: a project with its topics" width="780" height="1688">
+</div></section>
+
+<section class="row entry final" id="yours"><p class="k"><a href="#yours">yours</a></p><div class="e">
+<h2>Your assistant. Finally yours.</h2>
+<p class="calls"><a href="https://t.me/hello_agentic_world">Get Fractera free</a></p>
+</div></section>
+
+</div>
+
+<p class="row foot"><span class="k"></span><span class="e">Fractera · Open source · Your data stays yours · Works with your Claude subscription · Free</span></p>
+</main>
+<script>
+(function(){
+  var scene=document.getElementById('scene'),said=document.getElementById('said'),press=document.getElementById('press'),
+      btn=document.getElementById('file'),done=document.getElementById('done'),rows=scene.querySelectorAll('.filed');
+  var full=said.textContent,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,i=0,t=null,started=false,filed=false;
+  function show(el){el.classList.remove('wait')}
+  function finish(){said.textContent=full;rows.forEach(show);show(done);press.hidden=true}
+  if(reduce||!('IntersectionObserver' in window)){finish();return}
+  said.textContent='';
+  function type(){ if(i<full.length){said.textContent=full.slice(0,++i);t=setTimeout(type,i%9?34:90)}else{t=null;setTimeout(function(){show(rows[0])},450);setTimeout(function(){show(rows[1]);press.hidden=false},950)} }
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!started&&!filed){started=true;type()}
+    else if(!e.isIntersecting&&t){clearTimeout(t);t=null;started=false}
+  })},{threshold:.4}).observe(scene);
+  btn.addEventListener('click',function(){filed=true;show(done);press.hidden=true;done.querySelector('.result').setAttribute('role','status')});
+})();
+</script>
+</body>
+</html>
