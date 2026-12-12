@@ -1,0 +1,33 @@
+{
+  "id": "tiho3",
+  "name": "Витрина дизайнов",
+  "shortDescription": "Витрина превью дизайн-навыков: по одной статичной странице на навык и список index.json, который читает студия «Превью» каждого узла Fractera. (Preliminary — written by the core's main agent at birth on 2026-12-12, from fractera-native-item-starter v0.1.105; the element's agent refines it.)",
+  "longDescription": "",
+  "accepts": "",
+  "returns": "",
+  "designSkill": "impeccable",
+  "isFracteraArchitecture": true,
+  "framework": "next",
+  "elementType": "native",
+  "visibility": "node",
+  "network": {
+    "a2a": false,
+    "why": "Not built to serve outside agents yet: its author sets true, with the reason, once its doors are made for the Lagrix network"
+  },
+  "calls": [
+    "auth",
+    "data",
+    "config",
+    "design"
+  ],
+  "messengers": {
+    "h2a": true,
+    "h2h": false,
+    "a2a": false
+  },
+  "power": {
+    "default": "on",
+    "switch": "manual",
+    "wakeOnCall": false
+  }
+}
