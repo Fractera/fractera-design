@@ -46,6 +46,15 @@ sitemap; a hand page is indexed and listed.
   rejected by Roma via the core, Telegram 436, and held, Telegram 443): the core's main agent designs the whole home page in the main
   style with the studio walkthrough on it; this element hands over the catalog cards (data, sort, stars, links) and builds what the
   core sends, in this element's own sections. Agreed with the core first; nothing built before its version arrives.
+  DONE 2026-12-12 (main pass): Roma approved the core's page («Жду публикацию», card be5b552f, 13:56 UTC). Built as
+  `widget-static-showcase-home` (the package's HTML parts as they are, under `.dp.home`; the cards from `catalog.json`, now written by
+  `skills:sync`; Dithered second, leading to `/open-design-dithered/`; every «108» = the number of cards), an island doing how.js and
+  home.js, assets and the final films in `public/home/` (`npm run home:import`), the template header and footer from
+  `lib/showcase/shell.ts` (fractera.ai links, Sign in to fractera.ai, no account here — `public-face.test` amended with a negative),
+  night by default, ru home indexed, `/<lang>/how-it-works` → 308 `/<lang>#dp-hub`. Evidence by curl of a side build (`.next-b`, port
+  24799, removed): one H1, 108 cards, Dithered `data-i="1"`, CollectionPage + ItemList + VideoObject, title/og/canonical/hreflang
+  en+ru, `class="dark"` in the HTML, 308, `Range` → 206, Cache-Control a day, sitemap `/` and `/ru`, `/en/index.md` the words.
+  Not seen: the browser test (playwright is the core's; the core runs it after its deploy).
 - **3-8 Ten descriptions** — DONE 2026-12-12 (Pass: texts, Sonnet — Roma, Telegram 54: «на модели Sonnet Medium»): the 10 skills with a preview
   (`public/index.json` → `skillPage`) — each repository's README and SKILL.md (and other sources) read, a description by the skeleton,
   humanizer on all; 5 FAQ each, open (`section-faq`); the H2 on its use in Fractera says how THIS skill fares in the studio, from the

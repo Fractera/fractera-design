@@ -112,8 +112,10 @@ export default async function LangLayout({
   // Оформление владельца: правила перекрытия и адреса внешних шрифтов.
   const { css: designCss, fontLinks: designFontLinks } = buildDesignCss();
 
+  // 3-11: the showcase opens at night, as fractera.ai does (Roma's approved home): the class stands in the HTML itself, so a page
+  // without a script is dark too; the theme script still follows the visitor's own choice.
   return (
-    <html lang={lang} suppressHydrationWarning className="scroll-smooth">
+    <html lang={lang} suppressHydrationWarning className={process.env.NEXT_PUBLIC_DEFAULT_THEME === "dark" ? "dark scroll-smooth" : "scroll-smooth"}>
       <head>
         <meta name="generator" content="Fractera" />
 

@@ -91,6 +91,11 @@ const EXEMPT = [
     why: "AI Elements (Vercel, реестр @ai-elements, шаг 333-12): чужой исходник shadcn-формата, ставится `shadcn add`; наши правки в нём — только облегчение (без streamdown и shiki) и цвет текста",
   },
   {
+    file: "app/[lang]/(publicLayer)/_widgets/static/widget-static-showcase-home/",
+    rule: "no-raw-control",
+    why: "шаг 3-11: главная — утверждённый Ромой рисунок ядра (from-core/home, 2026-12-12: «Do not redraw it»), отдаётся HTML-строкой как нарисован; кнопки сортировки, звезды и паузы — разметка пакета под его how.css/home.css, с aria-pressed и aria-label",
+  },
+  {
     file: "lib/content/tone.ts",
     rule: "no-literal-colour",
     why: "карта тонов ярлыков ПЕРЕЧИСЛЯЕТ классы намеренно — именно так класс попадает в сборку Tailwind (урок шага 54)",

@@ -5,7 +5,7 @@
 // `GET /api/node/my-design?target=site&library=1&cursor=N&limit=10` (the core's answer 2026-12-12: «build from the door, not from a
 // copy»). This script reads it page by page and writes data only:
 //   - one page folder per skill — `app/[lang]/(publicLayer)/_pages/<slug>-skill/` (`meta.json` with `sourceCode`, `en.json`);
-//   - the home's catalog — the `section-skill-catalog` item of `app/[lang]/(publicLayer)/_data/en.json`.
+//   - the home's catalog — `_widgets/static/widget-static-showcase-home/catalog.json` (the cards of the home, step 3-11).
 // A folder whose `meta.json` carries `sourceCode` belongs to this script: a skill that left the list loses its folder.
 // The preview of a skill is its entry in `public/index.json` (by catalog id) — the same list the cores of other nodes read.
 // Step 3-7 (Roma 2026-12-12, Telegram 47, 58, 62, 65, 76):
@@ -26,7 +26,7 @@ import { coreUrlOf } from '../lib/neighbour.mjs'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BRANCH = join(ROOT, 'app', '[lang]', '(publicLayer)')
 const PAGES = join(BRANCH, '_pages')
-const HOME = join(BRANCH, '_data', 'en.json')
+const CATALOG = join(BRANCH, '_widgets', 'static', 'widget-static-showcase-home', 'catalog.json')
 const DRY = process.argv.includes('--dry')
 
 function envOf() {
@@ -223,31 +223,24 @@ for (const s of skills) {
   write(join(dir, 'en.json'), isHand && prev?.body ? refreshHand(prev, s) : keepBids(pageWords(s), prev))
 }
 
-const home = readJson(HOME)
-if (home) {
-  const at = home.body.findIndex((b) => b.kind === 'section-skill-catalog')
-  const item = {
-    kind: 'section-skill-catalog',
-    ...(at >= 0 && home.body[at].bid ? { bid: home.body[at].bid } : {}),
-    // Roma, Telegram 47: «по умолчанию вверху должны быть карточки которые уже имеют привью» — then the Mini App's order.
-    items: [...skills]
-      .sort((a, b) => Number(Boolean(b.preview)) - Number(Boolean(a.preview)) || a.order - b.order)
-      .map((s) => ({
-        name: s.display,
-        by: s.source,
-        href: `/en/${s.page}`,
-        ready: Boolean(s.preview),
-        note: trimTo(firstSentence(s.summary), 140),
-        ...(s.stars != null ? { stars: s.stars } : {}),
-        ...(s.repo ? { repo: s.repo } : {}),
-      })),
-  }
-  if (at >= 0) home.body[at] = item
-  else home.body.push(item)
-  write(HOME, home)
-  // The starting tree keeps `_data/<lang>.json` for every enabled language, each repeating `en.json` (check:data-langs). The site is
-  // English only (Roma 2026-12-12): the other files carry the same English words, and search sees only English (indexed languages).
-  for (const f of readdirSync(dirname(HOME))) if (/^[a-z]{2}\.json$/.test(f) && f !== 'en.json') write(join(dirname(HOME), f), home)
+// Step 3-11: the home is the core's approved page (widget-static-showcase-home); its cards are drawn from this list. The home's own words
+// (`_data/<lang>.json`, Russian too) are no longer touched here.
+{
+  // Roma, Telegram 47: «по умолчанию вверху должны быть карточки которые уже имеют привью» — then the Mini App's order.
+  const items = [...skills]
+    .sort((a, b) => Number(Boolean(b.preview)) - Number(Boolean(a.preview)) || a.order - b.order)
+    .map((s) => ({
+      id: s.id,
+      name: s.display,
+      by: s.source,
+      href: `/en/${s.page}`,
+      ready: Boolean(s.preview),
+      ...(s.preview?.slug ? { preview: s.preview.slug } : {}),
+      note: trimTo(firstSentence(s.summary), 140),
+      ...(s.stars != null ? { stars: s.stars } : {}),
+      ...(s.repo ? { repo: s.repo } : {}),
+    }))
+  write(CATALOG, { items })
 }
 
 // Roma, Telegram 65: the studio links only the skill pages that have a preview — each preview of the list every studio reads names its page.

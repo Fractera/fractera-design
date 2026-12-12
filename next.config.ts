@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
     }
     return [
       { source: "/index.json", headers: noindex },
+      // 3-11: the home's pictures, fonts and film are cached a day (the film is replaced under the same names, so never `immutable`).
+      { source: "/home/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       // Step 3-7 (Roma 2026-12-12, Telegram 58): the preview's first screen is the hero picture and the social picture of its skill page,
       // so its shots and `og.png` stay open to search; the preview's page and the rest of its folder stay closed.
       ...[...dirs].flatMap((d) => [
@@ -57,6 +59,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/:lang/architecture", destination: "/:lang/m2m", permanent: true },
+      // 3-11: the studio walkthrough lives on the home now (Roma cancelled the section on the skill pages, 2026-12-12).
+      { source: "/:lang(en|ru)/how-it-works", destination: "/:lang#dp-hub", permanent: true },
       { source: "/:lang/architecture/index.md", destination: "/:lang/m2m/index.md", permanent: true },
       // The architect pages live in the node's core (280), on its own address. The installer
       // writes that address into ARCHITECT_URL; without it the link has nowhere to go and

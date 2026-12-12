@@ -1,0 +1,806 @@
+{
+ "en": {
+  "home": {
+   "lang": "en",
+   "other": "ru",
+   "title": "Claude Code design skills and templates",
+   "sub": "From one sentence to a finished site",
+   "lead": "Pick a look from 108 design skills, see your own site drawn in it and approve the one you like. The whole path runs in Telegram, on your phone.",
+   "choose": "Choose a skill",
+   "how": "See how it works",
+   "film": "One bakery walks the whole path in the design studio, filmed on a phone",
+   "pause": "Pause the film",
+   "play": "Play the film",
+   "turn": "Your turn,",
+   "turnText": "give a star to the looks you like, then tell your agent one sentence about your own site.",
+   "k": "The library",
+   "cat": "108 design skills for Claude Code",
+   "catLead": "Eleven of them already have a live page you can scroll: one and the same site, drawn by eleven different hands. The rest wait for their turn.",
+   "sort": "Sort",
+   "sorts": [
+    "Previews first",
+    "My stars",
+    "GitHub stars"
+   ],
+   "live": "Live page",
+   "soon": "Page coming soon",
+   "star": "Star",
+   "more": "Show all 108 skills",
+   "empty": "No stars yet. Press the star on any card, and it comes to the top.",
+   "made": {
+    "t": "How this page was made",
+    "p": "A showcase of design skills should say how it was made itself. Here is the recipe.",
+    "b": "The brief",
+    "bt": "For people who have never made a site and look from a phone. Character: warm, cinematic, tactile, clear, honest. To avoid: flat screenshots and jargon.",
+    "rows": [
+     [
+      "Design skill",
+      "none, drawn by hand"
+     ],
+     [
+      "Drawn by",
+      "Fractera’s agent, Claude Opus 5.5"
+     ],
+     [
+      "Effort",
+      "max"
+     ],
+     [
+      "Words",
+      "the humanizer skill"
+     ],
+     [
+      "Film",
+      "the same agent, no video skill"
+     ],
+     [
+      "Filmed with",
+      "Playwright and ffmpeg"
+     ],
+     [
+      "Frames",
+      "904, half a minute in a loop"
+     ],
+     [
+      "Photographs",
+      "Wikimedia Commons, free to use"
+     ],
+     [
+      "Typefaces",
+      "Geologica and Shantell Sans"
+     ]
+    ]
+   },
+   "pages": "Footer pages",
+   "links": [
+    [
+     "Privacy",
+     "privacy"
+    ],
+    [
+     "Terms",
+     "terms"
+    ],
+    [
+     "Cookies",
+     "cookies"
+    ],
+    [
+     "Accessible",
+     "accessibility"
+    ]
+   ],
+   "rights": "© 2026 Fractera. All rights reserved.",
+   "power": "Powered by Fractera",
+   "wide": "Narrow the screen",
+   "theme": "Day or night",
+   "language": "Switch language",
+   "metaTitle": "Claude Code Design Skills and Templates: 108 Styles | Fractera",
+   "metaText": "108 design skills for Claude Code in one place. Scroll the pages they build, compare up to five on your own site and approve one from your phone."
+  },
+  "story": {
+   "lang": "en",
+   "how": "How it works",
+   "gain": "What you gain",
+   "eg": "For example,",
+   "open": {
+    "tag": "Fractera design studio",
+    "title": "From one sentence to a finished site",
+    "lead": "The agent draws, you decide. The whole path runs in Telegram, on your phone. Here it is, step by step: what you press, what happens next and why it helps.",
+    "eg": "you bake cakes to order. The photos sit on your phone, orders come in as private messages, and there is no site. Let’s walk the whole path with your bakery. We’ll call it Cherry.",
+    "voice": "I want a site for my bakery"
+   },
+   "steps": {
+    "hub": {
+     "k": "The start",
+     "t": "The studio is already on your phone",
+     "how": "A site you make with Fractera comes with its own mini app in Telegram. Open “Build” there, then “Design”. The whole path is one list: skills, the brief with references, prototypes and the approved design. Under every row you can see what is already done.",
+     "gain": "One sentence in the chat is enough to begin. Close the phone, come back in three days, and the studio remembers where you stopped.",
+     "eg": "one evening you press and hold the mic and tell the agent: “I want a site for my bakery. The cake should make people hungry right from the screen.” The agent sends a button, and the studio opens."
+    },
+    "skills": {
+     "k": "Step 1 · Skills",
+     "t": "More than a hundred signature styles",
+     "how": "A skill holds a designer’s experience, written down for the agent: which typefaces get along, how much air to leave, what never to do. The library has more than a hundred of them, made by independent developers. “Site” opens the skill’s page, the star adds it to the comparison.",
+     "gain": "You choose with your eyes and need no design vocabulary. One round takes five skills at most, so the choice stays clear and your subscription is not spent on try-ons you don’t need.",
+     "eg": "you scroll the list over tea and give out three stars. One goes to impeccable: its pages are calm and look expensive. One to design-taste-frontend: it loves big photographs. And one to hallmark, because it is fun.",
+     "sky": "There are 108 stars in this sky, one for every skill in the library"
+    },
+    "brief": {
+     "k": "Step 2 · Brief",
+     "t": "Three short answers instead of a spec",
+     "how": "Who the site is for. How it should feel, in up to five words. What you don’t want to see. Answer in plain words, the way you would tell a friend. The agent reads the brief before it touches type or colour, and every skill gets the same brief.",
+     "gain": "The comparison is fair, because everyone has the same task. And each skill draws for your people from the first minute, so there is less to redo.",
+     "eg": "you write that the site is for people choosing a birthday cake, mostly in the evening and on a phone. How should it feel? Warm, homemade, delicious. And you don’t want pink, glitter or small print."
+    },
+    "refs": {
+     "k": "Step 2 · References",
+     "t": "Show what is hard to explain",
+     "how": "A reference has two parts: a link or a picture, and one line about what you like in it. The brief holds up to twelve. That line tells the agent what to take: the colour, the size of the photographs or the way prices are set.",
+     "gain": "Everyone hears the word “cosy” differently, but a photo with the note “this exact red” means the same to all. One picture often saves a whole round of changes.",
+     "eg": "you add three pictures. A café’s site: “photo across the whole screen”. Cherries from the market: “this exact red”. And an old menu: “prices as a plain list, with dots”. Remember them, they will be back soon."
+    },
+    "proto": {
+     "k": "Step 3 · Prototypes",
+     "t": "A page gets built while your tea cools",
+     "how": "You press “Build the next one”, and the agent builds a page in the style of the next skill. Ten minutes is usually enough. You get a real page that scrolls on a phone and on a computer. The next one starts only after you press again.",
+     "gain": "After each page you decide: build one more, or stop here. Your subscription is spent only on what you asked for.",
+     "eg": "you press the button and go to wash the baking tins. When you come back, your bakery’s first site is there to scroll. You press again, then once more. By the end of the evening there are three."
+    },
+    "compare": {
+     "k": "Step 3 · Comparison",
+     "t": "One bakery, three characters",
+     "how": "The same cake, the same words, the same brief. Only the style is different. Open each version in full, on a phone and on a computer, and see which one you reach for.",
+     "gain": "Taste is easy to agree on when everything is in front of you. Show the screen to someone you trust and ask which cake they would order.",
+     "eg": "the first is beautiful, but a little stern for a birthday. The third makes you smile, but the cake gets lost in it. The second makes you hungry. And look: a photo across the whole screen, that exact red, prices as a list with dots. All three of your pictures are already in it.",
+     "cap": [
+      "light, quiet, a lot of air",
+      "the cake across the whole screen",
+      "loud and cheerful"
+     ],
+     "true": "Cherry’s pages are drawn for this story. The real pages these skills have built are in the showcase."
+    },
+    "fix": {
+     "k": "Step 3 · Changes",
+     "t": "Change it with words",
+     "how": "Tell the agent in the chat what to change: make this bigger, remove that, put the other one first. By voice or in text, whichever is easier. It makes the change and shows you again, for as many rounds as you need.",
+     "gain": "You don’t have to learn the words “kerning” and “padding”, look for a freelancer or wait until they have time. A change takes one message.",
+     "eg": "you say: “Make the Order button full width. And show the price next to the cake.” You look again. Now that’s the one.",
+     "before": "before",
+     "after": "after"
+    },
+    "approve": {
+     "k": "Step 4 · Approval",
+     "t": "One press, and the whole site has one style",
+     "how": "“Approve this design” locks in the winner. Its typefaces, colours and shapes become the design of your site, and the agent builds every new page in it. Ask for them one at a time. You can nudge the fonts and colours yourself later.",
+     "gain": "Your customers see only what you approved. The live site does not change before that press, so it is safe to try things.",
+     "eg": "you approve the second version and write: “Now the page with fillings. Then delivery. Then reviews.” All three arrive in the same cherry style."
+    },
+    "next": {
+     "k": "After that",
+     "t": "The studio stays with you",
+     "how": "Want a change later? Start a new round. The last winner enters it first, as the champion, and there is room for four more skills beside it. Any file of your project can take the same path: a price list, a card, a cover.",
+     "gain": "A new round cannot end worse than the last one. If you don’t like the newcomers, the champion stays.",
+     "eg": "in December you want something festive, and the champion meets four new skills. You also ask for a price list and a card that goes into the box with the cake."
+    }
+   },
+   "end": {
+    "title": "The bakery is open",
+    "text": "It all started with one sentence in a chat. Now Cherry has a site, and you can send the link to your first customer.",
+    "free": "The studio and every skill in it are free. Prototypes are built by your own agent on your Claude subscription.",
+    "cta": "Make your own site"
+   },
+   "site": {
+    "brand": "Cherry",
+    "cakes": "Cakes",
+    "ship": "Delivery",
+    "about": "About",
+    "title": "Cakes people gather for",
+    "sub": "Baked to order for your day",
+    "order": "Order",
+    "price": "$48",
+    "from": "from $48",
+    "stick": "to order",
+    "list": [
+     [
+      "Cherry and cream",
+      "$48"
+     ],
+     [
+      "Blood orange",
+      "$52"
+     ],
+     [
+      "Chocolate ring",
+      "$39"
+     ]
+    ],
+    "pages": [
+     "Home",
+     "Fillings",
+     "Delivery",
+     "Reviews"
+    ],
+    "fill": [
+     "Cherry",
+     "Orange",
+     "Chocolate"
+    ],
+    "fillT": "Choose a filling",
+    "shipT": "There in time for the party",
+    "shipS": "Across the city, on the day",
+    "sayT": "From people who ate it",
+    "say": [
+     "“Gone before I found the candles”",
+     "“Our third year in a row”"
+    ],
+    "sheet": "Price list",
+    "card": "Happy birthday!",
+    "domain": "cherry.example"
+   },
+   "ui": {
+    "close": "Close",
+    "back": "Back",
+    "app": "mini app",
+    "design": "Design",
+    "line": "Compare up to 5 skills and approve one: the agent builds every page in it",
+    "group": "The look of the site",
+    "rows": [
+     [
+      "1 · Skills to compare",
+      "not chosen yet"
+     ],
+     [
+      "2 · Brief and references",
+      "audience, character, references"
+     ],
+     [
+      "3 · Prototypes",
+      "none yet"
+     ],
+     [
+      "4 · The approved design",
+      "the default for now"
+     ],
+     [
+      "Fonts and colours",
+      "fonts, colours of both themes, shapes"
+     ]
+    ],
+    "skills": "Design skills",
+    "skillsLine": "108 skills by third-party developers. A star puts one into the comparison, “Site” opens its page",
+    "site": "Site",
+    "left": "You can add 2 more skills",
+    "bar": "Chosen 3 of 5",
+    "toBrief": "Next: brief and references",
+    "sum": {
+     "impeccable": "a design vocabulary, type",
+     "frontend-design": "a bold direction",
+     "design-taste-frontend": "taste for landing pages",
+     "visual-design-foundations": "type scale, grid",
+     "hallmark": "pages with character"
+    },
+    "brief": "Brief",
+    "briefLine": "Before fonts and colours: who the site is for and what it should feel like",
+    "who": "Who it is for",
+    "whoV": "People choosing a birthday cake. Mostly in the evening, on a phone",
+    "char": "Character",
+    "charV": "warm, homemade, delicious",
+    "charH": "Up to five words, separated by commas",
+    "avoid": "What to avoid",
+    "avoidV": "Pink, glitter, small print",
+    "save": "Save the brief",
+    "words": [
+     "warm",
+     "homemade",
+     "delicious"
+    ],
+    "no": [
+     "pink",
+     "glitter",
+     "small print"
+    ],
+    "cafe": "Coffee house",
+    "proj": "Designs of projects",
+    "noProj": "No project designs yet. Open a project’s file and ask the agent for its design, it appears here",
+    "voice2": "…so the cake makes people hungry right from the screen",
+    "refs": "References",
+    "refsLine": "Sites or screenshots whose spirit you like, with a word on what exactly",
+    "link": "Link",
+    "shot": "Screenshot",
+    "note": [
+     "Photo across the whole screen",
+     "This exact red",
+     "Prices as a list, with dots"
+    ],
+    "src": [
+     "coffee-house.example",
+     "cherry.jpg",
+     "menu.jpg"
+    ],
+    "remove": "Remove",
+    "add": "Add a reference",
+    "look": "The look of the site",
+    "lookLine": "Prototypes one by one: the next is built after your “next”",
+    "set": "Set 1",
+    "set2": "Set 2",
+    "chosen": "Chosen 3 of 5",
+    "chosen2": "Chosen 5 of 5",
+    "ready": "ready · phone and computer",
+    "building": "being built…",
+    "waiting": "waiting",
+    "champion": "champion, the last winner",
+    "next": "Build the next one",
+    "busy": "A prototype is being built, one at a time",
+    "history": "Earlier sets",
+    "won": "Set 1 · won by",
+    "phone": "Phone",
+    "pc": "Computer",
+    "whole": "Open the whole page",
+    "fix": "Change it",
+    "fixH": "tell the agent in the chat what to change",
+    "approve": "Approve this design",
+    "approved": "Approved. The agent pins the design and rebuilds the site",
+    "files": "Designs of projects",
+    "file1": "Price list",
+    "file2": "A card for the box",
+    "chatBot": "bot",
+    "you1": "Make the Order button full width. And show the price next to the cake",
+    "bot1": "Done. Take a look",
+    "today": "today",
+    "msg": "Message",
+    "open": "Open the studio",
+    "bot0": "Great idea. Opening the design studio"
+   }
+  }
+ },
+ "ru": {
+  "home": {
+   "lang": "ru",
+   "other": "en",
+   "title": "Навыки и шаблоны дизайна для Claude Code",
+   "sub": "От одной фразы до готового сайта",
+   "lead": "Выберите облик из 108 навыков дизайна, посмотрите в нём свой сайт и утвердите тот, что понравился. Весь путь проходит в Telegram, на вашем телефоне.",
+   "choose": "Выбрать навык",
+   "how": "Как это работает",
+   "film": "Одна пекарня проходит весь путь в дизайн-студии, снято на телефоне",
+   "pause": "Остановить фильм",
+   "play": "Включить фильм",
+   "turn": "Теперь вы:",
+   "turnText": "поставьте звёзды обликам, которые понравились, и скажите своему агенту одну фразу о своём сайте.",
+   "k": "Библиотека",
+   "cat": "108 навыков дизайна для Claude Code",
+   "catLead": "У одиннадцати уже есть живая страница, её можно полистать: один и тот же сайт, нарисованный одиннадцатью разными руками. Остальные ждут своей очереди.",
+   "sort": "Порядок",
+   "sorts": [
+    "С примером",
+    "Мои звёзды",
+    "Звёзды GitHub"
+   ],
+   "live": "Живая страница",
+   "soon": "Страница скоро",
+   "star": "Звезда",
+   "more": "Показать все 108 навыков",
+   "empty": "Звёзд пока нет. Нажмите звезду на любой карточке, и она встанет первой.",
+   "made": {
+    "t": "Как сделана эта страница",
+    "p": "Витрина навыков дизайна должна честно сказать, как сделана сама. Вот её рецепт.",
+    "b": "Бриф",
+    "bt": "Для людей, которые никогда не делали сайт и смотрят с телефона. Характер: тёплый, кинематографичный, осязаемый, ясный, честный. Чего избегать: плоских скриншотов и жаргона.",
+    "rows": [
+     [
+      "Навык дизайна",
+      "не понадобился, нарисовано руками"
+     ],
+     [
+      "Рисовал",
+      "агент Fractera, Claude Opus 5.5"
+     ],
+     [
+      "Усилие",
+      "максимум"
+     ],
+     [
+      "Тексты",
+      "навык humanizer"
+     ],
+     [
+      "Фильм",
+      "тот же агент, без видеонавыка"
+     ],
+     [
+      "Чем снято",
+      "Playwright и ffmpeg"
+     ],
+     [
+      "Кадров",
+      "904, полминуты по кругу"
+     ],
+     [
+      "Фотографии",
+      "Wikimedia Commons, свободные"
+     ],
+     [
+      "Шрифты",
+      "Geologica и Shantell Sans"
+     ]
+    ]
+   },
+   "pages": "Страницы",
+   "links": [
+    [
+     "Конфиденциальность",
+     "privacy"
+    ],
+    [
+     "Условия",
+     "terms"
+    ],
+    [
+     "Файлы cookie",
+     "cookies"
+    ],
+    [
+     "Доступность",
+     "accessibility"
+    ]
+   ],
+   "rights": "© 2026 Fractera. Все права защищены.",
+   "power": "Работает на Fractera",
+   "wide": "Сузить экран",
+   "theme": "День или ночь",
+   "language": "Сменить язык",
+   "metaTitle": "Навыки и шаблоны дизайна для Claude Code: 108 стилей | Fractera",
+   "metaText": "108 навыков дизайна для Claude Code в одном месте. Полистайте страницы, которые они рисуют, сравните до пяти на своём сайте и утвердите один с телефона."
+  },
+  "story": {
+   "lang": "ru",
+   "how": "Как это работает",
+   "gain": "Что это даёт",
+   "eg": "Например,",
+   "open": {
+    "tag": "Дизайн-студия Fractera",
+    "title": "От одной фразы до готового сайта",
+    "lead": "Рисует агент, решаете вы. Весь путь проходит в Telegram, на вашем телефоне. Вот он, шаг за шагом: что нажать, что произойдёт и зачем это вам.",
+    "eg": "вы печёте торты на заказ. Фотографии лежат в телефоне, заказы приходят в личные сообщения, сайта нет. Пройдём весь путь с вашей пекарней. Назовём её «Вишня».",
+    "voice": "Хочу сайт для моей пекарни"
+   },
+   "steps": {
+    "hub": {
+     "k": "Начало",
+     "t": "Студия уже лежит в вашем телефоне",
+     "how": "У сайта, который вы делаете с Fractera, есть своё мини-приложение в Telegram. Откройте в нём «Строительство», потом «Дизайн». Там весь путь одним списком: навыки, бриф с референсами, прототипы и утверждённый дизайн. Под каждой строкой видно, что уже сделано.",
+     "gain": "Начать можно с одной фразы в чате. Закрыли телефон, вернулись через три дня, а студия помнит, на чём вы остановились.",
+     "eg": "вечером вы зажимаете микрофон и говорите агенту: «Хочу сайт для моей пекарни. Чтобы торт хотелось съесть прямо с экрана». Агент присылает кнопку, и студия открывается."
+    },
+    "skills": {
+     "k": "Шаг 1 · Навыки",
+     "t": "Больше ста дизайнерских почерков",
+     "how": "Навык хранит опыт дизайнера, записанный для агента: какие шрифты дружат, сколько оставить воздуха, чего не делать никогда. В библиотеке их больше ста, от независимых разработчиков. «Сайт» открывает страницу навыка, звёздочка забирает его в сравнение.",
+     "gain": "Вы выбираете глазами, дизайнерских слов знать не нужно. За один заход берут не больше пяти навыков, поэтому выбор не тонет в вариантах, а подписка не сгорает на лишних примерках.",
+     "eg": "вы листаете список за чаем и ставите три звезды. Одну получает impeccable: у него спокойные, дорогие страницы. Вторую design-taste-frontend: он любит большие фотографии. Третью hallmark: с ним весело.",
+     "sky": "На этом небе 108 звёзд, по одной на каждый навык библиотеки"
+    },
+    "brief": {
+     "k": "Шаг 2 · Бриф",
+     "t": "Три коротких ответа вместо техзадания",
+     "how": "Для кого сайт. Каким он должен ощущаться, до пяти слов. Чего вы видеть не хотите. Отвечайте обычными словами, как рассказали бы другу. Агент читает бриф раньше, чем берётся за шрифты и цвета, и все навыки получают один и тот же бриф.",
+     "gain": "Варианты соревнуются честно, потому что задание у всех одно. И каждый сразу рисует для ваших людей, так что переделывать приходится меньше.",
+     "eg": "вы пишете, что сайт нужен тем, кто выбирает торт ко дню рождения, чаще вечером и с телефона. Каким он должен быть? Тёплым, домашним, аппетитным. А розового, блёсток и мелкого текста вы видеть не хотите."
+    },
+    "refs": {
+     "k": "Шаг 2 · Референсы",
+     "t": "Покажите то, что трудно объяснить",
+     "how": "Референс состоит из двух частей: ссылка или картинка и одна строчка о том, что вам в ней нравится. В бриф помещается до двенадцати. По этой строчке агент понимает, что взять: цвет, размер фотографий или порядок цен.",
+     "gain": "Слово «уютный» каждый понимает по-своему, а снимок с подписью «вот такой красный» все поймут одинаково. Одна картинка часто заменяет целый круг переделок.",
+     "eg": "вы добавляете три картинки. Сайт кофейни: «фотография на весь экран». Вишню с рынка: «вот такой красный». И старое меню: «цены простым списком, с точками». Запомните их, скоро они вернутся."
+    },
+    "proto": {
+     "k": "Шаг 3 · Прототипы",
+     "t": "Страница собирается, пока остывает чай",
+     "how": "Вы нажимаете «Собрать следующий», и агент строит страницу в почерке очередного навыка. Обычно хватает десяти минут. Получается настоящая страница, её можно листать на телефоне и на компьютере. Следующая начнётся только после вашего нажатия.",
+     "gain": "После каждой вы решаете сами: собрать ещё одну или уже хватит. Подписка тратится только на то, о чём вы попросили.",
+     "eg": "вы нажали кнопку и ушли мыть формы. Вернулись, а первый сайт вашей пекарни уже можно листать. Нажали ещё раз, потом ещё. К концу вечера их три."
+    },
+    "compare": {
+     "k": "Шаг 3 · Сравнение",
+     "t": "Одна пекарня, три характера",
+     "how": "Торт один, текст один, бриф один. Разный только почерк. Откройте каждый вариант целиком, на телефоне и на компьютере, и посмотрите, к какому тянется рука.",
+     "gain": "О вкусах легко договориться, когда всё лежит перед глазами. Покажите экран тому, чьему мнению верите, и спросите, какой торт он бы заказал.",
+     "eg": "первый красив, но для дня рождения строг. Третий смешит, только торт в нём теряется. А от второго хочется есть. И посмотрите: фотография на весь экран, тот самый красный, цены списком с точками. Все три ваши картинки уже здесь.",
+     "cap": [
+      "светлый, тихий, много воздуха",
+      "торт на весь экран",
+      "громкий и весёлый"
+     ],
+     "true": "Сайты «Вишни» нарисованы для этого рассказа. Настоящие страницы, которые построили эти навыки, смотрите в витрине."
+    },
+    "fix": {
+     "k": "Шаг 3 · Правки",
+     "t": "Поправьте словами",
+     "how": "Скажите агенту в чате, что изменить: что сделать крупнее, что убрать, что поставить первым. Голосом или текстом, как удобно. Он исправит и снова покажет. Кругов столько, сколько нужно вам.",
+     "gain": "Не надо учить слова «кегль» и «отступ», искать исполнителя и ждать, пока у него дойдут руки. Правка занимает одно сообщение.",
+     "eg": "вы говорите: «Кнопку „Заказать“ сделай на всю ширину. И покажи цену рядом с тортом». Смотрите ещё раз. Вот теперь то самое.",
+     "before": "было",
+     "after": "стало"
+    },
+    "approve": {
+     "k": "Шаг 4 · Утверждение",
+     "t": "Одно нажатие, и весь сайт в одном стиле",
+     "how": "Кнопка «Утвердить этот дизайн» закрепляет победителя. Его шрифты, цвета и формы становятся дизайном сайта, и каждую следующую страницу агент строит уже в нём. Просите их по одной. Шрифты и цвета потом можно подвинуть самому.",
+     "gain": "Покупатели видят только то, что вы утвердили. До этого нажатия живой сайт не меняется, поэтому пробовать не страшно.",
+     "eg": "вы утверждаете второй вариант и пишете: «Теперь страницу с начинками. Потом доставку. Потом отзывы». Все три приходят в том же вишнёвом стиле."
+    },
+    "next": {
+     "k": "Дальше",
+     "t": "Студия остаётся с вами",
+     "how": "Захотелось перемен? Начните новый заход. Прошлый победитель входит в него первым, как чемпион, и рядом есть место ещё для четырёх навыков. Тем же путём проходит любой файл вашего проекта: прайс-лист, открытка, обложка.",
+     "gain": "Новый заход не кончится хуже прошлого. Не понравятся новички, останется чемпион.",
+     "eg": "в декабре вам хочется праздника, и чемпион выходит против четырёх новых навыков. А ещё вы просите прайс-лист и открытку, которую кладёте в коробку с тортом."
+    }
+   },
+   "end": {
+    "title": "Пекарня открыта",
+    "text": "Всё началось с одной фразы в чате. Теперь у «Вишни» есть сайт, и ссылку на него можно отправить первому покупателю.",
+    "free": "Студия и все навыки в ней бесплатны. Прототипы строит ваш агент на вашей подписке Claude.",
+    "cta": "Сделать свой сайт"
+   },
+   "site": {
+    "brand": "Вишня",
+    "cakes": "Торты",
+    "ship": "Доставка",
+    "about": "О нас",
+    "title": "Торт, ради которого собираются",
+    "sub": "Пеку на заказ, к вашему празднику",
+    "order": "Заказать",
+    "price": "2 900 ₽",
+    "from": "от 2 900 ₽",
+    "stick": "под заказ",
+    "list": [
+     [
+      "Вишня и сливки",
+      "2 900 ₽"
+     ],
+     [
+      "Красный апельсин",
+      "3 100 ₽"
+     ],
+     [
+      "Шоколадное кольцо",
+      "2 400 ₽"
+     ]
+    ],
+    "pages": [
+     "Главная",
+     "Начинки",
+     "Доставка",
+     "Отзывы"
+    ],
+    "fill": [
+     "Вишня",
+     "Апельсин",
+     "Шоколад"
+    ],
+    "fillT": "Выберите начинку",
+    "shipT": "Привезём к торжеству",
+    "shipS": "По городу, в день праздника",
+    "sayT": "Говорят те, кто съел",
+    "say": [
+     "«Дети съели, пока я искала свечи»",
+     "«Берём третий год подряд»"
+    ],
+    "sheet": "Прайс-лист",
+    "card": "С днём рождения!",
+    "domain": "vishnya.example"
+   },
+   "ui": {
+    "close": "Закрыть",
+    "back": "Назад",
+    "app": "мини-приложение",
+    "design": "Дизайн",
+    "line": "Сравните до 5 навыков и утвердите один: по нему агент построит все страницы",
+    "group": "Облик сайта",
+    "rows": [
+     [
+      "1 · Навыки для сравнения",
+      "ещё не выбраны"
+     ],
+     [
+      "2 · Бриф и референсы",
+      "аудитория, характер, референсы"
+     ],
+     [
+      "3 · Прототипы",
+      "пока нет"
+     ],
+     [
+      "4 · Утверждённый дизайн",
+      "пока по умолчанию"
+     ],
+     [
+      "Цвета и шрифты",
+      "шрифты, цвета обеих тем, формы"
+     ]
+    ],
+    "skills": "Навыки дизайна",
+    "skillsLine": "108 навыков сторонних разработчиков. Звёздочка — в сравнение, «Сайт» — страница навыка",
+    "site": "Сайт",
+    "left": "Можете добавить ещё 2 навыка",
+    "bar": "Отобрано 3 из 5",
+    "toBrief": "Дальше — бриф и референсы",
+    "sum": {
+     "impeccable": "словарь дизайна, типографика",
+     "frontend-design": "смелое направление",
+     "design-taste-frontend": "вкус для лендингов",
+     "visual-design-foundations": "шкала шрифтов, сетка",
+     "hallmark": "страницы с характером"
+    },
+    "brief": "Бриф",
+    "briefLine": "Прежде шрифтов и цветов: для кого сайт и каким он должен ощущаться",
+    "who": "Для кого",
+    "whoV": "Те, кто выбирает торт ко дню рождения. Чаще вечером и с телефона",
+    "char": "Характер",
+    "charV": "тёплый, домашний, аппетитный",
+    "charH": "До пяти слов через запятую",
+    "avoid": "Чего избегать",
+    "avoidV": "Розовый, блёстки, мелкий текст",
+    "save": "Сохранить бриф",
+    "words": [
+     "тёплый",
+     "домашний",
+     "аппетитный"
+    ],
+    "no": [
+     "розовый",
+     "блёстки",
+     "мелкий текст"
+    ],
+    "cafe": "Кофейня",
+    "proj": "Дизайны проектов",
+    "noProj": "Дизайнов проектов пока нет. Откройте файл проекта и попросите агента сделать для него дизайн, он появится здесь",
+    "voice2": "…чтобы торт хотелось съесть прямо с экрана",
+    "refs": "Референсы",
+    "refsLine": "Сайты или скриншоты, дух которых нравится, и слово о том, что именно",
+    "link": "Ссылка",
+    "shot": "Скриншот",
+    "note": [
+     "Фотография на весь экран",
+     "Вот такой красный",
+     "Цены списком, с точками"
+    ],
+    "src": [
+     "кофейня.example",
+     "cherry.jpg",
+     "menu.jpg"
+    ],
+    "remove": "Убрать",
+    "add": "Добавить референс",
+    "look": "Облик сайта",
+    "lookLine": "Прототипы по одному: следующий собирается после вашего «дальше»",
+    "set": "Заход 1",
+    "set2": "Заход 2",
+    "chosen": "Отобрано 3 из 5",
+    "chosen2": "Отобрано 5 из 5",
+    "ready": "готов · телефон и компьютер",
+    "building": "собирается…",
+    "waiting": "в очереди",
+    "champion": "чемпион, прошлый победитель",
+    "next": "Собрать следующий",
+    "busy": "Идёт сборка прототипа, по одному",
+    "history": "Прошлые заходы",
+    "won": "Заход 1 · победил",
+    "phone": "Телефон",
+    "pc": "Компьютер",
+    "whole": "Открыть страницу целиком",
+    "fix": "Поправить",
+    "fixH": "скажите агенту в чате, что изменить",
+    "approve": "Утвердить этот дизайн",
+    "approved": "Утверждено. Агент закрепит дизайн и пересоберёт сайт",
+    "files": "Дизайны проектов",
+    "file1": "Прайс-лист",
+    "file2": "Открытка в коробку",
+    "chatBot": "бот",
+    "you1": "Кнопку «Заказать» сделай на всю ширину. И покажи цену рядом с тортом",
+    "bot1": "Сделал. Посмотрите",
+    "today": "сегодня",
+    "msg": "Сообщение",
+    "open": "Открыть студию",
+    "bot0": "Отличная мысль. Открываю студию дизайна"
+   }
+  }
+ },
+ "cardLines": {
+  "open-design-dithered": [
+   "A design system from Open Design: pictures made of square dots in a few inks, like on an early computer.",
+   "Дизайн-система из набора Open Design: картинки из квадратных точек в несколько красок, как на первых компьютерах."
+  ],
+  "impeccable": [
+   "24 design commands, a scored critique and a detector with 63 rules against machine-made pages.",
+   "24 команды для дизайна, разбор с оценкой и детектор из 63 правил против безликих страниц."
+  ],
+  "design-taste-frontend": [
+   "Picks the design by the kind of business, takes real photographs and checks the result in a browser.",
+   "Подбирает дизайн под вид бизнеса, берёт настоящие фотографии и проверяет результат в браузере."
+  ],
+  "open-design-frontend-design": [
+   "Names the audience first, commits to one look and builds every state for real.",
+   "Сначала решает, для кого сайт, держится одного облика и собирает все состояния."
+  ],
+  "ui-ux-pro-max": [
+   "A library of styles, palettes, fonts and UX rules with a search and a design system generator.",
+   "Библиотека стилей, палитр, шрифтов и правил удобства с поиском и сборщиком дизайн-системы."
+  ],
+  "hallmark": [
+   "Deals three of its fifty themes and checks every page in a real browser.",
+   "Раздаёт три темы из своих пятидесяти и проверяет каждую страницу в настоящем браузере."
+  ],
+  "huashu-design": [
+   "A studio for prototypes, slide decks and animations. It always shows three directions first.",
+   "Студия для прототипов, презентаций и анимаций. Сначала всегда показывает три направления."
+  ],
+  "brand-landingpage": [
+   "Asks you about your brand, then builds the landing page for a computer and a phone.",
+   "Расспрашивает о вашем бренде и собирает лендинг для компьютера и телефона."
+  ],
+  "bencium-innovative-ux-designer": [
+   "Draws ten directions with type alone. You lock one, and the system follows it.",
+   "Рисует десять направлений одним шрифтом. Вы выбираете одно, и система идёт за ним."
+  ],
+  "antislop-ui": [
+   "Knows the tells of generic AI pages and gives a reason and a fix for each.",
+   "Знает приметы безликих ИИ-страниц, для каждой даёт причину и исправление."
+  ],
+  "top-design": [
+   "Scores a site from 0 to 10 and teaches the agent award-level type, motion and scroll.",
+   "Ставит сайту оценку от 0 до 10 и учит агента шрифту, движению и прокрутке уровня наград."
+  ],
+  "Frontend Design|cline/skills": [
+   "Builds pages and components in a bold, deliberate direction.",
+   "Собирает страницы и компоненты в смелом, продуманном направлении."
+  ],
+  "Visual Design Foundations|wshobson/agents": [
+   "A compact set of rules: a type scale, a spacing grid, semantic colours.",
+   "Короткий свод правил: шкала шрифтов, сетка отступов, смысловые цвета."
+  ],
+  "Design Brief|nexu-io/open-design": [
+   "Turns a short request into a fixed set of design choices, the palette among them.",
+   "Превращает короткую просьбу в точный набор решений, например палитру."
+  ],
+  "Design|tw93/waza": [
+   "Builds or repairs interfaces, from whole pages to type and spacing.",
+   "Собирает и чинит интерфейсы, от целых страниц до шрифтов и отступов."
+  ],
+  "Design DNA|zanwei/design-dna": [
+   "Reads reference pictures and writes down a design profile in three parts.",
+   "Читает картинки-образцы и записывает профиль дизайна из трёх частей."
+  ],
+  "Web Design Engineer|conardli/garden-skills": [
+   "Polished pages for the browser, from landings to dashboards.",
+   "Аккуратные страницы для браузера, от лендингов до рабочих панелей."
+  ],
+  "Design MD|google-labs-code/stitch-skills": [
+   "Pulls a finished design out of a Google Stitch project.",
+   "Достаёт готовый дизайн из проекта Google Stitch."
+  ],
+  "Bencium Controlled UX Designer|bencium/bencium-marketplace": [
+   "Proposes colour, type and layout first, then builds.",
+   "Сначала предлагает цвет, шрифт и композицию, потом собирает."
+  ],
+  "Frontend Design|anthropics/skills": [
+   "Distinctive interfaces, from Anthropic’s own collection.",
+   "Выразительные интерфейсы из собственной коллекции Anthropic."
+  ],
+  "Frontend Design Deslop|samber/cc-skills": [
+   "Keeps web interfaces away from the generic AI look.",
+   "Уводит интерфейсы от безликого вида, который даёт ИИ."
+  ],
+  "Frontend Design|bytedance/deer-flow": [
+   "Pages, dashboards and React components of production quality.",
+   "Страницы, панели и компоненты React рабочего качества."
+  ],
+  "Bencium Impact Designer|bencium/bencium-marketplace": [
+   "Pages and components with a deliberate visual direction.",
+   "Страницы и компоненты с продуманным визуальным направлением."
+  ]
+ }
+}

@@ -156,8 +156,7 @@
       },
       "usedBy": [
         "app/[lang]/(guestLayer)/guest/layout.tsx",
-        "app/[lang]/(protectedLayer)/layout.tsx",
-        "app/[lang]/(publicLayer)/layout.tsx"
+        "app/[lang]/(protectedLayer)/layout.tsx"
       ]
     },
     {
@@ -266,6 +265,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(publicLayer)/layout.tsx",
         "components/menu/footer/footer-menu.server.tsx"
       ]
     },
@@ -292,6 +292,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(publicLayer)/layout.tsx",
         "components/menu/top/top-menu.server.tsx"
       ]
     },
@@ -573,6 +574,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/toolbar.client.tsx",
         "app/[lang]/(protectedLayer)/prototypes/_widgets/dynamic/widget-dynamic-prototypes-list/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-native-landing/index.tsx",
+        "app/[lang]/(publicLayer)/layout.tsx",
         "app/[lang]/_components/cookie-banner/cookie-banner.client.tsx",
         "app/[lang]/error.tsx",
         "components/ai-elements/attachments.tsx",

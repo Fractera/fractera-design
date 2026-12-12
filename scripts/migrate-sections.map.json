@@ -254,7 +254,8 @@
       "building blocks",
       "composing blocks",
       "Blocks catalogue",
-      "component, block or template"
+      "component, block or template",
+      "which blocks release"
     ],
     "files": [
       "components/block-highlight/"

@@ -21,9 +21,26 @@ t('the language layout draws neither the header nor the footer', () => {
   assert.doesNotMatch(root, /<TopMenu\b/)
   assert.doesNotMatch(root, /<FooterMenu\b/)
 })
-t('the public layer: no header, no account, the bare footer (the Fractera mark) only', () => {
-  assert.doesNotMatch(pub, /<TopMenu\b|AccountButton|ProjectHeader/)
-  assert.match(pub, /<FooterMenu lang=\{lang\} bare \/>/)
+// Step 3-11 of this showcase (the core's task for Roma's approved home, 2026-12-12): the public layer draws the template's header and
+// footer from `lib/showcase/shell.ts` — fractera.ai's links, Sign in to fractera.ai's own sign-in. What 925 guards stays guarded: no
+// account of this element (no AccountButton, `account: null`), no project menu (`TopMenu`), the full footer ends with the Fractera mark.
+const shell = read('lib/showcase/shell.ts')
+t('the public layer: no account of this element; a header only as the showcase\'s, with fractera.ai\'s sign-in', () => {
+  assert.doesNotMatch(pub, /<TopMenu\b|AccountButton/)
+  if (/ProjectHeader/.test(pub)) {
+    assert.match(pub, /<ProjectHeader\s+data=\{data\}/)
+    assert.match(pub, /const data = showcaseShell\(lang\)/)
+    assert.match(shell, /account: null/)
+    assert.match(shell, /SIGN_IN = \(lang: string\) => `\$\{PROJECT\}\/login/)
+    assert.match(shell, /PROJECT = "https:\/\/fractera\.ai"/)
+    assert.match(pub, /<ProjectFooter data=\{data\}/)
+  } else assert.match(pub, /<FooterMenu lang=\{lang\} bare \/>/)
+})
+t('negative: a header with this element\'s account is refused', () => {
+  const bad = pub.replace('rightSlot={', 'x={<AccountButton />} rightSlot={')
+  assert.throws(() => assert.doesNotMatch(bad, /<TopMenu\b|AccountButton/))
+  const own = shell.replace('account: null', 'account: base.account')
+  assert.throws(() => assert.match(own, /account: null/))
 })
 t('the protected layer and the guest branch keep the full header and footer', () => {
   for (const [name, s] of [['protected', prot], ['guest', guest]]) {

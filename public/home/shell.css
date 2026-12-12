@@ -1,0 +1,14 @@
+/* The showcase's header and footer in the colours of the approved home (step 3-11; package parts/4-footer-look): the template's own
+   components keep their tokens, only the token values change inside [data-showcase-shell]. Night is the site's default. */
+.dark [data-showcase-shell] :is([data-project-header], [data-project-footer]) {
+  --background: #060919; --foreground: #c9c4e6; --card: #0d1140; --popover: #0d1140; --popover-foreground: #f4f1ff;
+  --border: rgb(255 255 255 / .16); --input: rgb(255 255 255 / .16); --muted-foreground: #a7a1cc; --accent: rgb(255 255 255 / .08);
+  --accent-foreground: #fff; --primary: #ffd9a4; --ring: #ffd9a4;
+}
+.dark [data-showcase-shell] [data-project-header] { --foreground: #fff; background: rgb(6 9 25 / .86); }
+html:not(.dark) [data-showcase-shell] [data-project-footer] {
+  --background: #ffe3bd; --foreground: #5a3a40; --popover: #fff6e6; --popover-foreground: #2b0f16; --border: rgb(120 50 40 / .2);
+  --input: rgb(120 50 40 / .2); --muted-foreground: #7a5a58; --accent: #fff1da; --accent-foreground: #2b0f16; --primary: #b3122f; --ring: #b3122f;
+}
+body:has(.dp.home) { overflow-x: clip; }
+.dark body:has(.dp.home) { background: #060919; }

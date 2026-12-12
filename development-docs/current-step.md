@@ -1,5 +1,11 @@
 # Current step
 
+**Active step:** 3 reopened. **3-11 done** 2026-12-12 — the core's approved home built (details and evidence in
+`steps-new/3-skill-catalog.md`, 3-11); committed and pushed (hash in the reply to the core); the core deploys and runs its browser test.
+**Next action:** Dithered's own skill page (backlog), then 3-9 SEO audit, 3-10 the recipe skill.
+
+## Before 3-11
+
 **Active step:** 3 reopened (`steps-new/3-skill-catalog.md`). **3-7 done** — commit dee0918, deployed 2026-12-12 by `deploy:self` on
 Telegram 70 «запускай в работу» (built in 99 s, «собран в .next-a без остановки службы»), pushed (`===GITHUB_PUSH_OK===`).
 Evidence, curl of https://designs.fractera.ai after the deploy: the home lists the 10 previews first (impeccable … top-design, then
