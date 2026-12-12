@@ -67,24 +67,35 @@ export function HomeIsland() {
       // header; a scene taller than the window scrolls inside and pages at its edges; the library and the footer scroll freely.
       const head = () => document.querySelector<HTMLElement>('[data-project-header]')?.getBoundingClientRect().height ?? 0
       const top = (el: Element) => el.getBoundingClientRect().top + scrollY - head()
-      /** Where one step in direction `d` lands, or null when the page scrolls as usual here. */
+      /**
+       * Where one step in direction `d` lands, or null when the page scrolls as usual here. A scene whose overflow is at most 20 % of
+       * the room under the header pages directly and lands centered (only its paddings trimmed; core measure 2026-12-12: 944 px scenes
+       * in an 843 px room); a scene with more overflow scrolls inside and pages at its edges — top going down, bottom going up.
+       */
       const target = (d: 1 | -1): number | null => {
         const y = scrollY
         const room = innerHeight - head()
         const ts = S.map(top)
-        const end = top(S[S.length - 1]) + S[S.length - 1].offsetHeight
+        const hs = S.map((s) => s.offsetHeight)
+        const end = ts[ts.length - 1] + hs[hs.length - 1]
+        const over = (k: number) => hs[k] - room
+        const tall = (k: number) => over(k) > room * 0.2
+        const land = (k: number, dir: 1 | -1) => (tall(k) ? (dir > 0 ? ts[k] : ts[k] + over(k)) : ts[k] + Math.max(0, over(k)) / 2)
         if (y > end + 2 || (d > 0 && y >= end - 2)) return null
         let i = ts.length - 1
         while (i > 0 && ts[i] > y + 2) i--
-        const bottom = (i + 1 < ts.length ? ts[i + 1] : end)
+        const next = i + 1 < ts.length ? land(i + 1, 1) : end
         if (d > 0) {
-          if (y < ts[0] - 2) return ts[0]
-          if (bottom - y > room + 2) return null
-          return bottom
+          if (y < ts[0] - 2) return land(0, 1)
+          if (tall(i)) return ts[i] + hs[i] - y > room + 2 ? null : next
+          if (i > 0 && y < land(i, 1) - 2) return land(i, 1)
+          return next
         }
-        if (y > ts[i] + 2) return bottom - ts[i] > room + 2 ? null : ts[i]
-        if (i === 0) return null
-        return Math.max(ts[i - 1], ts[i] - room)
+        if (tall(i)) {
+          if (y > ts[i] + 2) return null
+        } else if (y > land(i, -1) + 2) return land(i, -1)
+        if (i === 0) return y > 2 ? 0 : null
+        return land(i - 1, -1)
       }
       let raf = 0
       const go = (to: number) => {
