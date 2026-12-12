@@ -5,7 +5,9 @@
 **The move to design.fractera.ai is live** (checked 2026-12-12 16:04 UTC by curl, Telegram 111 «Работаем»): home, `/en/impeccable-skill`,
 `index.json`, `llms.txt`, `robots.txt`, the sitemap — 200 and 0 references to designs.fractera.ai; canonical, og:url, og:image on the new
 host; designs.fractera.ai silent as agreed. No build was needed (hosts come from the node). CLAUDE.md §11 «Face» updated.
-**Next action:** Dithered's own skill page (backlog), then 3-9 SEO audit, 3-10 the recipe skill.
+**3-9 and Dithered postponed** (Roma, card b1523f9c «later»; Telegram 115: «нам сейчас не до аудита у нас проект слишком тяжелый с точки зрения ресурсов и мы будем его оптимизировать») — the core's main agent sends the optimization task; Roma 16:00: «согласуй с строителем ядра что делает он что делаешь ты».
+**Small fix waiting for a build:** the final phone of the home (`.dp .end .g`) 30% smaller, top fixed (Roma, Telegram photo 15:34: «уменьши его по высоте на 30% и зафиксируй верхнюю точку»), appended to `public/home/how.css`; public files are served from the build, so it goes live with the next build (rides with the optimization). The core's package copy (`from-core/home/public/how.css`) is not writable here — the core was told, so a re-import keeps it. `how.css` is cached 1 day: the link needs `?v=` in the same build.
+**Next action:** the core's optimization task.
 
 ## Before 3-11
 

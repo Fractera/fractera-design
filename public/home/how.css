@@ -178,3 +178,8 @@
   .dp .nms span{font-size:.9375rem}.dp .lk{height:280px}.dp .cmp .hd h4:first-child{margin-top:14px}.dp .op .v{margin-bottom:-104px}.dp .end .v{height:430px;margin:18px 0 -50px}.dp .lp{scale:.44;margin:-300px 0 0 -420px}.dp .end .g{scale:.52;--gx:118px!important;--gy:20px!important}.dp .cta{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.dp *{animation:none!important;transition:none!important}}
+
+/* Roma 2026-12-12 (Telegram, photo): the final phone 30% lower, its top fixed, so it no longer cuts the laptop keyboard */
+.dp .end .g{transform-origin:50% 0;scale:.7}
+@media (max-width:68rem){.dp .end .g{scale:.532}}
+@media (max-width:44rem){.dp .end .g{scale:.364}}
