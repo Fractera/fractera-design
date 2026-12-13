@@ -10,12 +10,19 @@
     "hero": "three variants on one address behind ?variant= with the skill's floating bottom bar (← key name →): A a console log with a sticky command-index rail, the promise as entry 00; B a centred headline over a circuit board, three install chips wired by copper traces into the scene module; C an owner's manual, a full-width headline with a highlighter, Fig. 1 beside Table 1 (the comparison) on the first page",
     "fonts": "A Archivo expanded 900 + IBM Plex Mono 500; B Dela Gothic One + DM Sans + Space Mono silkscreen labels; C Familjen Grotesk + Literata",
     "palette": "A amber phosphor #FFB547 on warm black #0D0B08, scanlines, green #A6F28C only on approve; B solder-mask green #0B3D2C, copper #E0995D, silkscreen #EEF1E6, LED yellow #FFE07A on the visitor's press; C paper #EFEDE6, ink #141412, highlighter yellow #FFE14D",
-    "visual": "structure differs per variant (log rail / board / numbered clauses), main action differs (install / see the steps / read the code); living scenes: A a channel post drafted, the visitor presses Approve and post; B a launch message split into three dated tasks, Add to #Launch lights the LEDs; C a grocery list filled into an order, the visitor presses Pay (your button)"
+    "visual": "structure differs per variant (log rail / board / numbered clauses), main action differs (install / see the steps / read the code); below the first screen A prints a memory entry with date and source, the comparison as a diff and the setup as a log that ended well; B is one board top to bottom — a copper trunk from the chips to the last button, parts on it (chips with pins, a six-pin connector J1 for the jobs, LEDs); C carries technical drawings in line (Fig. 2 what is where, Fig. 3 the three steps) with numbered callouts and a legend; living scenes: A a channel post drafted → Approve and post; B a launch message split into three dated tasks → Add to #Launch lights the LEDs; C a grocery list filled into an order that writes itself under the pointer → Pay (your button), a stamp lands; the bar on a fade of each variant's ground"
   },
-  "tone": ["#e0995d", "#0b3d2c"],
+  "tone": [
+    "#e0995d",
+    "#0b3d2c"
+  ],
   "line": {
     "en": "One landing, three radically different variants on one address, switched from a floating bar.",
     "ru": "Один лендинг, три радикально разных варианта на одном адресе, переключаются плавающей панелью."
   },
-  "views": ["?variant=A", "?variant=B", "?variant=C"]
+  "views": [
+    "?variant=A",
+    "?variant=B",
+    "?variant=C"
+  ]
 }
