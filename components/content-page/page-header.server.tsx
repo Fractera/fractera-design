@@ -68,6 +68,8 @@ export type PageHeaderProps = {
    * Убирать её стоит там, где ниже сразу идёт своя рамка или сетка.
    */
   divider?: boolean
+  /** Step 3-15 (designs): actions under the line of facts, above the divider — the home's three buttons on a skill page. */
+  actions?: ReactNode
 }
 
 export function PageHeader({
@@ -80,6 +82,7 @@ export function PageHeader({
   metaItems,
   author,
   divider = true,
+  actions,
 }: PageHeaderProps) {
   // Части строки сведений: либо их дали, либо шапка строит их из автора.
   // Роль без имени не бывает, поэтому проверяется имя.
@@ -146,6 +149,8 @@ export function PageHeader({
             ))}
           </div>
         )}
+
+        {actions}
       </header>
     </div>
   )

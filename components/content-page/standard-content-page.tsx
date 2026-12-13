@@ -131,6 +131,10 @@ export type StandardContentPageProps = {
    * the last section regardless (only the global footer is below it).
    */
   sections?: ReactNode
+  /** Step 3-15 (designs): actions inside the page header, under the author line (the home's three buttons on a skill page). */
+  headerActions?: ReactNode
+  /** Step 3-15 (designs): a card after the content, right before the back link (the end card of a skill page). */
+  beforeBack?: ReactNode
 }
 
 export function StandardContentPage({
@@ -156,6 +160,8 @@ export function StandardContentPage({
   backLabel,
   next,
   sections,
+  headerActions,
+  beforeBack,
 }: StandardContentPageProps) {
   // Словарь подписей МЕХАНИЗМА — им пользуются рендереры видов: кнопка `docref`,
   // заголовок оглавления, заголовок раздела вопросов. Своих слов у фабрики не
@@ -237,6 +243,7 @@ export function StandardContentPage({
             subtitle={subtitle}
             metaItems={metaItems}
             author={author}
+            actions={headerActions}
           />
         )}
 
@@ -273,6 +280,8 @@ export function StandardContentPage({
         {/* Ссылка «назад» — ПРИМИТИВ `BackLink`, последний элемент страницы.
             Ведёт на уровень выше; у корня сайта такого уровня нет, поэтому её
             может не быть вовсе (шаг 508). */}
+        {beforeBack}
+
         {backHref && <BackLink href={backHref} label={backLabel} next={next} />}
 
     </PageShell>

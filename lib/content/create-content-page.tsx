@@ -10,6 +10,7 @@ import { StandardContentPage, type Breadcrumb } from '@/components/content-page/
 import type { KindSet } from '@/components/sections/page-body'
 import { featureOn } from '@/config/platform-config'
 import { siteName } from '@/lib/showcase/site-name'
+import { ShowcaseCtaEnd, ShowcaseCtaTop } from '@/components/content-page/showcase-cta.server'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // createContentPage — the page factory. It turns a content descriptor into a
@@ -327,6 +328,9 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
           backHref={backHref}
           backLabel={backLabel}
           sections={sections?.(lang)}
+          // Step 3-15 (Roma 743): every skill page (a page with `sourceCode`) carries the home's three buttons and the end card.
+          headerActions={meta.sourceCode ? <ShowcaseCtaTop lang={lang} /> : undefined}
+          beforeBack={meta.sourceCode ? <ShowcaseCtaEnd lang={lang} /> : undefined}
         />
       </>
     )

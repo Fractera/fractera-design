@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The spoil-and-restore control of check:skill-pages (step 3-7): a page that holds the skeleton passes, and each broken rule is refused —
 // so a guard that stopped seeing a rule fails the build instead of passing everything.
-import { MIN_FAQ, MIN_H2, MIN_H3_PER_H2, problemsOf } from './check-skill-pages.mjs'
+import { readFileSync } from 'node:fs'
+import { MIN_FAQ, MIN_H2, MIN_H3_PER_H2, ctaProblems, problemsOf } from './check-skill-pages.mjs'
 
 const para = (n) => ({ kind: 'text-p', text: Array.from({ length: n }, (_, i) => `word${i}`).join(' ') })
 function goodPage() {
@@ -33,6 +34,22 @@ for (const [name, spoil, want] of cases) {
   const ok = want === 0 ? got === 0 : got >= want
   if (!ok) { bad++; console.log(`  ✗ ${name}: ${got} problem(s), expected ${want === 0 ? 'none' : 'at least one'} — ${problemsOf(p.meta, p.words).join('; ')}`) }
 }
+
+// Step 3-15: the real template passes rule 7, and each part of it spoiled is refused.
+const FILES = ['lib/content/create-content-page.tsx', 'components/content-page/standard-content-page.tsx', 'components/content-page/page-header.server.tsx', 'components/content-page/showcase-cta.server.tsx']
+const real = Object.fromEntries(FILES.map((f) => [f, readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')]))
+const ctaCases = [
+  ['the template draws both', (s) => s, 0],
+  ['no top group', (s) => ({ ...s, [FILES[0]]: s[FILES[0]].replace('<ShowcaseCtaTop', '<Nothing') }), 1],
+  ['no end card', (s) => ({ ...s, [FILES[0]]: s[FILES[0]].replace('<ShowcaseCtaEnd', '<Nothing') }), 1],
+  ['the card moved away from the back link', (s) => ({ ...s, [FILES[1]]: s[FILES[1]].replace('{beforeBack}', '') }), 1],
+  ['the header lost its actions', (s) => ({ ...s, [FILES[2]]: s[FILES[2]].replace('{actions}', '') }), 1],
+]
+for (const [name, spoil, want] of ctaCases) {
+  const got = ctaProblems(spoil(real)).length
+  if (want === 0 ? got !== 0 : got < want) { bad++; console.log(`  ✗ ${name}: ${got} problem(s) — ${ctaProblems(spoil(real)).join('; ')}`) }
+}
+cases.push(...ctaCases)
 
 if (bad) { console.log(`===SKILL_PAGES_TEST_FAILED=== ${bad} case(s)`); process.exit(1) }
 console.log(`===SKILL_PAGES_TEST_OK=== ${cases.length} cases: the skeleton passes, every broken rule is refused`)

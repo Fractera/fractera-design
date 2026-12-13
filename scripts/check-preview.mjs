@@ -10,7 +10,8 @@
 //   - every <img> with width, height and its inline blur;
 //   - CREDITS.md and SOURCES.md beside the page;
 //   - none of the false words of brief.md §2 in the visible text;
-//   - index.html under 350 KB.
+//   - index.html under 350 KB;
+//   - the band of the home's three buttons after the page's end (step 3-15, `npm run preview:cta -- <slug>`).
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { PUBLIC, attr, falseWords, previewSlugs, readPreview, visibleText } from './preview-lib.mjs'
@@ -73,6 +74,7 @@ export function judge(slug) {
 
   const size = statSync(page).size
   if (size >= MAX) no.push(`index.html is ${Math.round(size / 1024)} KB, the limit is 350 KB`)
+  if (!html.includes('<!-- fractera-cta:start -->')) no.push(`no band of the three buttons after the page's end — npm run preview:cta -- ${slug}`)
   return no
 }
 

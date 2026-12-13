@@ -53,6 +53,8 @@ const run = (script, ...args) => {
   return r.status === 0
 }
 const synced = run('skills-sync.mjs')
+// Step 3-15: the band of the three buttons, again — now the skill page exists, the band names the skill by its title.
+const band = run('preview-cta.mjs', slug)
 const guard = run('check-preview.mjs', slug)
 const pages = run('check-skill-pages.mjs')
 const home = run('check-home.mjs')

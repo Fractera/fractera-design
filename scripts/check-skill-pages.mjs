@@ -13,6 +13,11 @@
 //   5. no `noindex` in `meta.json` — a hand page is the one that goes to search (Roma, Telegram 76).
 // The humanizer pass is the recipe's (skill `next-design-preview`), not a thing a guard can read.
 //
+// Step 3-15 (Roma 743, 2026-12-13: «давай обнови все страницы»; from-core/cta/SPEC.md): EVERY skill page — hand-written or synced — carries
+// the home's three buttons under its author line and the end card before its back link. The template draws both for a page whose
+// `meta.json` has `sourceCode`, so the guard refuses (6) a `*-skill` page without `sourceCode` and (7) a template that lost either part:
+// `ctaProblems()` reads the three files that draw them.
+//
 //   node scripts/check-skill-pages.mjs     every hand page; exit 1 with the reasons
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -64,6 +69,20 @@ export function problemsOf(meta, words) {
   return out
 }
 
+const CTA_WIRES = [
+  ['lib/content/create-content-page.tsx', /headerActions=\{meta\.sourceCode \? <ShowcaseCtaTop\b/, 'the template does not give a skill page the top group (headerActions → ShowcaseCtaTop)'],
+  ['lib/content/create-content-page.tsx', /beforeBack=\{meta\.sourceCode \? <ShowcaseCtaEnd\b/, 'the template does not give a skill page the end card (beforeBack → ShowcaseCtaEnd)'],
+  ['components/content-page/standard-content-page.tsx', /actions=\{headerActions\}/, 'the page does not pass headerActions into its header'],
+  ['components/content-page/standard-content-page.tsx', /\{beforeBack\}\s*\{backHref && <BackLink/, 'the end card does not stand right before the back link'],
+  ['components/content-page/page-header.server.tsx', /\{actions\}\s*<\/header>/, 'the header does not draw its actions above its divider'],
+  ['components/content-page/showcase-cta.server.tsx', /export function ShowcaseCtaTop[\s\S]*export function ShowcaseCtaEnd/, 'no ShowcaseCtaTop / ShowcaseCtaEnd'],
+]
+
+/** Rule 7 over the given sources ({ path: text }); [] when the template still draws the group and the card. */
+export function ctaProblems(sources) {
+  return CTA_WIRES.filter(([file, re]) => !re.test(sources[file] ?? '')).map(([file, , why]) => `${file}: ${why}`)
+}
+
 function main() {
   const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')) } catch { return null } }
   let hand = 0
@@ -76,13 +95,24 @@ function main() {
     const problems = problemsOf(meta, readJson(join(PAGES, dir.name, 'en.json')))
     if (problems.length) failed.push({ page: dir.name, problems })
   }
+  // Rules 6 and 7 (step 3-15): the three buttons on every skill page.
+  let skill = 0
+  for (const dir of existsSync(PAGES) ? readdirSync(PAGES, { withFileTypes: true }) : []) {
+    if (!dir.isDirectory() || !dir.name.endsWith('-skill')) continue
+    skill++
+    if (!readJson(join(PAGES, dir.name, 'meta.json'))?.sourceCode) failed.push({ page: dir.name, problems: ['meta.json has no sourceCode — the page gets neither the three buttons nor the end card'] })
+  }
+  const sources = Object.fromEntries(CTA_WIRES.map(([f]) => [f, existsSync(join(ROOT, f)) ? readFileSync(join(ROOT, f), 'utf8') : '']))
+  const wires = ctaProblems(sources)
+  if (wires.length) failed.push({ page: '(template)', problems: wires })
+
   if (failed.length) {
-    console.log(`===SKILL_PAGES_FAILED=== ${failed.length} of ${hand} hand-written skill page(s) break the skeleton:`)
+    console.log(`===SKILL_PAGES_FAILED=== ${failed.length} problem place(s) among ${hand} hand-written and ${skill} skill page(s):`)
     for (const f of failed) for (const p of f.problems) console.log(`  ${f.page}: ${p}`)
     console.log('The skeleton: Roma 2026-12-12, Telegram 62; the recipe — skill next-design-preview.')
     process.exit(1)
   }
-  console.log(`===SKILL_PAGES_OK=== ${hand} hand-written skill page(s) hold the skeleton`)
+  console.log(`===SKILL_PAGES_OK=== ${hand} hand-written skill page(s) hold the skeleton; ${skill} skill page(s) carry the three buttons and the end card`)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main()

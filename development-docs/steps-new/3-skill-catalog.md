@@ -97,4 +97,12 @@ sitemap; a hand page is indexed and listed.
   library free, phones with the film playing, blur 54/54, 231 MB of layers at 3x (was 1.46 GB). Not checked by me: any of it by
   eye or wheel (no eyes, no wheel on this node) — only check builds and simulations.
 
-Order: 3-7 (build) → 3-11 with the core → 3-8 (texts pass) → build → 3-9 → 3-10.
+- **3-15 the home's three buttons on every page** (the core's task 2026-12-14, spec `from-core/cta/SPEC.md`; Roma 743, 2026-12-13:
+  «выглядит классно, давай обнови все страницы») — Pass: main. Skill pages: `components/content-page/showcase-cta.server.tsx` (the top
+  group under the author line, above the divider; the end card before the back link), drawn by `createContentPage` for every page with
+  `sourceCode` (107 of 107), words from the home's words.json through `lib/showcase/cta.ts` («108» in the lead = the number of cards).
+  Previews: `scripts/preview-cta.mjs` (`preview:cta`), a band after the page's end between marks, scoped `.fxcta`, 120 px under the
+  buttons for a page's own bottom bar, idempotent; 12 of 12. Guards: `check:skill-pages` rules 6-7 (+5 spoil cases in its test),
+  `check:preview` and prebuild `preview:cta --check`. Recipe `next-design-preview` steps 5, 7, `preview:finish` re-runs the band.
+  `home:import`: the only change, the hero's «How it works» → https://fractera.ai/<lang>.
+ → 3-11 with the core → 3-8 (texts pass) → build → 3-9 → 3-10.

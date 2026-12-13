@@ -32,8 +32,14 @@ whole cycle without a question to him; what a script can do, no model does.
    directions is answered by you from `brief.md` and Roma's earlier answers — never put to him (697); the choice goes into the report.
    Its scripts are read, not run. A paid key it needs → the page waits; say it to the core. The loudest setting always.
 5. **Build** `public/<slug>/index.html` by `brief.md` §4-5, with `CREDITS.md` (each picture and font: source and licence). Then
-   `npm run preview:optimize -- <slug>` (sizes, blurs, lazy, WebP — run twice, nothing changes) and `npm run check:preview -- <slug>`
-   until green.
+   `npm run preview:optimize -- <slug>` (sizes, blurs, lazy, WebP — run twice, nothing changes), `npm run preview:cta -- <slug>` and
+   `npm run check:preview -- <slug>` until green. **The band of the three buttons** (step 3-15; Roma 743, 2026-12-13: «давай обнови все
+   страницы»; spec `SERVICE_DATA_DIR/from-core/cta/SPEC.md`): `preview:cta` puts it after the page's own end, before `</body>`, between
+   `<!-- fractera-cta:start -->` and `<!-- fractera-cta:end -->` — the kicker, one line («A Claude agent drew this page with the <Skill>
+   skill in the Fractera design studio.» in the page's language) and the home's three buttons; styles scoped under `.fxcta`, never
+   fixed or sticky, room under the buttons for a bottom bar of the page. Never write it by hand and never edit inside the marks: a second
+   run replaces it. `check:preview` and the prebuild (`preview:cta --check`) refuse a preview without it; `preview:finish` runs it again
+   so the band names the skill by its skill page's title.
 6. **Hand it:** `npm run preview:hand -- <slug>` (the guard, then a copy with `preview.json` and `assets/` into
    `SERVICE_DATA_DIR/outbox/preview/`). Commit (no entry in `index.json`), `npm run github:self`, `npm run reply-core` — the hash, the
    slug, the choices of step 4, what could not be done. The core opens the outbox copy at 1440×900, 393×852, 360×640, 820×1180 and
@@ -42,6 +48,9 @@ whole cycle without a question to him; what a script can do, no model does.
 7. **The description**, in its own texts pass (`npm run pass -- texts "<request>"`): `/en/<slug>-skill` from `SOURCES.md` only —
    `meta.json` `words: "hand"`, `en.json` ≥ 1000 words, five `text-h2` with two `text-h3` each, one on its use in Fractera («used in
    Fractera»), `section-faq` with five Q&A; `humanizer` over the WHOLE text, named in the report.
+   The page gets the home's three buttons under its author line and the end card «Want the same for your own site?» before the back link
+   by itself — the template draws them for every page with `sourceCode` (step 3-15); `check:skill-pages` refuses a skill page without
+   `sourceCode` and a template that lost either part. No words of them go into `en.json`.
 8. **Finish:** `npm run preview:finish -- <slug>` — shots and covers in place, the entry of `index.json` from the small file,
    `skills:sync`, the guards, and the six lines below as yes/no. One commit, push, `npm run reply-core`; ONE deploy at the end, by the
    core. The home's card, its colours, its line and the count of live pages follow by themselves (`cards.ts` reads `previews/*.json`;
