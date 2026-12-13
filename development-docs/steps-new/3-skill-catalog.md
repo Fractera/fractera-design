@@ -106,3 +106,9 @@ sitemap; a hand page is indexed and listed.
   `check:preview` and prebuild `preview:cta --check`. Recipe `next-design-preview` steps 5, 7, `preview:finish` re-runs the band.
   `home:import`: the only change, the hero's «How it works» → https://fractera.ai/<lang>.
  → 3-11 with the core → 3-8 (texts pass) → build → 3-9 → 3-10.
+- **3-16 pages of 20, the search, «Add your skill»** (the core's task 2026-12-14, spec `from-core/cta/SPEC-2.md`; Roma 745, 751, 752)
+  — Pass: main. `home:import` takes the new package with the pager made from this element's count (`pages.ts`), `search.js` loaded by
+  the island on every screen, «show all» gone; `showcase-add-skill.server.tsx` before the questions of every skill page (rule 8 of
+  `check:skill-pages`); `check:home` taught; one line on adding a skill in index.md and llms.txt.
+
+Order: 3-7 (build) → 3-11 with the core → 3-8 (texts pass) → build → 3-9 → 3-10.

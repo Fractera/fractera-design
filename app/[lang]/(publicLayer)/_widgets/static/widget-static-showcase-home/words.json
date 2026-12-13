@@ -29,6 +29,37 @@
    "star": "Star",
    "more": "Show all 108 skills",
    "empty": "No stars yet. Press the star on any card, and it comes to the top.",
+   "find": "Find a skill by name",
+   "clear": "Clear the search",
+   "pager": "Pages of skills",
+   "prev": "Previous page",
+   "next": "Next page",
+   "add": {
+    "k": "For skill authors",
+    "t": "Add your skill to the collection",
+    "lead": "Wrote a design skill for Claude Code? Send it to us. Once checked, it appears here among %N% others, with a live page our agent draws with it.",
+    "cta": "Send your skill on Telegram",
+    "note": "Direct messages of our Telegram channel. A message costs 10 Stars.",
+    "code": "[Fractera Design](https://design.fractera.ai)",
+    "steps": [
+     [
+      "Link to us",
+      "One line in the README of the skill’s repository:"
+     ],
+     [
+      "Send the repository link",
+      "Straight to the direct messages of our Telegram channel."
+     ],
+     [
+      "We check authorship",
+      "The link to us in your README is your consent to publish. Without it we do not publish the skill."
+     ],
+     [
+      "Your skill joins the collection",
+      "With a live page drawn with your skill."
+     ]
+    ]
+   },
    "made": {
     "t": "How this page was made",
     "p": "A showcase of design skills should say how it was made itself. Here is the recipe.",
@@ -386,6 +417,37 @@
    "star": "Звезда",
    "more": "Показать все 108 навыков",
    "empty": "Звёзд пока нет. Нажмите звезду на любой карточке, и она встанет первой.",
+   "find": "Найти навык по названию",
+   "clear": "Очистить поиск",
+   "pager": "Страницы навыков",
+   "prev": "Предыдущая страница",
+   "next": "Следующая страница",
+   "add": {
+    "k": "Для авторов навыков",
+    "t": "Добавьте свой навык в коллекцию",
+    "lead": "Написали навык дизайна для Claude Code? Пришлите его нам. После проверки он появится здесь, среди %N% других, вместе с живой страницей, которую наш агент нарисует по нему.",
+    "cta": "Прислать навык в Telegram",
+    "note": "Личные сообщения нашего канала в Telegram. Сообщение стоит 10 звёзд.",
+    "code": "[Fractera Design](https://design.fractera.ai)",
+    "steps": [
+     [
+      "Поставьте ссылку на нас",
+      "Одна строка в README репозитория с навыком:"
+     ],
+     [
+      "Пришлите ссылку на репозиторий",
+      "Прямо в личные сообщения нашего канала в Telegram."
+     ],
+     [
+      "Мы проверим авторство",
+      "Ссылка на нас в вашем README и есть согласие на публикацию. Без неё навык не публикуем."
+     ],
+     [
+      "Навык появится в коллекции",
+      "Вместе с живой страницей, нарисованной по вашему навыку."
+     ]
+    ]
+   },
    "made": {
     "t": "Как сделана эта страница",
     "p": "Витрина навыков дизайна должна честно сказать, как сделана сама. Вот её рецепт.",

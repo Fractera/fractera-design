@@ -8,6 +8,7 @@ import { HomeIsland } from './home-island.client'
 import { blurred, filmTag, noHotfix, HOME_IMG_CSS, HOME_SNAP_CSS } from './home-html'
 import { versioned } from '@/lib/showcase/versioned'
 import { siteName } from '@/lib/showcase/site-name'
+import { anchorsHtml, pagerHtml, pagesCss } from './pages'
 
 // THE HOME IS THE CORE'S DRAWING, NOT OURS (RECIPE.md of from-core/home): its HTML parts (hero, story, library, recipe) stand here word
 // for word, scoped under `.dp.home` by the package's how.css and home.css; only the cards are ours — this element's catalog in the
@@ -33,7 +34,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
   const html = await blurred(filmTag(
     addressed(noHotfix(part.hero), 100) +
     addressed(part.story, 200) +
-    addressed(part.library.replace('{{CARDS}}', grid), 300),
+    addressed(part.library.replace('{{CARDS}}', grid).replace('{{ANCHORS}}', anchorsHtml(all.length)).replace('{{PAGER}}', pagerHtml(all.length, part.pager)), 300),
   ))
   const site = brand().siteUrl
   const at = (p: string) => (/^https?:/.test(p) ? p : `${site}${p}`)
@@ -70,10 +71,10 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
     <>
       <link rel="stylesheet" href={versioned('/home/how.css')} precedence="default" />
       <link rel="stylesheet" href={versioned('/home/home.css')} precedence="default" />
-      <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS}</style>
+      <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS + pagesCss(all.length)}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <div className="dp home" data-block="hm001" dangerouslySetInnerHTML={{ __html: html.replace(COUNT, n).replace(LIVE, liveCount(all)) }} />
-      <HomeIsland />
+      <HomeIsland searchSrc={versioned('/home/search.js')} />
     </>
   )
 }

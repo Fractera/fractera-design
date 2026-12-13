@@ -28,7 +28,6 @@
   }
   root.querySelector('.sel').addEventListener('click', (e) => { const s = e.target.closest('[data-sort]'); if (s) { sort = s.dataset.sort; paint() } })
   grid.addEventListener('click', (e) => { const x = e.target.closest('.my'); if (!x) return; const id = x.parentElement.dataset.id; mine.has(id) ? mine.delete(id) : mine.add(id); try { localStorage.setItem(KEY, JSON.stringify([...mine])) } catch {} x.setAttribute('aria-pressed', mine.has(id)) })
-  root.querySelector('.more').onclick = () => { grid.classList.add('all'); root.querySelector('.mo').hidden = true }
   root.querySelector('.th2').onclick = () => document.documentElement.classList.toggle('dark')
   paint()
 })()

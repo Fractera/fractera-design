@@ -36,7 +36,7 @@ for (const [name, spoil, want] of cases) {
 }
 
 // Step 3-15: the real template passes rule 7, and each part of it spoiled is refused.
-const FILES = ['lib/content/create-content-page.tsx', 'components/content-page/standard-content-page.tsx', 'components/content-page/page-header.server.tsx', 'components/content-page/showcase-cta.server.tsx']
+const FILES = ['lib/content/create-content-page.tsx', 'components/content-page/standard-content-page.tsx', 'components/content-page/page-header.server.tsx', 'components/content-page/showcase-cta.server.tsx', 'components/content-page/showcase-add-skill.server.tsx']
 const real = Object.fromEntries(FILES.map((f) => [f, readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')]))
 const ctaCases = [
   ['the template draws both', (s) => s, 0],
@@ -44,6 +44,8 @@ const ctaCases = [
   ['no end card', (s) => ({ ...s, [FILES[0]]: s[FILES[0]].replace('<ShowcaseCtaEnd', '<Nothing') }), 1],
   ['the card moved away from the back link', (s) => ({ ...s, [FILES[1]]: s[FILES[1]].replace('{beforeBack}', '') }), 1],
   ['the header lost its actions', (s) => ({ ...s, [FILES[2]]: s[FILES[2]].replace('{actions}', '') }), 1],
+  ['no «Add your skill»', (s) => ({ ...s, [FILES[0]]: s[FILES[0]].replace('<ShowcaseAddSkill', '<Nothing') }), 1],
+  ['«Add your skill» after the questions', (s) => ({ ...s, [FILES[1]]: s[FILES[1]].replace('{beforeFaq}\n              <PostBody body={bodyItems.slice(at)}', '<PostBody body={bodyItems.slice(at)}') }), 1],
 ]
 for (const [name, spoil, want] of ctaCases) {
   const got = ctaProblems(spoil(real)).length

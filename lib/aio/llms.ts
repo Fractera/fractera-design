@@ -3,6 +3,7 @@ import { urlFor } from '@/lib/seo/alternates'
 import { getAppConfig, metaForLang } from '@/config/app-config'
 import { SUPPORTED_LANGUAGES, SINGLE_LANG_MODE } from '@/config/translations/translations.config'
 import LLMS_EXTRA_JSON from './llms-extra.generated.json'
+import { addSkillLine } from '@/lib/showcase/cta'
 
 // 451-5: документы для llms-full.txt, собранные `scripts/build-llms-extra.mjs` из `assets/llms-extra/<язык>/`.
 const LLMS_EXTRA = LLMS_EXTRA_JSON as Record<string, { file: string; text: string }[]>
@@ -55,6 +56,8 @@ export function buildLlmsTxt(lang: string): string {
   // остального: где полная версия и на каких языках существует сайт.
   const full = `${urlFor(lang, '').replace(/\/$/, '')}/llms-full.txt`
   out.push(`Full text of every page listed below: ${full}`, '')
+  // Step 3-16 (designs; Roma 745, SPEC-2 §3): how an author adds a design skill to the collection — one line.
+  out.push(addSkillLine(lang), '')
   if (!SINGLE_LANG_MODE) {
     const others = SUPPORTED_LANGUAGES.filter(l => l !== lang)
       .map(l => `${urlFor(l, '').replace(/\/$/, '')}/llms.txt`)

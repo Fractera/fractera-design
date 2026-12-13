@@ -135,6 +135,11 @@ export type StandardContentPageProps = {
   headerActions?: ReactNode
   /** Step 3-15 (designs): a card after the content, right before the back link (the end card of a skill page). */
   beforeBack?: ReactNode
+  /**
+   * Step 3-16 (designs): a section right before the questions and answers — before the body's `section-faq` when it has one, else after
+   * the body (before the separate `faq`, when there is one). «Add your skill» on a skill page (Roma 752).
+   */
+  beforeFaq?: ReactNode
 }
 
 export function StandardContentPage({
@@ -162,6 +167,7 @@ export function StandardContentPage({
   sections,
   headerActions,
   beforeBack,
+  beforeFaq,
 }: StandardContentPageProps) {
   // Словарь подписей МЕХАНИЗМА — им пользуются рендереры видов: кнопка `docref`,
   // заголовок оглавления, заголовок раздела вопросов. Своих слов у фабрики не
@@ -262,7 +268,19 @@ export function StandardContentPage({
         {/* 4–7, 9. Body body (callout, H2/H3, quote, CTA, docref download, …).
             Без первого экрана и завершающей секции: они нарисованы снаружи этой
             колонки, потому что подчиняются другой ширине. */}
-        <PostBody body={bodyItems} lang={lang} widgets={widgets} moreSections={moreSections} />
+        {(() => {
+          // 3-16: `beforeFaq` splits the body at its questions; without them it follows the body.
+          const at = beforeFaq ? bodyItems.findIndex(b => b.kind === 'section-faq') : -1
+          if (!beforeFaq) return <PostBody body={bodyItems} lang={lang} widgets={widgets} moreSections={moreSections} />
+          if (at < 0) return <><PostBody body={bodyItems} lang={lang} widgets={widgets} moreSections={moreSections} />{beforeFaq}</>
+          return (
+            <>
+              <PostBody body={bodyItems.slice(0, at)} lang={lang} widgets={widgets} moreSections={moreSections} />
+              {beforeFaq}
+              <PostBody body={bodyItems.slice(at)} lang={lang} widgets={widgets} moreSections={moreSections} />
+            </>
+          )
+        })()}
 
         {/* Open sections slot — page-specific sections injected by the route entry
             (e.g. the VPS deploy form / the MCP connector + the founder quote). The

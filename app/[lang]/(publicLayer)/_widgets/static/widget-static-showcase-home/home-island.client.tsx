@@ -7,7 +7,7 @@ const KEY = 'design-stars'
 const OLD = 'designs:stars'
 const DESK = '(hover:hover) and (min-width:68.01rem)'
 
-export function HomeIsland() {
+export function HomeIsland({ searchSrc }: { searchSrc?: string }) {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('.dp.home')
     if (!root) return
@@ -112,7 +112,7 @@ export function HomeIsland() {
     }
     root.classList.add('ready')
 
-    // The library: the sort, the visitor's stars (kept in this browser), «show all».
+    // The library: the sort and the visitor's stars (kept in this browser). Pages of 20 need no script (pages.ts, step 3-16).
     const grid = root.querySelector<HTMLElement>('.grid')
     const sel = root.querySelector<HTMLElement>('.sel')
     if (grid && sel) {
@@ -147,11 +147,19 @@ export function HomeIsland() {
         try { localStorage.setItem(KEY, JSON.stringify([...mine])) } catch {}
         x.setAttribute('aria-pressed', String(mine.has(id)))
       })
-      const more = root.querySelector<HTMLButtonElement>('.more')
-      if (more) more.onclick = () => { grid.classList.add('all'); const mo = root.querySelector<HTMLElement>('.mo'); if (mo) mo.hidden = true }
       paint()
     }
+    // The search by name (Roma 751, step 3-16): the package's search.js, on every screen — phones too, it has no motion. It binds to the
+    // library it finds once, so each mount gets a fresh tag: a soft navigation back to the home binds the new library as well. Without
+    // it the field stays hidden (.srch-on is its own).
+    if (searchSrc && !root.classList.contains('srch-on')) {
+      const tag = document.createElement('script')
+      tag.src = searchSrc
+      tag.async = true
+      document.body.append(tag)
+      off.push(() => tag.remove())
+    }
     return () => { for (const f of off) f(); root.classList.remove('ready') }
-  }, [])
+  }, [searchSrc])
   return null
 }

@@ -16,7 +16,7 @@
 // Step 3-15 (Roma 743, 2026-12-13: «давай обнови все страницы»; from-core/cta/SPEC.md): EVERY skill page — hand-written or synced — carries
 // the home's three buttons under its author line and the end card before its back link. The template draws both for a page whose
 // `meta.json` has `sourceCode`, so the guard refuses (6) a `*-skill` page without `sourceCode` and (7) a template that lost either part:
-// `ctaProblems()` reads the three files that draw them.
+// `ctaProblems()` reads the three files that draw them. Step 3-16 (Roma 752): (8) «Add your skill» right before the questions and answers.
 //
 //   node scripts/check-skill-pages.mjs     every hand page; exit 1 with the reasons
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -76,6 +76,10 @@ const CTA_WIRES = [
   ['components/content-page/standard-content-page.tsx', /\{beforeBack\}\s*\{backHref && <BackLink/, 'the end card does not stand right before the back link'],
   ['components/content-page/page-header.server.tsx', /\{actions\}\s*<\/header>/, 'the header does not draw its actions above its divider'],
   ['components/content-page/showcase-cta.server.tsx', /export function ShowcaseCtaTop[\s\S]*export function ShowcaseCtaEnd/, 'no ShowcaseCtaTop / ShowcaseCtaEnd'],
+  // Rule 8 (step 3-16; Roma 752): «Add your skill» right before the questions and answers.
+  ['lib/content/create-content-page.tsx', /beforeFaq=\{meta\.sourceCode \? <ShowcaseAddSkill\b/, 'the template does not give a skill page «Add your skill» (beforeFaq → ShowcaseAddSkill)'],
+  ['components/content-page/standard-content-page.tsx', /findIndex\(b => b\.kind === 'section-faq'\)[\s\S]*\{beforeFaq\}\s*<PostBody body=\{bodyItems\.slice\(at\)\}/, '«Add your skill» does not stand right before the questions'],
+  ['components/content-page/showcase-add-skill.server.tsx', /export function ShowcaseAddSkill/, 'no ShowcaseAddSkill'],
 ]
 
 /** Rule 7 over the given sources ({ path: text }); [] when the template still draws the group and the card. */
@@ -112,7 +116,7 @@ function main() {
     console.log('The skeleton: Roma 2026-12-12, Telegram 62; the recipe — skill next-design-preview.')
     process.exit(1)
   }
-  console.log(`===SKILL_PAGES_OK=== ${hand} hand-written skill page(s) hold the skeleton; ${skill} skill page(s) carry the three buttons and the end card`)
+  console.log(`===SKILL_PAGES_OK=== ${hand} hand-written skill page(s) hold the skeleton; ${skill} skill page(s) carry the three buttons, the end card and «Add your skill»`)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main()

@@ -1,5 +1,6 @@
 import words from './words.json'
 import { cards, liveCount, LIVE, type Lang } from './cards'
+import { addSkillLine } from '@/lib/showcase/cta'
 
 // The machine copy of the showcase's home (`/<lang>/index.md`, llms-full.txt): the same words the drawing shows, as plain Markdown —
 // the first screen, the story step by step, the library with every card and its address, the recipe.
@@ -24,6 +25,8 @@ export function markdown(lang: string): string {
   out.push(`## ${w.story.end.title}`, '', w.story.end.text, '', w.story.end.free, '')
   out.push(`## ${n(w.home.cat)}`, '', n(w.home.catLead), '', `${w.home.turn} ${w.home.turnText}`, '')
   for (const c of all) out.push(`- [${c.name}](${c.href}) — ${c.by}${c.live ? ` · ${w.home.live}` : ''}${c.line ? `. ${c.line}` : ''}`)
+  // Step 3-16 (SPEC-2 §3): how an author adds a skill — one line.
+  out.push('', addSkillLine(lang))
   out.push('', `## ${w.home.made.t}`, '', w.home.made.p, '', ...w.home.made.rows.map(([a, b]) => `- **${a}:** ${b}`), '', `### ${w.home.made.b}`, '', w.home.made.bt, '')
   return out.join('\n')
 }

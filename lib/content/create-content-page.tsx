@@ -11,6 +11,7 @@ import type { KindSet } from '@/components/sections/page-body'
 import { featureOn } from '@/config/platform-config'
 import { siteName } from '@/lib/showcase/site-name'
 import { ShowcaseCtaEnd, ShowcaseCtaTop } from '@/components/content-page/showcase-cta.server'
+import { ShowcaseAddSkill } from '@/components/content-page/showcase-add-skill.server'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // createContentPage — the page factory. It turns a content descriptor into a
@@ -331,6 +332,8 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
           // Step 3-15 (Roma 743): every skill page (a page with `sourceCode`) carries the home's three buttons and the end card.
           headerActions={meta.sourceCode ? <ShowcaseCtaTop lang={lang} /> : undefined}
           beforeBack={meta.sourceCode ? <ShowcaseCtaEnd lang={lang} /> : undefined}
+          // Step 3-16 (Roma 752): «Add your skill» right before the questions and answers of every skill page.
+          beforeFaq={meta.sourceCode ? <ShowcaseAddSkill lang={lang} /> : undefined}
         />
       </>
     )
