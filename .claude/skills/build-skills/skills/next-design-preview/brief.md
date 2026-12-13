@@ -106,9 +106,10 @@ Place reminders fire when the person opens the Mini App near the place — do no
   **The skill's 75 % — HOW:** how many sections, their order, which merge or split, headings and lines in its own words, the shape of
   the first screen, what is shown as a picture and what is said, type, colour, layout, the page's whole idea, and its motion inside the
   rules of §4. Yulia's nine are a list of what to cover, not a template.
-- **The skill's own engine runs.** Its interview, gate or choice of directions is put to Roma (or answered by his words already
-  given), never decided by the executor's taste; its scripts run after his yes; a generator it needs (a service with a key) — ask for
-  the key in its secure form. Where the engine cannot run, say so in the report.
+- **The skill's own engine runs.** Its interview, gate or choice of directions is answered by the executor from this brief and Roma's
+  earlier answers, never put to him (Roma, 2026-12-13, Telegram 697: «Меня не беспокой до того момента пока ты мне просто не пришлёшь
+  ссылку на новую страницу»), and the choice is written in the report; its scripts are read, not run; a generator it needs (a service
+  with a key) — the page waits and the core is told. Where the engine cannot run, say so in the report.
 - **Always the loud setting** (Roma, 2026-12-11, card 095eb87a: «Во всех наших стилях нужно выбирать громкое решение чтобы увидеть
   навыки в максимальном отличие … пользователь потом отрегулирует их в меньшую сторону»): where a skill's engine offers a level of
   energy, boldness, variance or experiment, take its loudest — it is Roma's standing answer, so that question is not put to him again;
@@ -150,10 +151,9 @@ sections: «пусть лучше работает так как мы сдела
   stylesheet or script outside the file carries `?v=<its content hash>`.
 - **Limits the core measures:** first paint on a 4G phone about 1.5 s, on a weak link about 2.5 s; the layers of a phone at 3x
   under 250 MB (the home's first version asked for 1.46 GB and the iPhone closed it).
-- **Where the blurs come from — NOT BUILT for these pages.** The home gets its blurs, sizes and `?v=` from a pass at serve time
-  (`home-html.ts` of the home's widget, fed by `npm run home:import`); a file in `public/<slug>/` is served as it lies, untouched.
-  Until a script writes them into `public/<slug>/index.html` (proposed: `npm run preview:optimize -- <slug>`, on the same 8 px WebP
-  code), the executor writes them by hand — a tiny WebP per picture made with sharp — and says so in the report.
+- **Where the blurs come from:** `npm run preview:optimize -- <slug>` writes sizes, the 8 px WebP blurs (the home's code), `loading="lazy"`
+  below the first <h2> (or `data-eager`) and WebP at twice the shown width at most into `public/<slug>/index.html`; run twice, it
+  changes nothing. `npm run check:preview -- <slug>` holds §4-5 before the core looks.
 
 ## 5. Technical frame (the showcase's own; it replaces the root frame of pages 1–7)
 

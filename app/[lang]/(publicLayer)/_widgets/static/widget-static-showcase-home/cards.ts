@@ -1,4 +1,6 @@
 // @local — the cards of the showcase's home (step 3-11): this element's catalog in the look of the core's approved package (parts/card.html).
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import catalog from './catalog.json'
 import index from '@/public/index.json'
 import words from './words.json'
@@ -17,10 +19,25 @@ const TONE: Record<string, [string, string]> = {
   'top-design': ['#ffb25a', '#5a3a78'], 'open-design-dithered': ['#4f7df5', '#16205c'],
 }
 const QUIET: [string, string] = ['#4f5b8a', '#1b2040']
-// The package's own pictures of the live cards (public/home/img); a preview without them shows its own shots.
-const PICTURED = new Set(Object.keys(TONE))
+
+// The road of step 3-13 (Roma 697): a preview's small file `previews/<slug>.json` carries its card's two colours and short line, read
+// before TONE and the package's cardLines, so a new card never waits for the core's package. The element's folder as in home-html.ts.
+const ELEMENT = process.env.ELEMENT_DIR?.trim() || process.cwd()
+type Own = { tone?: [string, string]; line?: { en?: string; ru?: string } }
+const OWN: Record<string, Own> = (() => {
+  const dir = join(ELEMENT, 'previews')
+  if (!existsSync(dir)) return {}
+  return Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(join(dir, f), 'utf8')) as Own]))
+})()
+const toneOf = (slug: string) => OWN[slug]?.tone ?? TONE[slug]
+// The live cards' own pictures (public/home/img): the package's eleven, and a new preview's once `preview:finish` put them there; a
+// preview without them shows its own shots.
+const pictured = (slug: string) => slug in TONE || existsSync(join(ELEMENT, 'public', 'home', 'img', `${slug}-desk.webp`))
 
 const LINES = (words as unknown as { cardLines: Record<string, [string, string]> }).cardLines
+/** The number of live pages, counted from the cards (Roma 697): the package's catLead says `%LIVE%`, the page and its twin fill it. */
+export const LIVE = /%LIVE%/g
+export const liveCount = (all: Card[]) => String(all.filter((c) => c.live).length)
 const title = (s: string) => s.replace(/\s*\(.*\)\s*$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
 /** All cards in the «previews first» order: the catalog's order, and a preview the catalog does not list (Dithered, Roma Telegram 504)
@@ -28,7 +45,7 @@ const title = (s: string) => s.replace(/\s*\(.*\)\s*$/, '').replace(/[-_]+/g, ' 
 export function cards(lang: Lang): Card[] {
   const items = (catalog as { items: Item[] }).items
   const previews = (index as { previews: Preview[] }).previews
-  const line = (key: string, alt: string, fallback: string) => (LINES[key] ?? LINES[alt])?.[lang === 'ru' ? 1 : 0] ?? fallback
+  const line = (key: string, alt: string, fallback: string) => OWN[key]?.line?.[lang] ?? (LINES[key] ?? LINES[alt])?.[lang === 'ru' ? 1 : 0] ?? fallback
   const out: Card[] = items.map((i) => ({
     name: i.name,
     by: i.by,
@@ -62,8 +79,8 @@ const num = (n: number, lang: Lang) =>
 /** One card, as parts/card.html draws it. */
 export function cardHtml(c: Card, i: number, lang: Lang): string {
   const w = (words as unknown as Record<Lang, { home: { live: string; soon: string; star: string } }>)[lang].home
-  const t = c.live && c.slug ? TONE[c.slug] ?? QUIET : null
-  const own = c.slug && PICTURED.has(c.slug)
+  const t = c.live && c.slug ? toneOf(c.slug) ?? QUIET : null
+  const own = c.slug && pictured(c.slug)
   const pic = t && c.slug
     ? `<div class="pic" aria-hidden="true"><img class="wd2" src="${own ? `/home/img/${c.slug}-desk.webp` : `/${c.slug}/desktop.png`}" alt="" loading="lazy" decoding="async"><span class="mph"><img src="${own ? `/home/img/${c.slug}-phone.webp` : `/${c.slug}/phone.png`}" alt="" loading="lazy" decoding="async"></span></div>`
     : ''

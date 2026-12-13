@@ -3,7 +3,7 @@ import { preload } from 'react-dom'
 import { brand } from '@/lib/brand'
 import { PARTS } from './parts'
 import words from './words.json'
-import { cards, cardHtml, type Lang } from './cards'
+import { cards, cardHtml, liveCount, LIVE, type Lang } from './cards'
 import { HomeIsland } from './home-island.client'
 import { blurred, filmTag, noHotfix, HOME_IMG_CSS, HOME_SNAP_CSS } from './home-html'
 import { versioned } from '@/lib/showcase/versioned'
@@ -72,7 +72,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
       <link rel="stylesheet" href={versioned('/home/home.css')} precedence="default" />
       <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
-      <div className="dp home" data-block="hm001" dangerouslySetInnerHTML={{ __html: html.replace(COUNT, n) }} />
+      <div className="dp home" data-block="hm001" dangerouslySetInnerHTML={{ __html: html.replace(COUNT, n).replace(LIVE, liveCount(all)) }} />
       <HomeIsland />
     </>
   )

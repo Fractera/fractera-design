@@ -1,5 +1,5 @@
 import words from './words.json'
-import { cards, type Lang } from './cards'
+import { cards, liveCount, LIVE, type Lang } from './cards'
 
 // The machine copy of the showcase's home (`/<lang>/index.md`, llms-full.txt): the same words the drawing shows, as plain Markdown —
 // the first screen, the story step by step, the library with every card and its address, the recipe.
@@ -16,13 +16,13 @@ export function markdown(lang: string): string {
   const l: Lang = lang === 'ru' ? 'ru' : 'en'
   const w = (words as unknown as Record<Lang, W>)[l]
   const all = cards(l)
-  const n = (s: string) => s.replace(/(?<=\s|^)108(?=\s)/g, String(all.length))
+  const n = (s: string) => s.replace(/(?<=\s|^)108(?=\s)/g, String(all.length)).replace(LIVE, liveCount(all))
   const out: string[] = [`# ${w.home.title}`, '', `## ${w.home.sub}`, '', n(w.home.lead), '', `**${w.home.open}.** [${w.home.code}](${CODE})`, '', `${w.story.eg} ${w.story.open.eg}`, '']
   for (const s of Object.values(w.story.steps)) {
     out.push(`## ${s.t}`, '', `*${s.k}*`, '', `**${w.story.how}.** ${s.how}`, '', `**${w.story.gain}.** ${s.gain}`, '', `**${w.story.eg}** ${s.eg}`, '')
   }
   out.push(`## ${w.story.end.title}`, '', w.story.end.text, '', w.story.end.free, '')
-  out.push(`## ${n(w.home.cat)}`, '', w.home.catLead, '', `${w.home.turn} ${w.home.turnText}`, '')
+  out.push(`## ${n(w.home.cat)}`, '', n(w.home.catLead), '', `${w.home.turn} ${w.home.turnText}`, '')
   for (const c of all) out.push(`- [${c.name}](${c.href}) — ${c.by}${c.live ? ` · ${w.home.live}` : ''}${c.line ? `. ${c.line}` : ''}`)
   out.push('', `## ${w.home.made.t}`, '', w.home.made.p, '', ...w.home.made.rows.map(([a, b]) => `- **${a}:** ${b}`), '', `### ${w.home.made.b}`, '', w.home.made.bt, '')
   return out.join('\n')

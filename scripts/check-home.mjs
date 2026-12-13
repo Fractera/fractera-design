@@ -35,6 +35,7 @@ if (at > 0) {
   if (t !== previews.length) no(`${url}: ${t} li.c.t seen, ${previews.length} expected`)
   if (count(html, /class="made"/g) !== 1) no(`${url}: ${count(html, /class="made"/g)} .made`)
   if (count(html, /class="cta more"/g) !== 1) no(`${url}: ${count(html, /class="cta more"/g)} .more`)
+  if (html.includes('%LIVE%')) no(`${url}: the token %LIVE% is left unfilled`)
   if (!fails.length) console.log(`  ${url}: ${c} cards, ${t} live, one recipe, one «show all» — comments taken out first`)
 }
 

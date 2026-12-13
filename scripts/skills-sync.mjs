@@ -87,11 +87,25 @@ function normalise(items) {
       const [, owner, name] = String(x.mark).split(':')
       const twin = [...catalogIds].find((c) => c.toLowerCase().startsWith(`${owner}/`) && c.endsWith(`@${name}`))
       if (twin) continue
-      id = `${owner}/${name}@${name}`
+      // A base item names its repository by its GitHub link: taste-skill left the catalog for the base on 2026-12-13 and its preview
+      // (`leonxlnx/taste-skill@design-taste-frontend`) must keep its id, not become `leonxlnx/design-taste-frontend@…`.
+      const repo = /github\.com\/([^/]+\/[^/#?]+)/i.exec(x.github ?? '')?.[1]?.toLowerCase()
+      id = repo ? `${repo}@${name}` : `${owner}/${name}@${name}`
     }
     out.push({ ...x, id })
   }
   return out
+}
+
+/** Installs and stars of a skill as the last sync wrote them into its page's facts table (by catalog id). */
+function lastFacts(id) {
+  for (const dir of existsSync(PAGES) ? readdirSync(PAGES) : []) {
+    const rows = readJson(join(PAGES, dir, 'en.json'))?.body?.find((b) => b.kind === 'text-table' && b.head?.[0] === 'Fact')?.rows
+    if (!rows || rows.find((r) => r[0] === 'Catalog id')?.[1] !== `\`${id}\``) continue
+    const n = (k) => { const v = rows.find((r) => r[0] === k)?.[1]; return v ? Number(v.replace(/,/g, '')) : undefined }
+    return { installs: n('Installs'), stars: n('GitHub stars') }
+  }
+  return {}
 }
 
 function build(items, previews) {
@@ -100,6 +114,8 @@ function build(items, previews) {
   const used = new Set()
   return items.map((x, i) => {
     const source = x.source.includes('/') ? x.source : x.id.split('@')[0]
+    // The door gives a base item no stars or installs: the last sync's facts table of its page keeps them.
+    const known = lastFacts(x.id)
     const owner = source.split('/')[0]
     let slug = kebab(count[x.name] > 1 || GENERIC.has(x.name) ? `${owner}-${x.name}` : x.name)
     while (used.has(slug)) slug = `${slug}-${i}`
@@ -118,12 +134,12 @@ function build(items, previews) {
       repo: x.github || (source.includes('/') ? `https://github.com/${source}` : null),
       listing: x.url || null,
       licence: x.licence && x.licence !== 'NOASSERTION' ? x.licence : null,
-      installs: x.installs ?? null,
-      stars: x.stars ?? null,
+      installs: x.installs ?? known.installs ?? null,
+      stars: x.stars ?? known.stars ?? null,
       summary: clean(words.summary),
       why: clean(words.why),
       preview: preview
-        ? { page: preview.page, shot: preview.shots?.desktop ?? null, og: preview.shots?.desktop ? preview.shots.desktop.replace(/[^/]+$/, 'og.png') : null }
+        ? { slug: preview.slug, page: preview.page, shot: preview.shots?.desktop ?? null, og: preview.shots?.desktop ? preview.shots.desktop.replace(/[^/]+$/, 'og.png') : null }
         : null,
     }
   })

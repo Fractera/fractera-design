@@ -17,7 +17,7 @@
    "turnText": "give a star to the looks you like, then tell your agent one sentence about your own site.",
    "k": "The library",
    "cat": "108 design skills for Claude Code",
-   "catLead": "Eleven of them already have a live page you can scroll: one and the same site, drawn by eleven different hands. The rest wait for their turn.",
+   "catLead": "%LIVE% of them already have a live page you can scroll: one and the same site, each time drawn by a different hand. The rest wait for their turn.",
    "sort": "Sort",
    "sorts": [
     "Previews first",
@@ -374,7 +374,7 @@
    "turnText": "поставьте звёзды обликам, которые понравились, и скажите своему агенту одну фразу о своём сайте.",
    "k": "Библиотека",
    "cat": "108 навыков дизайна для Claude Code",
-   "catLead": "У одиннадцати уже есть живая страница, её можно полистать: один и тот же сайт, нарисованный одиннадцатью разными руками. Остальные ждут своей очереди.",
+   "catLead": "У %LIVE% из них уже есть живая страница, её можно полистать: один и тот же сайт, каждый раз нарисованный другой рукой. Остальные ждут своей очереди.",
    "sort": "Порядок",
    "sorts": [
     "С примером",
