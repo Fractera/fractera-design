@@ -1,5 +1,6 @@
 {
-  "order": 140,
+  "order": 106,
+  "words": "hand",
   "ogImage": "/huashu-design/og.png",
   "heroImage": "/huashu-design/desktop.png",
   "heroAlt": "The first screen of the Huashu Design design preview",
@@ -9,6 +10,5 @@
     "license": "MIT",
     "listing": "https://skills.sh/alchaincyf/huashu-design/huashu-design",
     "author": "alchaincyf"
-  },
-  "words": "hand"
+  }
 }

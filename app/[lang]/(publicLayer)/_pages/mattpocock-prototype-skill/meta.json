@@ -1,7 +1,9 @@
 {
-  "order": 124,
-  "noindex": true,
-  "ogImage": "/og-default.png",
+  "order": 131,
+  "words": "hand",
+  "ogImage": "/mattpocock-prototype/og.png",
+  "heroImage": "/mattpocock-prototype/desktop.png",
+  "heroAlt": "The first screen of the Prototype design preview",
   "sourceCode": {
     "id": "mattpocock/skills@prototype",
     "codeRepository": "https://github.com/mattpocock/skills",

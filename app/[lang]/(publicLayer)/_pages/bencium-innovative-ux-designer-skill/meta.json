@@ -1,5 +1,6 @@
 {
-  "order": 167,
+  "order": 108,
+  "words": "hand",
   "ogImage": "/bencium-innovative-ux-designer/og.png",
   "heroImage": "/bencium-innovative-ux-designer/desktop.png",
   "heroAlt": "The first screen of the Bencium Innovative UX Designer design preview",
@@ -9,6 +10,5 @@
     "license": "MIT",
     "listing": "https://skills.sh/bencium/bencium-marketplace/bencium-innovative-ux-designer",
     "author": "bencium"
-  },
-  "words": "hand"
+  }
 }

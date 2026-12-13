@@ -17,8 +17,8 @@
     "#0b3d2c"
   ],
   "line": {
-    "en": "One landing, three radically different variants on one address, switched from a floating bar.",
-    "ru": "Один лендинг, три радикально разных варианта на одном адресе, переключаются плавающей панелью."
+    "en": "It draws one page three different ways and lets you switch between them.",
+    "ru": "Рисует одну страницу тремя разными способами и даёт переключаться между ними."
   },
   "views": [
     "?variant=A",

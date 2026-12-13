@@ -1,5 +1,6 @@
 {
-  "order": 136,
+  "order": 105,
+  "words": "hand",
   "ogImage": "/hallmark/og.png",
   "heroImage": "/hallmark/desktop.png",
   "heroAlt": "The first screen of the Hallmark design preview",
@@ -9,6 +10,5 @@
     "license": "MIT",
     "listing": "https://skills.sh/nutlope/hallmark/hallmark",
     "author": "nutlope"
-  },
-  "words": "hand"
+  }
 }

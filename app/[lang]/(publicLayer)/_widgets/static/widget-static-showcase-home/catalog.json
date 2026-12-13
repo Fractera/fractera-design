@@ -1,25 +1,25 @@
 {
   "items": [
     {
-      "id": "pbakaus/impeccable@impeccable",
-      "name": "Impeccable",
-      "by": "pbakaus/impeccable",
-      "href": "/en/impeccable-skill",
-      "ready": true,
-      "note": "Impeccable is a frontend design skill by Paul Bakaus that gives an AI coding agent a working design vocabulary: typography, colour, spatial…",
-      "repo": "https://github.com/pbakaus/impeccable",
-      "preview": "impeccable"
-    },
-    {
       "id": "leonxlnx/taste-skill@design-taste-frontend",
       "name": "Design Taste Frontend",
       "by": "leonxlnx/taste-skill",
       "href": "/en/design-taste-frontend-skill",
       "ready": true,
-      "note": "This skill guides an agent through designing or redesigning public web pages such as landing pages, portfolios and product sites, and app…",
+      "preview": "design-taste-frontend",
+      "note": "Material Web · Native CSS / W3C standards · 4.9 Content Density",
       "stars": 108703,
-      "repo": "https://github.com/leonxlnx/taste-skill",
-      "preview": "design-taste-frontend"
+      "repo": "https://github.com/Leonxlnx/taste-skill"
+    },
+    {
+      "id": "pbakaus/impeccable@impeccable",
+      "name": "Impeccable",
+      "by": "pbakaus/impeccable",
+      "href": "/en/impeccable-skill",
+      "ready": true,
+      "preview": "impeccable",
+      "note": "Impeccable is a frontend design skill by Paul Bakaus that gives an AI coding agent a working design vocabulary: typography, colour, spatial…",
+      "repo": "https://github.com/pbakaus/impeccable"
     },
     {
       "id": "nexu-io/open-design@frontend-design",
@@ -27,10 +27,10 @@
       "by": "nexu-io/open-design",
       "href": "/en/nexu-io-frontend-design-skill",
       "ready": true,
+      "preview": "open-design-frontend-design",
       "note": "This skill guides an agent to design and build production-grade frontend interfaces such as websites, landing pages, dashboards, app…",
       "stars": 105591,
-      "repo": "https://github.com/nexu-io/open-design",
-      "preview": "open-design-frontend-design"
+      "repo": "https://github.com/nexu-io/open-design"
     },
     {
       "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max",
@@ -38,10 +38,10 @@
       "by": "nextlevelbuilder/ui-ux-pro-max-skill",
       "href": "/en/nextlevelbuilder-ui-ux-pro-max-skill",
       "ready": true,
+      "preview": "ui-ux-pro-max",
       "note": "This skill gives an agent a searchable local library of UI and UX guidance: styles, colour palettes, font pairings, accessibility and UX…",
       "stars": 144274,
-      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "preview": "ui-ux-pro-max"
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
     },
     {
       "id": "nutlope/hallmark@hallmark",
@@ -49,10 +49,10 @@
       "by": "nutlope/hallmark",
       "href": "/en/hallmark-skill",
       "ready": true,
+      "preview": "hallmark",
       "note": "Hallmark is a design skill that makes an agent build new websites and pages that look deliberately designed rather than generated.",
       "stars": 45971,
-      "repo": "https://github.com/nutlope/hallmark",
-      "preview": "hallmark"
+      "repo": "https://github.com/nutlope/hallmark"
     },
     {
       "id": "alchaincyf/huashu-design@huashu-design",
@@ -60,10 +60,10 @@
       "by": "alchaincyf/huashu-design",
       "href": "/en/huashu-design-skill",
       "ready": true,
+      "preview": "huashu-design",
       "note": "This skill turns an agent into a design studio that makes high-fidelity HTML prototypes, 1920×1080 slide decks, timeline-driven animations…",
       "stars": 28499,
-      "repo": "https://github.com/alchaincyf/huashu-design",
-      "preview": "huashu-design"
+      "repo": "https://github.com/alchaincyf/huashu-design"
     },
     {
       "id": "wshobson/agents@brand-landingpage",
@@ -71,10 +71,10 @@
       "by": "wshobson/agents",
       "href": "/en/brand-landingpage-skill",
       "ready": true,
+      "preview": "brand-landingpage",
       "note": "This skill walks a builder through a short brand interview covering the product, its feel, and its colors, fonts and shapes.",
       "stars": 42117,
-      "repo": "https://github.com/wshobson/agents",
-      "preview": "brand-landingpage"
+      "repo": "https://github.com/wshobson/agents"
     },
     {
       "id": "bencium/bencium-marketplace@bencium-innovative-ux-designer",
@@ -82,10 +82,10 @@
       "by": "bencium/bencium-marketplace",
       "href": "/en/bencium-innovative-ux-designer-skill",
       "ready": true,
+      "preview": "bencium-innovative-ux-designer",
       "note": "This skill makes an agent develop a distinct visual identity for a subject by first producing ten typography-only HTML design directions…",
       "stars": 476,
-      "repo": "https://github.com/bencium/bencium-marketplace",
-      "preview": "bencium-innovative-ux-designer"
+      "repo": "https://github.com/bencium/bencium-marketplace"
     },
     {
       "id": "miqdadbadjuber/anti-slop@antislop-ui",
@@ -93,10 +93,10 @@
       "by": "miqdadbadjuber/anti-slop",
       "href": "/en/antislop-ui-skill",
       "ready": true,
+      "preview": "antislop-ui",
       "note": "This skill guides an agent through building or editing any user interface, covering color, layout, components, decorative elements, app…",
       "stars": 8024,
-      "repo": "https://github.com/miqdadbadjuber/anti-slop",
-      "preview": "antislop-ui"
+      "repo": "https://github.com/miqdadbadjuber/anti-slop"
     },
     {
       "id": "wondelai/skills@top-design",
@@ -104,12 +104,24 @@
       "by": "wondelai/skills",
       "href": "/en/top-design-skill",
       "ready": true,
+      "preview": "top-design",
       "note": "The skill guides an agent to design award-level websites with dramatic typography, custom easing motion, scroll-driven storytelling, and…",
       "stars": 2563,
-      "repo": "https://github.com/wondelai/skills",
-      "preview": "top-design"
+      "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "mattpocock/skills@prototype",
+      "name": "Prototype",
+      "by": "mattpocock/skills",
+      "href": "/en/mattpocock-prototype-skill",
+      "ready": true,
+      "preview": "mattpocock-prototype",
+      "note": "This skill guides an agent to build a throwaway prototype that answers one design question.",
+      "stars": 310203,
+      "repo": "https://github.com/mattpocock/skills"
+    },
+    {
+      "id": "cline/skills@frontend-design",
       "name": "Frontend Design",
       "by": "cline/skills",
       "href": "/en/cline-frontend-design-skill",
@@ -119,6 +131,7 @@
       "repo": "https://github.com/cline/skills"
     },
     {
+      "id": "wshobson/agents@visual-design-foundations",
       "name": "Visual Design Foundations",
       "by": "wshobson/agents",
       "href": "/en/visual-design-foundations-skill",
@@ -128,6 +141,7 @@
       "repo": "https://github.com/wshobson/agents"
     },
     {
+      "id": "nexu-io/open-design@design-brief",
       "name": "Design Brief",
       "by": "nexu-io/open-design",
       "href": "/en/nexu-io-design-brief-skill",
@@ -137,6 +151,7 @@
       "repo": "https://github.com/nexu-io/open-design"
     },
     {
+      "id": "tw93/waza@design",
       "name": "Design",
       "by": "tw93/waza",
       "href": "/en/tw93-design-skill",
@@ -145,6 +160,7 @@
       "repo": "https://github.com/tw93/waza"
     },
     {
+      "id": "zanwei/design-dna@design-dna",
       "name": "Design DNA",
       "by": "zanwei/design-dna",
       "href": "/en/design-dna-skill",
@@ -154,6 +170,7 @@
       "repo": "https://github.com/zanwei/design-dna"
     },
     {
+      "id": "conardli/garden-skills@web-design-engineer",
       "name": "Web Design Engineer",
       "by": "conardli/garden-skills",
       "href": "/en/web-design-engineer-skill",
@@ -163,6 +180,7 @@
       "repo": "https://github.com/conardli/garden-skills"
     },
     {
+      "id": "google-labs-code/stitch-skills@design-md",
       "name": "Design MD",
       "by": "google-labs-code/stitch-skills",
       "href": "/en/design-md-skill",
@@ -172,6 +190,7 @@
       "repo": "https://github.com/google-labs-code/stitch-skills"
     },
     {
+      "id": "bencium/bencium-marketplace@bencium-controlled-ux-designer",
       "name": "Bencium Controlled UX Designer",
       "by": "bencium/bencium-marketplace",
       "href": "/en/bencium-controlled-ux-designer-skill",
@@ -181,6 +200,7 @@
       "repo": "https://github.com/bencium/bencium-marketplace"
     },
     {
+      "id": "anthropics/skills@frontend-design",
       "name": "Frontend Design",
       "by": "anthropics/skills",
       "href": "/en/anthropics-frontend-design-skill",
@@ -190,6 +210,7 @@
       "repo": "https://github.com/anthropics/skills"
     },
     {
+      "id": "samber/cc-skills@frontend-design-deslop",
       "name": "Frontend Design Deslop",
       "by": "samber/cc-skills",
       "href": "/en/frontend-design-deslop-skill",
@@ -199,6 +220,7 @@
       "repo": "https://github.com/samber/cc-skills"
     },
     {
+      "id": "bytedance/deer-flow@frontend-design",
       "name": "Frontend Design",
       "by": "bytedance/deer-flow",
       "href": "/en/bytedance-frontend-design-skill",
@@ -208,6 +230,7 @@
       "repo": "https://github.com/bytedance/deer-flow"
     },
     {
+      "id": "bencium/bencium-marketplace@bencium-impact-designer",
       "name": "Bencium Impact Designer",
       "by": "bencium/bencium-marketplace",
       "href": "/en/bencium-impact-designer-skill",
@@ -217,6 +240,7 @@
       "repo": "https://github.com/bencium/bencium-marketplace"
     },
     {
+      "id": "daniel-dan-conrad/ui-designer-skill@ui-designer",
       "name": "UI Designer",
       "by": "daniel-dan-conrad/ui-designer-skill",
       "href": "/en/ui-designer-skill",
@@ -226,6 +250,7 @@
       "repo": "https://github.com/daniel-dan-conrad/ui-designer-skill"
     },
     {
+      "id": "google-labs-code/stitch-skills@stitch::generate-design",
       "name": "Stitch Generate Design",
       "by": "google-labs-code/stitch-skills",
       "href": "/en/stitch-generate-design-skill",
@@ -235,6 +260,7 @@
       "repo": "https://github.com/google-labs-code/stitch-skills"
     },
     {
+      "id": "julianoczkowski/designer-skills@design-brief",
       "name": "Design Brief",
       "by": "julianoczkowski/designer-skills",
       "href": "/en/julianoczkowski-design-brief-skill",
@@ -244,6 +270,7 @@
       "repo": "https://github.com/julianoczkowski/designer-skills"
     },
     {
+      "id": "smithery.ai@frontend-design",
       "name": "Frontend Design",
       "by": "smithery.ai",
       "href": "/en/smithery-ai-frontend-design-skill",
@@ -251,6 +278,7 @@
       "note": "This skill tells an agent to design and build distinctive, production-grade frontend interfaces (components, pages, apps) with a deliberate…"
     },
     {
+      "id": "wondelai/skills@web-typography",
       "name": "Web Typography",
       "by": "wondelai/skills",
       "href": "/en/web-typography-skill",
@@ -260,6 +288,7 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "jakubkrehel/skills@better-typography",
       "name": "Better Typography",
       "by": "jakubkrehel/skills",
       "href": "/en/better-typography-skill",
@@ -269,6 +298,7 @@
       "repo": "https://github.com/jakubkrehel/skills"
     },
     {
+      "id": "mattpocock/skills@grill-with-docs",
       "name": "Grill With Docs",
       "by": "mattpocock/skills",
       "href": "/en/grill-with-docs-skill",
@@ -278,6 +308,7 @@
       "repo": "https://github.com/mattpocock/skills"
     },
     {
+      "id": "designed-by-ai/skills@design-mobile-apps",
       "name": "Design Mobile Apps",
       "by": "designed-by-ai/skills",
       "href": "/en/design-mobile-apps-skill",
@@ -287,15 +318,7 @@
       "repo": "https://github.com/designed-by-ai/skills"
     },
     {
-      "name": "Prototype",
-      "by": "mattpocock/skills",
-      "href": "/en/mattpocock-prototype-skill",
-      "ready": false,
-      "note": "This skill guides an agent to build a throwaway prototype that answers one design question.",
-      "stars": 310203,
-      "repo": "https://github.com/mattpocock/skills"
-    },
-    {
+      "id": "uizze.sh@ui-taste",
       "name": "UI Taste",
       "by": "uizze.sh",
       "href": "/en/ui-taste-skill",
@@ -303,6 +326,7 @@
       "note": "This skill gives a coding agent a set of design playbooks for building, redesigning, polishing, and reviewing web and iOS interfaces."
     },
     {
+      "id": "vercel-labs/agent-skills@web-design-guidelines",
       "name": "Web Design Guidelines",
       "by": "vercel-labs/agent-skills",
       "href": "/en/web-design-guidelines-skill",
@@ -312,6 +336,7 @@
       "repo": "https://github.com/vercel-labs/agent-skills"
     },
     {
+      "id": "shadcn/ui@shadcn",
       "name": "Shadcn",
       "by": "shadcn/ui",
       "href": "/en/shadcn-shadcn-skill",
@@ -320,6 +345,7 @@
       "repo": "https://github.com/shadcn/ui"
     },
     {
+      "id": "uizze/uizze@uizze-ui",
       "name": "Uizze UI",
       "by": "uizze/uizze",
       "href": "/en/uizze-ui-skill",
@@ -329,6 +355,7 @@
       "repo": "https://github.com/uizze/uizze"
     },
     {
+      "id": "emilkowalski/skills@prototype",
       "name": "Prototype",
       "by": "emilkowalski/skills",
       "href": "/en/emilkowalski-prototype-skill",
@@ -338,6 +365,7 @@
       "repo": "https://github.com/emilkowalski/skills"
     },
     {
+      "id": "shadcn-ui/ui@shadcn",
       "name": "Shadcn",
       "by": "shadcn-ui/ui",
       "href": "/en/shadcn-ui-shadcn-skill",
@@ -346,6 +374,7 @@
       "repo": "https://github.com/shadcn-ui/ui"
     },
     {
+      "id": "arvindrk/extract-design-system@extract-design-system",
       "name": "Extract Design System",
       "by": "arvindrk/extract-design-system",
       "href": "/en/extract-design-system-skill",
@@ -355,6 +384,7 @@
       "repo": "https://github.com/arvindrk/extract-design-system"
     },
     {
+      "id": "anthropics/skills@canvas-design",
       "name": "Canvas Design",
       "by": "anthropics/skills",
       "href": "/en/canvas-design-skill",
@@ -364,6 +394,7 @@
       "repo": "https://github.com/anthropics/skills"
     },
     {
+      "id": "uizze/uizze@image-to-ui",
       "name": "Image To UI",
       "by": "uizze/uizze",
       "href": "/en/image-to-ui-skill",
@@ -373,6 +404,7 @@
       "repo": "https://github.com/uizze/uizze"
     },
     {
+      "id": "anthropics/skills@theme-factory",
       "name": "Theme Factory",
       "by": "anthropics/skills",
       "href": "/en/theme-factory-skill",
@@ -382,6 +414,7 @@
       "repo": "https://github.com/anthropics/skills"
     },
     {
+      "id": "wshobson/agents@tailwind-design-system",
       "name": "Tailwind Design System",
       "by": "wshobson/agents",
       "href": "/en/wshobson-tailwind-design-system-skill",
@@ -391,6 +424,7 @@
       "repo": "https://github.com/wshobson/agents"
     },
     {
+      "id": "google-labs-code/stitch-skills@enhance-prompt",
       "name": "Enhance Prompt",
       "by": "google-labs-code/stitch-skills",
       "href": "/en/enhance-prompt-skill",
@@ -400,6 +434,7 @@
       "repo": "https://github.com/google-labs-code/stitch-skills"
     },
     {
+      "id": "google-labs-code/stitch-skills@shadcn-ui",
       "name": "Shadcn UI",
       "by": "google-labs-code/stitch-skills",
       "href": "/en/google-labs-code-shadcn-ui-skill",
@@ -409,6 +444,7 @@
       "repo": "https://github.com/google-labs-code/stitch-skills"
     },
     {
+      "id": "nextlevelbuilder/ui-ux-pro-max-skill@design-system",
       "name": "Design System",
       "by": "nextlevelbuilder/ui-ux-pro-max-skill",
       "href": "/en/nextlevelbuilder-design-system-skill",
@@ -418,6 +454,7 @@
       "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
     },
     {
+      "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
       "name": "UI Styling",
       "by": "nextlevelbuilder/ui-ux-pro-max-skill",
       "href": "/en/ui-styling-skill",
@@ -427,6 +464,7 @@
       "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
     },
     {
+      "id": "nextlevelbuilder/ui-ux-pro-max-skill@banner-design",
       "name": "Banner Design",
       "by": "nextlevelbuilder/ui-ux-pro-max-skill",
       "href": "/en/banner-design-skill",
@@ -436,6 +474,7 @@
       "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
     },
     {
+      "id": "jakubkrehel/skills@better-colors",
       "name": "Better Colors",
       "by": "jakubkrehel/skills",
       "href": "/en/better-colors-skill",
@@ -445,6 +484,7 @@
       "repo": "https://github.com/jakubkrehel/skills"
     },
     {
+      "id": "firecrawl/firecrawl-workflows@firecrawl-website-design-clone",
       "name": "Firecrawl Website Design Clone",
       "by": "firecrawl/firecrawl-workflows",
       "href": "/en/firecrawl-website-design-clone-skill",
@@ -454,6 +494,7 @@
       "repo": "https://github.com/firecrawl/firecrawl-workflows"
     },
     {
+      "id": "dammyjay93/interface-design@interface-design",
       "name": "Interface Design",
       "by": "dammyjay93/interface-design",
       "href": "/en/interface-design-skill",
@@ -463,6 +504,7 @@
       "repo": "https://github.com/dammyjay93/interface-design"
     },
     {
+      "id": "firecrawl/firecrawl-workflows@firecrawl-demo-walkthrough",
       "name": "Firecrawl Demo Walkthrough",
       "by": "firecrawl/firecrawl-workflows",
       "href": "/en/firecrawl-demo-walkthrough-skill",
@@ -472,6 +514,7 @@
       "repo": "https://github.com/firecrawl/firecrawl-workflows"
     },
     {
+      "id": "giuseppe-trisciuoglio/developer-kit@shadcn-ui",
       "name": "Shadcn UI",
       "by": "giuseppe-trisciuoglio/developer-kit",
       "href": "/en/giuseppe-trisciuoglio-shadcn-ui-skill",
@@ -481,6 +524,7 @@
       "repo": "https://github.com/giuseppe-trisciuoglio/developer-kit"
     },
     {
+      "id": "jakubkrehel/skills@variant",
       "name": "Variant",
       "by": "jakubkrehel/skills",
       "href": "/en/variant-skill",
@@ -490,6 +534,7 @@
       "repo": "https://github.com/jakubkrehel/skills"
     },
     {
+      "id": "wshobson/agents@design-system-patterns",
       "name": "Design System Patterns",
       "by": "wshobson/agents",
       "href": "/en/design-system-patterns-skill",
@@ -499,6 +544,7 @@
       "repo": "https://github.com/wshobson/agents"
     },
     {
+      "id": "vercel/components.build@building-components",
       "name": "Building Components",
       "by": "vercel/components.build",
       "href": "/en/building-components-skill",
@@ -508,6 +554,7 @@
       "repo": "https://github.com/vercel/components.build"
     },
     {
+      "id": "bmad-code-org/bmad-method@bmad-ux",
       "name": "Bmad UX",
       "by": "bmad-code-org/bmad-method",
       "href": "/en/bmad-ux-skill",
@@ -517,6 +564,7 @@
       "repo": "https://github.com/bmad-code-org/bmad-method"
     },
     {
+      "id": "github/awesome-copilot@penpot-uiux-design",
       "name": "Penpot Uiux Design",
       "by": "github/awesome-copilot",
       "href": "/en/penpot-uiux-design-skill",
@@ -526,6 +574,7 @@
       "repo": "https://github.com/github/awesome-copilot"
     },
     {
+      "id": "referodesign/refero_skill@refero-design",
       "name": "Refero Design",
       "by": "referodesign/refero_skill",
       "href": "/en/refero-design-skill",
@@ -535,6 +584,7 @@
       "repo": "https://github.com/referodesign/refero_skill"
     },
     {
+      "id": "ceorkm/mobile-app-ui-design@mobile-app-ui-design",
       "name": "Mobile App UI Design",
       "by": "ceorkm/mobile-app-ui-design",
       "href": "/en/mobile-app-ui-design-skill",
@@ -544,6 +594,7 @@
       "repo": "https://github.com/ceorkm/mobile-app-ui-design"
     },
     {
+      "id": "superdesigndev/superdesign-skill@superdesign",
       "name": "Superdesign",
       "by": "superdesigndev/superdesign-skill",
       "href": "/en/superdesign-skill",
@@ -553,6 +604,7 @@
       "repo": "https://github.com/superdesigndev/superdesign-skill"
     },
     {
+      "id": "google-labs-code/stitch-skills@stitch::extract-design-md",
       "name": "Stitch Extract Design MD",
       "by": "google-labs-code/stitch-skills",
       "href": "/en/stitch-extract-design-md-skill",
@@ -562,6 +614,7 @@
       "repo": "https://github.com/google-labs-code/stitch-skills"
     },
     {
+      "id": "google-labs-code/stitch-skills@stitch::manage-design-system",
       "name": "Stitch Manage Design System",
       "by": "google-labs-code/stitch-skills",
       "href": "/en/stitch-manage-design-system-skill",
@@ -571,6 +624,7 @@
       "repo": "https://github.com/google-labs-code/stitch-skills"
     },
     {
+      "id": "affaan-m/ecc@design-system",
       "name": "Design System",
       "by": "affaan-m/ecc",
       "href": "/en/affaan-m-design-system-skill",
@@ -579,6 +633,7 @@
       "repo": "https://github.com/affaan-m/ecc"
     },
     {
+      "id": "deeflect/mies@mies",
       "name": "Mies",
       "by": "deeflect/mies",
       "href": "/en/mies-skill",
@@ -587,6 +642,7 @@
       "repo": "https://github.com/deeflect/mies"
     },
     {
+      "id": "wondelai/skills@ux-heuristics",
       "name": "UX Heuristics",
       "by": "wondelai/skills",
       "href": "/en/ux-heuristics-skill",
@@ -596,6 +652,7 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "wondelai/skills@refactoring-ui",
       "name": "Refactoring UI",
       "by": "wondelai/skills",
       "href": "/en/refactoring-ui-skill",
@@ -605,6 +662,7 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "miqdadbadjuber/anti-slop@antislop",
       "name": "Antislop",
       "by": "miqdadbadjuber/anti-slop",
       "href": "/en/antislop-skill",
@@ -614,6 +672,7 @@
       "repo": "https://github.com/miqdadbadjuber/anti-slop"
     },
     {
+      "id": "ibelick/ui-skills@improve-ui",
       "name": "Improve UI",
       "by": "ibelick/ui-skills",
       "href": "/en/improve-ui-skill",
@@ -623,6 +682,7 @@
       "repo": "https://github.com/ibelick/ui-skills"
     },
     {
+      "id": "secondsky/claude-skills@tailwind-v4-shadcn",
       "name": "Tailwind V4 Shadcn",
       "by": "secondsky/claude-skills",
       "href": "/en/tailwind-v4-shadcn-skill",
@@ -632,6 +692,7 @@
       "repo": "https://github.com/secondsky/claude-skills"
     },
     {
+      "id": "ibelick/ui-skills@ui-skills-root",
       "name": "UI Skills Root",
       "by": "ibelick/ui-skills",
       "href": "/en/ui-skills-root-skill",
@@ -641,6 +702,7 @@
       "repo": "https://github.com/ibelick/ui-skills"
     },
     {
+      "id": "huntabyte/shadcn-svelte@shadcn-svelte",
       "name": "Shadcn Svelte",
       "by": "huntabyte/shadcn-svelte",
       "href": "/en/shadcn-svelte-skill",
@@ -650,6 +712,7 @@
       "repo": "https://github.com/huntabyte/shadcn-svelte"
     },
     {
+      "id": "wondelai/skills@microinteractions",
       "name": "Microinteractions",
       "by": "wondelai/skills",
       "href": "/en/microinteractions-skill",
@@ -659,6 +722,7 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "jimliu/baoyu-design@baoyu-design",
       "name": "Baoyu Design",
       "by": "jimliu/baoyu-design",
       "href": "/en/baoyu-design-skill",
@@ -668,6 +732,7 @@
       "repo": "https://github.com/jimliu/baoyu-design"
     },
     {
+      "id": "openai/skills@figma-implement-design",
       "name": "Figma Implement Design",
       "by": "openai/skills",
       "href": "/en/figma-implement-design-skill",
@@ -677,6 +742,7 @@
       "repo": "https://github.com/openai/skills"
     },
     {
+      "id": "figma/mcp-server-guide@figma-generate-design",
       "name": "Figma Generate Design",
       "by": "figma/mcp-server-guide",
       "href": "/en/figma-generate-design-skill",
@@ -686,6 +752,7 @@
       "repo": "https://github.com/figma/mcp-server-guide"
     },
     {
+      "id": "forcedotcom/sf-skills@design-systems-slds-apply",
       "name": "Design Systems Slds Apply",
       "by": "forcedotcom/sf-skills",
       "href": "/en/design-systems-slds-apply-skill",
@@ -695,6 +762,7 @@
       "repo": "https://github.com/forcedotcom/sf-skills"
     },
     {
+      "id": "julianoczkowski/designer-skills@design-tokens",
       "name": "Design Tokens",
       "by": "julianoczkowski/designer-skills",
       "href": "/en/design-tokens-skill",
@@ -704,6 +772,7 @@
       "repo": "https://github.com/julianoczkowski/designer-skills"
     },
     {
+      "id": "julianoczkowski/designer-skills@information-architecture",
       "name": "Information Architecture",
       "by": "julianoczkowski/designer-skills",
       "href": "/en/information-architecture-skill",
@@ -713,6 +782,7 @@
       "repo": "https://github.com/julianoczkowski/designer-skills"
     },
     {
+      "id": "unovue/shadcn-vue@shadcn-vue",
       "name": "Shadcn Vue",
       "by": "unovue/shadcn-vue",
       "href": "/en/shadcn-vue-skill",
@@ -722,6 +792,7 @@
       "repo": "https://github.com/unovue/shadcn-vue"
     },
     {
+      "id": "vinvcn/mattpocock-skills-zh-cn@prototype",
       "name": "Prototype",
       "by": "vinvcn/mattpocock-skills-zh-cn",
       "href": "/en/vinvcn-prototype-skill",
@@ -731,6 +802,7 @@
       "repo": "https://github.com/vinvcn/mattpocock-skills-zh-cn"
     },
     {
+      "id": "jakubkrehel/skills@build-design",
       "name": "Build Design",
       "by": "jakubkrehel/skills",
       "href": "/en/build-design-skill",
@@ -740,6 +812,7 @@
       "repo": "https://github.com/jakubkrehel/skills"
     },
     {
+      "id": "wondelai/skills@design-everyday-things",
       "name": "Design Everyday Things",
       "by": "wondelai/skills",
       "href": "/en/design-everyday-things-skill",
@@ -749,6 +822,7 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "wondelai/skills@lean-ux",
       "name": "Lean UX",
       "by": "wondelai/skills",
       "href": "/en/lean-ux-skill",
@@ -758,6 +832,7 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "wondelai/skills@design-sprint",
       "name": "Design Sprint",
       "by": "wondelai/skills",
       "href": "/en/design-sprint-skill",
@@ -767,6 +842,7 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "anthropics/knowledge-work-plugins@design-critique",
       "name": "Design Critique",
       "by": "anthropics/knowledge-work-plugins",
       "href": "/en/design-critique-skill",
@@ -776,6 +852,7 @@
       "repo": "https://github.com/anthropics/knowledge-work-plugins"
     },
     {
+      "id": "julianoczkowski/designer-skills@frontend-design",
       "name": "Frontend Design",
       "by": "julianoczkowski/designer-skills",
       "href": "/en/julianoczkowski-frontend-design-skill",
@@ -785,6 +862,7 @@
       "repo": "https://github.com/julianoczkowski/designer-skills"
     },
     {
+      "id": "julianoczkowski/designer-skills@grill-me",
       "name": "Grill Me",
       "by": "julianoczkowski/designer-skills",
       "href": "/en/grill-me-skill",
@@ -794,6 +872,7 @@
       "repo": "https://github.com/julianoczkowski/designer-skills"
     },
     {
+      "id": "wondelai/skills@drive-motivation",
       "name": "Drive Motivation",
       "by": "wondelai/skills",
       "href": "/en/drive-motivation-skill",
@@ -803,6 +882,7 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
+      "id": "julianoczkowski/designer-skills@design-flow",
       "name": "Design Flow",
       "by": "julianoczkowski/designer-skills",
       "href": "/en/design-flow-skill",
@@ -812,6 +892,7 @@
       "repo": "https://github.com/julianoczkowski/designer-skills"
     },
     {
+      "id": "julianoczkowski/designer-skills@brief-to-tasks",
       "name": "Brief To Tasks",
       "by": "julianoczkowski/designer-skills",
       "href": "/en/brief-to-tasks-skill",
@@ -821,6 +902,7 @@
       "repo": "https://github.com/julianoczkowski/designer-skills"
     },
     {
+      "id": "borghei/claude-skills@product-designer",
       "name": "Product Designer",
       "by": "borghei/claude-skills",
       "href": "/en/product-designer-skill",
@@ -830,6 +912,7 @@
       "repo": "https://github.com/borghei/claude-skills"
     },
     {
+      "id": "cursor/plugins@principle-exhaust-the-design-space",
       "name": "Principle Exhaust The Design Space",
       "by": "cursor/plugins",
       "href": "/en/principle-exhaust-the-design-space-skill",
@@ -839,6 +922,7 @@
       "repo": "https://github.com/cursor/plugins"
     },
     {
+      "id": "raphaelsalaja/userinterface-wiki@userinterface-wiki",
       "name": "Userinterface Wiki",
       "by": "raphaelsalaja/userinterface-wiki",
       "href": "/en/userinterface-wiki-skill",
@@ -848,6 +932,7 @@
       "repo": "https://github.com/raphaelsalaja/userinterface-wiki"
     },
     {
+      "id": "cursor/plugins@principle-experience-first",
       "name": "Principle Experience First",
       "by": "cursor/plugins",
       "href": "/en/principle-experience-first-skill",
@@ -857,6 +942,7 @@
       "repo": "https://github.com/cursor/plugins"
     },
     {
+      "id": "giuseppe-trisciuoglio/developer-kit@tailwind-design-system",
       "name": "Tailwind Design System",
       "by": "giuseppe-trisciuoglio/developer-kit",
       "href": "/en/giuseppe-trisciuoglio-tailwind-design-system-skill",
@@ -866,6 +952,7 @@
       "repo": "https://github.com/giuseppe-trisciuoglio/developer-kit"
     },
     {
+      "id": "tw93/waza@ui",
       "name": "UI",
       "by": "tw93/waza",
       "href": "/en/tw93-ui-skill",
@@ -874,6 +961,7 @@
       "repo": "https://github.com/tw93/waza"
     },
     {
+      "id": "anthropics/knowledge-work-plugins@design-system",
       "name": "Design System",
       "by": "anthropics/knowledge-work-plugins",
       "href": "/en/anthropics-design-system-skill",
@@ -883,6 +971,7 @@
       "repo": "https://github.com/anthropics/knowledge-work-plugins"
     },
     {
+      "id": "bencium/bencium-marketplace@design-audit",
       "name": "Design Audit",
       "by": "bencium/bencium-marketplace",
       "href": "/en/design-audit-skill",
@@ -892,6 +981,7 @@
       "repo": "https://github.com/bencium/bencium-marketplace"
     },
     {
+      "id": "wordpress/agent-skills@wpds",
       "name": "Wpds",
       "by": "wordpress/agent-skills",
       "href": "/en/wpds-skill",
@@ -901,6 +991,7 @@
       "repo": "https://github.com/wordpress/agent-skills"
     },
     {
+      "id": "anthropics/knowledge-work-plugins@user-research",
       "name": "User Research",
       "by": "anthropics/knowledge-work-plugins",
       "href": "/en/user-research-skill",
@@ -910,6 +1001,7 @@
       "repo": "https://github.com/anthropics/knowledge-work-plugins"
     },
     {
+      "id": "anthropics/knowledge-work-plugins@design-handoff",
       "name": "Design Handoff",
       "by": "anthropics/knowledge-work-plugins",
       "href": "/en/design-handoff-skill",
@@ -919,6 +1011,7 @@
       "repo": "https://github.com/anthropics/knowledge-work-plugins"
     },
     {
+      "id": "cosscom/coss@coss-particles",
       "name": "Coss Particles",
       "by": "cosscom/coss",
       "href": "/en/coss-particles-skill",
@@ -927,6 +1020,7 @@
       "repo": "https://github.com/cosscom/coss"
     },
     {
+      "id": "jezweb/claude-skills@shadcn-ui",
       "name": "Shadcn UI",
       "by": "jezweb/claude-skills",
       "href": "/en/jezweb-shadcn-ui-skill",
@@ -936,6 +1030,7 @@
       "repo": "https://github.com/jezweb/claude-skills"
     },
     {
+      "id": "sickn33/agentic-awesome-skills@ui-ux-pro-max",
       "name": "UI UX Pro Max",
       "by": "sickn33/agentic-awesome-skills",
       "href": "/en/sickn33-ui-ux-pro-max-skill",
@@ -945,6 +1040,7 @@
       "repo": "https://github.com/sickn33/agentic-awesome-skills"
     },
     {
+      "id": "figma/mcp-server-guide@figma-code-connect",
       "name": "Figma Code Connect",
       "by": "figma/mcp-server-guide",
       "href": "/en/figma-code-connect-skill",
@@ -954,6 +1050,7 @@
       "repo": "https://github.com/figma/mcp-server-guide"
     },
     {
+      "id": "nexu-io/open-design@creative-director",
       "name": "Creative Director",
       "by": "nexu-io/open-design",
       "href": "/en/creative-director-skill",
@@ -963,6 +1060,7 @@
       "repo": "https://github.com/nexu-io/open-design"
     },
     {
+      "id": "hamen/material-3-skill@material-3",
       "name": "Material 3",
       "by": "hamen/material-3-skill",
       "href": "/en/material-3-skill",

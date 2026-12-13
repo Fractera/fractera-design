@@ -1,5 +1,6 @@
 {
-  "order": 170,
+  "order": 110,
+  "words": "hand",
   "ogImage": "/top-design/og.png",
   "heroImage": "/top-design/desktop.png",
   "heroAlt": "The first screen of the Top Design design preview",
@@ -9,6 +10,5 @@
     "license": "MIT",
     "listing": "https://skills.sh/wondelai/skills/top-design",
     "author": "wondelai"
-  },
-  "words": "hand"
+  }
 }

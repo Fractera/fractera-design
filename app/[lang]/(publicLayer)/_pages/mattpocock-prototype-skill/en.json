@@ -1,37 +1,207 @@
 {
   "title": "Prototype — design skill by mattpocock",
-  "description": "This skill guides an agent to build a throwaway prototype that answers one design question.",
+  "description": "Prototype builds throwaway code that answers one design question: several versions of one page, or one clickable file for logic. See it in the Fractera studio.",
   "keywords": "prototype, mattpocock/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill guides an agent to build a throwaway prototype that answers one design question.",
-      "bid": "k535i"
+      "text": "Prototype is a skill from Matt Pocock's skills collection. It answers one question with code you plan to throw away: what should a page look like, or does a piece of logic feel right.",
+      "bid": "kjzde"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "zym9n"
+      "text": "What Prototype is",
+      "bid": "rgxd6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Code made to be thrown away",
+      "bid": "gcf10"
     },
     {
       "kind": "text-p",
-      "text": "For questions about logic or state, it produces a single HTML file with buttons and guided walkthroughs that a non-developer can drive. For questions about appearance, it generates several contrasting UI variants on one route, switched by a URL parameter and a floating bar. It is aimed at product builders who want to learn something quickly before committing to production code.",
-      "bid": "qbvu8"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "dz2ke"
+      "text": "The skill's own definition is short: a prototype is throwaway code that answers a question, and the question decides the shape. It has two branches. If the question is whether a logic or state model feels right, the agent builds one file you can click through. If the question is what something should look like, the agent builds several radically different versions of one page.",
+      "bid": "cpf91"
     },
     {
       "kind": "text-p",
-      "text": "It directly supports building UI and product logic, and it is mostly stack-free process guidance that fits a Next.js node. I only read SKILL.md, so the referenced LOGIC.md and UI.md files, and the agents/openai.yaml file, are unverified; the UI branch's routing advice needs checking against the node's own App Router conventions.",
-      "bid": "nwyan"
+      "text": "Sometimes the question is ambiguous and nobody is around to ask. In that case the agent picks by the surrounding code: a backend module points to the logic branch, a page or a component points to the UI branch. It then writes the assumption at the top, so you can see what it guessed.",
+      "bid": "bhodz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Six rules for both branches",
+      "bid": "boc9i"
+    },
+    {
+      "kind": "text-p",
+      "text": "The same rules apply whichever branch runs. The code is throwaway from the first minute and is named that way. It is trivial to run: one command, or one HTML file you double-click. It keeps nothing between runs unless you ask. It skips the polish, so there are no tests, only minimal error handling and no abstractions. It shows the state after every action and every switch between versions. And when the work is done, it is captured: the decision that held up folds into real code, the prototype moves to a throwaway branch with a pointer on the issue, and the main branch keeps only the decision.",
+      "bid": "j0j8h"
     },
     {
       "kind": "text-h2",
+      "text": "How Prototype works",
+      "bid": "st9lg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Several versions of one page",
+      "bid": "smxg9"
+    },
+    {
+      "kind": "text-p",
+      "text": "For looks, the skill asks for several radically different UI variations on a single route, switchable from a floating bottom bar. The preferred way is to put the variants on an existing route behind a ?variant= parameter, so data fetching, route parameters and sign-in stay as they are. The last resort is a throwaway route with the word prototype in its name. The default is three versions and the cap is five, with a one-line plan at the top of the work.",
+      "bid": "wedn5"
+    },
+    {
+      "kind": "text-p",
+      "text": "The versions have to differ in layout, in how information is ranked and in the main action, and the skill is blunt that colour alone does not count. Three slightly tweaked card grids, it says, are wallpaper and not a UI prototype. If two versions look alike, the agent redoes one of them with the instruction not to use a card grid.",
+      "bid": "v81u3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The switching bar",
+      "bid": "s3xtp"
+    },
+    {
+      "kind": "text-p",
+      "text": "The bar is fixed at the bottom centre of the window. It holds a left arrow, the key and name of the shown version, for example B (Sidebar layout), and a right arrow. The arrows write the choice into the address with router.replace, so the link can be shared and survives a reload. The left and right arrow keys cycle through the versions too, except while the cursor sits in an input, a textarea or an editable field. The bar should look different from the page around it, and the skill hides it in production builds.",
+      "bid": "zlpft"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One file for a logic question",
+      "bid": "q5v2s"
+    },
+    {
+      "kind": "text-p",
+      "text": "When the question is about logic, the skill builds one self-contained HTML file that a non-developer can open by double-clicking. The question sits in a visible introduction at the top. The logic itself lives in a small pure module in one script: a reducer, a state machine, a few pure functions or a class. Nothing in that module touches the page, so it can be lifted straight into the real code later. Labels use the language of the domain.",
+      "bid": "teh60"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What happens to the versions that lost",
+      "bid": "fvj50"
+    },
+    {
+      "kind": "text-p",
+      "text": "You get the address and the keys of the versions. The usual feedback is a mix, such as the header from B with the sidebar from C. The skill lets you pick one version or steal pieces from each. The winner is then folded into the real code, and the others go to the throwaway branch. They are never promoted to production as they stand.",
+      "bid": "be9uv"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Prototype leaves to you",
+      "bid": "ww53e"
+    },
+    {
+      "kind": "text-h3",
+      "text": "No colours and no fonts chosen for you",
+      "bid": "cr4ed"
+    },
+    {
+      "kind": "text-p",
+      "text": "The instructions describe structure: layout, the ranking of information and the main action. They say nothing about palettes or typefaces. The look of each version comes from the agent that runs the skill, and the choice between versions comes from you. That is why the skill pairs well with a brief that says who the site is for and what to avoid.",
+      "bid": "xt2sy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Not a finished site",
+      "bid": "vwb3w"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill lists its own anti-patterns. Versions that differ only in colour or in copy are one. Versions that share a layout are another. Wiring a version to real mutations is a third, and so is promoting the prototype straight to production. A prototype exists to settle a question. Once it has, it has done its job and nobody should ship it as the site.",
+      "bid": "fh5dn"
+    },
+    {
+      "kind": "text-h2",
+      "text": "When Prototype suits",
+      "bid": "ysipz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "When it fits",
+      "bid": "m5fk2"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits when you cannot yet say what a page should look like and want to see real options side by side before deciding. A landing page or a settings screen is a typical case. It also fits when a state model worries you, for instance when a flow has many steps and you want to click through it before writing the real thing.",
+      "bid": "m9ri1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "When it does not",
+      "bid": "rr0wy"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill exists to answer a question. If the look is already decided and you want it built, there is no open question, and a prototype only adds a step. The same goes for a question that neither looking nor clicking can settle. Then the work is research, and a throwaway page will not help.",
+      "bid": "hjflj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Prototype is used in Fractera",
+      "bid": "hoa5l"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "isaj0"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words. Prototype is in it, and the preview on this page is its test home page.",
+      "bid": "rxui6"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick skills, add an optional brief, then generate and compare. Up to five skills can be saved for one round. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, and you compare them on a computer and a phone while the live site stays as it is. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription.",
+      "bid": "td39z"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What our preview did with it",
+      "bid": "mzzg4"
+    },
+    {
+      "kind": "text-p",
+      "text": "We took the UI branch and answered the skill's one question, which is what the page should look like. A showcase has no existing page to hang variants on, so the versions live on their own page, with the choice written into the address. The page is the same landing, drawn three ways. Version A is a console: amber text on a near-black ground, with a rail of commands on the side. Version B is a circuit board: a green board, copper traces and the three steps first. Version C is an owner's manual: a paper sheet with a comparison table and numbered drawings.",
+      "bid": "uzdme"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill hides its bar in production builds. We kept it visible, because the bar is what people come to this page to see. You switch with the arrows on the bar, with the left and right keys, or by opening a link that ends in ?variant=A, ?variant=B or ?variant=C.",
+      "bid": "g2khv"
+    },
+    {
+      "kind": "text-h3",
+      "text": "After the choice",
+      "bid": "tdgaj"
+    },
+    {
+      "kind": "text-p",
+      "text": "The approved winner's colors, fonts and shapes become the element's design, the others go to the archive, and the agent builds every important page in that style.",
+      "bid": "rgxbe"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "gyjqw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Installing it",
+      "bid": "tx4hh"
+    },
+    {
+      "kind": "text-p",
+      "text": "The collection's README gives two ways in. One is as a Claude Code plugin, with the command claude plugin install mattpocock-skills@claude-plugins-official. The other is npx skills@latest add mattpocock/skills, after which the installer suggests a setup skill for the collection. A single skill can be pinned to a commit. The code is under the MIT licence, Copyright (c) 2026 Matt Pocock.",
+      "bid": "p344t"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "e4e8v"
+      "bid": "cjgvq"
     },
     {
       "kind": "text-table",
@@ -62,15 +232,53 @@
         ],
         [
           "Preview",
-          "coming soon"
+          "ready — open it below"
         ]
       ],
-      "bid": "wrv1q"
+      "bid": "pk7bn"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "qxj8b"
     },
     {
       "kind": "section-design-preview",
       "name": "Prototype",
-      "bid": "uunbz"
+      "page": "/mattpocock-prototype/",
+      "shot": "/mattpocock-prototype/desktop.png",
+      "bid": "y7tfq"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is Prototype?",
+          "a": "It is a skill from Matt Pocock's skills collection that builds throwaway code to answer one question: what a page should look like, or whether a piece of logic feels right."
+        },
+        {
+          "q": "What does it build for a question about looks?",
+          "a": "Several radically different versions of one page on one address, three by default and five at most, switched from a floating bar at the bottom of the window."
+        },
+        {
+          "q": "Does Prototype pick colours and fonts?",
+          "a": "Its instructions describe layout, information ranking and the main action. They say nothing about palettes or typefaces, so the look comes from the agent and from you."
+        },
+        {
+          "q": "What happens to the versions that lose?",
+          "a": "The winner is folded into the real code. The prototype goes to a throwaway branch with a pointer on the issue, and the main branch keeps only the decision."
+        },
+        {
+          "q": "How do I use it in the Fractera design studio?",
+          "a": "Save it to a round with up to four other skills. The element's agent builds one test home page per skill, usually in about ten minutes each, and you compare them on a computer and a phone."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the MIT licence. The design studio and every skill in its library are free; each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "qxkwo"
     }
   ]
 }
