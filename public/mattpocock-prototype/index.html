@@ -9,6 +9,8 @@
 <meta name="description" content="Fractera's landing drawn three radically different ways by the Prototype skill: Console, Circuit and Manual, switchable from one bar.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../assets/favicon-32.png">
+<script>/* Preload the fonts of the variant that opens (by ?variant= or the hash), before the styles ask for them. */
+(function(){var v=(new URLSearchParams(location.search).get("variant")||location.hash.slice(1)||"A").toUpperCase(),F={A:["archivo-latin-wdth-normal","ibm-plex-mono-latin-500-normal"],B:["dela-gothic-one-latin-400-normal","dm-sans-latin-wght-normal"],C:["familjen-grotesk-latin-wght-normal","literata-latin-standard-normal"]};(F[v]||F.A).forEach(function(n){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="../assets/fonts/"+n+".woff2";document.head.appendChild(l)})})();</script>
 <style>
 @font-face{font-family:Archivo;src:url(../assets/fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(../assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -19,6 +21,12 @@
 @font-face{font-family:Familjen;src:url(../assets/fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Literata;src:url(../assets/fonts/literata-latin-standard-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Literata;src:url(../assets/fonts/literata-latin-standard-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+
+/* Metric-matched fallbacks for the headline fonts (capsize metrics as next/font uses them, against Arial Bold): the headline keeps its
+   lines when the real font arrives, so nothing below it moves. */
+@font-face{font-family:"Archivo Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial"),local("Roboto Bold"),local("Roboto");font-weight:100 900;font-stretch:62% 125%;size-adjust:137.5%;ascent-override:63.9%;descent-override:15.3%;line-gap-override:0%}
+@font-face{font-family:"Dela Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial"),local("Roboto Bold"),local("Roboto");font-weight:100 900;size-adjust:122.1%;ascent-override:95%;descent-override:23.6%;line-gap-override:0%}
+@font-face{font-family:"Familjen Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial"),local("Roboto Bold"),local("Roboto");font-weight:100 900;size-adjust:92.5%;ascent-override:110.8%;descent-override:24.3%;line-gap-override:0%}
 
 *,*::before,*::after{box-sizing:border-box}
 /* The ground of the shown variant reaches the last pixel: html carries it too, with or without JavaScript. */
@@ -62,7 +70,7 @@ ul,ol{padding:0;list-style:none}
 .vA ::selection{background:var(--ink);color:#0d0b08}
 .vA .shell{display:grid;grid-template-columns:minmax(14rem,18rem) minmax(0,1fr);min-height:100vh}
 .vA .rail{position:sticky;top:0;align-self:start;height:100vh;padding:2rem 1.5rem;border-right:1px solid var(--faint);display:flex;flex-direction:column;gap:2rem}
-.vA .brand{display:flex;align-items:center;gap:.75rem;font:800 1.05rem/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.04em;text-transform:uppercase}
+.vA .brand{display:flex;align-items:center;gap:.75rem;font:800 1.05rem/1 Archivo,"Archivo Fallback",sans-serif;font-stretch:125%;letter-spacing:.04em;text-transform:uppercase}
 .vA .brand img{width:2rem;height:2rem;filter:sepia(1) saturate(3) hue-rotate(-12deg) brightness(1.05)}
 .vA .idx{display:grid;gap:.15rem;font-size:13px;counter-reset:i}
 .vA .idx a{display:flex;gap:.6rem;padding:.35rem .5rem;text-decoration:none;color:var(--dim);border-left:2px solid transparent}
@@ -74,16 +82,16 @@ ul,ol{padding:0;list-style:none}
 .vA .entry.first{display:block;padding:clamp(2rem,5vh,3rem) 0 clamp(3rem,7vh,5rem)}
 .vA .stamp-n{font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;padding-top:.5rem}
 .vA .stamp-n b{display:block;color:var(--ink);font-size:2.25rem;letter-spacing:0;font-weight:500;line-height:1}
-.vA h1,.vA h2{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;text-wrap:balance}
+.vA h1,.vA h2{font-family:Archivo,"Archivo Fallback",sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;text-wrap:balance}
 .vA h1{font-size:clamp(2rem,4.4vw,4.6rem)}
 .vA h1 em{font-style:normal;color:#0d0b08;background:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .vA h2{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-bottom:1.5rem;max-width:24ch}
-.vA h3{font:700 1rem/1.3 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:.03em;margin:0 0 .35rem}
+.vA h3{font:700 1rem/1.3 Archivo,"Archivo Fallback",sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:.03em;margin:0 0 .35rem}
 .vA p{max-width:64ch;color:#f3c98a}
 .vA .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3rem;margin-top:2rem;align-items:start}
 .vA .lead{font-size:clamp(1rem,1.3vw,1.15rem)}
 .vA .cta{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:1.5rem}
-.vA .btn{display:inline-flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:0 1.4rem;text-decoration:none;font:800 1rem/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:#0d0b08;box-shadow:0 0 0 1px var(--ink),0 0 24px rgba(255,181,71,.35)}
+.vA .btn{display:inline-flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:0 1.4rem;text-decoration:none;font:800 1rem/1 Archivo,"Archivo Fallback",sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:#0d0b08;box-shadow:0 0 0 1px var(--ink),0 0 24px rgba(255,181,71,.35)}
 .vA .btn:hover{background:#ffcd80}
 .vA .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--dim)}
 .vA .btn.ghost:hover{background:rgba(255,181,71,.08)}
@@ -101,9 +109,10 @@ ul,ol{padding:0;list-style:none}
 .vA .scene .t{color:var(--dim)}
 .vA .scene .who{text-transform:uppercase;font-size:12px;letter-spacing:.08em;padding-top:.2rem}
 .vA .draft{border-left:2px solid var(--ink);padding:.6rem .9rem;background:rgba(255,181,71,.07);color:#ffe2b0}
+.vA .nw{white-space:nowrap}
 .vA .caret{display:inline-block;width:.6em;height:1.1em;vertical-align:-.15em;background:var(--ink);margin-left:.2em}
 .vA .act{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;padding:0 1.25rem 1.25rem}
-.vA .go{cursor:pointer;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.1rem;background:var(--ok);color:#06210a;font:800 .9rem/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.05em}
+.vA .go{cursor:pointer;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.1rem;background:var(--ok);color:#06210a;font:800 .9rem/1 Archivo,"Archivo Fallback",sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.05em}
 .vA .sw:focus-visible~.act .go{outline:2px solid var(--ink);outline-offset:3px}
 .vA .res{color:var(--ok)}
 .vA .wait{color:var(--dim);font-size:13px}
@@ -147,10 +156,10 @@ ul,ol{padding:0;list-style:none}
 .vB .lbl{font-family:"Space Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted)}
 .vB .mark{font-family:"Space Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:#c9d8cf}
 .vB header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem 1.1rem var(--pl);border-bottom:1px solid rgba(238,241,230,.12)}
-.vB .brand{display:flex;align-items:center;gap:.6rem;font:400 1.1rem/1 Dela,sans-serif}
+.vB .brand{display:flex;align-items:center;gap:.6rem;font:400 1.1rem/1 Dela,"Dela Fallback",sans-serif}
 .vB .brand img{width:1.75rem;height:1.75rem;border-radius:4px}
 .vB .hero{padding:clamp(1.75rem,4vh,3rem) clamp(1.25rem,4vw,3rem) 0;text-align:center}
-.vB h1,.vB h2{font-family:Dela,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.vB h1,.vB h2{font-family:Dela,"Dela Fallback",sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
 .vB h1{font-size:clamp(2rem,4.6vw,4.6rem);max-width:20ch;margin:.9rem auto 0}
 .vB h1 span{color:var(--cu)}
 .vB h2{font-size:clamp(1.7rem,3.2vw,2.8rem);max-width:22ch}
@@ -170,7 +179,7 @@ ul,ol{padding:0;list-style:none}
 .vB .chip::before,.vB .chip::after{content:"";position:absolute;left:18%;right:18%;height:6px;background:repeating-linear-gradient(90deg,var(--cu) 0 7px,transparent 7px 14px)}
 .vB .chip::before{top:-6px}.vB .chip::after{bottom:-6px}
 .vB .chip .pin{display:flex;justify-content:space-between;font:400 12px/1 "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#cfcfcf}
-.vB .chip h3{font:400 1.2rem/1.1 Dela,sans-serif;margin:.5rem 0 .25rem}
+.vB .chip h3{font:400 1.2rem/1.1 Dela,"Dela Fallback",sans-serif;margin:.5rem 0 .25rem}
 .vB .chip p{color:#d6d6d6;font-size:14px;line-height:1.45}
 .vB .tl,.vB .tr{position:absolute;top:50%;height:3px;margin-top:-1px;background:var(--cu)}
 .vB .tl{right:100%;width:calc(var(--pl) - var(--tx))}
@@ -197,7 +206,7 @@ ul,ol{padding:0;list-style:none}
 .vB .hd{position:relative}
 .vB .hd::before{content:"";position:absolute;top:.5rem;right:100%;width:calc(var(--pl) - var(--tx));height:3px;margin-top:-1px;background:var(--cu)}
 .vB .hd::after{content:"";position:absolute;top:.5rem;left:calc(var(--tx) - var(--pl) - 7px);width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--mask);box-shadow:inset 0 0 0 4px var(--cu)}
-.vB .hd .mark{display:block;margin-bottom:.4rem;line-height:1rem}
+.vB .hd .mark{display:block;margin-bottom:.4rem;line-height:1rem;padding-left:9px}
 .vB .sub{max-width:44rem;margin-top:.9rem;color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem)}
 .vB .app{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:center;margin-top:2.25rem}
 .vB .app figure{position:relative;padding:12px;border-radius:34px;background:#151515;box-shadow:0 0 0 1px #000,0 24px 50px rgba(0,0,0,.4)}
@@ -242,29 +251,30 @@ ul,ol{padding:0;list-style:none}
 .vC{--paper:#efede6;--ink:#141412;--soft:#4d4a43;--rule:#cbc6b8;--hl:#ffe14d;--hl2:#fff3a6;background:var(--paper);color:var(--ink);font:400 18px/1.65 Literata,Georgia,serif}
 .vC ::selection{background:var(--hl)}
 .vC .doc{padding:0 clamp(1.25rem,4vw,4rem)}
-.vC .meta{display:grid;grid-template-columns:auto 1fr auto auto;gap:2rem;align-items:center;padding:1rem 0;border-bottom:2px solid var(--ink);font:500 13px/1.2 Familjen,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.vC .meta{display:grid;grid-template-columns:auto 1fr auto auto;gap:2rem;align-items:center;padding:1rem 0;border-bottom:2px solid var(--ink);font:500 13px/1.2 Familjen,"Familjen Fallback",sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .vC .meta img{width:1.6rem;height:1.6rem;filter:grayscale(1) contrast(1.2)}
 .vC .meta .grow{display:flex;align-items:center;gap:.6rem}
-.vC h1,.vC h2,.vC h3{font-family:Familjen,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.vC h1,.vC h2,.vC h3{font-family:Familjen,"Familjen Fallback",sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .vC h1{font-size:clamp(2.2rem,4.7vw,5rem);line-height:.98;font-weight:700;padding:clamp(1.5rem,3.5vh,2.5rem) 0 clamp(1.25rem,3vh,2rem)}
+.vC h1 mark{white-space:nowrap}
 .vC mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 .08em}
 .vC h2{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;font-weight:700}
 .vC h3{font-size:1.1rem;font-weight:700;margin-bottom:.25rem}
-.vC .abs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"lead fig1 fig2" "lead fig1 tab";grid-template-rows:auto 1fr;gap:1.75rem 2.5rem;align-items:start;padding-bottom:3rem;border-bottom:1px solid var(--rule)}
+.vC .abs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"lead fig1 fig2" "tab tab fig2";grid-template-rows:auto 1fr;gap:1.75rem 2.5rem;align-items:start;padding-bottom:3rem;border-bottom:1px solid var(--rule)}
 .vC .lead-box{grid-area:lead}
 .vC .abs>.scene{grid-area:fig1}
 .vC .fig2{grid-area:fig2}
 .vC .tab{grid-area:tab}
 .vC .lead{font-size:clamp(1.05rem,1.35vw,1.2rem)}
-.vC .lead::first-letter{font-family:Familjen,sans-serif;font-weight:700;float:left;font-size:3.6em;line-height:.82;margin:.06em .1em 0 0}
+.vC .lead::first-letter{font-family:Familjen,"Familjen Fallback",sans-serif;font-weight:700;float:left;font-size:3.6em;line-height:.82;margin:.06em .1em 0 0}
 .vC .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
-.vC .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:0 1.25rem;text-decoration:none;font:700 1rem/1 Familjen,sans-serif;background:var(--ink);color:var(--paper);border-radius:2px}
+.vC .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:0 1.25rem;text-decoration:none;font:700 1rem/1 Familjen,"Familjen Fallback",sans-serif;background:var(--ink);color:var(--paper);border-radius:2px}
 .vC .btn:hover{background:#33322d}
 .vC .btn.alt{background:var(--hl);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .vC .btn.alt:hover{background:var(--hl2)}
 .vC .btn:focus-visible{outline:3px solid #2f6df6;outline-offset:3px}
-.vC .tcap{font:700 13px/1.2 Familjen,sans-serif;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem;display:flex;justify-content:space-between;gap:1rem}
-.vC table{width:100%;border-collapse:collapse;font:400 15px/1.4 Familjen,sans-serif}
+.vC .tcap{font:700 13px/1.2 Familjen,"Familjen Fallback",sans-serif;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem;display:flex;justify-content:space-between;gap:1rem}
+.vC table{width:100%;border-collapse:collapse;font:400 15px/1.4 Familjen,"Familjen Fallback",sans-serif}
 .vC th,.vC td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
 .vC thead th{border-bottom:2px solid var(--ink);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .vC .tab td:nth-child(2),.vC .tab thead th:nth-child(2){background:var(--hl)}
@@ -277,19 +287,20 @@ ul,ol{padding:0;list-style:none}
 .vC .dwg .hatch{fill:url(#c-hatch);stroke:var(--ink);stroke-width:1.5}
 .vC .dwg .hl{fill:var(--hl);stroke:var(--ink);stroke-width:1.5}
 .vC .dwg .co{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
-.vC .dwg text{font:700 13px Familjen,sans-serif;fill:var(--ink)}
-.vC .dwg .cap{font:500 10.5px Familjen,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.vC .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1.25rem;padding:.8rem 1rem;border-top:2px solid var(--ink);font:400 14px/1.4 Familjen,sans-serif}
+.vC .dwg text{font:700 14px Familjen,"Familjen Fallback",sans-serif;fill:var(--ink)}
+.vC .dwg .cap{font:600 12.5px Familjen,"Familjen Fallback",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.vC .dwg .cn{text-anchor:middle;dominant-baseline:central}
+.vC .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1.25rem;padding:.8rem 1rem;border-top:2px solid var(--ink);font:400 14px/1.4 Familjen,"Familjen Fallback",sans-serif}
 .vC .legend li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.35rem}
 .vC .legend b{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border:1.5px solid var(--ink);border-radius:50%;font-size:12px}
-.vC .dwg .fcap{padding:.55rem 1rem;border-top:1px solid var(--rule);font:700 12px/1.3 Familjen,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.vC .dwg .fcap{padding:.55rem 1rem;border-top:1px solid var(--rule);font:700 12px/1.3 Familjen,"Familjen Fallback",sans-serif;text-transform:uppercase;letter-spacing:.1em}
 .vC .cl{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:clamp(1rem,3vw,3rem);padding:clamp(3rem,7vh,5rem) 0;border-bottom:1px solid var(--rule)}
-.vC .no{font:700 clamp(2.2rem,4vw,3.6rem)/1 Familjen,sans-serif;font-variant-numeric:tabular-nums}
+.vC .no{font:700 clamp(2.2rem,4vw,3.6rem)/1 Familjen,"Familjen Fallback",sans-serif;font-variant-numeric:tabular-nums}
 .vC .no small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:.5rem;font-weight:500}
 .vC .body>p{max-width:62ch;margin-top:.75rem}
 .vC .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 3rem;margin-top:1.75rem}
 .vC .two p{font-size:16px;color:#2c2b27}
-.vC .sub{font:700 13px/1 Familjen,sans-serif;color:var(--soft);margin-right:.35rem}
+.vC .sub{font:700 13px/1 Familjen,"Familjen Fallback",sans-serif;color:var(--soft);margin-right:.35rem}
 .vC .scene{border:2px solid var(--ink);background:#f7f5ef}
 .vC .scene .src{position:relative;padding:1rem 1.25rem}
 .vC .scene .note{font-style:italic;color:var(--soft);font-size:15px;line-height:1.5}
@@ -298,25 +309,25 @@ ul,ol{padding:0;list-style:none}
 .vC .cart tr:last-child td{border-bottom:2px solid var(--ink);font-weight:700}
 .vC .cart td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .vC .act{position:relative;display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;margin-top:.9rem}
-.vC .go{cursor:pointer;display:inline-flex;align-items:center;min-height:2.9rem;padding:0 1.15rem;background:var(--hl);border:2px solid var(--ink);font:700 1rem/1 Familjen,sans-serif}
+.vC .go{cursor:pointer;display:inline-flex;align-items:center;min-height:2.9rem;padding:0 1.15rem;background:var(--hl);border:2px solid var(--ink);font:700 1rem/1 Familjen,"Familjen Fallback",sans-serif}
 .vC .sw:focus-visible~* .go{outline:3px solid #2f6df6;outline-offset:3px}
-.vC .res{font:700 1rem/1.4 Familjen,sans-serif}
-.vC .wait{font:400 14px/1.4 Familjen,sans-serif;color:var(--soft)}
-.vC .stamp{position:absolute;right:.25rem;top:-3.4rem;padding:.35rem .7rem;border:3px solid #b3261e;color:#b3261e;font:700 15px/1 Familjen,sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-8deg);background:rgba(239,237,230,.88)}
-.vC .scene figcaption{padding:.75rem 1.25rem;border-top:2px solid var(--ink);font:400 14px/1.45 Familjen,sans-serif;color:var(--soft)}
+.vC .res{font:700 1rem/1.4 Familjen,"Familjen Fallback",sans-serif}
+.vC .wait{font:400 14px/1.4 Familjen,"Familjen Fallback",sans-serif;color:var(--soft)}
+.vC .stamp{position:absolute;right:.25rem;top:-3.4rem;padding:.35rem .7rem;border:3px solid #b3261e;color:#b3261e;font:700 15px/1 Familjen,"Familjen Fallback",sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-8deg);background:rgba(239,237,230,.88)}
+.vC .scene figcaption{padding:.75rem 1.25rem;border-top:2px solid var(--ink);font:400 14px/1.45 Familjen,"Familjen Fallback",sans-serif;color:var(--soft)}
 .vC .scene figcaption b{color:var(--ink);font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-right:.5rem}
 .vC .jobs{counter-reset:j;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.5rem;border-top:2px solid var(--ink)}
-.vC .jobs li{counter-increment:j;padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--rule);font-family:Familjen,sans-serif;font-size:17px}
+.vC .jobs li{counter-increment:j;padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--rule);font-family:Familjen,"Familjen Fallback",sans-serif;font-size:17px}
 .vC .jobs li::before{content:"3." counter(j) " ";font-weight:700}
 .vC .side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:start}
 .vC .side img{width:240px;border:2px solid var(--ink);border-radius:24px}
 .vC ol.steps{counter-reset:s;display:grid;gap:1.5rem;margin-top:1.75rem}
 .vC ol.steps li{counter-increment:s;border-top:6px solid var(--ink);padding-top:1rem}
-.vC ol.steps li::before{content:"Step " counter(s);display:block;font:700 13px/1 Familjen,sans-serif;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem}
+.vC ol.steps li::before{content:"Step " counter(s);display:block;font:700 13px/1 Familjen,"Familjen Fallback",sans-serif;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem}
 .vC .stepsfig{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:start}
 .vC dl.faq{margin-top:1.5rem;border-top:2px solid var(--ink)}
 .vC dl.faq div{display:grid;grid-template-columns:minmax(0,18rem) 1fr;gap:2rem;padding:.9rem 0;border-bottom:1px solid var(--rule)}
-.vC dl.faq dt{font:700 1.05rem/1.4 Familjen,sans-serif}
+.vC dl.faq dt{font:700 1.05rem/1.4 Familjen,"Familjen Fallback",sans-serif}
 .vC .end{border-bottom:0}
 .vC .end h2{font-size:clamp(2.4rem,5.6vw,5.4rem);line-height:1}
 
@@ -413,6 +424,11 @@ ul,ol{padding:0;list-style:none}
   .vC .two,.vC .side,.vC .jobs,.vC .stepsfig,.vC .legend{grid-template-columns:minmax(0,1fr)}
   .vC dl.faq div{grid-template-columns:minmax(0,1fr);gap:.25rem}
   .vC .stamp{top:-2.9rem}
+  /* Fig. 2 is drawn on 520 units and shown about 320 px wide on a phone: its words and numbers grow to stay at least 11 px. */
+  .vC .fig2 text,.vC .fig2 .cap{font-size:18.5px;letter-spacing:0}
+  .vC .fig2 circle.co{r:14px}
+  .vC .fig2 .out{display:none}
+  .vC .dwg:not(.fig2) text,.vC .dwg:not(.fig2) .cap{font-size:13.5px}
 }
 /* A phone: the scene of A starts below the first screen, so its button never lies under the bar there. */
 @media (max-width:40rem){
@@ -456,7 +472,7 @@ ul,ol{padding:0;list-style:none}
       <div class="top"><span>Telegram · topic #Posts</span><span>today</span></div>
       <ol>
        <li><span class="t">18:02</span><span class="who">You</span><span>Post about the new opening hours: from this Saturday we open at 10.</span></li>
-       <li><span class="t">18:02</span><span class="who">Fractera</span><span class="draft">«From this Saturday the doors open at 10:00. Coffee is on from the first minute, so come early.»<span class="caret" aria-hidden="true"></span></span></li>
+       <li><span class="t">18:02</span><span class="who">Fractera</span><span class="draft">«From this Saturday the doors open at 10:00. Coffee is on from the first minute, so come <span class="nw">early.»<span class="caret" aria-hidden="true"></span></span></span></li>
       </ol>
       <div class="act"><label class="go" for="a-ok">Approve and post</label><span class="wait">nothing goes out without your yes</span><span class="res">✓ Posted to your channel · 18:03</span></div>
      </div>
@@ -483,7 +499,7 @@ ul,ol{padding:0;list-style:none}
     <div>
      <h2>Four things you keep</h2>
      <div class="grid4">
-      <div><h3>Your data</h3><p>Fractera runs on your own computer or server, so your inbox, calendar and files stay there.</p></div>
+      <div><h3>Your data</h3><p>What the assistant keeps for you is stored on your own computer or server.</p></div>
       <div><h3>Your memory</h3><p>It keeps what matters and gives the AI only what the task needs. It works with the Claude subscription you already pay for.</p></div>
       <div><h3>Your Telegram</h3><p>Text it or send a voice note. Once you install it, the Fractera agent creates a Telegram mini app where each topic gets its own section. Files, tasks and notes are one tap away.</p></div>
       <div><h3>Your say</h3><p>It learns your habits, people and priorities and keeps the right context for every task. It brings things up before you ask, and asks before it acts.</p></div>
@@ -755,7 +771,7 @@ ul,ol{padding:0;list-style:none}
     <svg viewBox="0 0 520 330" role="img" aria-labelledby="c-f2t">
      <title id="c-f2t">Where everything lives: your computer holds the memory, the keys and the agents; Telegram carries your messages; Claude receives what a task needs; you give the yes.</title>
      <defs><pattern id="c-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#141412" stroke-width="1"/></pattern></defs>
-     <text class="cap" x="16" y="24">Your computer or server</text>
+     <text class="cap out" x="16" y="24">Your computer or server</text>
      <rect class="ln" x="16" y="34" width="268" height="232" rx="4"/>
      <rect class="hatch" x="16" y="250" width="268" height="16"/>
      <rect class="ln" x="36" y="58" width="104" height="76" rx="3"/>
@@ -764,7 +780,7 @@ ul,ol{padding:0;list-style:none}
      <circle class="ln" cx="196" cy="96" r="12"/><path class="ln" d="M208 96h34m-8 0v10m-10-10v7"/>
      <rect class="hl" x="36" y="154" width="228" height="76" rx="3"/>
      <path class="ln" d="M60 178h40M60 192h60M60 206h30"/><circle class="ln" cx="214" cy="192" r="18"/><path class="ln" d="M214 168v6m0 36v6m-24-24h6m36 0h6m-35-17 4 4m26 26 4 4m0-34-4 4m-26 26-4 4"/>
-     <text class="cap" x="364" y="20">Telegram</text>
+     <text class="cap out" x="364" y="20">Telegram</text>
      <rect class="ln" x="364" y="30" width="96" height="168" rx="14"/><path class="ln" d="M396 44h32"/>
      <rect class="ln" x="378" y="60" width="62" height="22" rx="8"/><rect class="hl" x="392" y="92" width="58" height="22" rx="8"/><rect class="ln" x="378" y="124" width="62" height="22" rx="8"/>
      <path class="ln" d="M284 112h80"/><path class="ln" d="M356 106l8 6-8 6M292 106l-8 6 8 6"/>
@@ -773,12 +789,12 @@ ul,ol{padding:0;list-style:none}
      <path class="thin" d="M412 198v40"/>
      <rect class="ln" x="160" y="290" width="124" height="30" rx="15"/><text class="cap" x="198" y="309">Claude</text>
      <path class="thin" d="M222 266v24"/>
-     <circle class="co" cx="36" cy="58" r="11"/><text x="32" y="62.5">1</text>
-     <circle class="co" cx="264" cy="58" r="11"/><text x="260" y="62.5">2</text>
-     <circle class="co" cx="36" cy="230" r="11"/><text x="32" y="234.5">3</text>
-     <circle class="co" cx="460" cy="30" r="11"/><text x="456" y="34.5">4</text>
-     <circle class="co" cx="160" cy="305" r="11"/><text x="156" y="309.5">5</text>
-     <circle class="co" cx="506" cy="268" r="11"/><text x="502" y="272.5">6</text>
+     <circle class="co" cx="36" cy="58" r="11"/><text class="cn" x="36" y="58">1</text>
+     <circle class="co" cx="264" cy="58" r="11"/><text class="cn" x="264" y="58">2</text>
+     <circle class="co" cx="36" cy="230" r="11"/><text class="cn" x="36" y="230">3</text>
+     <circle class="co" cx="460" cy="30" r="11"/><text class="cn" x="460" y="30">4</text>
+     <circle class="co" cx="160" cy="305" r="11"/><text class="cn" x="160" y="305">5</text>
+     <circle class="co" cx="506" cy="268" r="11"/><text class="cn" x="506" y="268">6</text>
     </svg>
     <ol class="legend">
      <li><b>1</b><span>Memory, kept on your computer. You see what it remembers, with the date and the source.</span></li>
@@ -896,9 +912,9 @@ ul,ol{padding:0;list-style:none}
       <path class="ln" d="M247 108v52"/><path class="ln" d="M241 152l6 8 6-8"/>
       <rect class="ln" x="212" y="162" width="70" height="78" rx="12"/><rect class="hl" x="224" y="180" width="46" height="16" rx="6"/><rect class="ln" x="224" y="204" width="46" height="16" rx="6"/>
       <text class="cap" x="292" y="206">Telegram</text>
-      <circle class="co" cx="20" cy="40" r="11"/><text x="16" y="44.5">1</text>
-      <circle class="co" cx="282" cy="56" r="11"/><text x="278" y="60.5">2</text>
-      <circle class="co" cx="282" cy="240" r="11"/><text x="278" y="244.5">3</text>
+      <circle class="co" cx="20" cy="40" r="11"/><text class="cn" x="20" y="40">1</text>
+      <circle class="co" cx="282" cy="56" r="11"/><text class="cn" x="282" y="56">2</text>
+      <circle class="co" cx="282" cy="240" r="11"/><text class="cn" x="282" y="240">3</text>
      </svg>
      <figcaption class="fcap">Fig. 3 · 1 one link to Claude · 2 your Claude plan · 3 Telegram</figcaption>
     </figure>
