@@ -83,6 +83,8 @@ sitemap; a hand page is indexed and listed.
 - **3-10 The recipe as a skill** (Pass: main): `next-design-preview` grows the page stage — study the repo and sources, the description
   by the skeleton through humanizer, the FAQ, `skillPage`, publish with every search attribute and the first-screen screenshot, audit
   and confirm live; it names `check:skill-pages` — so every next skill page comes out the same.
+  Recipe part DONE 2026-12-13 (Roma's yes, Telegram 690, 693, via the core): the sources (`SOURCES.md`), the description through
+  humanizer, the cover on the home, the phone/computer motion, the slow-connection rules and «who looks» are in `next-design-preview`.
 - **3-12 The home's weight and motion — DONE 2026-12-12** (Pass: main; the core's tasks after Roma's iPhone crash, Roma 544-571):
   merged the core's 6f7f478 (b1cc1ec); 997cbfe — build-time pass over the package HTML (8 px WebP blur for 54/54 pictures,
   width/height only where missing, the film's own tag with two sources from 1.4 s, the inline hotfix out, ?v= on three
