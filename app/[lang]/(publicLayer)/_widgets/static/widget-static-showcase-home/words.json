@@ -20,10 +20,11 @@
    "catLead": "%LIVE% of them already have a live page you can scroll: one and the same site, each time drawn by a different hand. The rest wait for their turn.",
    "sort": "Sort",
    "sorts": [
-    "Previews first",
+    "Oldest first",
     "My stars",
     "GitHub stars"
    ],
+   "newest": "Newest first",
    "live": "Live page",
    "soon": "Page coming soon",
    "star": "Star",
@@ -408,10 +409,11 @@
    "catLead": "У %LIVE% из них уже есть живая страница, её можно полистать: один и тот же сайт, каждый раз нарисованный другой рукой. Остальные ждут своей очереди.",
    "sort": "Порядок",
    "sorts": [
-    "С примером",
+    "Сначала старые",
     "Мои звёзды",
     "Звёзды GitHub"
    ],
+   "newest": "Сначала новые",
    "live": "Живая страница",
    "soon": "Страница скоро",
    "star": "Звезда",

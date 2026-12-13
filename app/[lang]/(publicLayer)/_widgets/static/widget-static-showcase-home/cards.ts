@@ -6,8 +6,9 @@ import index from '@/public/index.json'
 import words from './words.json'
 
 type Item = { id?: string; name: string; by: string; href: string; ready: boolean; preview?: string; note?: string; stars?: number }
-type Preview = { id: string; slug: string; skill?: string; source?: string; page?: string; skillPage?: string }
-export type Card = { name: string; by: string; href: string; live: boolean; slug?: string; stars: number | null; line: string }
+type Preview = { id: string; slug: string; skill?: string; source?: string; page?: string; skillPage?: string; made?: string }
+/** `made` and `place` (step 3-17): the day a card's live page was added and its place in index.json — the order «added». */
+export type Card = { name: string; by: string; href: string; live: boolean; slug?: string; stars: number | null; line: string; made?: string; place?: number }
 export type Lang = 'en' | 'ru'
 
 // The panel behind each live card: the preview's own two colours (RECIPE.md, «The library»; TONE of the package's build-home.mjs).
@@ -68,7 +69,14 @@ export function cards(lang: Lang): Card[] {
       line: line(p.slug, '', ''),
     }))
   out.splice(Math.min(1, out.length), 0, ...extra)
-  return out
+  // The order «added», oldest first (step 3-17; Roma 758, 760; spec from-core/cta/SPEC-3.md): the cards with a live page by the day
+  // their page was added (`made` of index.json), within a day by their place there; the cards without a page after them, in the order
+  // they had. The HTML is this order; the island flips the live ones for «newest first».
+  const place = new Map(previews.map((p, i) => [p.slug, i]))
+  for (const c of out) if (c.live && c.slug && place.has(c.slug)) { c.place = place.get(c.slug); c.made = previews[c.place!].made ?? '' }
+  const key = (c: Card) => [c.made ?? '9999', c.place ?? Number.MAX_SAFE_INTEGER] as const
+  const live = out.filter((c) => c.live).sort((a, z) => { const [am, ap] = key(a), [zm, zp] = key(z); return am < zm ? -1 : am > zm ? 1 : ap - zp })
+  return [...live, ...out.filter((c) => !c.live)]
 }
 
 const STAR = (s: number) => `<svg class="sr on" viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>`
@@ -85,5 +93,5 @@ export function cardHtml(c: Card, i: number, lang: Lang): string {
     ? `<div class="pic" aria-hidden="true"><img class="wd2" src="${own ? `/home/img/${c.slug}-desk.webp` : `/${c.slug}/desktop.png`}" alt="" loading="lazy" decoding="async"><span class="mph"><img src="${own ? `/home/img/${c.slug}-phone.webp` : `/${c.slug}/phone.png`}" alt="" loading="lazy" decoding="async"></span></div>`
     : ''
   const meta = c.stars === null ? '<span>GitHub</span>' : `<span>${STAR(15)}${num(c.stars, lang)}</span>`
-  return `<li class="c${t ? ' t' : ''}${c.name.length > 23 ? ' two' : ''}" data-i="${i}" data-gh="${c.stars ?? -1}" data-id="${esc(c.href)}"${t ? ` style="--k:${t[0]};--q:${t[1]}"` : ''}>${pic}<div class="tx"><h3><a href="${esc(c.href)}">${esc(c.name)}</a></h3><p class="by">${esc(c.by)}</p><p class="ln">${esc(c.line)}</p><p class="mt">${meta}<b class="${t ? 'lv' : 'sn'}">${t ? w.live : w.soon}</b></p></div><button class="my" type="button" aria-pressed="false" aria-label="${esc(`${w.star}: ${c.name}`)}">${STAR(19)}</button></li>`
+  return `<li class="c${t ? ' t' : ''}${c.name.length > 23 ? ' two' : ''}" data-i="${i}"${c.live ? ` data-made="${c.made ?? ''}" data-add="${c.place ?? -1}"` : ''} data-gh="${c.stars ?? -1}" data-id="${esc(c.href)}"${t ? ` style="--k:${t[0]};--q:${t[1]}"` : ''}>${pic}<div class="tx"><h3><a href="${esc(c.href)}">${esc(c.name)}</a></h3><p class="by">${esc(c.by)}</p><p class="ln">${esc(c.line)}</p><p class="mt">${meta}<b class="${t ? 'lv' : 'sn'}">${t ? w.live : w.soon}</b></p></div><button class="my" type="button" aria-pressed="false" aria-label="${esc(`${w.star}: ${c.name}`)}">${STAR(19)}</button></li>`
 }

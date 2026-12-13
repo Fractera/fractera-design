@@ -110,5 +110,7 @@ sitemap; a hand page is indexed and listed.
   — Pass: main. `home:import` takes the new package with the pager made from this element's count (`pages.ts`), `search.js` loaded by
   the island on every screen, «show all» gone; `showcase-add-skill.server.tsx` before the questions of every skill page (rule 8 of
   `check:skill-pages`); `check:home` taught; one line on adding a skill in index.md and llms.txt.
+- **3-17 the first sort button flips** (the core's task 2026-12-14, spec `from-core/cta/SPEC-3.md`; Roma 758, 760) — Pass: main.
+  Oldest first ↔ newest first by `made` and the place in index.json; the cards without a page after them.
 
 Order: 3-7 (build) → 3-11 with the core → 3-8 (texts pass) → build → 3-9 → 3-10.

@@ -17,6 +17,20 @@ import { anchorsHtml, pagerHtml, pagesCss } from './pages'
 const COUNT = /(?<=[\s>])108(?=[\s<])/g
 const DATE = '2026-12-12'
 
+/**
+ * The first sort button flips (step 3-17; Roma 758, 760; spec from-core/cta/SPEC-3.md): «Oldest first» ↔ «Newest first», a small
+ * lucide arrow-down-up after the words. The HTML shows the oldest first; both labels travel in data-*, the island flips them.
+ */
+const FLIP_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>'
+const attr = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+function flipButton(library: string, oldest: string, newest: string): string {
+  const from = `data-sort="live">${oldest}</button>`
+  if (!library.includes(from)) return library
+  return library.replace(from, `data-sort="live" data-dir="old" data-old="${attr(oldest)}" data-new="${attr(newest)}" aria-label="${attr(oldest)}"><span class="sl">${oldest}</span>${FLIP_ICON}</button>`)
+}
+/** The flip button holds its words and icon in one row; the icon never moves. */
+const FLIP_CSS = '.dp .sel button[data-sort=live]{display:inline-flex;align-items:center;gap:7px}.dp .sel button[data-sort=live] svg{flex:none}'
+
 /** Each top container of the drawing gets its address for the «Live site» highlight. */
 function addressed(html: string, from: number): string {
   let i = from
@@ -26,7 +40,7 @@ function addressed(html: string, from: number): string {
 export async function ShowcaseHome({ lang }: { lang: string }) {
   const l: Lang = lang === 'ru' ? 'ru' : 'en'
   const part = PARTS[l]
-  const w = (words as unknown as Record<Lang, { home: { metaTitle: string; metaText: string; film: string; cat: string } }>)[l].home
+  const w = (words as unknown as Record<Lang, { home: { metaTitle: string; metaText: string; film: string; cat: string; sorts: string[]; newest: string } }>)[l].home
   const all = cards(l)
   const n = String(all.length)
   const grid = all.map((c, i) => cardHtml(c, i, l)).join('')
@@ -34,7 +48,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
   const html = await blurred(filmTag(
     addressed(noHotfix(part.hero), 100) +
     addressed(part.story, 200) +
-    addressed(part.library.replace('{{CARDS}}', grid).replace('{{ANCHORS}}', anchorsHtml(all.length)).replace('{{PAGER}}', pagerHtml(all.length, part.pager)), 300),
+    addressed(flipButton(part.library, w.sorts[0], w.newest).replace('{{CARDS}}', grid).replace('{{ANCHORS}}', anchorsHtml(all.length)).replace('{{PAGER}}', pagerHtml(all.length, part.pager)), 300),
   ))
   const site = brand().siteUrl
   const at = (p: string) => (/^https?:/.test(p) ? p : `${site}${p}`)
@@ -71,7 +85,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
     <>
       <link rel="stylesheet" href={versioned('/home/how.css')} precedence="default" />
       <link rel="stylesheet" href={versioned('/home/home.css')} precedence="default" />
-      <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS + pagesCss(all.length)}</style>
+      <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS + pagesCss(all.length) + FLIP_CSS}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <div className="dp home" data-block="hm001" dangerouslySetInnerHTML={{ __html: html.replace(COUNT, n).replace(LIVE, liveCount(all)) }} />
       <HomeIsland searchSrc={versioned('/home/search.js')} />

@@ -122,12 +122,16 @@ export function HomeIsland({ searchSrc }: { searchSrc?: string }) {
       // The stars given on the earlier catalog (step 3-6, key `designs:stars`, the same skill-page addresses) come along once.
       try { for (const id of JSON.parse(localStorage.getItem(OLD) ?? '[]') ?? []) if (typeof id === 'string') mine.add(id); if (localStorage.getItem(OLD) !== null) { localStorage.setItem(KEY, JSON.stringify([...mine])); localStorage.removeItem(OLD) } } catch {}
       let sort = 'live'
+      // The first button flips (step 3-17): oldest first ↔ newest first; nothing stored, oldest at the start.
+      let dir: 'old' | 'new' = 'old'
+      const flip = sel.querySelector<HTMLElement>('[data-sort="live"]')
+      const isLive = (c: HTMLElement) => c.dataset.made !== undefined
       const at = (c: HTMLElement) => +(c.dataset.i ?? 0)
       const is = (c: HTMLElement) => (mine.has(c.dataset.id ?? '') ? 1 : 0)
       const gh = (c: HTMLElement) => +(c.dataset.gh ?? -1)
       const paint = () => {
         const by: Record<string, (a: HTMLElement, z: HTMLElement) => number> = {
-          live: (a, z) => at(a) - at(z),
+          live: (a, z) => (dir === 'old' || !isLive(a) || !isLive(z) ? at(a) - at(z) : at(z) - at(a)),
           mine: (a, z) => is(z) - is(a) || at(a) - at(z),
           gh: (a, z) => gh(z) - gh(a) || at(a) - at(z),
         }
@@ -136,8 +140,23 @@ export function HomeIsland({ searchSrc }: { searchSrc?: string }) {
         if (none) none.hidden = !(sort === 'mine' && !mine.size)
         for (const c of all) c.querySelector('.my')?.setAttribute('aria-pressed', String(!!is(c)))
         for (const s of sel.querySelectorAll<HTMLElement>('button')) s.setAttribute('aria-pressed', String(s.dataset.sort === sort))
+        if (flip) {
+          const label = (dir === 'old' ? flip.dataset.old : flip.dataset.new) ?? ''
+          const span = flip.querySelector('.sl')
+          if (span) span.textContent = label
+          flip.setAttribute('aria-label', label)
+          flip.dataset.dir = dir
+        }
       }
-      on(sel, 'click', (e) => { const s = (e.target as HTMLElement).closest<HTMLElement>('[data-sort]'); if (s) { sort = s.dataset.sort ?? 'live'; paint() } })
+      on(sel, 'click', (e) => {
+        const s = (e.target as HTMLElement).closest<HTMLElement>('[data-sort]')
+        if (!s) return
+        const next = s.dataset.sort ?? 'live'
+        // A click on the flip button while it is on turns the order; from another sort it comes back in the direction it had.
+        if (next === 'live' && sort === 'live') dir = dir === 'old' ? 'new' : 'old'
+        sort = next
+        paint()
+      })
       on(grid, 'click', (e) => {
         const x = (e.target as HTMLElement).closest<HTMLElement>('.my')
         if (!x) return
