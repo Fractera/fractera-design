@@ -1,0 +1,26 @@
+{
+  "id": "mattpocock/skills@grill-with-docs",
+  "slug": "grill-with-docs",
+  "skill": "grill-with-docs",
+  "source": "mattpocock/skills",
+  "licence": "MIT",
+  "made": "2026-12-14",
+  "by": "design.fractera.ai",
+  "fingerprint": {
+    "hero": "the skill's own form as the headline: «Who decides? ➡️ You.» full width in Unbounded 900, the full stop a vermilion fruit; Yulia's line under it at 40 % of the size; the living scene a bolted steel plate beside it; a steel trunk starts beside the headline under a wall pin and runs down the whole page",
+    "fonts": "Unbounded 900 (headline, questions, numbers) + Schibsted Grotesk (answers, facts); no mono",
+    "palette": "saffron wall #F2B01E, blued steel #18202B (tree, wires, two gate sections), hard shadow #B9800A, enamel vermilion #D42E14 only on fruit and buttons, cut steel #E9EEF2",
+    "visual": "a steel espalier on a saffron wall in hard sun: one trunk, wires with wall pins, exact arms, each section a settled numbered question with its ➡️ answer and a fruit; the tree's shadow is a hard copy moved by one transform that swings opposite the pointer on a computer; two gate sections on steel (six jobs on a candelabra, the comparison as a real table with fruit vs cut stubs); a paper-trail section links the skill's real ROUNDS.md and GLOSSARY.md and says no ADR passed; the living scene is a grilling round: a voice note «Dinner for Mum on Saturday» → Q1 where, Q2 who (➡️ recommendations, yes or another answer that cuts the branch) → round 2 opens Q3 the reminder → settled; the last button is the only bud left"
+  },
+  "tone": [
+    "#f2b01e",
+    "#18202b"
+  ],
+  "line": {
+    "en": "It asks about your plan in rounds and writes down the words you agree on.",
+    "ru": "Расспрашивает о плане раундами и записывает слова, о которых вы договорились."
+  },
+  "views": [
+    ""
+  ]
+}

@@ -1,0 +1,561 @@
+<!doctype html>
+<!-- Grill With Docs (mattpocock/skills): the skill draws nothing. It grilled the plan of this landing in two rounds (docs/ROUNDS.md),
+     settled four words (docs/GLOSSARY.md) and wrote no ADR. The look below is the builder's, drawn from those answers: an espalier
+     trained on a saffron wall, steel wires, wall pins, a hard sun. Each section is a settled question; the last button is the one bud. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who decides? You. · Grill With Docs design preview</title>
+<meta name="description" content="Fractera's landing planned by the Grill With Docs skill: every section a settled question, drawn as a steel espalier on a saffron wall.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2B01E">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(../assets/fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Schibsted;src:url(../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Unbounded fb";src:local("Arial Black"),local("Arial Bold"),local("Arial");size-adjust:112%}
+
+:root{
+  --wall:#F2B01E;--steel:#18202B;--shade:#B9800A;--red:#D42E14;--cut:#E9EEF2;
+  --ink:var(--steel);--bg:var(--wall);--shc:var(--shade);--hl:rgba(255,255,255,.34);
+  --tx:clamp(22px,6.5vw,124px);--tw:18px;--cx:calc(var(--tx) + var(--tw) + 64px);--pr:clamp(20px,5vw,96px);--ay:76px;
+  --pitch:clamp(150px,21vw,320px);
+  --d:Unbounded,"Unbounded fb",Arial Black,sans-serif;--t:Schibsted,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--wall);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--steel);font:400 18px/1.5 var(--t)}
+main{overflow-x:clip}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{max-width:100%;height:auto;display:block}
+
+/* ── the wall, the tree and its hard shadow ─────────────────────────────── */
+.sec{position:relative;padding:calc(var(--ay) - 14px) var(--pr) clamp(84px,9vw,150px) var(--cx)}
+.gate{background:var(--steel);color:var(--wall);--ink:var(--wall);--bg:var(--steel);--shc:#070A0F;--hl:rgba(255,255,255,.45)}
+.art{position:absolute;inset:0;pointer-events:none}
+.art.sh{--ink:var(--shc);--red:var(--shc);--cut:var(--shc);--hl:transparent;transform:translate(var(--sx,9px),var(--sy,8px))}
+.art i{position:absolute;display:block}
+.tk{left:var(--tx);width:var(--tw);top:0;bottom:0;
+  background:linear-gradient(90deg,transparent 0 20%,var(--hl) 20% 34%,transparent 34%),var(--ink)}
+.wr{left:0;right:0;top:calc(var(--ay) - 5px);height:10px;opacity:.62;
+  background:linear-gradient(var(--ink),var(--ink)) 0 50%/100% 2px no-repeat,
+    radial-gradient(circle,var(--ink) 0 3.6px,transparent 4.2px) calc(var(--tx) + var(--pitch)) 50%/var(--pitch) 10px repeat-x}
+.wr.b{top:auto;bottom:46px}
+.arm{left:calc(var(--tx) + var(--tw));width:calc(var(--cx) - var(--tx) - var(--tw) - 30px);top:calc(var(--ay) - 5px);height:10px;
+  border-radius:0 5px 5px 0;background:linear-gradient(180deg,var(--hl) 0 2px,transparent 2px),var(--ink)}
+.arm::before{content:"";position:absolute;left:-3px;top:-5px;width:12px;height:20px;border-radius:2px;background:var(--ink)}
+.arm.l{left:calc(var(--tx) - 58px);width:58px;border-radius:5px 0 0 5px}
+.arm.l::before{display:none}
+.arm.b{top:auto;bottom:41px;width:calc(var(--cx) - var(--tx) - var(--tw) + 40px)}
+.fr{width:24px;height:24px;border-radius:50%;left:calc(var(--cx) - 34px);top:calc(var(--ay) - 12px);
+  background:radial-gradient(circle at 34% 32%,var(--hl) 0 3px,transparent 4px),var(--red)}
+.fr.l{left:calc(var(--tx) - 70px);width:18px;height:18px;top:calc(var(--ay) - 9px)}
+.fr.b{top:auto;bottom:34px;left:calc(var(--cx) + 26px);width:18px;height:18px}
+.tip{left:calc(var(--tx) - 7px);width:calc(var(--tw) + 14px);height:16px;top:calc(var(--ay) - 40px);border-radius:3px;background:var(--ink)}
+.tk.top{top:calc(var(--ay) - 34px)}
+.tk.end{bottom:118px}
+.foot{left:calc(var(--tx) - 40px);width:calc(var(--tw) + 80px);height:14px;bottom:104px;border-radius:2px;background:var(--ink)}
+.foot.p{left:calc(var(--tx) - 26px);width:calc(var(--tw) + 52px);height:58px;bottom:46px;border-radius:2px 2px 0 0;
+  background:repeating-linear-gradient(90deg,transparent 0 10px,var(--hl) 10px 12px),var(--ink)}
+.in{position:relative;z-index:1;max-width:1680px}
+.qn{margin:0 0 clamp(18px,2.4vw,34px);height:28px;line-height:28px;display:flex;align-items:center;gap:10px;font:900 22px/28px var(--d)}
+.qn span{background:var(--bg);padding:0 12px 0 6px;margin-left:-6px}
+
+/* ── type ───────────────────────────────────────────────────────────────── */
+h1,h2,h3{font-family:var(--d);font-weight:900;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.3vw,72px);line-height:1.04;max-width:20ch}
+h3{font-size:clamp(17px,1.35vw,22px);line-height:1.2}
+.ans{display:flex;gap:.45em;align-items:flex-start;margin:clamp(16px,1.6vw,26px) 0 clamp(28px,3.6vw,56px);
+  font:800 clamp(21px,2.3vw,38px)/1.18 var(--t);max-width:34ch}
+.ar{flex:none;width:1.05em;height:.9em;margin-top:.12em}
+.ar path{fill:currentColor}
+p{margin:0}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.facts b{font-weight:800}
+.mut{opacity:.84}
+
+/* ── hero ───────────────────────────────────────────────────────────────── */
+.hero{padding-bottom:clamp(64px,7vw,110px)}
+.brand{display:flex;align-items:center;gap:10px;font:900 18px/28px var(--d);text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:6px}
+h1{font-size:clamp(34px,7.9vw,168px);line-height:.98;margin-top:clamp(8px,1.6vw,24px)}
+h1 .l1,h1 .l2{display:block}
+h1 .l2{display:flex;align-items:center;gap:.16em}
+h1 .ar{width:.86em;height:.7em;margin:0}
+.dot{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.4) 0 .04em,transparent .055em),var(--red);
+  color:transparent;overflow:hidden;align-self:flex-end;margin:0 0 .12em .06em;box-shadow:.07em .06em 0 var(--shade)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,4vw,72px);align-items:start;margin-top:clamp(22px,2.6vw,40px)}
+.sub{font:850 clamp(18px,3.18vw,68px)/1.06 var(--t);letter-spacing:-.015em;max-width:19ch}
+.lead{margin-top:clamp(12px,1.4vw,22px);font-size:clamp(16px,1.35vw,22px);max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,2vw,30px)}
+.btn,.btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:4px;font:800 18px/1 var(--t);text-decoration:none}
+.btn{background:var(--red);color:#fff;box-shadow:5px 5px 0 var(--steel)}
+.btn2{border:2.5px solid var(--steel);color:var(--steel)}
+.btn:focus-visible,.btn2:focus-visible,.bud:focus-visible,.trail a:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+.chips{list-style:none;padding:0;margin:clamp(18px,2vw,28px) 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:15px}
+.chips li{display:flex;align-items:center;gap:8px}
+.chips li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--steel)}
+
+/* ── the living scene: one round, then the next ──────────────────────────── */
+.scene{position:relative;background:var(--steel);color:#F4F1E8;border-radius:6px;padding:26px 24px 22px;box-shadow:12px 11px 0 var(--shade)}
+.scene .bolt{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--wall);opacity:.75}
+.bolt.a{left:10px;top:10px}.bolt.b{right:10px;top:10px}.bolt.c{left:10px;bottom:10px}.bolt.d{right:10px;bottom:10px}
+.tp{font:900 13px/1 var(--d);color:var(--wall);letter-spacing:.02em}
+.vn{display:flex;gap:10px;align-items:center;margin:12px 0 16px;padding:10px 12px;background:#232D3B;border-radius:4px;font-size:16px}
+.vn svg{flex:none;width:20px;height:20px}
+.vn svg path{fill:var(--wall)}
+.rd{font:900 12px/1.2 var(--d);color:var(--wall);margin:4px 0 10px;opacity:.9}
+.sq{border:0;margin:0 0 14px;padding:0 0 0 34px;position:relative;min-width:0}
+.sq legend{padding:0;font:900 15px/1.3 var(--d);color:#fff}
+.tw{position:absolute;left:0;top:4px;width:26px;height:100%}
+.tw i{position:absolute;display:block}
+.tw .st{left:6px;top:0;bottom:6px;width:3px;background:var(--wall);opacity:.7}
+.tw .bd{left:1px;top:4px;width:13px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:2.5px solid var(--wall);background:#18202B}
+.tw .cx{display:none;left:-2px;top:9px;width:20px;height:3px;background:var(--cut);transform:rotate(-38deg)}
+.rec,.alt{display:flex;gap:8px;margin:6px 0 10px;font-size:16px;line-height:1.35}
+.rec .ar,.alt .ar{width:16px;height:14px;margin-top:3px;color:var(--wall)}
+.rec small{display:block;font-size:13px;opacity:.75}
+.alt{display:none}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ch label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;font:800 16px/1 var(--t);cursor:pointer;
+  border:2px solid rgba(242,176,30,.8);color:var(--wall)}
+.ch label.y{background:var(--red);border-color:var(--red);color:#fff}
+.ch input:focus-visible+label{outline:3px solid #fff;outline-offset:2px}
+.ch input:checked+label{box-shadow:inset 0 0 0 3px #fff}
+.sq:has(input:checked) .ch{opacity:.55}
+.sq:has(.iy:checked) .bd{border-color:var(--red);background:var(--red);border-radius:50%;width:15px;height:15px}
+.sq:has(.in2:checked) .cx{display:block}
+.sq:has(.in2:checked) .bd{opacity:.35}
+.sq:has(.in2:checked) .rec{opacity:.5;text-decoration:line-through;text-decoration-thickness:2px}
+.sq:has(.in2:checked) .alt{display:flex}
+.r2,.done{display:none}
+.scene:has(.s1 input:checked):has(.s2 input:checked) .r2{display:block}
+.scene:has(.s3 input:checked) .done{display:block}
+@supports not selector(:has(*)){.r2,.done{display:block}}
+.done{border-top:2px solid rgba(242,176,30,.5);padding-top:12px;font-size:15px}
+.done b{color:var(--wall)}
+.done .n2,.done .w2{display:none}
+.scene:has(#s2n:checked) .done .n1{display:none}.scene:has(#s2n:checked) .done .n2{display:inline}
+.scene:has(#s3n:checked) .done .w1{display:none}.scene:has(#s3n:checked) .done .w2{display:inline}
+.rule{margin-top:8px;font-size:13px;opacity:.8}
+
+/* ── 01 data: a house in steel and the two wires out of it ─────────────────── */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:start}
+.house{position:relative;border:6px solid var(--steel);border-radius:4px;padding:22px 22px 18px;background:rgba(24,32,43,.06);box-shadow:9px 8px 0 var(--shade)}
+.house .hd{font:900 clamp(16px,1.4vw,22px)/1.2 var(--d)}
+.house ul{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.house li{background:var(--steel);color:var(--wall);padding:12px 10px;border-radius:3px;font-weight:800;font-size:15px;line-height:1.25}
+.house li span{display:block;color:#F4F1E8;font-weight:500;font-size:13px;margin-top:4px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:0}
+.out div{position:relative;padding:44px 0 0;font-size:16px;line-height:1.35}
+.out div::before{content:"";position:absolute;left:18px;top:0;width:3px;height:36px;background:var(--steel)}
+.out div::after{content:"";position:absolute;left:13px;top:28px;width:13px;height:13px;border-radius:50%;background:var(--steel)}
+.out b{display:block;font:900 15px/1.3 var(--d)}
+
+/* ── 02 the gate: six jobs on a candelabra ─────────────────────────────────── */
+.cand{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(10px,1.4vw,24px);
+  border-bottom:10px solid var(--wall);position:relative}
+.cand li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.cand p{font:800 clamp(15px,1.2vw,20px)/1.25 var(--t);min-height:5.2em;display:flex;align-items:flex-end;padding:0 4px 14px}
+.cand .f{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.45) 0 3px,transparent 4px),var(--red);box-shadow:5px 4px 0 #070A0F}
+.cand .s{width:10px;height:clamp(70px,7vw,120px);background:var(--wall);box-shadow:5px 0 0 #070A0F}
+.note{margin-top:22px;font-size:15px;opacity:.85;max-width:60ch}
+
+/* ── 03 rhythm: the mini app in a bracket ──────────────────────────────── */
+.rhy{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:start}
+.bracket{position:relative;padding:14px;border:8px solid var(--steel);border-radius:28px;background:var(--steel);box-shadow:12px 10px 0 var(--shade);max-width:300px}
+.bracket img{border-radius:16px}
+.big{font:900 clamp(22px,2.4vw,40px)/1.12 var(--d);max-width:22ch}
+.flow{margin-top:14px;max-width:52ch}
+.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin-top:30px}
+.g4 p{font-size:17px}
+.g4 b{display:block;font:900 16px/1.25 var(--d);margin-bottom:6px}
+.ben{margin-top:34px;display:grid;gap:14px;padding-top:24px;border-top:3px solid var(--steel);max-width:70ch}
+
+/* ── 04 three plates on one arm ────────────────────────────────────────── */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);position:relative;border-top:10px solid var(--steel)}
+.steps li{position:relative;padding-top:46px;min-width:0}
+.steps li::before{content:"";position:absolute;left:28px;top:0;width:3px;height:30px;background:var(--steel)}
+.steps .pl{background:var(--steel);color:var(--wall);border-radius:4px;padding:18px 20px 22px;box-shadow:8px 7px 0 var(--shade);height:100%}
+.steps .num{font:900 clamp(64px,7vw,128px)/.9 var(--d)}
+.steps h3{margin-top:12px;color:#fff}
+.steps p{margin-top:8px;color:#F4F1E8;font-size:16px}
+.req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;margin-top:40px;max-width:1200px}
+.req b{display:block;font:900 15px/1.3 var(--d);margin-bottom:6px}
+.req p{font-size:16px}
+
+/* ── 05 the gate: the comparison stays a table ─────────────────────────── */
+.tbl{width:100%;max-width:1100px;border-collapse:collapse;table-layout:fixed}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:16px 12px 16px 0;border-bottom:2px solid rgba(242,176,30,.35);overflow-wrap:break-word}
+.tbl thead th{font:900 clamp(14px,1.3vw,20px)/1.2 var(--d);border-bottom:4px solid var(--wall)}
+.tbl tbody th{font:800 16px/1.3 var(--t);width:24%}
+.tbl td{font-size:17px;line-height:1.3}
+.tbl td .m{display:inline-block;vertical-align:-3px;margin-right:10px}
+.m.f{width:16px;height:16px;border-radius:50%;background:var(--red)}
+.m.c{width:20px;height:8px;background:var(--wall);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);position:relative}
+.tbl td.o{color:#F4F1E8}
+.key{margin-top:18px;font-size:15px;opacity:.85;display:flex;flex-wrap:wrap;gap:8px 22px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+
+/* ── 06 the price tag ────────────────────────────────────────────────── */
+.price{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:start}
+.tag{position:relative;margin-top:46px;background:var(--steel);color:var(--wall);border-radius:6px;padding:30px 28px 26px;box-shadow:12px 11px 0 var(--shade)}
+.tag::before,.tag::after{content:"";position:absolute;top:-46px;width:3px;height:46px;background:var(--steel)}
+.tag::before{left:22%}.tag::after{right:22%}
+.tag .z{font:900 clamp(60px,7vw,120px)/.9 var(--d)}
+.tag p{color:#F4F1E8;margin-top:12px;font-size:16px}
+
+/* ── the paper trail ─────────────────────────────────────────────────── */
+.trail .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px);margin-top:8px}
+.file{position:relative;margin-top:40px;border:4px solid var(--steel);border-radius:4px;padding:20px 18px 18px;background:#F7C24A;box-shadow:8px 7px 0 var(--shade);min-width:0}
+.file::before{content:"";position:absolute;left:26px;top:-44px;width:3px;height:40px;background:var(--steel)}
+.file .fn{font:900 clamp(15px,1.3vw,20px)/1.2 var(--d);overflow-wrap:anywhere}
+.file a{text-decoration-thickness:3px;text-underline-offset:4px}
+.file p{margin-top:10px;font-size:16px}
+.diff{margin-top:clamp(32px,3.6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:4px solid var(--steel);border-radius:4px;max-width:1200px}
+.diff>div{padding:20px 20px 22px;min-width:0}
+.diff .q{grid-column:1/-1;background:var(--steel);color:var(--wall);font:900 clamp(15px,1.3vw,20px)/1.3 var(--d)}
+.diff .r{border-right:4px solid var(--steel)}
+.diff .r p,.diff .a p{font-size:16px;margin-top:6px}
+.diff h3{font-size:14px;letter-spacing:.02em}
+.honest{margin-top:clamp(26px,3vw,40px);font:800 clamp(18px,1.6vw,26px)/1.3 var(--t);max-width:50ch}
+
+/* ── the open bud ─────────────────────────────────────────────────────── */
+.last{padding-bottom:190px}
+.kick{font:900 clamp(18px,1.6vw,26px)/1.2 var(--d);margin-bottom:12px}
+.bud{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 30px 0 22px;margin-top:clamp(24px,3vw,44px);border-radius:32px 6px 6px 32px;
+  background:var(--steel);color:var(--wall);font:800 clamp(19px,1.6vw,24px)/1 var(--t);text-decoration:none;box-shadow:8px 7px 0 var(--shade)}
+.bud i{width:18px;height:22px;border-radius:50%/58% 58% 42% 42%;border:3px solid var(--wall);flex:none}
+.code{display:inline-block;margin:22px 0 0 4px;font-weight:800;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* ── computer: the sun follows the pointer, only there ───────────────── */
+@media (hover:hover) and (min-width:68.01rem) and (prefers-reduced-motion:no-preference){
+  .art.sh{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .wr{transition:opacity .25s}
+  .live .art:not(.sh) .wr{opacity:1;background-size:100% 3px,var(--pitch) 10px}
+  .bud{transition:background-color .18s,color .18s}
+  .bud:hover{background:var(--red);color:#fff}
+  .bud:hover i{border-color:#fff;background:#fff;border-radius:50%}
+  .btn:hover{box-shadow:7px 7px 0 var(--steel)}
+}
+
+/* ── layout steps ─────────────────────────────────────────────────────── */
+@media (max-width:1180px){
+  .cand{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px;border-bottom:0}
+  .cand li{border-bottom:10px solid var(--wall)}
+  .req{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .arm.l,.fr.l{display:none}
+  .hgrid,.two,.rhy,.price{grid-template-columns:minmax(0,1fr)}
+  .scene{max-width:520px}
+  .steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:10px solid var(--steel);padding-left:0}
+  .steps li{padding:0 0 0 38px}
+  .steps li+li{margin-top:22px}
+  .steps li::before{left:0;top:30px;width:30px;height:3px}
+  .trail .files{grid-template-columns:minmax(0,1fr)}
+  .bracket{max-width:260px}
+}
+@media (max-width:34rem){
+  :root{--tx:12px;--tw:10px;--cx:calc(var(--tx) + var(--tw) + 26px);--pr:16px;--ay:46px;--pitch:120px}
+  .arm.l,.fr.l{display:none}
+  .fr{width:18px;height:18px;left:calc(var(--cx) - 23px);top:calc(var(--ay) - 9px)}
+  .arm{width:calc(var(--cx) - var(--tx) - var(--tw) - 20px);height:8px;top:calc(var(--ay) - 4px)}
+  .fr.b{left:calc(var(--cx) + 12px)}
+  h1{font-size:calc((100vw - 60px)/6.6)}
+  .sub{font-size:max(18px,calc((100vw - 60px)/6.6*.44))}
+  .qn{font-size:18px}
+  .cand{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .house ul,.out,.g4,.diff{grid-template-columns:minmax(0,1fr)}
+  .diff .r{border-right:0;border-bottom:4px solid var(--steel)}
+  .tbl th,.tbl td{padding-right:8px;font-size:15px}
+  .tbl tbody th{width:27%;font-size:14px}
+  .tbl td .m{display:block;margin:0 0 6px}
+  .scene{padding:22px 16px 18px}
+  .btn,.btn2{padding:0 18px}
+  .bud{padding:0 20px 0 16px;font-size:18px;max-width:100%}
+  .foot{left:0;width:calc(var(--tw) + 36px)}
+  .foot.p{left:0;width:calc(var(--tw) + 26px)}
+}
+/* ── phone: nothing moves, the shadow stands at its best angle ────────── */
+@media (max-width:68rem),(hover:none){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+  .art.sh{transform:translate(6px,5px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="a" d="M0 7.2h15.4L10.6 2.4 13 0l9 9-9 9-2.4-2.4 4.8-4.8H0z"/></defs></svg>
+<main>
+
+<!-- The top of the tree: the trunk starts beside the headline -->
+<section class="sec hero" id="top">
+  <div class="art sh" aria-hidden="true"><i class="tip"></i><i class="tk top"></i><i class="wr"></i><i class="arm"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tip"></i><i class="tk top"></i><i class="wr"></i><i class="arm"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="in">
+    <p class="qn"><span><a class="brand" href="https://github.com/Fractera/web4-node-starter-kit"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" width="28" height="28" alt="" data-eager>Fractera</a></span></p>
+    <h1><span class="l1">Who decides?</span> <span class="l2"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span class="sr">➡️</span>You<span class="dot">.</span></span></h1>
+    <div class="hgrid">
+      <div>
+        <p class="sub">Your personal AI assistant in Telegram</p>
+        <p class="lead">It asks first and acts on your yes. Fractera runs it privately, on your own computer or server.</p>
+        <div class="cta"><a class="btn" href="https://t.me/hello_agentic_world">Get Fractera free</a><a class="btn2" href="#q4">See how it works</a></div>
+        <ul class="chips"><li><a href="https://github.com/Fractera/web4-node-starter-kit">Open source</a></li><li>Your data stays yours</li><li>Works with your Claude subscription</li><li>Free</li></ul>
+      </div>
+      <aside class="scene" aria-label="The assistant plans a dinner in two rounds; you answer">
+        <i class="bolt a"></i><i class="bolt b"></i><i class="bolt c"></i><i class="bolt d"></i>
+        <p class="tp">Topic · Family</p>
+        <p class="vn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13a3 3 0 0 0 3-3V4a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-4 4.9V18h-2v-3.1A5 5 0 0 1 5 10h2a3 3 0 0 0 6 0z"/></svg><span>Voice note, 0:07: «Dinner for Mum on Saturday»</span></p>
+        <p class="rd">Round 1 · two questions</p>
+        <fieldset class="sq s1">
+          <span class="tw" aria-hidden="true"><i class="st"></i><i class="bd"></i><i class="cx"></i></span>
+          <legend>Q1 · Where?</legend>
+          <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Lumo, the place she liked in March. <small>From your memory: Family, 14 March.</small></span></p>
+          <p class="alt"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Somewhere new: I bring you three places on Friday.</span></p>
+          <div class="ch"><input type="radio" name="s1" id="s1y" class="iy"><label class="y" for="s1y">Yes</label><input type="radio" name="s1" id="s1n" class="in2"><label for="s1n">Somewhere new</label></div>
+        </fieldset>
+        <fieldset class="sq s2">
+          <span class="tw" aria-hidden="true"><i class="st"></i><i class="bd"></i><i class="cx"></i></span>
+          <legend>Q2 · Who comes?</legend>
+          <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>The four of you, as last time: you, Mum, Anna and Mark.</span></p>
+          <p class="alt"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Just you and Mum.</span></p>
+          <div class="ch"><input type="radio" name="s2" id="s2y" class="iy"><label class="y" for="s2y">Yes</label><input type="radio" name="s2" id="s2n" class="in2"><label for="s2n">Just the two of us</label></div>
+        </fieldset>
+        <div class="r2">
+          <p class="rd">Round 2 · opened by your answers</p>
+          <fieldset class="sq s3">
+            <span class="tw" aria-hidden="true"><i class="st"></i><i class="bd"></i><i class="cx"></i></span>
+            <legend>Q3 · When do I remind you?</legend>
+            <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Friday at 18:00, to book the table.</span></p>
+            <p class="alt"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Saturday at 10:00.</span></p>
+            <div class="ch"><input type="radio" name="s3" id="s3y" class="iy"><label class="y" for="s3y">Yes</label><input type="radio" name="s3" id="s3n" class="in2"><label for="s3n">Saturday morning</label></div>
+          </fieldset>
+        </div>
+        <div class="done" role="status">
+          <p><b>Settled.</b> The plan is kept in Family, with a reminder on <span class="w1">Friday at 18:00</span><span class="w2">Saturday at 10:00</span>. <span class="n1">The invitation to Anna and Mark is drafted; it goes only on your yes.</span><span class="n2">No invitation needed.</span></p>
+          <p class="rule">No table is booked and nothing is sent without you.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec q" id="q1" aria-labelledby="h-q1">
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="in">
+    <p class="qn"><span>01</span></p>
+    <h2 id="h-q1">Is my data really mine?</h2>
+    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Yes. Your assistant lives with you, on your own computer or server.</span></p>
+    <div class="two">
+      <ul class="facts">
+        <li>Most AI assistants run in their company's cloud. Fractera runs on yours: your home computer, or a server you rent.</li>
+        <li><b>Open code.</b> Anyone can check what it does.</li>
+        <li><b>Asks first.</b> Nothing is paid, posted or sent without your yes.</li>
+        <li><b>Your keys.</b> AI accounts and passwords stay with you.</li>
+        <li><b>Your memory.</b> See what it remembers, with the date and the source.</li>
+      </ul>
+      <div>
+        <div class="house">
+          <p class="hd">Your computer or server</p>
+          <ul><li>Topics<span>each with its own context</span></li><li>Memory<span>with the date and the source</span></li><li>Keys<span>accounts and passwords</span></li></ul>
+        </div>
+        <div class="out">
+          <div><b>Telegram</b>gets what you send in the chat.</div>
+          <div><b>Claude</b>receives what a task needs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec q gate" id="q2" aria-labelledby="h-q2">
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="in">
+    <p class="qn"><span>02</span></p>
+    <h2 id="h-q2">What will it actually do for me?</h2>
+    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Six kinds of work, prepared for you and finished on your yes.</span></p>
+    <ul class="cand">
+      <li><p>Reminds you at the right time and place</p><i class="f"></i><i class="s"></i></li>
+      <li><p>Builds sites and shops on your domain</p><i class="f"></i><i class="s"></i></li>
+      <li><p>Writes posts, tracks competitors, crunches data</p><i class="f"></i><i class="s"></i></li>
+      <li><p>Runs your projects and to-dos</p><i class="f"></i><i class="s"></i></li>
+      <li><p>Turns books into courses</p><i class="f"></i><i class="s"></i></li>
+      <li><p>Shops for you, and you press the pay button</p><i class="f"></i><i class="s"></i></li>
+    </ul>
+    <p class="note">A reminder tied to a place shows up when you open the mini app near that place.</p>
+  </div>
+</section>
+
+<section class="sec q" id="q3" aria-labelledby="h-q3">
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="in">
+    <p class="qn"><span>03</span></p>
+    <h2 id="h-q3">Will it keep up with how I live?</h2>
+    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Yes. Every Topic keeps its own thread, so you switch in a second.</span></p>
+    <div class="rhy">
+      <div class="bracket"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 680'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAgCdASoIABEAPu1iqU2ppaOiMAgBMB2JQBOgBaSAAP7wjdD4PmVf2BhqosPScvL0saEJvggKkzIAAAA='/%3E%3C/svg%3E&quot;)" src="../assets/phone-screen-project.webp" width="300" height="649" alt="The Fractera mini app in Telegram: one place per Topic, with files, tasks and notes"></div>
+      <div>
+        <p class="big">Your best ideas don't keep office hours.</p>
+        <p class="flow">Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch. Fractera is built for that rhythm, so you never lose the thread.</p>
+        <div class="g4">
+          <p><b>Think anywhere.</b>Talk an idea through on a walk. It's waiting, organised, when you sit down.</p>
+          <p><b>Switch without friction.</b>Jump in, jump out, pick up exactly where you left off.</p>
+          <p><b>Carry less in your head.</b>It remembers, so you can focus on creating.</p>
+          <p><b>Spend smarter.</b>It gives the AI only what the task needs, for sharper answers.</p>
+        </div>
+        <div class="ben">
+          <p><b>Lives in Telegram.</b> Text it or send a voice note. Each Topic gets its own place in a Telegram mini app the assistant creates once you install it. Files, tasks and notes, one tap away.</p>
+          <p><b>Smart memory.</b> It remembers what matters and gives the AI only what the task needs, with the Claude subscription you already pay for.</p>
+          <p><b>Knows you. Acts for you.</b> It learns your habits, people and priorities, keeps the right context for every task, brings things up before you ask, and asks before it acts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec q" id="q4" aria-labelledby="h-q4">
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="in">
+    <p class="qn"><span>04</span></p>
+    <h2 id="h-q4">Do I need a server, or to code?</h2>
+    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>No. A home computer and Telegram are enough. Ready in three steps.</span></p>
+    <ol class="steps">
+      <li><div class="pl"><p class="num">1</p><h3>Install</h3><p>Give Claude on your computer one link; it sets Fractera up.</p></div></li>
+      <li><div class="pl"><p class="num">2</p><h3>Connect your AI</h3><p>Works with your Claude subscription, Pro or higher.</p></div></li>
+      <li><div class="pl"><p class="num">3</p><h3>Chat in Telegram</h3><p>That's it.</p></div></li>
+    </ol>
+    <div class="req">
+      <div><b>Which models?</b><p>Claude models: Haiku, Sonnet and Opus, each for its kind of task.</p></div>
+      <div><b>What computer?</b><p>8 GB of memory works. 16 GB is better.</p></div>
+      <div><b>A server?</b><p>Only if you want it on 24/7. A home computer works.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec q gate" id="q5" aria-labelledby="h-q5">
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="in">
+    <p class="qn"><span>05</span></p>
+    <h2 id="h-q5">Why not a hosted assistant?</h2>
+    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Because here the choices stay with you.</span></p>
+    <table class="tbl">
+      <thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Your data</th><td><i class="m f"></i>Stays with you</td><td class="o"><i class="m c"></i>In their cloud</td></tr>
+        <tr><th scope="row">Code</th><td><i class="m f"></i>Open</td><td class="o"><i class="m c"></i>Usually closed</td></tr>
+        <tr><th scope="row">AI model</th><td><i class="m f"></i>You pick: Haiku, Sonnet or Opus</td><td class="o"><i class="m c"></i>What the service offers</td></tr>
+        <tr><th scope="row">Price</th><td><i class="m f"></i>Free</td><td class="o"><i class="m c"></i>Usually a monthly fee</td></tr>
+        <tr><th scope="row">Your Topics</th><td><i class="m f"></i>Each apart, with its own context</td><td class="o"><i class="m c"></i>Depends on the service</td></tr>
+        <tr><th scope="row">Access</th><td><i class="m f"></i>Install today</td><td class="o"><i class="m c"></i>An account with the company</td></tr>
+      </tbody>
+    </table>
+    <p class="key"><span><i class="m f"></i>chosen here</span><span><i class="m c"></i>not chosen here</span></p>
+  </div>
+</section>
+
+<section class="sec q" id="q6" aria-labelledby="h-q6">
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="in">
+    <p class="qn"><span>06</span></p>
+    <h2 id="h-q6">What does it cost, and can my team use it?</h2>
+    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Nothing. You pay only for your Claude subscription, and for a server if you rent one.</span></p>
+    <div class="price">
+      <div class="tag"><p class="z">Free</p><p>Open source, MIT. Anyone can check what it does.</p></div>
+      <ul class="facts">
+        <li><b>Your team can use it, each person with a role.</b></li>
+        <li><b>What does Telegram see?</b> What you send in the chat. Your files and memory are stored on your computer.</li>
+        <li><b>What does Claude see?</b> What a task needs, and nothing more.</li>
+        <li><b>What do you pay for?</b> Your Claude subscription, and a server only if you rent one.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec trail" id="trail" aria-labelledby="h-trail">
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="in">
+    <p class="qn"><span>The paper trail</span></p>
+    <h2 id="h-trail">What the skill left behind</h2>
+    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Questions, answers and four words. No colours: those were never its job.</span></p>
+    <div class="files">
+      <div class="file"><p class="fn"><a href="docs/ROUNDS.md">ROUNDS.md</a></p><p>Twelve questions in two rounds, each with its recommended answer, and the answers as they were given.</p></div>
+      <div class="file"><p class="fn"><a href="docs/GLOSSARY.md">GLOSSARY.md</a></p><p>Four words settled the moment they were agreed: Assistant, Fractera, Topic, Yes.</p></div>
+      <div class="file"><p class="fn">docs/adr/</p><p>Empty. No decision passed all three gates: hard to reverse, surprising without context, a real trade-off.</p></div>
+    </div>
+    <div class="diff">
+      <div class="q">Q1 · The look. Where the answer differed from the recommendation.</div>
+      <div class="r"><h3>Recommended</h3><p>A tree trained flat on a wall, drawn precise like a gardener's plate.</p></div>
+      <div class="a"><h3>Answered</h3><p>Engineering, not botany: steel wires under tension, wall pins, exact arms, a saffron wall in hard sun.</p></div>
+    </div>
+    <p class="honest">The Grill With Docs skill chose no colours, no type and no layout. It asked. The lead agent of this project answered for its owner, from the owner's words on record. The builder drew the page from those answers.</p>
+  </div>
+</section>
+
+<!-- The one bud left: everything above is settled, this is the visitor's -->
+<section class="sec last" id="yes" aria-labelledby="h-yes">
+  <div class="art sh" aria-hidden="true"><i class="tk end"></i><i class="wr"></i><i class="arm"></i><i class="arm l"></i><i class="fr l"></i><i class="foot"></i><i class="foot p"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk end"></i><i class="wr"></i><i class="arm"></i><i class="arm l"></i><i class="fr l"></i><i class="foot"></i><i class="foot p"></i></div>
+  <div class="in">
+    <p class="qn"><span>07</span></p>
+    <p class="kick">Your assistant. Finally yours.</p>
+    <h2 id="h-yes">Shall it start working for you?</h2>
+    <a class="bud" href="https://t.me/hello_agentic_world"><i aria-hidden="true"></i>Yes, get Fractera free</a><br>
+    <a class="code" href="https://github.com/Fractera/web4-node-starter-kit">Read the code first</a>
+  </div>
+</section>
+
+</main>
+<script>/* The sun follows the pointer on a computer: the shadow copy of the tree swings opposite it, the wires of that part draw taut.
+   Never while scrolling, never on a phone, never with reduced motion. */
+(function(){var mq=matchMedia("(hover:hover) and (min-width:68.01rem) and (prefers-reduced-motion:no-preference)"),cur=null,sc=0,t;
+function off(){if(cur){cur.classList.remove("live");cur=null}}
+addEventListener("scroll",function(){sc=1;off();clearTimeout(t);t=setTimeout(function(){sc=0},160)},{passive:true});
+document.addEventListener("pointermove",function(e){if(!mq.matches||sc||e.pointerType!=="mouse")return;var s=e.target.closest?e.target.closest(".sec"):null;
+if(s!==cur){if(cur){cur.classList.remove("live");cur.style.removeProperty("--sx");cur.style.removeProperty("--sy")}cur=s;if(s)s.classList.add("live")}
+if(!s)return;var r=s.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=Math.min(Math.max((e.clientY-r.top)/Math.max(r.height,1)-.5,-.5),.5);
+s.style.setProperty("--sx",(9-dx*44).toFixed(1)+"px");s.style.setProperty("--sy",(8-dy*16).toFixed(1)+"px")},{passive:true});
+document.documentElement.addEventListener("mouseleave",function(){if(cur){cur.style.removeProperty("--sx");cur.style.removeProperty("--sy")}off()});
+})();</script>
+<!-- fractera-cta:start -->
+<style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
+.fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
+.fxcta.fxcta .fxcta-in{display:block;max-width:72rem;margin:0 auto}
+.fxcta.fxcta .fxcta-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:#e2e8f0;letter-spacing:.01em}
+.fxcta.fxcta .fxcta-k i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgb(168 85 247/.22);color:#e9d5ff;box-shadow:inset 0 0 0 1px rgb(192 132 252/.45);font-style:normal}
+.fxcta.fxcta .fxcta-l{display:block;max-width:44rem;margin:14px 0 22px;font-size:1.0625rem;line-height:1.6;color:#cbd5e1}
+.fxcta.fxcta .fxcta-g{display:flex;flex-wrap:wrap;gap:12px}
+.fxcta.fxcta a.fxcta-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;background:#d1203a;color:#fff;font-weight:640;font-size:1.0938rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 20px 36px -14px rgb(209 32 58/.7);cursor:pointer}
+.fxcta.fxcta a.fxcta-b.q{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34)}
+.fxcta.fxcta a.fxcta-b.i{width:56px;padding:0}.fxcta.fxcta a.fxcta-b.i span{display:none}
+.fxcta.fxcta a.fxcta-b svg{display:block;flex:none}
+.fxcta.fxcta a.fxcta-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (min-width:68rem){.fxcta.fxcta a.fxcta-b:hover{filter:brightness(1.1)}}
+@media (max-width:44rem){.fxcta.fxcta{padding:28px 20px 120px}.fxcta.fxcta .fxcta-g{flex-direction:column;gap:10px}.fxcta.fxcta a.fxcta-b,.fxcta.fxcta a.fxcta-b.i{width:100%;padding:0 24px}.fxcta.fxcta a.fxcta-b.i span{display:inline}}</style>
+<aside class="fxcta" lang="en" data-block="q3c10" aria-label="Fractera design studio"><div class="fxcta-in" data-block="q3c11">
+<div class="fxcta-k" data-block="q3c12"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i>Fractera design studio</div>
+<p class="fxcta-l">A Claude agent drew this page with the Grill With Docs skill in the Fractera design studio.</p>
+<div class="fxcta-g" data-block="q3c13">
+<a class="fxcta-b" href="https://design.fractera.ai/en#skills">Choose a skill <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="fxcta-b q" href="https://fractera.ai/en">See how it works</a>
+<a class="fxcta-b q i" href="https://github.com/Fractera/web4-node-starter-kit" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Source code on GitHub</span></a>
+</div></div></aside>
+<!-- fractera-cta:end -->
+</body>
+</html>

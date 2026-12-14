@@ -255,7 +255,8 @@
       "composing blocks",
       "Blocks catalogue",
       "component, block or template",
-      "which blocks release"
+      "which blocks release",
+      "\\bsomething blocks you\\b"
     ],
     "files": [
       "components/block-highlight/"
