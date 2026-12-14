@@ -9,17 +9,20 @@ const sharp = require("sharp");
 
 const [plates, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-const S = 4800, C = S / 2, RO = 0.48 * S, P = (RO - 0.195 * S) / 24, D = Math.PI / 180;
-const at = (h, m) => { const r = RO - P * (h + m / 60 + 0.5), a = (m * 6 - 90) * D; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
-const [gx, gy] = at(13, 51);
+const S = 4800, C = S / 2;
 
 // [name, plate, x, y, w, h, [widths], avif quality]
+// The bands are chosen by a search (round 2 of the core's look): every edge passes through a gap, no bone wedge and no ring is cut
+// by it; only still clay wedges may be. They are 3 : 1, the one proportion where the bright rim can be cut whole.
+const PH = (560 * S) / 980;                                     // the phone's window: the middle 560 px of a 980 px disc
 const CUTS = [
-  ["disc", "disc-clay", 0, 0, S, S, [2600, 1200], 50],          // the first screen; 1200 is the phone's light disc
+  ["disc", "disc-clay", 0, 0, S, S, [2600], 50],                // the first screen and the tablet
+  ["disc-phone", "disc-clay", C - PH / 2, C - PH / 2, PH, PH, [1680], 50], // only what the phone's window shows, at 3x
+  ["rim-phone", "disc-clay", 945.5, 3188, 2909, 1612, [1170], 55], // the lower arc of the rim above the phone's headline, at 3x
   ["end", "disc-night", 0, 0, S, S, [1800, 1000], 50],         // the last room: the whole disc on oxblood
-  ["band-rim", "disc-clay", 80, 2060, 1440, 360, [2880], 55],   // the bright rim at the left: the night passages, close
-  ["band-day", "disc-clay", 1500, 3560, 1800, 450, [2880], 55], // the sparse afternoon turns at the foot
-  ["band-ring", "disc-clay", gx - 360, gy - 90, 720, 180, [2880], 55], // 13:51, one giant open ring among wedges
+  ["band-rim", "disc-clay", 1624, 4252, 1320, 440, [2400, 1200], 55], // the bright rim at the foot: 34 whole bone wedges
+  ["band-day", "disc-clay", 2420, 800, 1050, 350, [2400, 1200], 55],  // the sparse afternoon: six whole wedges
+  ["band-ring", "disc-clay", 740, 1380, 900, 300, [2400, 1200], 55],  // 13:51, one giant open ring among wedges
 ];
 
 for (const [name, plate, x, y, w, h, widths, q] of CUTS) {

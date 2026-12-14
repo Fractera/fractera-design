@@ -85,7 +85,8 @@ p{margin:0;text-wrap:pretty}
 
 /* bands: arcs of the same disc, close, no words */
 .band{margin:0;background:var(--clay)}
-.band img{display:flex;width:100%;height:clamp(140px,17vw,320px);object-fit:cover}
+.band{display:flex;justify-content:center}
+.band img{display:flex;width:min(100%,clamp(390px,60vw,1140px));height:auto;aspect-ratio:3/1}
 
 .sec{padding:clamp(48px,6.5vw,120px) var(--pad);display:grid;gap:clamp(26px,3vw,52px)}
 .sec h2{font-size:clamp(38px,3.6vw + 10px,84px);line-height:1.04;max-width:18ch}
@@ -100,7 +101,7 @@ p{margin:0;text-wrap:pretty}
 /* 3 — one flow */
 .flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px var(--gap);margin:0}
-.pairs div{display:grid;gap:8px;min-width:0;border-top:1px solid var(--hair);padding-top:16px}
+.pairs div{display:grid;align-content:start;gap:8px;min-width:0;border-top:1px solid var(--hair);padding-top:16px}
 .pairs dt{font:600 clamp(21px,.6vw + 15px,25px)/1.2 var(--sans)}
 .pairs dd{margin:0;color:var(--soft)}
 
@@ -120,7 +121,7 @@ p{margin:0;text-wrap:pretty}
 
 /* 6 — it lives with you: four quarters */
 .quarters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);margin:0;padding:0;list-style:none}
-.quarters li{display:grid;grid-template-columns:minmax(0,4.5rem) minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--hair);min-width:0}
+.quarters li{display:grid;align-content:start;grid-template-columns:minmax(0,4.5rem) minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--hair);min-width:0}
 .rn{font-family:var(--serif);font-size:clamp(40px,2vw + 22px,60px);line-height:1;color:var(--soft)}
 .quarters h3{margin-bottom:6px}
 .quarters p{color:var(--soft)}
@@ -137,13 +138,14 @@ p{margin:0;text-wrap:pretty}
 
 /* 8 — questions at the wall: every ring closed, every answer in view */
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);margin:0}
-.faq div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px 14px;padding:22px 0;border-top:1px solid var(--hair);min-width:0}
+.faq div{display:grid;align-content:start;grid-template-columns:22px minmax(0,1fr);gap:6px 14px;padding:22px 0;border-top:1px solid var(--hair);min-width:0}
 .faq div::before{content:"";grid-row:1;grid-column:1;width:13px;height:13px;border-radius:50%;background:var(--cool);margin-top:.4em}
 .faq dt{grid-row:1;grid-column:2;font:600 clamp(20px,.5vw + 15px,23px)/1.25 var(--sans)}
 .faq dd{grid-column:2;margin:0;color:var(--soft)}
 
 /* 9 — about this work */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.about blockquote p{text-wrap:balance}
 .about blockquote{margin:0;font-family:var(--serif);font-size:clamp(34px,3vw + 10px,66px);line-height:1.08;text-wrap:balance}
 .about blockquote footer{margin-top:16px;font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .txt{display:grid;gap:16px}
@@ -167,6 +169,15 @@ p{margin:0;text-wrap:pretty}
 .seal:hover,.seal:focus-visible{background:var(--cool);color:var(--night)}
 .foot-note{color:var(--soft);font-size:.92em;overflow-wrap:anywhere}
 
+/* a computer: the scene's words and button grow with the disc */
+@media (min-width:68.75rem){
+  .scene .when{font-size:clamp(12px,.75vw,16px)}
+  .scene .say{font-size:clamp(17px,1.12vw,24px)}
+  .scene .q{font-size:clamp(28px,2.3vw,48px)}
+  .scene .btn{font-size:clamp(17px,1.05vw,22px);min-height:clamp(52px,3.3vw,66px);padding-inline:clamp(26px,1.7vw,36px)}
+  .scene .lnk{font-size:clamp(13px,.8vw,16px)}
+  .scene .states>div{gap:clamp(10px,.8vw,16px)}
+}
 /* computer: under the pointer the disc turns by one minute, six degrees, and comes back when the pointer leaves */
 @media (hover:hover) and (min-width:68.75rem) and (prefers-reduced-motion:no-preference){
   .spin{transition:transform 1.8s cubic-bezier(.22,.61,.2,1)}
@@ -182,10 +193,10 @@ p{margin:0;text-wrap:pretty}
 @media (max-width:68.6875rem){
   .hero{display:grid;min-height:0}
   .rim{display:flex;position:relative;height:230px;overflow:hidden;margin:0}
-  .rim img{position:absolute;width:max(640px,165vw);max-width:none;height:auto;left:50%;bottom:14px;transform:translateX(-50%)}
+  .rim img{position:absolute;width:100%;height:auto;left:0;bottom:14px}
   .label{width:auto;margin:0;padding:28px var(--pad) 8px}
   .hero h1{font-size:clamp(40px,10vw,76px)}
-  .orb{position:relative;left:auto;top:auto;width:100%;height:560px;overflow:hidden}
+  .orb{position:relative;left:auto;top:auto;width:100%;height:560px;overflow:hidden;margin-top:48px;border-block:1px solid var(--hair)}
   .spin{inset:auto;width:980px;height:980px;max-width:none;left:50%;top:50%;margin:-490px 0 0 -490px}
   .spin img{max-width:none}
   .scene{width:min(272px,100vw - 48px)}
@@ -195,6 +206,9 @@ p{margin:0;text-wrap:pretty}
   .end .sec{grid-template-columns:minmax(0,1fr)}
   .end h2{max-width:none}
   .plate{width:min(100%,640px);justify-self:center}
+}
+@media (max-width:35rem){
+  .spin img{position:absolute;left:210px;top:210px;width:560px;height:560px}
 }
 @media (max-width:44rem){
   .four,.legend,.steps,.pairs,.quarters,.faq{grid-template-columns:minmax(0,1fr)}
@@ -220,7 +234,7 @@ p{margin:0;text-wrap:pretty}
 <body>
 <header class="hero room">
   <figure class="rim" aria-hidden="true">
-    <picture><source type="image/avif" srcset="img/disc-1200.avif"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoIAAgAA4BaJaACdAD0sn9mUAD+5OM5lS3c4x9htYODcmnewMC24wmknR7ec2dv+QAAAA=='/%3E%3C/svg%3E&quot;)" height="1200" src="img/disc-1200.webp" width="1200" loading="lazy" alt=""></picture>
+    <picture><source type="image/avif" srcset="img/rim-phone-1170.avif"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 160'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoIAAQAA4BaJZgCdAD0hRxAAP7aixQN5xl4SWH189y0UivF20WmLAAA'/%3E%3C/svg%3E&quot;)" loading="lazy" src="img/rim-phone-1170.webp" width="1170" height="648" alt=""></picture>
   </figure>
 
   <div class="label">
@@ -243,9 +257,9 @@ p{margin:0;text-wrap:pretty}
     <input type="checkbox" id="yes" class="sr">
     <div class="spin">
       <picture>
-        <source type="image/avif" media="(max-width:68.6875rem)" srcset="img/disc-1200.avif">
+        <source type="image/avif" media="(max-width:35rem)" srcset="img/disc-phone-1680.avif">
         <source type="image/avif" srcset="img/disc-2600.avif">
-        <source type="image/webp" media="(max-width:68.6875rem)" srcset="img/disc-1200.webp">
+        <source type="image/webp" media="(max-width:35rem)" srcset="img/disc-phone-1680.webp">
         <img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoIAAgAA4BaJaACdAD0sn9mUAD+5OM5lS3c4x9htYODcmnewMC24wmknR7ec2dv+QAAAA=='/%3E%3C/svg%3E&quot;)" height="1300" src="img/disc-2600.webp" width="1300" fetchpriority="high" data-eager alt="Quiet Tending: one day as 1,440 marks on a spiral disc of 24 turns, one turn an hour, midnight at the rim and the evening near the heart. Most marks are small still wedges, the outer night turns burn with bone wedges, five celadon open rings wait.">
       </picture>
       <svg viewBox="0 0 4800 4800" aria-hidden="true"><circle class="rg" cx="599.08" cy="2985.15" r="38.76" stroke-width="12.54"/></svg>
@@ -270,8 +284,6 @@ p{margin:0;text-wrap:pretty}
 </header>
 
 <main>
-  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-rim-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoIAAIAA4BaJagCdAEQFAQ+AAD+qlNcxvdJdLkN+LuxGRxgAAA='/%3E%3C/svg%3E&quot;)" height="360" src="img/band-rim-2880.webp" width="1440" alt=""></picture></figure>
-
   <section class="room" aria-labelledby="h-kept">
     <div class="sec">
       <div class="head">
@@ -305,6 +317,8 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
+  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-rim-1200.avif 1200w, img/band-rim-2400.avif 2400w" sizes="(max-width:44rem) 100vw, 1140px"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoIAAMAA4BaJZACdAEfbIkj2AD+PkOWSF2V/oG0Ukk3Hv3uWikVyOwhuwQAAA=='/%3E%3C/svg%3E&quot;)" loading="lazy" srcset="img/band-rim-1200.webp 1200w, img/band-rim-2400.webp 2400w" sizes="(max-width:44rem) 100vw, 1140px" src="img/band-rim-2400.webp" width="1200" height="400" alt=""></picture></figure>
+
   <section class="room" aria-labelledby="h-does">
     <div class="sec">
       <div class="head">
@@ -322,7 +336,7 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-day-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoIAAIAA4BaJaACdAFAAAD+7qY73LRWBepW/XRVAAA='/%3E%3C/svg%3E&quot;)" height="360" src="img/band-day-2880.webp" width="1440" alt=""></picture></figure>
+  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-day-1200.avif 1200w, img/band-day-2400.avif 2400w" sizes="(max-width:44rem) 100vw, 1140px"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoIAAMAA4BaJaACdAEegkfKZAAA/tyYVCC9iXBK1XzhWRYvctFYF6lb9dFEAAAA'/%3E%3C/svg%3E&quot;)" loading="lazy" srcset="img/band-day-1200.webp 1200w, img/band-day-2400.webp 2400w" sizes="(max-width:44rem) 100vw, 1140px" src="img/band-day-2400.webp" width="1200" height="400" alt=""></picture></figure>
 
   <section id="how" class="room light" aria-labelledby="h-how">
     <div class="sec">
@@ -354,7 +368,7 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-ring-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoIAAIAA4BaJaACdAFAAAD+7n+30bXW9y0VgXqVv10UQAAA'/%3E%3C/svg%3E&quot;)" height="360" src="img/band-ring-2880.webp" width="1440" alt=""></picture></figure>
+  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-ring-1200.avif 1200w, img/band-ring-2400.avif 2400w" sizes="(max-width:44rem) 100vw, 1140px"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoIAAMAA4BaJaACdAFAAAD+7qewGZknkSXS5rnxd2I4y6AAAAA='/%3E%3C/svg%3E&quot;)" loading="lazy" srcset="img/band-ring-1200.webp 1200w, img/band-ring-2400.webp 2400w" sizes="(max-width:44rem) 100vw, 1140px" src="img/band-ring-2400.webp" width="1200" height="400" alt=""></picture></figure>
 
   <section class="room" aria-labelledby="h-cmp">
     <div class="sec">
@@ -403,7 +417,7 @@ p{margin:0;text-wrap:pretty}
       </div>
       <div class="about">
         <blockquote>
-          <p>“Attention is a material. A surface is not filled; it is kept.”</p>
+          <p>“Attention is a material. A surface is not filled;<br> it&nbsp;is&nbsp;kept.”</p>
           <footer>Quiet Tending · the philosophy</footer>
         </blockquote>
         <div class="txt">
