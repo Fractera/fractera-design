@@ -25,6 +25,10 @@
     "GitHub stars"
    ],
    "newest": "Newest first",
+   "short": [
+    "Oldest",
+    "Newest"
+   ],
    "live": "Live page",
    "soon": "Page coming soon",
    "star": "Star",
@@ -414,6 +418,10 @@
     "Звёзды GitHub"
    ],
    "newest": "Сначала новые",
+   "short": [
+    "Старые",
+    "Новые"
+   ],
    "live": "Живая страница",
    "soon": "Страница скоро",
    "star": "Звезда",

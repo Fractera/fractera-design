@@ -2,7 +2,7 @@
 // ✗ 945ffa7: the cards were written inside the package's HTML comment — curl counted 108, a browser showed 0 and React reported #418.
 // So every count is made AFTER the comments are taken out of the answer, as a browser reads it.
 //   static (prebuild): parts.ts has no comment, the grid is one `<ul class="grid">{{CARDS}}</ul>`, one recipe, one {{ANCHORS}} and one
-//   {{PAGER}} (pages of 20, step 3-16), one search field, one «Add your skill», no «show all»;
+//   {{PAGER}} (pages of 20, step 3-16), one search field, one «Add your skill», no «show all», the flipping sort button (3-17);
 //   --url: the live answer, comments out — li.c = the number of cards, li.c.t = the previews, one .made, one nav.pgr with ceil(cards/20)
 //   page anchors and numbers, one search field, one .skadd, no .more.
 import { readFileSync } from 'node:fs'
@@ -27,6 +27,8 @@ for (const [l, p] of Object.entries(parts)) {
   if (count(p.library, /<label class="srch">/g) !== 1) no(`parts.ts ${l}.library: not one search field`)
   if (count(p.library, /class="skadd" id="add-skill"/g) !== 1) no(`parts.ts ${l}.library: not one «Add your skill»`)
   if (!p.pager || !/%A%.*%B%.*%N%/.test(p.pager.shown ?? '')) no(`parts.ts ${l}.pager: no caption with %A%, %B%, %N%`)
+  // 3-17: the flipping first sort button the island and index.tsx expect — `data-sort="added"` with the full and the short words.
+  if (count(p.library, /data-sort="added"><span class="lf">[^<]+<\/span><span class="ls">[^<]+<\/span><svg/g) !== 1) no(`parts.ts ${l}.library: not one sort button data-sort="added" with span.lf and span.ls`)
 }
 
 const at = process.argv.indexOf('--url')

@@ -144,3 +144,10 @@ html:not(.dark) .dp .srf i{color:#b3122f}
 .dp .cat.q .grid>.c:not(.hit){display:none}
 .dp .cat.q .pgr{display:none}
 @media (max-width:44rem){.dp .tbar{flex-direction:column;align-items:stretch;margin:26px 0 20px}.dp .srch{flex:none}}
+
+/* The first sort button flips (Roma 758) and must keep the three in one row on a phone: there it says the short word; under 360 px
+   the group takes two rows instead of being cut at the right edge (measured on the live site 2026-12-14: 4 px cut at 390, 50 px at 360) */
+.dp .sel button svg{margin-left:6px;vertical-align:-3px}
+.dp .sel .ls{display:none}
+@media (max-width:44rem){.dp .sel .lf{display:none}.dp .sel .ls{display:inline}.dp .sel button svg{margin-left:4px;width:14px;height:14px}}
+@media (max-width:22.4375rem){.dp .sel{grid-template-columns:1fr 1fr}.dp .sel button:first-child{grid-column:1/-1}}
