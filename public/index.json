@@ -256,6 +256,27 @@
         "visual": "structure differs per variant (log rail / board / numbered clauses), main action differs (install / see the steps / read the code); below the first screen A prints a memory entry with date and source, the comparison as a diff and the setup as a log that ended well; B is one board top to bottom — a copper trunk from the chips to the last button, parts on it (chips with pins, a six-pin connector J1 for the jobs, LEDs); C carries technical drawings in line (Fig. 2 what is where, Fig. 3 the three steps) with numbered callouts and a legend; living scenes: A a channel post drafted → Approve and post; B a launch message split into three dated tasks → Add to #Launch lights the LEDs; C a grocery list filled into an order that writes itself under the pointer → Pay (your button), a stamp lands; the bar on a fade of each variant's ground"
       },
       "skillPage": "/en/mattpocock-prototype-skill"
+    },
+    {
+      "id": "mattpocock/skills@grill-with-docs",
+      "slug": "grill-with-docs",
+      "skill": "grill-with-docs",
+      "source": "mattpocock/skills",
+      "licence": "MIT",
+      "page": "/grill-with-docs/",
+      "shots": {
+        "desktop": "/grill-with-docs/desktop.png",
+        "phone": "/grill-with-docs/phone.png"
+      },
+      "made": "2026-12-14",
+      "by": "design.fractera.ai",
+      "fingerprint": {
+        "hero": "the skill's own form as the headline: «Who decides? ➡️ You.» full width in Unbounded 900, the full stop a vermilion fruit with one leaf; the co-founder's line under it at 40 % of the size; a leafy steel arm leaves the trunk under «You.», crosses to the plate's right edge with upright shoots of unequal height (two climb to the top wire), and the living scene's bolted steel plate hangs from it by two straps",
+        "fonts": "Unbounded 900 (headline, questions, numbers, the last button) + Schibsted Grotesk (answers, facts); no mono",
+        "palette": "saffron wall #F2B01E, blued steel #18202B with leaf halves #34435A (tree, wires, two gate sections where the tree turns saffron with #C98F10), hard shadow #B9800A, enamel vermilion #D42E14 only on fruit and buttons, cut steel #E9EEF2",
+        "visual": "a machined espalier on a saffron wall in one hard sun: one trunk, wires with wall pins, one stamped leaf split along its rib set in mirrored 45° pairs at one pitch on every arm and shoot; arms leave the trunk and turn up through rounded elbows into shoots with fruit; every bar, strap and plate hangs from an arm that starts at the trunk; the tree's shadow is a hard copy moved by one transform, one pair of sun variables for every shadow, swinging with the pointer on a computer only; two gate sections on steel (six jobs on two tiers of leafy shoots, the comparison as a real table with fruit vs cut stubs); 06 a bill of three hanging tags of unequal size; a paper-trail section links the skill's real ROUNDS.md and GLOSSARY.md and says no ADR passed; the last section draws the tree again small — six shoots numbered 01–06 linking back, the seventh and tallest ending in the open bud under a headline-scale button; the living scene is a grilling round of one fixed height: «Dinner for Mum on Saturday» → Q1 where, Q2 who, each settled question folding to one line with «change» → round 2 opens Q3 the reminder → settled"
+      },
+      "skillPage": "/en/grill-with-docs-skill"
     }
   ],
   "boards": [

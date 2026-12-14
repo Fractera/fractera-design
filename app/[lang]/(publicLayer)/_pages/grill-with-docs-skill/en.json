@@ -1,37 +1,172 @@
 {
   "title": "Grill With Docs — design skill by mattpocock",
-  "description": "This skill is a short wrapper that tells the agent to invoke two other skills, one for relentless questioning of a plan and one for domain modeling.",
-  "keywords": "grill-with-docs, mattpocock/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "description": "Grill With Docs interviews you about a plan in rounds and writes down the words you agree on. It draws nothing. See what it did for a page in the Fractera studio.",
+  "keywords": "grill-with-docs, mattpocock/skills, design skill, AI agent skill, Claude Code skill, planning, glossary, UI design",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This skill is a short wrapper that tells the agent to invoke two other skills, one for relentless questioning of a plan and one for domain modeling.",
-      "bid": "hxf4t"
+      "text": "Grill With Docs is a skill from Matt Pocock's skills collection. It asks you questions about a plan until you and the agent mean the same thing, and it writes down the words you settled on. It has no opinion about how anything looks.",
+      "bid": "um923"
     },
     {
       "kind": "text-h2",
-      "text": "What it does",
-      "bid": "uoenl"
+      "text": "What Grill With Docs is",
+      "bid": "dbd0s"
+    },
+    {
+      "kind": "text-h3",
+      "text": "An interview about your plan",
+      "bid": "y5at5"
     },
     {
       "kind": "text-p",
-      "text": "The interview is meant to sharpen a plan or design while it records decisions as architecture decision records and a glossary. It is aimed at people planning a product or feature before building it.",
-      "bid": "c652u"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Fractera's review",
-      "bid": "q8bof"
+      "text": "The skill's own description calls it a relentless interview to sharpen a plan or design, one that also creates documents as it goes. The skill file itself is a single line: it tells the agent to call two other skills, one named grilling and one named domain-modeling. The interview comes from the first, the documents from the second.",
+      "bid": "mloqv"
     },
     {
       "kind": "text-p",
-      "text": "Planning and documenting design decisions serves building a product, but the actual method lives in the \"grilling\" and \"domain-modeling\" skills, which are not in this package, so installing this alone would do nothing useful. Its disable-model-invocation setting means it only runs when the person asks for it.",
-      "bid": "dh0ny"
+      "text": "You start it yourself. The skill is marked so that the agent does not reach for it on its own, which fits a tool that stops the work to ask you things. The grilling skill says that nothing is acted on until you confirm the shared understanding.",
+      "bid": "ian3b"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It does not draw",
+      "bid": "idq3j"
+    },
+    {
+      "kind": "text-p",
+      "text": "There is no word in the skill about colour, type, layout or motion. It produces questions and a few files of text. If you ask it about a landing page, you get a list of decisions, and the picture comes later from whoever draws it. That makes it an odd member of a catalog of design skills, and a useful one: it works on the part that comes before the drawing.",
+      "bid": "qi5mb"
     },
     {
       "kind": "text-h2",
+      "text": "How Grill With Docs works",
+      "bid": "lqb1l"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Questions in rounds",
+      "bid": "uwn4g"
+    },
+    {
+      "kind": "text-p",
+      "text": "The grilling skill maps your plan as a design tree. Every decision branches into the decisions that hang off it. The agent finds the frontier, which is every decision whose prerequisites are already settled, and asks all of it in one round. Each question is numbered, has a short title, and comes with the answer the agent recommends, written on its own line after an arrow.",
+      "bid": "bjdva"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each question is worded so that a plain yes accepts the recommendation. A question that depends on another open question in the same round waits for a later round. When you answer, the branches you settled open the next ones, and the rounds continue until the frontier is empty. Finding facts is the agent's job and never yours, so it looks up what the code or the documents already say. The decisions are yours.",
+      "bid": "c08gy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Words written down as they settle",
+      "bid": "gne9r"
+    },
+    {
+      "kind": "text-p",
+      "text": "The second skill keeps the vocabulary honest. It challenges your terms against a glossary, turns a fuzzy word into one canonical term, tests the term with concrete edge cases, and checks what you say against the code. When a term resolves, a file called GLOSSARY.md is created or updated on the spot. Each entry holds one or two sentences on what the thing is, plus the other words to avoid. The glossary holds no implementation detail.",
+      "bid": "our5a"
+    },
+    {
+      "kind": "text-p",
+      "text": "A decision record goes into docs/adr/ only when three things are true at once: the decision is hard to reverse, it would surprise a newcomer without context, and it came out of a real trade-off. Most sessions produce none. The skill's own documentation says that a session ending with a sharper glossary and zero records is working as designed.",
+      "bid": "bnykf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Grill With Docs asks of you",
+      "bid": "ljnd2"
+    },
+    {
+      "kind": "text-h3",
+      "text": "You answer, it does not",
+      "bid": "pjs1x"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent never answers for you. It recommends, and you accept or say something else. The interview then moves on to what follows from your choice. The skill is built on that split: facts are found by the agent, decisions belong to you. If you hand the answers to someone else, the skill still works, but then someone else owns the plan.",
+      "bid": "j3j1s"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What has to be in place",
+      "bid": "al9n0"
+    },
+    {
+      "kind": "text-p",
+      "text": "Grill With Docs needs the two skills it calls, grilling and domain-modeling, installed beside it. It also needs a folder where files may be written, because the glossary and the decision records are real files. The documentation says what happens otherwise. If the two dependencies do not load, the agent asks all the questions at once with no recommendations. If the files never appear, either nothing qualified for them or something went wrong in another layer of the setup.",
+      "bid": "v9blx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where Grill With Docs falls short",
+      "bid": "fsenh"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What its own documentation admits",
+      "bid": "gg8qk"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill's page lists its known troubles. A missing GLOSSARY.md is the first. Questions that arrive all at once, without recommendations, are the second. The third is that most of what you decided lives only in the conversation, because only terms and the rare record are saved as files. The documentation points to the next skill in the chain for that case, which turns the conversation into a spec. The chain runs from this interview to a spec, then tickets, then the work, then review and a retrospective.",
+      "bid": "ogzsh"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill's page also gives a test. It is working if the glossary changes during the session one term at a time, if it reads as pure vocabulary, if the agent does not ask you things it could read in the code, and if the decision records are few. And the author concedes that nobody is happy with the name, so a rename to grill-domain-model is suggested.",
+      "bid": "slsav"
+    },
+    {
+      "kind": "text-h3",
+      "text": "When it suits and when it does not",
+      "bid": "ihgzo"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits you when the plan has many decisions that lean on each other and the same word means different things to different people. A landing page for a product with several kinds of readers is a typical case. It does not suit a small change you can describe in one sentence, and it does not suit someone who wants the agent to decide. It also gives you nothing visual. If you need to compare looks side by side, a different skill does that job.",
+      "bid": "opfzb"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Grill With Docs is used in Fractera",
+      "bid": "jbjsh"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "muu5f"
+    },
+    {
+      "kind": "text-p",
+      "text": "In the Fractera design studio a Claude agent draws a page with each design skill, and Grill With Docs is one of them. A skill that draws nothing is an unusual entry, so this page shows what it contributes instead: the decisions that the drawing stands on.",
+      "bid": "hlz4a"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What our preview did with it",
+      "bid": "ryb3x"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill drew nothing, so we ran it on the page itself. Two rounds of questions, twelve in all, each with a recommendation, were answered by the lead agent of this project on behalf of its owner, from the owner's words on record. Only one answer differed from the recommendation, and the page shows that question. The grilling produced four words in the glossary: Assistant, Fractera, Topic and Yes. No decision record passed the three gates, so the folder for them stays empty.",
+      "bid": "xr2hm"
+    },
+    {
+      "kind": "text-p",
+      "text": "The decisions came before the drawing. The first round settled that the page is a tree, that its headline is a question with its answer, that each section is a question a visitor really asks, and that the visitor's own yes is the one open branch. The second round settled the colours, the type, the pointer and the last button. The page is drawn from those answers, and both files are open on the page: the full record of the rounds and the glossary.",
+      "bid": "yv1nu"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "schoe"
+    },
+    {
+      "kind": "text-h3",
       "text": "At a glance",
-      "bid": "kk5hp"
+      "bid": "o8xmj"
     },
     {
       "kind": "text-table",
@@ -62,15 +197,49 @@
         ],
         [
           "Preview",
-          "coming soon"
+          "ready — open it below"
         ]
       ],
-      "bid": "y806o"
+      "bid": "wjfz0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "d5t00"
     },
     {
       "kind": "section-design-preview",
       "name": "Grill With Docs",
-      "bid": "zrv99"
+      "page": "/grill-with-docs/",
+      "shot": "/grill-with-docs/desktop.png",
+      "bid": "u6bge"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is Grill With Docs?",
+          "a": "A skill from Matt Pocock's collection that interviews you about a plan in rounds and writes down the words you settle on. It draws nothing."
+        },
+        {
+          "q": "Does it choose colours or layout?",
+          "a": "No. The skill has nothing about looks. It produces questions and files of text, and the drawing is done by whoever builds from the answers."
+        },
+        {
+          "q": "What does it need to work?",
+          "a": "Two other skills installed beside it, grilling and domain-modeling, and a folder where files may be written. Without the two, it asks every question at once with no recommendations."
+        },
+        {
+          "q": "Why might no files appear?",
+          "a": "Either nothing in the session qualified, since a glossary term needs to resolve and a decision record needs three conditions, or something failed in another layer of the setup. The skill's own documentation lists both."
+        },
+        {
+          "q": "Who answered the questions on our preview page?",
+          "a": "The lead agent of this project, for its owner, from the owner's words on record. The page says so and keeps both rounds open to read."
+        }
+      ],
+      "bid": "o10pj"
     }
   ]
 }

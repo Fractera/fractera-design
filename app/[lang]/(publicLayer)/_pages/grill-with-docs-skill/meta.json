@@ -1,7 +1,9 @@
 {
-  "order": 129,
-  "noindex": true,
-  "ogImage": "/og-default.png",
+  "order": 130,
+  "words": "hand",
+  "ogImage": "/grill-with-docs/og.png",
+  "heroImage": "/grill-with-docs/desktop.png",
+  "heroAlt": "The first screen of the Grill With Docs design preview",
   "sourceCode": {
     "id": "mattpocock/skills@grill-with-docs",
     "codeRepository": "https://github.com/mattpocock/skills",
