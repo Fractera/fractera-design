@@ -1,0 +1,26 @@
+{
+  "id": "anthropics/skills@canvas-design",
+  "slug": "canvas-design",
+  "skill": "canvas-design",
+  "source": "anthropics/skills",
+  "licence": "Apache-2.0",
+  "made": "2026-12-14",
+  "by": "design.fractera.ai",
+  "fingerprint": {
+    "hero": "the skill's own canvas is the first screen: the whole drawing hangs on a wall of its own ground colour, and under it a museum wall label — «Fig. 1 · Quiet Tending» kicker, the headline in Italiana, the line, two buttons, the four facts with drawn marks between them — beside the living scene, one hour of 60 marks with one open ring",
+    "fonts": "Italiana (headlines, numerals) + Jura 300/500 (text, clinical labels) — both from the skill's canvas-fonts; on the canvas drawn as outlines",
+    "palette": "fired-clay ground #6E2B1F (canvas and page alike), bone strokes #EEE2CB, still dots #B07E68, clinical labels #D9BFA8, one cool celadon #9ED8C3 only on open rings and the buttons",
+    "visual": "a drawing from an imaginary discipline: one day as 1,440 marks, 24 rows of 60 — still dots, bone strokes kept while you slept, a few celadon open rings that wait for a yes; hour numerals at the left, quarter brackets i–iv at the right, the large numeral 1440 and a legend drawn with the marks; the skill's philosophy «Quiet Tending» linked as philosophy.md, the full PNG and the code that drew it; every section stands on its own crop of the same canvas (the night passages, the sparse day, one ring close, the legend, the quarters, the foot); FAQ markers are rings that fill when opened; the last section ends the day's last row in a ring that is the button"
+  },
+  "tone": [
+    "#6e2b1f",
+    "#9ed8c3"
+  ],
+  "line": {
+    "en": "It writes a design philosophy first, then draws one work of art by code: a PNG or a PDF.",
+    "ru": "Сначала пишет философию дизайна, потом рисует кодом одну работу: PNG или PDF."
+  },
+  "views": [
+    ""
+  ]
+}
