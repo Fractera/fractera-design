@@ -44,6 +44,19 @@ const entry = {
 if (at >= 0) index.previews[at] = { ...index.previews[at], ...entry }; else index.previews.push(entry)
 writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n')
 
+// 2a. The skill page's title has the form of every skill page: «<Name> — design skill by <owner>». The band takes the name before « — »;
+// a colon (or any other form) makes the band say «the Canvas Design: design skill by anthropics skill» (step 3-19, the core's look).
+const titleOk = () => {
+  const sp = JSON.parse(readFileSync(indexPath, 'utf8')).previews.find((e) => e.id === p.id)?.skillPage
+  if (!sp) return true
+  const f = join(ROOT, 'app', '[lang]', '(publicLayer)', '_pages', sp.replace(/\/+$/, '').split('/').pop(), 'en.json')
+  const title = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).title : null
+  if (title == null || title.includes(' — design skill by ')) return true
+  console.error(`===PREVIEW_NOT_FINISHED=== ${slug}: the title of ${sp} is «${title}» — it must read «<Name> — design skill by <owner>» (the band takes the name before « — »)`)
+  return false
+}
+if (!titleOk()) process.exit(1)
+
 // 3. The sync and the guards.
 const run = (script, ...args) => {
   const r = spawnSync(process.execPath, [join(ROOT, 'scripts', script), ...args], { cwd: ROOT, encoding: 'utf8' })
@@ -53,6 +66,7 @@ const run = (script, ...args) => {
   return r.status === 0
 }
 const synced = run('skills-sync.mjs')
+if (!titleOk()) process.exit(1)
 // Step 3-15: the band of the three buttons, again — now the skill page exists, the band names the skill by its title.
 const band = run('preview-cta.mjs', slug)
 const guard = run('check-preview.mjs', slug)

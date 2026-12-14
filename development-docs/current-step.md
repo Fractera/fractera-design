@@ -1,3 +1,5 @@
+**3-19 title form — MENDED** 2026-12-14 (the core's task, texts pass): the Canvas Design skill page title now «Canvas Design — design skill by anthropics» (a colon made the band say «the Canvas Design: design skill by anthropics skill»); band refreshed by preview:cta, it reads «…with the Canvas Design skill in the Fractera design studio»; `preview:finish` refuses a skill page title without « — design skill by » (before the sync and after it; spoiled with a colon → refused, exit 1; restored → 6 of 6). No deploy.
+
 # Current step
 
 **3-19 round 3, the core's mechanical edit — HANDED** 2026-12-14: the core's own band cuts taken as given (round 2's order was wrong: the whole-wedge search left small fragments floating on clay): band-rim 960 4076 2880 720 and its phone 1500 3890 1800 900, band-ring 3670 2698.5 620 129 and its phone 3918 2698.5 335 129; band-day and its figure gone; both bands edge to edge, 4/1 and 620/129, up to 760 px the phone's files at 2/1 and 335/129.
