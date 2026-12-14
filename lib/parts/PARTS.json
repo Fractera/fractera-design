@@ -589,6 +589,7 @@
         "components/block-highlight/block-highlight.client.tsx",
         "components/catalog/skill-catalog-list.client.tsx",
         "components/content-page/showcase-add-skill.server.tsx",
+        "components/content-page/showcase-copy-line.client.tsx",
         "components/content-page/showcase-cta.server.tsx",
         "components/dev/viewport-badge.client.tsx",
         "components/favorites/star-toggle.client.tsx",

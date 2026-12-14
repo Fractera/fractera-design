@@ -4,6 +4,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { H2, H3, P } from '@/components/ui/typography'
 import { cn } from '@/lib/utils'
 import { addSkillWords } from '@/lib/showcase/cta'
+import { ShowcaseCopyLine } from './showcase-copy-line.client'
 
 // The look is the home's section (.skadd of the package's home.css), the same on the home and on every skill page: a night-blue card with a
 // green and a red glow, the red Telegram button, four numbered steps. Its colours are the home's, not this element's tokens. Phones: one
@@ -50,9 +51,12 @@ export function ShowcaseAddSkill({ lang }: { lang: string }) {
               <H3 className="mt-0.5 mb-1 text-[1.125rem] leading-[1.3] font-semibold text-white md:text-[1.125rem]">{title}</H3>
               <P className="m-0 text-[0.9688rem] leading-[1.5] text-white/75 md:text-[0.9688rem]">{text}</P>
               {i === 0 && link && (
-                <code className="mt-2.5 block rounded-[10px] bg-[rgb(6_9_25/0.6)] px-3 py-2.5 font-mono text-[0.875rem] leading-[1.4] break-words text-[#bbf7d0] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] max-[44rem]:text-[0.7813rem]">
-                  {name}]<wbr />({link}
-                </code>
+                <div className="mt-2.5 flex items-stretch gap-2" data-block="q3c27">
+                  <code className="block min-w-0 flex-1 rounded-[10px] bg-[rgb(6_9_25/0.6)] px-3 py-2.5 font-mono text-[0.875rem] leading-[1.4] break-words text-[#bbf7d0] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] max-[44rem]:text-[0.7813rem]">
+                    {name}]<wbr />({link}
+                  </code>
+                  <ShowcaseCopyLine text={w.code} label={w.copy} done={w.copied} />
+                </div>
               )}
             </div>
           </li>

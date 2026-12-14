@@ -142,7 +142,7 @@ export function HomeIsland({ searchSrc }: { searchSrc?: string }) {
         for (const s of sel.querySelectorAll<HTMLElement>('button')) s.setAttribute('aria-pressed', String(s.dataset.sort === sort))
         if (flip) {
           const label = (dir === 'old' ? flip.dataset.old : flip.dataset.new) ?? ''
-          const full = flip.querySelector('.lf'), short = flip.querySelector('.ls')
+          const full = flip.querySelector('.sfull'), short = flip.querySelector('.sshort')
           if (full) full.textContent = label
           if (short) short.textContent = (dir === 'old' ? flip.dataset.oldS : flip.dataset.newS) ?? ''
           flip.setAttribute('aria-label', label)
@@ -157,6 +157,8 @@ export function HomeIsland({ searchSrc }: { searchSrc?: string }) {
         if (next === 'added' && sort === 'added') dir = dir === 'old' ? 'new' : 'old'
         sort = next
         paint()
+        // A new order starts on page 1 (Roma 774): replace() moves :target without a history step (pushState would not move it).
+        if (/^#sk-p([2-9]|\d\d)/.test(location.hash)) location.replace('#sk-p1')
       })
       on(grid, 'click', (e) => {
         const x = (e.target as HTMLElement).closest<HTMLElement>('.my')

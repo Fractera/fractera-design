@@ -123,8 +123,9 @@ html:not(.dark) .dp .pgrs{background:#fff}
 
 /* The search by name (Roma 751): left of the sort, above it on a phone; shown only when search.js runs (.srch-on) */
 .dp .tbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:40px 0 26px}
-.dp .tbar .sel{margin:0}
-.dp .srch{display:none;position:relative;flex:1 1 360px;min-width:0}
+.dp .tbar .sel{margin:0;flex:none}
+.dp .tbar .sel button{white-space:nowrap}
+.dp .srch{display:none;position:relative;flex:1 1 280px;min-width:0}
 .dp.srch-on .srch{display:block}
 .dp .srch input{box-sizing:border-box;width:100%;height:54px;margin:0;padding:0 52px 0 54px;border:0;border-radius:99px;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px var(--line);color:var(--hd);font:500 1.0313rem/1 Geologica,sans-serif;outline:none;-webkit-appearance:none;appearance:none}
 .dp .srch input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
@@ -145,9 +146,19 @@ html:not(.dark) .dp .srf i{color:#b3122f}
 .dp .cat.q .pgr{display:none}
 @media (max-width:44rem){.dp .tbar{flex-direction:column;align-items:stretch;margin:26px 0 20px}.dp .srch{flex:none}}
 
-/* The first sort button flips (Roma 758) and must keep the three in one row on a phone: there it says the short word; under 360 px
-   the group takes two rows instead of being cut at the right edge (measured on the live site 2026-12-14: 4 px cut at 390, 50 px at 360) */
-.dp .sel button svg{margin-left:6px;vertical-align:-3px}
-.dp .sel .ls{display:none}
-@media (max-width:44rem){.dp .sel .lf{display:none}.dp .sel .ls{display:inline}.dp .sel button svg{margin-left:4px;width:14px;height:14px}}
+
+/* The first sort button flips (Roma 758) with no icon (Roma 769: it broke the button); the sort stands left of the search (Roma 769).
+   On a phone it says the short word so the three keep one row; under 360 px the group takes two rows. The names .sfull/.sshort are
+   free: .ls is the story's laptop screen (position:absolute;inset:0) — reused here it laid a black box over the library on phones. */
+.dp .sel .sshort{display:none}
+@media (max-width:44rem){.dp .sel .sfull{display:none}.dp .sel .sshort{display:inline}}
 @media (max-width:22.4375rem){.dp .sel{grid-template-columns:1fr 1fr}.dp .sel button:first-child{grid-column:1/-1}}
+/* The README line of step 1 with a copy button (Roma 771); the button shows only when the script runs */
+.dp .cat .skadd .skcode{display:flex;align-items:stretch;gap:8px;margin-top:10px}
+.dp .cat .skadd .skcode code{flex:1;margin:0;min-width:0}
+.dp .cat .skadd .skcopy{display:grid;place-items:center;flex:none;width:42px;border:0;border-radius:10px;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.16);color:#fff;cursor:pointer}
+.dp .cat .skadd .skcopy[hidden]{display:none}
+.dp .cat .skadd .skcopy svg+svg,.dp .cat .skadd .skcopy.done svg:first-child{display:none}
+.dp .cat .skadd .skcopy.done svg+svg{display:block;color:#bbf7d0}
+.dp .cat .skadd .skcopy:focus-visible{outline:3px solid #ffd9a4;outline-offset:2px}
+@media (hover:hover){.dp .cat .skadd .skcopy:hover{background:rgb(255 255 255/.2)}}

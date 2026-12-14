@@ -29,6 +29,8 @@
     "Oldest",
     "Newest"
    ],
+   "copy": "Copy the line",
+   "copied": "Copied",
    "live": "Live page",
    "soon": "Page coming soon",
    "star": "Star",
@@ -422,6 +424,8 @@
     "Старые",
     "Новые"
    ],
+   "copy": "Скопировать строку",
+   "copied": "Скопировано",
    "live": "Живая страница",
    "soon": "Страница скоро",
    "star": "Звезда",

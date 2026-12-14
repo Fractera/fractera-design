@@ -28,7 +28,7 @@ for (const [l, p] of Object.entries(parts)) {
   if (count(p.library, /class="skadd" id="add-skill"/g) !== 1) no(`parts.ts ${l}.library: not one «Add your skill»`)
   if (!p.pager || !/%A%.*%B%.*%N%/.test(p.pager.shown ?? '')) no(`parts.ts ${l}.pager: no caption with %A%, %B%, %N%`)
   // 3-17: the flipping first sort button the island and index.tsx expect — `data-sort="added"` with the full and the short words.
-  if (count(p.library, /data-sort="added"><span class="lf">[^<]+<\/span><span class="ls">[^<]+<\/span><svg/g) !== 1) no(`parts.ts ${l}.library: not one sort button data-sort="added" with span.lf and span.ls`)
+  if (count(p.library, /data-sort="added"><span class="sfull">[^<]+<\/span><span class="sshort">[^<]+<\/span><\/button>/g) !== 1) no(`parts.ts ${l}.library: not one sort button data-sort="added" with span.sfull and span.sshort, no icon`)
 }
 
 const at = process.argv.indexOf('--url')

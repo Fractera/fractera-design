@@ -32,7 +32,7 @@ export function ProjectFooter({ data, surface = {}, bare = false }: { data: Shel
       <div className="px-6 py-6 flex flex-col gap-6">
         {data.footer.length > 0 && (
           <div className="flex flex-col gap-3">
-            <p className="text-xs font-mono font-bold text-muted-foreground uppercase tracking-widest">{words.footerPages}</p>
+            {/* No heading over the links (Roma 772, 2026-12-14): only the links stay. */}
             <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground font-medium">
               {data.footer.map((g) => {
                 const href = shellHref(lang, g.href, `/${lang}/${g.slug}`)

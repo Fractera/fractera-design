@@ -19,7 +19,7 @@ const DATE = '2026-12-12'
 
 /**
  * The first sort button flips (step 3-17; Roma 758, 760; spec from-core/cta/SPEC-3.md, the core's fix of c58d0bb): the package draws it —
- * `data-sort="added"`, span.lf (the full words) and span.ls (the short ones, shown on a phone by its home.css) and the arrow-down-up icon.
+ * `data-sort="added"`, span.sfull (the full words) and span.sshort (the short ones, shown on a phone by its home.css; renamed from .lf/.ls, which collided with the story's .ls overlay — the core's fix of 2026-12-14), no icon.
  * Here it gets both states' words in data-* and its aria-label (the full words of the order shown); the island flips them.
  */
 const attr = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')

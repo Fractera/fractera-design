@@ -44,12 +44,12 @@ export function ctaWords(lang: string): CtaWords {
 /** «Add your skill to the collection» (step 3-16; Roma 745, 752): the home's section, its words the home's own (`home.add`). */
 export const ADD_SKILL_HREF = 'https://t.me/claude_ai_agents_in_telegram?direct'
 
-export type AddSkillWords = { kicker: string; title: string; lead: string; cta: string; note: string; code: string; steps: [string, string][]; href: string }
+export type AddSkillWords = { kicker: string; title: string; lead: string; cta: string; note: string; code: string; copy: string; copied: string; steps: [string, string][]; href: string }
 
 export function addSkillWords(lang: string): AddSkillWords {
   const l: Lang = lang === 'ru' ? 'ru' : 'en'
   const a = (words as unknown as Record<Lang, { home: { add: { k: string; t: string; lead: string; cta: string; note: string; code: string; steps: [string, string][] } } }>)[l].home.add
-  return { kicker: a.k, title: a.t, lead: a.lead.replace('%N%', String(cards(l).length)), cta: a.cta, note: a.note, code: a.code, steps: a.steps, href: ADD_SKILL_HREF }
+  return { kicker: a.k, title: a.t, lead: a.lead.replace('%N%', String(cards(l).length)), cta: a.cta, note: a.note, code: a.code, copy: l === 'ru' ? 'Скопировать строку' : 'Copy the line', copied: l === 'ru' ? 'Скопировано' : 'Copied', steps: a.steps, href: ADD_SKILL_HREF }
 }
 
 /**

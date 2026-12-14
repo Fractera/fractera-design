@@ -41,3 +41,15 @@
   x.addEventListener('click', () => { field.value = ''; run(); field.focus() })
   root.classList.add('srch-on')
 })()
+// The copy button of the README line (Roma 771): shown only when a script runs; the icon turns into a check, the label says «copied».
+;(() => {
+  for (const b of document.querySelectorAll('.skcopy')) {
+    b.hidden = false
+    b.addEventListener('click', async () => {
+      const t = b.dataset.copy, label = b.getAttribute('aria-label')
+      try { await navigator.clipboard.writeText(t) } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove() }
+      b.classList.add('done'); b.setAttribute('aria-label', b.dataset.done); b.title = b.dataset.done
+      setTimeout(() => { b.classList.remove('done'); b.setAttribute('aria-label', label); b.title = label }, 1800)
+    })
+  }
+})()
