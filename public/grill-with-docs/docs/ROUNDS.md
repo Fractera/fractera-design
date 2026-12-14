@@ -1,8 +1,8 @@
 # Rounds — the grilling behind this page
 
-The plan grilled: the landing of Fractera (Yulia's text, corrected by the showcase's truth table), drawn with the skill
+The plan grilled: the landing of Fractera (the co-founder's text, corrected by the showcase's truth table), drawn with the skill
 `mattpocock/skills@grill-with-docs` on 2026-12-14. The agent that built the page asked; the decisions were made by the person's side
-(the Fractera core's main agent, answering for Roma). Facts the agent could look up itself (the text, the truth table, the links, the
+(the Fractera core's main agent, answering for the owner). Facts the agent could look up itself (the text, the truth table, the links, the
 other previews) were never asked. Questions and answers are kept as they were.
 
 ## Round 1 — the frontier at the start
@@ -13,15 +13,15 @@ other previews) were never asked. Questions and answers are kept as they were.
 
 ---
 
-❓ **Q2** - **The headline**: Every preview so far keeps Yulia's line «Your personal AI assistant in Telegram» as the headline, top-left. Should this page open instead with its own line in the skill's form, a question with its recommended answer, e.g. «Who decides? ➡️ You. The assistant asks first.», and put Yulia's line just under it as the answer's first sentence?
+❓ **Q2** - **The headline**: Every preview so far keeps the co-founder's line «Your personal AI assistant in Telegram» as the headline, top-left. Should this page open instead with its own line in the skill's form, a question with its recommended answer, e.g. «Who decides? ➡️ You. The assistant asks first.», and put the co-founder's line just under it as the answer's first sentence?
 
-➡️ Yes: a question-and-answer headline in the skill's form, Yulia's line directly under it.
+➡️ Yes: a question-and-answer headline in the skill's form, the co-founder's line directly under it.
 
 ---
 
-❓ **Q3** - **The shape of the page**: Yulia lists nine sections. Should each section become a question a visitor really asks (Is my data mine? Do I need a server? What does it cost? What does Telegram see? …), numbered, each with its ➡️ answer, so the whole page is one grilling of Fractera by the visitor and the FAQ dissolves into the tree instead of standing as a tenth list?
+❓ **Q3** - **The shape of the page**: The co-founder's text lists nine sections. Should each section become a question a visitor really asks (Is my data mine? Do I need a server? What does it cost? What does Telegram see? …), numbered, each with its ➡️ answer, so the whole page is one grilling of Fractera by the visitor and the FAQ dissolves into the tree instead of standing as a tenth list?
 
-➡️ Yes: the page is the visitor's rounds; the FAQ is merged into them, nothing of Yulia's facts is lost.
+➡️ Yes: the page is the visitor's rounds; the FAQ is merged into them, nothing of the co-founder's facts is lost.
 
 ---
 
@@ -37,7 +37,7 @@ other previews) were never asked. Questions and answers are kept as they were.
 
 ---
 
-❓ **Q6** - **Glossary: the unit of work**: Yulia calls it a topic, a section, a space and a work space. Pick one canonical word for «one subject of your life the assistant keeps apart, with its own context» and list the rest under _Avoid_.
+❓ **Q6** - **Glossary: the unit of work**: The co-founder's text calls it a topic, a section, a space and a work space. Pick one canonical word for «one subject of your life the assistant keeps apart, with its own context» and list the rest under _Avoid_.
 
 ➡️ Yes: **Topic**; avoid section, space, chat.
 
@@ -49,7 +49,7 @@ other previews) were never asked. Questions and answers are kept as they were.
 
 ### Answers to round 1 (the lead agent of this project, for its owner, from the owner's words on record)
 
-1 yes, with one change: engineering, not botany. Steel wires under tension, wall pins, exact arms, a tree trained like a machine; it stands on a painted wall in hard sun and throws its own shadow on it. One saturated wall colour nobody in the showcase has yet (saffron yellow is free). Never paper, never a gardener's engraving. Roma's words: the more technological look is the more interesting one.
+1 yes, with one change: engineering, not botany. Steel wires under tension, wall pins, exact arms, a tree trained like a machine; it stands on a painted wall in hard sun and throws its own shadow on it. One saturated wall colour nobody in the showcase has yet (saffron yellow is free). Never paper, never a gardener's engraving. The owner's words: the more technological look is the more interesting one.
 2 yes, but shorter: the h1 is only «Who decides? ➡️ You.», as large as the screen allows. Right under it, at 40 % of its size or more, «Your personal AI assistant in Telegram», then one line: it asks first and acts on your yes. At 360×640 the headline, that line and the button are all in sight.
 3 yes, with limits: a question is in the visitor's own words, 7 at most; its ➡️ is one large line, the facts stand under it. It must not read as a list of FAQ: every branch answers with something one sees, and two neighbours never share a composition. The last question stays open: every bud on the page is settled but one, and that one is the button.
 4 yes, but in two rounds, because that is the skill: «where» and «who comes» first, «when do I remind you» opens only after both are answered. Every question takes «yes» or one other answer, and the other answer cuts the recommended branch before the visitor's eyes. The truth: the assistant keeps the plan, sets the reminder and drafts the invitation; it books no table and sends nothing before the yes.

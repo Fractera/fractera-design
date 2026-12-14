@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- Grill With Docs (mattpocock/skills): the skill draws nothing. It grilled the plan of this landing in two rounds (docs/ROUNDS.md),
-     settled four words (docs/GLOSSARY.md) and wrote no ADR. The look below is the builder's, drawn from those answers: an espalier
-     trained on a saffron wall, steel wires, wall pins, a hard sun. Each section is a settled question; the last button is the one bud. -->
+     settled four words (docs/GLOSSARY.md) and wrote no ADR. The look below is the builder's, drawn from those answers: a machined
+     espalier trained on a saffron wall, stamped leaves in mirrored pairs, steel wires, one hard sun. Each section is a settled
+     question on its own arm; the last button is the one bud left. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,156 +20,204 @@
 @font-face{font-family:"Unbounded fb";src:local("Arial Black"),local("Arial Bold"),local("Arial");size-adjust:112%}
 
 :root{
+  --lh-wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='40'%3E%3Cg transform='translate(4 20) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%2318202B'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%2334435A'/%3E%3C/g%3E%3Cg transform='translate(4 20) rotate(45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%2334435A'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%2318202B'/%3E%3C/g%3E%3C/svg%3E");
+  --lv-wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='34'%3E%3Cg transform='translate(20 30) rotate(-135)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%2318202B'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%2334435A'/%3E%3C/g%3E%3Cg transform='translate(20 30) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%2334435A'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%2318202B'/%3E%3C/g%3E%3C/svg%3E");
+  --lh-gate:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='40'%3E%3Cg transform='translate(4 20) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23F2B01E'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23C98F10'/%3E%3C/g%3E%3Cg transform='translate(4 20) rotate(45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23C98F10'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23F2B01E'/%3E%3C/g%3E%3C/svg%3E");
+  --lv-gate:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='34'%3E%3Cg transform='translate(20 30) rotate(-135)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23F2B01E'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23C98F10'/%3E%3C/g%3E%3Cg transform='translate(20 30) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23C98F10'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23F2B01E'/%3E%3C/g%3E%3C/svg%3E");
+  --lh-shw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='40'%3E%3Cg transform='translate(4 20) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23B9800A'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23B9800A'/%3E%3C/g%3E%3Cg transform='translate(4 20) rotate(45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23B9800A'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23B9800A'/%3E%3C/g%3E%3C/svg%3E");
+  --lv-shw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='34'%3E%3Cg transform='translate(20 30) rotate(-135)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23B9800A'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23B9800A'/%3E%3C/g%3E%3Cg transform='translate(20 30) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23B9800A'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23B9800A'/%3E%3C/g%3E%3C/svg%3E");
+  --lh-shg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='40'%3E%3Cg transform='translate(4 20) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23070A0F'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23070A0F'/%3E%3C/g%3E%3Cg transform='translate(4 20) rotate(45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23070A0F'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23070A0F'/%3E%3C/g%3E%3C/svg%3E");
+  --lv-shg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='34'%3E%3Cg transform='translate(20 30) rotate(-135)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23070A0F'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23070A0F'/%3E%3C/g%3E%3Cg transform='translate(20 30) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%23070A0F'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%23070A0F'/%3E%3C/g%3E%3C/svg%3E");
+  --leaf1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg transform='translate(2 20) rotate(-45)'%3E%3Cpath d='M0 0C5-8 15-8 26 0Z' fill='%2318202B'/%3E%3Cpath d='M0 0C5 8 15 8 26 0Z' fill='%2334435A'/%3E%3C/g%3E%3C/svg%3E");
   --wall:#F2B01E;--steel:#18202B;--shade:#B9800A;--red:#D42E14;--cut:#E9EEF2;
   --ink:var(--steel);--bg:var(--wall);--shc:var(--shade);--hl:rgba(255,255,255,.34);
-  --tx:clamp(22px,6.5vw,124px);--tw:18px;--cx:calc(var(--tx) + var(--tw) + 64px);--pr:clamp(20px,5vw,96px);--ay:76px;
+  --lh:var(--lh-wall);--lv:var(--lv-wall);--lhs:var(--lh-shw);--lvs:var(--lv-shw);
+  --tx:clamp(22px,6.5vw,124px);--tw:18px;--gap:96px;--cx:calc(var(--tx) + var(--tw) + var(--gap));--pr:clamp(20px,5vw,96px);--ay:96px;
+  --to:calc(var(--tx) + var(--tw) - var(--cx));
   --pitch:clamp(150px,21vw,320px);
   --d:Unbounded,"Unbounded fb",Arial Black,sans-serif;--t:Schibsted,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{background:var(--wall);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--wall);color:var(--steel);font:400 18px/1.5 var(--t)}
-main{overflow-x:clip}
+main{overflow-x:clip;--sx:9px;--sy:8px}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 img{max-width:100%;height:auto;display:block}
+h1,h2,h3,.ans,.sub,.big,.kick,.honest{text-wrap:balance}
+p,li,td{text-wrap:pretty}
 
-/* ── the wall, the tree and its hard shadow ─────────────────────────────── */
+/* ── the wall and the tree: one hard sun for the whole page (--sx, --sy on main) ─────────────── */
 .sec{position:relative;padding:calc(var(--ay) - 14px) var(--pr) clamp(84px,9vw,150px) var(--cx)}
-.gate{background:var(--steel);color:var(--wall);--ink:var(--wall);--bg:var(--steel);--shc:#070A0F;--hl:rgba(255,255,255,.45)}
+.gate{background:var(--steel);color:var(--wall);--ink:var(--wall);--bg:var(--steel);--shc:#070A0F;--hl:rgba(255,255,255,.45);
+  --lh:var(--lh-gate);--lv:var(--lv-gate);--lhs:var(--lh-shg);--lvs:var(--lv-shg)}
 .art{position:absolute;inset:0;pointer-events:none}
-.art.sh{--ink:var(--shc);--red:var(--shc);--cut:var(--shc);--hl:transparent;transform:translate(var(--sx,9px),var(--sy,8px))}
+.art.sh{--ink:var(--shc);--red:var(--shc);--hl:transparent;--lh:var(--lhs);--lv:var(--lvs);transform:translate(var(--sx),var(--sy))}
 .art i{position:absolute;display:block}
-.tk{left:var(--tx);width:var(--tw);top:0;bottom:0;
-  background:linear-gradient(90deg,transparent 0 20%,var(--hl) 20% 34%,transparent 34%),var(--ink)}
+.tk{left:var(--tx);width:var(--tw);top:0;bottom:0;background:linear-gradient(90deg,transparent 0 20%,var(--hl) 20% 34%,transparent 34%),var(--ink)}
 .wr{left:0;right:0;top:calc(var(--ay) - 5px);height:10px;opacity:.62;
   background:linear-gradient(var(--ink),var(--ink)) 0 50%/100% 2px no-repeat,
     radial-gradient(circle,var(--ink) 0 3.6px,transparent 4.2px) calc(var(--tx) + var(--pitch)) 50%/var(--pitch) 10px repeat-x}
 .wr.b{top:auto;bottom:46px}
-.arm{left:calc(var(--tx) + var(--tw));width:calc(var(--cx) - var(--tx) - var(--tw) - 30px);top:calc(var(--ay) - 5px);height:10px;
-  border-radius:0 5px 5px 0;background:linear-gradient(180deg,var(--hl) 0 2px,transparent 2px),var(--ink)}
-.arm::before{content:"";position:absolute;left:-3px;top:-5px;width:12px;height:20px;border-radius:2px;background:var(--ink)}
-.arm.l{left:calc(var(--tx) - 58px);width:58px;border-radius:5px 0 0 5px}
-.arm.l::before{display:none}
-.arm.b{top:auto;bottom:41px;width:calc(var(--cx) - var(--tx) - var(--tw) + 40px)}
-.fr{width:24px;height:24px;border-radius:50%;left:calc(var(--cx) - 34px);top:calc(var(--ay) - 12px);
+/* an arm: a stem with stamped leaf pairs at one pitch; it leaves the trunk, turns up through an elbow into a shoot, a fruit on top */
+.arm{left:calc(var(--tx) + var(--tw));top:calc(var(--ay) - 20px);height:40px;width:calc(var(--cx) - var(--tx) - var(--tw) - 48px);
+  background:linear-gradient(transparent 16px,var(--hl) 16px 18px,transparent 18px),linear-gradient(transparent 16px,var(--ink) 16px 24px,transparent 24px),var(--lh) 10px 0/34px 40px repeat-x}
+.arm::before{content:"";position:absolute;left:-3px;top:12px;width:12px;height:16px;border-radius:2px;background:var(--ink)}
+.elb{left:calc(var(--cx) - 48px);top:calc(var(--ay) - 18px);width:22px;height:22px;border:solid var(--ink);border-width:0 8px 8px 0;border-bottom-right-radius:18px}
+.up{left:calc(var(--cx) - 50px);width:40px;height:var(--uh,46px);top:calc(var(--ay) - 18px - var(--uh,46px));
+  background:linear-gradient(90deg,transparent 16px,var(--ink) 16px 24px,transparent 24px),var(--lv) 0 calc(100% - 6px)/40px 34px repeat-y}
+.fr{width:24px;height:24px;border-radius:50%;left:calc(var(--cx) - 42px);top:calc(var(--ay) - 40px - var(--uh,46px));
   background:radial-gradient(circle at 34% 32%,var(--hl) 0 3px,transparent 4px),var(--red)}
-.fr.l{left:calc(var(--tx) - 70px);width:18px;height:18px;top:calc(var(--ay) - 9px)}
-.fr.b{top:auto;bottom:34px;left:calc(var(--cx) + 26px);width:18px;height:18px}
-.tip{left:calc(var(--tx) - 7px);width:calc(var(--tw) + 14px);height:16px;top:calc(var(--ay) - 40px);border-radius:3px;background:var(--ink)}
-.tk.top{top:calc(var(--ay) - 34px)}
+.arm.l{left:calc(var(--tx) - 34px);width:34px;background-position:0 0,0 0,-4px 0}
+.arm.l::before{display:none}
+.elb.l{left:calc(var(--tx) - 56px);border-width:0 0 8px 8px;border-radius:0 0 0 18px}
+.up.l{left:calc(var(--tx) - 72px);--uh:30px}
+.fr.l{left:calc(var(--tx) - 64px);--uh:30px}
+.l{display:none!important}
+.tip{left:calc(var(--tx) - 7px);width:calc(var(--tw) + 14px);height:16px;top:calc(var(--ay) - 46px);border-radius:3px;background:var(--ink)}
+.tk.top{top:calc(var(--ay) - 40px)}
 .tk.end{bottom:118px}
 .foot{left:calc(var(--tx) - 40px);width:calc(var(--tw) + 80px);height:14px;bottom:104px;border-radius:2px;background:var(--ink)}
 .foot.p{left:calc(var(--tx) - 26px);width:calc(var(--tw) + 52px);height:58px;bottom:46px;border-radius:2px 2px 0 0;
   background:repeating-linear-gradient(90deg,transparent 0 10px,var(--hl) 10px 12px),var(--ink)}
+
+/* pieces of the tree that stand among the content: the shadow is the same piece moved by the sun, never a filter */
+.limb{position:absolute;display:block;height:40px;
+  background:linear-gradient(transparent 16px,var(--hl) 16px 18px,transparent 18px),linear-gradient(transparent 16px,var(--ink) 16px 24px,transparent 24px),var(--lh) 10px 0/34px 40px repeat-x}
+.limb::before{content:"";position:absolute;inset:0;z-index:-1;transform:translate(var(--sx),var(--sy));
+  background:linear-gradient(transparent 16px,var(--shc) 16px 24px,transparent 24px),var(--lhs) 10px 0/34px 40px repeat-x}
+.st{position:absolute;display:block;width:40px;height:var(--h,60px);
+  background:linear-gradient(90deg,transparent 16px,var(--ink) 16px 24px,transparent 24px),var(--lv) 0 calc(100% - 22px)/40px 34px repeat-y}
+.st::before{content:"";position:absolute;inset:0;z-index:-1;transform:translate(var(--sx),var(--sy));
+  background:linear-gradient(90deg,transparent 16px,var(--shc) 16px 24px,transparent 24px),var(--lvs) 0 calc(100% - 22px)/40px 34px repeat-y}
+.st::after{content:"";position:absolute;left:8px;top:-22px;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.4) 0 3px,transparent 4px),var(--red);box-shadow:var(--sx) var(--sy) 0 var(--shc)}
 .in{position:relative;z-index:1;max-width:1680px}
 .qn{margin:0 0 clamp(18px,2.4vw,34px);height:28px;line-height:28px;display:flex;align-items:center;gap:10px;font:900 22px/28px var(--d)}
 .qn span{background:var(--bg);padding:0 12px 0 6px;margin-left:-6px}
+/* a row of plates hanging from one arm that leaves the trunk; stacked, each plate gets its own arm */
+.hrow{position:relative;padding-top:0}
+.hrow>.limb.rl{top:0;left:var(--to);right:0}
+.hg{position:relative;padding-top:58px;min-width:0}
+.hg::before{content:"";position:absolute;left:34px;top:22px;width:4px;height:38px;background:var(--steel);box-shadow:var(--sx) var(--sy) 0 var(--shc)}
+.gate .hg::before{background:var(--wall)}
+.hg>.lk{display:none;top:0;left:var(--to);width:calc(80px - var(--to))}
 
-/* ── type ───────────────────────────────────────────────────────────────── */
+/* ── type ─────────────────────────────────────────────────────────────── */
 h1,h2,h3{font-family:var(--d);font-weight:900;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(28px,4.3vw,72px);line-height:1.04;max-width:20ch}
 h3{font-size:clamp(17px,1.35vw,22px);line-height:1.2}
 .ans{display:flex;gap:.45em;align-items:flex-start;margin:clamp(16px,1.6vw,26px) 0 clamp(28px,3.6vw,56px);
   font:800 clamp(21px,2.3vw,38px)/1.18 var(--t);max-width:34ch}
-.ar{flex:none;width:1.05em;height:.9em;margin-top:.12em}
-.ar path{fill:currentColor}
+svg.ar{flex:none;width:1.05em;height:.9em;margin-top:.12em;fill:currentColor}
 p{margin:0}
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .facts b{font-weight:800}
-.mut{opacity:.84}
 
-/* ── hero ───────────────────────────────────────────────────────────────── */
-.hero{padding-bottom:clamp(64px,7vw,110px)}
+/* ── hero ─────────────────────────────────────────────────────────────── */
+.hero{--S:clamp(34px,7.9vw,168px);padding-bottom:clamp(64px,7vw,110px)}
 .brand{display:flex;align-items:center;gap:10px;font:900 18px/28px var(--d);text-decoration:none}
 .brand img{width:28px;height:28px;border-radius:6px}
-h1{font-size:clamp(34px,7.9vw,168px);line-height:.98;margin-top:clamp(8px,1.6vw,24px)}
+h1{font-size:var(--S);line-height:.98;margin-top:clamp(8px,1.6vw,24px)}
 h1 .l1,h1 .l2{display:block}
 h1 .l2{display:flex;align-items:center;gap:.16em}
-h1 .ar{width:.86em;height:.7em;margin:0}
-.dot{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.4) 0 .04em,transparent .055em),var(--red);
-  color:transparent;overflow:hidden;align-self:flex-end;margin:0 0 .12em .06em;box-shadow:.07em .06em 0 var(--shade)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,4vw,72px);align-items:start;margin-top:clamp(22px,2.6vw,40px)}
+h1 svg.ar{width:.86em;height:.7em;margin:0}
+.you{white-space:nowrap;position:relative}
+.dot{display:inline-block;position:relative;width:.27em;height:.27em;margin-left:.025em;border-radius:50%;vertical-align:baseline;
+  background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.4) 0 .04em,transparent .055em),var(--red);box-shadow:calc(var(--sx)*.8) calc(var(--sy)*.8) 0 var(--shade)}
+.dot::before{content:"";position:absolute;left:.15em;bottom:.17em;width:.24em;height:.24em;background:var(--leaf1) 0 0/100% 100% no-repeat}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(460px,31vw,600px));gap:clamp(28px,4vw,72px);align-items:start;margin-top:calc(var(--S)*.42)}
 .sub{font:850 clamp(18px,3.18vw,68px)/1.06 var(--t);letter-spacing:-.015em;max-width:19ch}
 .lead{margin-top:clamp(12px,1.4vw,22px);font-size:clamp(16px,1.35vw,22px);max-width:36ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,2vw,30px)}
 .btn,.btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:4px;font:800 18px/1 var(--t);text-decoration:none}
-.btn{background:var(--red);color:#fff;box-shadow:5px 5px 0 var(--steel)}
+.btn{background:var(--red);color:#fff;box-shadow:calc(var(--sx)*.6) calc(var(--sy)*.6) 0 var(--steel)}
 .btn2{border:2.5px solid var(--steel);color:var(--steel)}
-.btn:focus-visible,.btn2:focus-visible,.bud:focus-visible,.trail a:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .chips{list-style:none;padding:0;margin:clamp(18px,2vw,28px) 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:15px}
 .chips li{display:flex;align-items:center;gap:8px}
 .chips li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--steel)}
+/* the arm under «You.»: from the trunk across the screen to the plate's right edge; shoots stand on it */
+.harm{position:absolute;left:var(--to);right:0;top:calc(var(--S)*-.24 - 20px);height:40px;pointer-events:none}
+.harm>.limb{inset:0}
+.harm .hs{position:absolute;left:calc(-1*var(--to));right:0;bottom:20px;height:0}
+.hs .st{bottom:0;margin-left:-20px}
+.hang{position:relative;padding-top:30px}
+.hang .sp{position:absolute;top:calc(var(--S)*-.24 + 4px);height:calc(var(--S)*.24 + 26px);width:4px;background:var(--steel);box-shadow:var(--sx) var(--sy) 0 var(--shc)}
+.hang .sp.a{left:16%}.hang .sp.b{right:16%}
+.parm{display:none}
 
-/* ── the living scene: one round, then the next ──────────────────────────── */
-.scene{position:relative;background:var(--steel);color:#F4F1E8;border-radius:6px;padding:26px 24px 22px;box-shadow:12px 11px 0 var(--shade)}
+/* ── the living scene: one round, then the next; the plate never changes height ─────────────── */
+.scene{position:relative;background:var(--steel);color:#F4F1E8;border-radius:6px;padding:26px 24px 22px;box-shadow:calc(var(--sx)*1.3) calc(var(--sy)*1.3) 0 var(--shade)}
 .scene .bolt{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--wall);opacity:.75}
 .bolt.a{left:10px;top:10px}.bolt.b{right:10px;top:10px}.bolt.c{left:10px;bottom:10px}.bolt.d{right:10px;bottom:10px}
 .tp{font:900 13px/1 var(--d);color:var(--wall);letter-spacing:.02em}
-.vn{display:flex;gap:10px;align-items:center;margin:12px 0 16px;padding:10px 12px;background:#232D3B;border-radius:4px;font-size:16px}
-.vn svg{flex:none;width:20px;height:20px}
-.vn svg path{fill:var(--wall)}
-.rd{font:900 12px/1.2 var(--d);color:var(--wall);margin:4px 0 10px;opacity:.9}
-.sq{border:0;margin:0 0 14px;padding:0 0 0 34px;position:relative;min-width:0}
-.sq legend{padding:0;font:900 15px/1.3 var(--d);color:#fff}
-.tw{position:absolute;left:0;top:4px;width:26px;height:100%}
-.tw i{position:absolute;display:block}
-.tw .st{left:6px;top:0;bottom:6px;width:3px;background:var(--wall);opacity:.7}
-.tw .bd{left:1px;top:4px;width:13px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:2.5px solid var(--wall);background:#18202B}
-.tw .cx{display:none;left:-2px;top:9px;width:20px;height:3px;background:var(--cut);transform:rotate(-38deg)}
-.rec,.alt{display:flex;gap:8px;margin:6px 0 10px;font-size:16px;line-height:1.35}
-.rec .ar,.alt .ar{width:16px;height:14px;margin-top:3px;color:var(--wall)}
+.vn{display:flex;gap:10px;align-items:center;margin:12px 0 14px;padding:10px 12px;background:#232D3B;border-radius:4px;font-size:16px}
+.vn svg{flex:none;width:20px;height:20px;fill:var(--wall)}
+.qa{min-height:350px}
+.rd{font:900 12px/1.2 var(--d);color:var(--wall);margin:4px 0 8px;opacity:.9}
+.sq{position:relative;margin:0 0 12px}
+.sq>input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.qt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:32px}
+.qt b{font:900 15px/1.3 var(--d);color:#fff}
+.bdg{flex:none;width:14px;height:17px;border-radius:50%/60% 60% 40% 40%;border:2.5px solid var(--wall)}
+.res{display:none;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
+.res s{opacity:.6;text-decoration-thickness:2px}
+.res .cs{display:inline-block;width:18px;height:7px;background:var(--cut);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);margin-right:4px}
+.res .an,.res .cn{display:none}
+.res label{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border:1.5px solid rgba(242,176,30,.7);border-radius:4px;color:var(--wall);font:700 14px/1 var(--t);cursor:pointer}
+.rec{display:flex;gap:8px;margin:4px 0 10px 24px;font-size:16px;line-height:1.35}
+.rec svg.ar{width:16px;height:14px;margin-top:3px;color:var(--wall)}
 .rec small{display:block;font-size:13px;opacity:.75}
-.alt{display:none}
-.ch{display:flex;flex-wrap:wrap;gap:8px}
-.ch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.ch label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;font:800 16px/1 var(--t);cursor:pointer;
-  border:2px solid rgba(242,176,30,.8);color:var(--wall)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-left:24px}
+.ch label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;font:800 16px/1 var(--t);cursor:pointer;border:2px solid rgba(242,176,30,.8);color:var(--wall)}
 .ch label.y{background:var(--red);border-color:var(--red);color:#fff}
-.ch input:focus-visible+label{outline:3px solid #fff;outline-offset:2px}
-.ch input:checked+label{box-shadow:inset 0 0 0 3px #fff}
-.sq:has(input:checked) .ch{opacity:.55}
-.sq:has(.iy:checked) .bd{border-color:var(--red);background:var(--red);border-radius:50%;width:15px;height:15px}
-.sq:has(.in2:checked) .cx{display:block}
-.sq:has(.in2:checked) .bd{opacity:.35}
-.sq:has(.in2:checked) .rec{opacity:.5;text-decoration:line-through;text-decoration-thickness:2px}
-.sq:has(.in2:checked) .alt{display:flex}
-.r2,.done{display:none}
+.sq>input:focus-visible~.op .ch label,.sq>input:focus-visible~.qt .res label{outline:2px solid #fff;outline-offset:2px}
+.sq:has(input:checked) .op{display:none}
+.sq:has(input:checked) .res{display:inline-flex}
+.sq:has(input:checked) .bdg{border-color:var(--red);background:var(--red);border-radius:50%;width:15px;height:15px}
+.sq:has(.in2:checked) .ay,.sq:has(.in2:checked) .cy{display:none}
+.sq:has(.in2:checked) .an,.sq:has(.in2:checked) .cn{display:inline-flex;align-items:center}
+.r2{display:none}
 .scene:has(.s1 input:checked):has(.s2 input:checked) .r2{display:block}
-.scene:has(.s3 input:checked) .done{display:block}
-@supports not selector(:has(*)){.r2,.done{display:block}}
-.done{border-top:2px solid rgba(242,176,30,.5);padding-top:12px;font-size:15px}
+.scene:has(.s1 input:checked):has(.s2 input:checked) .r2c{display:none}
+.r2c{display:flex;align-items:center;gap:10px;min-height:32px;font:900 14px/1.3 var(--d);color:rgba(244,241,232,.7)}
+.r2c i{width:14px;height:17px;border-radius:50%/60% 60% 40% 40%;border:2.5px dashed rgba(242,176,30,.6)}
+.done{display:none;border-top:2px solid rgba(242,176,30,.5);padding-top:12px;font-size:15px}
 .done b{color:var(--wall)}
 .done .n2,.done .w2{display:none}
+.scene:has(.s3 input:checked) .done{display:block}
+.scene:has(.s3 input:checked) .rd{display:none}
 .scene:has(#s2n:checked) .done .n1{display:none}.scene:has(#s2n:checked) .done .n2{display:inline}
 .scene:has(#s3n:checked) .done .w1{display:none}.scene:has(#s3n:checked) .done .w2{display:inline}
 .rule{margin-top:8px;font-size:13px;opacity:.8}
+@supports not selector(:has(*)){.r2,.done{display:block}.r2c{display:none}}
 
-/* ── 01 data: a house in steel and the two wires out of it ─────────────────── */
+/* ── 01 data: a house in steel and the two wires out of it ──────────────── */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:start}
-.house{position:relative;border:6px solid var(--steel);border-radius:4px;padding:22px 22px 18px;background:rgba(24,32,43,.06);box-shadow:9px 8px 0 var(--shade)}
+.house{position:relative;border:6px solid var(--steel);border-radius:4px;padding:22px 22px 18px;background:rgba(24,32,43,.06);box-shadow:var(--sx) var(--sy) 0 var(--shade)}
 .house .hd{font:900 clamp(16px,1.4vw,22px)/1.2 var(--d)}
 .house ul{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .house li{background:var(--steel);color:var(--wall);padding:12px 10px;border-radius:3px;font-weight:800;font-size:15px;line-height:1.25}
 .house li span{display:block;color:#F4F1E8;font-weight:500;font-size:13px;margin-top:4px}
-.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:0}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .out div{position:relative;padding:44px 0 0;font-size:16px;line-height:1.35}
 .out div::before{content:"";position:absolute;left:18px;top:0;width:3px;height:36px;background:var(--steel)}
 .out div::after{content:"";position:absolute;left:13px;top:28px;width:13px;height:13px;border-radius:50%;background:var(--steel)}
 .out b{display:block;font:900 15px/1.3 var(--d)}
 
-/* ── 02 the gate: six jobs on a candelabra ─────────────────────────────────── */
-.cand{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(10px,1.4vw,24px);
-  border-bottom:10px solid var(--wall);position:relative}
-.cand li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.cand p{font:800 clamp(15px,1.2vw,20px)/1.25 var(--t);min-height:5.2em;display:flex;align-items:flex-end;padding:0 4px 14px}
-.cand .f{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.45) 0 3px,transparent 4px),var(--red);box-shadow:5px 4px 0 #070A0F}
-.cand .s{width:10px;height:clamp(70px,7vw,120px);background:var(--wall);box-shadow:5px 0 0 #070A0F}
+/* ── 02 the gate: six jobs on two tiers, labels riding on the shoots ───────── */
+.cand{list-style:none;margin:0;padding:0 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px clamp(10px,2vw,32px);container-type:inline-size}
+.cand li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;min-width:0;padding-bottom:20px}
+.cand p{font:800 clamp(15px,1.25vw,21px)/1.25 var(--t);padding:0 4px 34px;max-width:18ch}
+.cand .st{position:relative;flex:none}
+.cand li>.limb{display:none;left:var(--to);bottom:0;width:calc(100cqw - var(--to))}
+.cand li:nth-child(3n+1)>.limb{display:block}
 .note{margin-top:22px;font-size:15px;opacity:.85;max-width:60ch}
 
-/* ── 03 rhythm: the mini app in a bracket ──────────────────────────────── */
+/* ── 03 rhythm: the mini app in a bracket ─────────────────────────────── */
 .rhy{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:start}
-.bracket{position:relative;padding:14px;border:8px solid var(--steel);border-radius:28px;background:var(--steel);box-shadow:12px 10px 0 var(--shade);max-width:300px}
+.bracket{position:relative;padding:14px;border:8px solid var(--steel);border-radius:28px;background:var(--steel);box-shadow:calc(var(--sx)*1.3) calc(var(--sy)*1.3) 0 var(--shade);max-width:300px}
 .bracket img{border-radius:16px}
 .big{font:900 clamp(22px,2.4vw,40px)/1.12 var(--d);max-width:22ch}
 .flow{margin-top:14px;max-width:52ch}
@@ -177,11 +226,9 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 .g4 b{display:block;font:900 16px/1.25 var(--d);margin-bottom:6px}
 .ben{margin-top:34px;display:grid;gap:14px;padding-top:24px;border-top:3px solid var(--steel);max-width:70ch}
 
-/* ── 04 three plates on one arm ────────────────────────────────────────── */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);position:relative;border-top:10px solid var(--steel)}
-.steps li{position:relative;padding-top:46px;min-width:0}
-.steps li::before{content:"";position:absolute;left:28px;top:0;width:3px;height:30px;background:var(--steel)}
-.steps .pl{background:var(--steel);color:var(--wall);border-radius:4px;padding:18px 20px 22px;box-shadow:8px 7px 0 var(--shade);height:100%}
+/* ── 04 three plates hanging from one arm ─────────────────────────────── */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px)}
+.steps .pl{background:var(--steel);color:var(--wall);border-radius:4px;padding:18px 20px 22px;box-shadow:var(--sx) var(--sy) 0 var(--shade);height:100%}
 .steps .num{font:900 clamp(64px,7vw,128px)/.9 var(--d)}
 .steps h3{margin-top:12px;color:#fff}
 .steps p{margin-top:8px;color:#F4F1E8;font-size:16px}
@@ -189,7 +236,7 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 .req b{display:block;font:900 15px/1.3 var(--d);margin-bottom:6px}
 .req p{font-size:16px}
 
-/* ── 05 the gate: the comparison stays a table ─────────────────────────── */
+/* ── 05 the gate: the comparison stays a table ────────────────────────── */
 .tbl{width:100%;max-width:1100px;border-collapse:collapse;table-layout:fixed}
 .tbl th,.tbl td{text-align:left;vertical-align:top;padding:16px 12px 16px 0;border-bottom:2px solid rgba(242,176,30,.35);overflow-wrap:break-word}
 .tbl thead th{font:900 clamp(14px,1.3vw,20px)/1.2 var(--d);border-bottom:4px solid var(--wall)}
@@ -197,27 +244,31 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 .tbl td{font-size:17px;line-height:1.3}
 .tbl td .m{display:inline-block;vertical-align:-3px;margin-right:10px}
 .m.f{width:16px;height:16px;border-radius:50%;background:var(--red)}
-.m.c{width:20px;height:8px;background:var(--wall);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);position:relative}
+.m.c{width:20px;height:8px;background:var(--wall);clip-path:polygon(0 0,100% 0,72% 100%,0 100%)}
 .tbl td.o{color:#F4F1E8}
 .key{margin-top:18px;font-size:15px;opacity:.85;display:flex;flex-wrap:wrap;gap:8px 22px}
 .key span{display:inline-flex;align-items:center;gap:8px}
 
-/* ── 06 the price tag ────────────────────────────────────────────────── */
-.price{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:start}
-.tag{position:relative;margin-top:46px;background:var(--steel);color:var(--wall);border-radius:6px;padding:30px 28px 26px;box-shadow:12px 11px 0 var(--shade)}
-.tag::before,.tag::after{content:"";position:absolute;top:-46px;width:3px;height:46px;background:var(--steel)}
-.tag::before{left:22%}.tag::after{right:22%}
-.tag .z{font:900 clamp(60px,7vw,120px)/.9 var(--d)}
-.tag p{color:#F4F1E8;margin-top:12px;font-size:16px}
+/* ── 06 the bill: three tags of unequal size on one arm, and the team ─────── */
+.bill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(28px,4vw,72px);align-items:start}
+.tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,.8fr);gap:clamp(14px,2vw,28px);align-items:start}
+.bt{background:var(--steel);color:#F4F1E8;border-radius:6px;padding:22px 20px 22px;box-shadow:var(--sx) var(--sy) 0 var(--shade)}
+.bt b{display:block;font:900 clamp(17px,1.4vw,22px)/1.15 var(--d);color:var(--wall)}
+.bt p{margin-top:10px;font-size:16px}
+.bt.big1{padding:28px 26px 30px}
+.bt.big1 b{font-size:clamp(40px,4.6vw,84px);line-height:.95}
+.bt.big1 p{font:800 clamp(17px,1.4vw,22px)/1.3 var(--t)}
+.bt.sm{padding:16px 16px 18px}
+.team{padding-top:58px}
+.team .ans{font-size:clamp(19px,1.7vw,26px);margin:12px 0 0}
 
-/* ── the paper trail ─────────────────────────────────────────────────── */
-.trail .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px);margin-top:8px}
-.file{position:relative;margin-top:40px;border:4px solid var(--steel);border-radius:4px;padding:20px 18px 18px;background:#F7C24A;box-shadow:8px 7px 0 var(--shade);min-width:0}
-.file::before{content:"";position:absolute;left:26px;top:-44px;width:3px;height:40px;background:var(--steel)}
+/* ── the paper trail ──────────────────────────────────────────────────── */
+.files{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
+.file{height:100%;border:4px solid var(--steel);border-radius:4px;padding:20px 18px 18px;background:#F7C24A;box-shadow:var(--sx) var(--sy) 0 var(--shade);min-width:0}
 .file .fn{font:900 clamp(15px,1.3vw,20px)/1.2 var(--d);overflow-wrap:anywhere}
-.file a{text-decoration-thickness:3px;text-underline-offset:4px}
-.file p{margin-top:10px;font-size:16px}
-.diff{margin-top:clamp(32px,3.6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:4px solid var(--steel);border-radius:4px;max-width:1200px}
+.file a{display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:3px;text-underline-offset:4px}
+.file p{margin-top:6px;font-size:16px}
+.diff{margin-top:clamp(32px,3.6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:4px solid var(--steel);border-radius:4px;max-width:1200px}
 .diff>div{padding:20px 20px 22px;min-width:0}
 .diff .q{grid-column:1/-1;background:var(--steel);color:var(--wall);font:900 clamp(15px,1.3vw,20px)/1.3 var(--d)}
 .diff .r{border-right:4px solid var(--steel)}
@@ -225,60 +276,90 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 .diff h3{font-size:14px;letter-spacing:.02em}
 .honest{margin-top:clamp(26px,3vw,40px);font:800 clamp(18px,1.6vw,26px)/1.3 var(--t);max-width:50ch}
 
-/* ── the open bud ─────────────────────────────────────────────────────── */
+/* ── the open bud: the whole tree once more, small, and the one decision left ─────────────── */
 .last{padding-bottom:190px}
 .kick{font:900 clamp(18px,1.6vw,26px)/1.2 var(--d);margin-bottom:12px}
-.bud{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 30px 0 22px;margin-top:clamp(24px,3vw,44px);border-radius:32px 6px 6px 32px;
-  background:var(--steel);color:var(--wall);font:800 clamp(19px,1.6vw,24px)/1 var(--t);text-decoration:none;box-shadow:8px 7px 0 var(--shade)}
-.bud i{width:18px;height:22px;border-radius:50%/58% 58% 42% 42%;border:3px solid var(--wall);flex:none}
-.code{display:inline-block;margin:22px 0 0 4px;font-weight:800;text-decoration-thickness:2px;text-underline-offset:4px}
+.mini{margin-top:clamp(30px,4vw,60px)}
+.bud{display:flex;align-items:center;justify-content:space-between;gap:20px;width:50%;min-height:110px;margin-left:auto;padding:18px 26px 18px 34px;border-radius:8px 56px 56px 8px;
+  background:var(--steel);color:var(--wall);font:900 clamp(22px,2.2vw,44px)/1.1 var(--d);text-decoration:none;box-shadow:var(--sx) var(--sy) 0 var(--shade)}
+.bud i{flex:none;width:34px;height:42px;border-radius:50%/60% 60% 40% 40%;border:4px solid var(--wall)}
+.mrow{position:relative;height:230px}
+.mrow>.limb{left:var(--to);right:0;bottom:0}
+.ms{position:absolute;bottom:20px;left:var(--x);width:44px;margin-left:-22px;height:calc(var(--h) + 62px);text-decoration:none;color:var(--steel)}
+.ms .st{bottom:0;left:2px}
+.ms b{position:absolute;top:0;left:0;right:0;text-align:center;font:900 16px/24px var(--d)}
+.ms:hover b{text-decoration:underline}
+.st.b7{bottom:20px;left:calc(100% - 63px);height:calc(100% - 20px)}
+.st.b7::after{left:11px;top:-6px;width:18px;height:22px;border-radius:50%/60% 60% 40% 40%;background:var(--steel);box-shadow:none}
+.code{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-weight:800;text-decoration-thickness:2px;text-underline-offset:4px}
 
 /* ── computer: the sun follows the pointer, only there ───────────────── */
 @media (hover:hover) and (min-width:68.01rem) and (prefers-reduced-motion:no-preference){
-  .art.sh{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .art.sh,.limb::before,.st::before{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .st::after,.hg::before,.sp,.dot,.btn,.scene,.house,.bracket,.steps .pl,.bt,.file,.bud{transition:box-shadow .45s cubic-bezier(.2,.7,.2,1),background-color .18s,color .18s}
   .wr{transition:opacity .25s}
   .live .art:not(.sh) .wr{opacity:1;background-size:100% 3px,var(--pitch) 10px}
-  .bud{transition:background-color .18s,color .18s}
   .bud:hover{background:var(--red);color:#fff}
   .bud:hover i{border-color:#fff;background:#fff;border-radius:50%}
-  .btn:hover{box-shadow:7px 7px 0 var(--steel)}
 }
 
 /* ── layout steps ─────────────────────────────────────────────────────── */
+@media (min-width:1230px){.l{display:block!important}}
+@media (max-width:1279px){.hs .st.tall{--h:calc(var(--S)*.95)!important}}
 @media (max-width:1180px){
-  .cand{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px;border-bottom:0}
-  .cand li{border-bottom:10px solid var(--wall)}
   .req{grid-template-columns:minmax(0,1fr)}
+  .tags{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:900px){
-  .arm.l,.fr.l{display:none}
-  .hgrid,.two,.rhy,.price{grid-template-columns:minmax(0,1fr)}
-  .scene{max-width:520px}
-  .steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:10px solid var(--steel);padding-left:0}
-  .steps li{padding:0 0 0 38px}
-  .steps li+li{margin-top:22px}
-  .steps li::before{left:0;top:30px;width:30px;height:3px}
-  .trail .files{grid-template-columns:minmax(0,1fr)}
+  :root{--gap:72px}
+  .hgrid,.two,.rhy,.bill{grid-template-columns:minmax(0,1fr)}
+  .harm,.hang .sp{display:none}
+  .hang{padding-top:104px}
+  .parm{display:block;position:absolute;top:46px;left:var(--to);right:0;height:40px}
+  .parm>.limb{inset:0}
+  .parm .hs{position:absolute;left:calc(-1*var(--to));right:0;bottom:20px;height:0}
+  .parm .sp{display:block;position:absolute;top:24px;height:34px;width:4px;background:var(--steel);box-shadow:var(--sx) var(--sy) 0 var(--shc)}
+  .parm .sp.a{left:calc(-1*var(--to) + 14%)}.parm .sp.b{right:14%}
+  .scene{max-width:560px}
+  .hrow>.limb.rl{display:none}
+  .hg>.lk{display:block}
+  .steps,.files,.tags{grid-template-columns:minmax(0,1fr)}
+  .bt.big1 b{font-size:clamp(36px,9vw,64px)}
+  .team{padding-top:0}
   .bracket{max-width:260px}
+  .cand{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cand li:nth-child(3n+1)>.limb{display:none}
+  .cand li:nth-child(2n+1)>.limb{display:block}
+  .bud{width:100%}
 }
 @media (max-width:34rem){
-  :root{--tx:12px;--tw:10px;--cx:calc(var(--tx) + var(--tw) + 26px);--pr:16px;--ay:46px;--pitch:120px}
-  .arm.l,.fr.l{display:none}
-  .fr{width:18px;height:18px;left:calc(var(--cx) - 23px);top:calc(var(--ay) - 9px)}
-  .arm{width:calc(var(--cx) - var(--tx) - var(--tw) - 20px);height:8px;top:calc(var(--ay) - 4px)}
-  .fr.b{left:calc(var(--cx) + 12px)}
-  h1{font-size:calc((100vw - 60px)/6.6)}
-  .sub{font-size:max(18px,calc((100vw - 60px)/6.6*.44))}
+  :root{--tx:12px;--tw:10px;--gap:26px;--pr:16px;--ay:50px;--pitch:120px}
+  .hero{--S:calc((100vw - 60px)/6.6)}
+  .elb,.up{display:none}
+  .arm{width:calc(var(--cx) - var(--tx) - var(--tw) - 18px);background-position:0 0,0 0,2px 0}
+  .fr{width:18px;height:18px;left:calc(var(--cx) - 22px);top:calc(var(--ay) - 9px)}
+  .sub{font-size:max(18px,calc(var(--S)*.44))}
   .qn{font-size:18px}
-  .cand{grid-template-columns:repeat(2,minmax(0,1fr))}
   .house ul,.out,.g4,.diff{grid-template-columns:minmax(0,1fr)}
   .diff .r{border-right:0;border-bottom:4px solid var(--steel)}
   .tbl th,.tbl td{padding-right:8px;font-size:15px}
+  .tbl thead th{font:800 15px/1.2 var(--t)}
   .tbl tbody th{width:27%;font-size:14px}
   .tbl td .m{display:block;margin:0 0 6px}
   .scene{padding:22px 16px 18px}
+  .qa{min-height:420px}
+  .rec,.ch{margin-left:0}
+  .ch label{padding:0 12px}
   .btn,.btn2{padding:0 18px}
-  .bud{padding:0 20px 0 16px;font-size:18px;max-width:100%}
+  .cand p{font-size:15px;padding-bottom:30px}
+  .bud{font-size:18px;padding:16px 18px 16px 22px;min-height:96px}
+  .bud i{width:26px;height:32px}
+  .mrow{height:190px}
+  .ms{width:34px;margin-left:-17px}
+  .ms .st{left:-3px}
+  .ms b{font-size:13px}
+  .st.b7{left:calc(100% - 51px)}
+  .ms:nth-of-type(1){--x:7%!important}.ms:nth-of-type(2){--x:20%!important}.ms:nth-of-type(3){--x:33%!important}.ms:nth-of-type(4){--x:46%!important}.ms:nth-of-type(5){--x:59%!important}.ms:nth-of-type(6){--x:72%!important}
   .foot{left:0;width:calc(var(--tw) + 36px)}
   .foot.p{left:0;width:calc(var(--tw) + 26px)}
 }
@@ -286,7 +367,7 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 @media (max-width:68rem),(hover:none){
   *,*::before,*::after{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
-  .art.sh{transform:translate(6px,5px)}
+  main{--sx:6px;--sy:5px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -300,59 +381,75 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 
 <!-- The top of the tree: the trunk starts beside the headline -->
 <section class="sec hero" id="top">
-  <div class="art sh" aria-hidden="true"><i class="tip"></i><i class="tk top"></i><i class="wr"></i><i class="arm"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
-  <div class="art" aria-hidden="true"><i class="tip"></i><i class="tk top"></i><i class="wr"></i><i class="arm"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tip"></i><i class="tk top"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tip"></i><i class="tk top"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
   <div class="in">
     <p class="qn"><span><a class="brand" href="https://github.com/Fractera/web4-node-starter-kit"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" width="28" height="28" alt="" data-eager>Fractera</a></span></p>
-    <h1><span class="l1">Who decides?</span> <span class="l2"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span class="sr">➡️</span>You<span class="dot">.</span></span></h1>
+    <h1><span class="l1">Who decides?</span> <span class="l2"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span class="sr">➡️</span><span class="you">You<span class="sr">.</span><i class="dot" aria-hidden="true"></i></span></span></h1>
     <div class="hgrid">
+      <div class="harm" aria-hidden="true"><i class="limb"></i>
+        <span class="hs"><i class="st" style="left:46%;--h:calc(var(--S)*.55)"></i><i class="st" style="left:53%;--h:calc(var(--S)*.9)"></i><i class="st" style="left:60%;--h:calc(var(--S)*.68)"></i><i class="st" style="left:67%;--h:calc(var(--S)*.98)"></i><i class="st" style="left:74%;--h:calc(var(--S)*.58)"></i><i class="st" style="left:81%;--h:calc(var(--S)*.82)"></i><i class="st tall" style="left:93%;--h:calc(var(--S)*2.14 + clamp(18px,2.4vw,34px) + clamp(8px,1.6vw,24px) - 30px)"></i><i class="st tall" style="left:99%;--h:calc(var(--S)*1.5)"></i></span>
+      </div>
       <div>
         <p class="sub">Your personal AI assistant in Telegram</p>
         <p class="lead">It asks first and acts on your yes. Fractera runs it privately, on your own computer or server.</p>
         <div class="cta"><a class="btn" href="https://t.me/hello_agentic_world">Get Fractera free</a><a class="btn2" href="#q4">See how it works</a></div>
         <ul class="chips"><li><a href="https://github.com/Fractera/web4-node-starter-kit">Open source</a></li><li>Your data stays yours</li><li>Works with your Claude subscription</li><li>Free</li></ul>
       </div>
-      <aside class="scene" aria-label="The assistant plans a dinner in two rounds; you answer">
-        <i class="bolt a"></i><i class="bolt b"></i><i class="bolt c"></i><i class="bolt d"></i>
-        <p class="tp">Topic · Family</p>
-        <p class="vn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13a3 3 0 0 0 3-3V4a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-4 4.9V18h-2v-3.1A5 5 0 0 1 5 10h2a3 3 0 0 0 6 0z"/></svg><span>Voice note, 0:07: «Dinner for Mum on Saturday»</span></p>
-        <p class="rd">Round 1 · two questions</p>
-        <fieldset class="sq s1">
-          <span class="tw" aria-hidden="true"><i class="st"></i><i class="bd"></i><i class="cx"></i></span>
-          <legend>Q1 · Where?</legend>
-          <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Lumo, the place she liked in March. <small>From your memory: Family, 14 March.</small></span></p>
-          <p class="alt"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Somewhere new: I bring you three places on Friday.</span></p>
-          <div class="ch"><input type="radio" name="s1" id="s1y" class="iy"><label class="y" for="s1y">Yes</label><input type="radio" name="s1" id="s1n" class="in2"><label for="s1n">Somewhere new</label></div>
-        </fieldset>
-        <fieldset class="sq s2">
-          <span class="tw" aria-hidden="true"><i class="st"></i><i class="bd"></i><i class="cx"></i></span>
-          <legend>Q2 · Who comes?</legend>
-          <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>The four of you, as last time: you, Mum, Anna and Mark.</span></p>
-          <p class="alt"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Just you and Mum.</span></p>
-          <div class="ch"><input type="radio" name="s2" id="s2y" class="iy"><label class="y" for="s2y">Yes</label><input type="radio" name="s2" id="s2n" class="in2"><label for="s2n">Just the two of us</label></div>
-        </fieldset>
-        <div class="r2">
-          <p class="rd">Round 2 · opened by your answers</p>
-          <fieldset class="sq s3">
-            <span class="tw" aria-hidden="true"><i class="st"></i><i class="bd"></i><i class="cx"></i></span>
-            <legend>Q3 · When do I remind you?</legend>
-            <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Friday at 18:00, to book the table.</span></p>
-            <p class="alt"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Saturday at 10:00.</span></p>
-            <div class="ch"><input type="radio" name="s3" id="s3y" class="iy"><label class="y" for="s3y">Yes</label><input type="radio" name="s3" id="s3n" class="in2"><label for="s3n">Saturday morning</label></div>
-          </fieldset>
+      <div class="hang">
+        <i class="sp a" aria-hidden="true"></i><i class="sp b" aria-hidden="true"></i>
+        <div class="parm" aria-hidden="true"><i class="limb"></i>
+          <span class="hs"><i class="st" style="left:10%;--h:30px"></i><i class="st" style="left:30%;--h:44px"></i><i class="st" style="left:50%;--h:26px"></i><i class="st" style="left:70%;--h:40px"></i><i class="st" style="left:90%;--h:32px"></i></span>
+          <i class="sp a"></i><i class="sp b"></i>
         </div>
-        <div class="done" role="status">
-          <p><b>Settled.</b> The plan is kept in Family, with a reminder on <span class="w1">Friday at 18:00</span><span class="w2">Saturday at 10:00</span>. <span class="n1">The invitation to Anna and Mark is drafted; it goes only on your yes.</span><span class="n2">No invitation needed.</span></p>
-          <p class="rule">No table is booked and nothing is sent without you.</p>
-        </div>
-      </aside>
+        <aside class="scene" data-scene aria-label="The assistant plans a dinner in two rounds; you answer">
+          <i class="bolt a"></i><i class="bolt b"></i><i class="bolt c"></i><i class="bolt d"></i>
+          <p class="tp">Topic · Family</p>
+          <p class="vn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13a3 3 0 0 0 3-3V4a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-4 4.9V18h-2v-3.1A5 5 0 0 1 5 10h2a3 3 0 0 0 6 0z"/></svg><span>Voice note, 0:07: «Dinner for Mum on Saturday»</span></p>
+          <div class="qa">
+            <p class="rd">Round 1 · two questions</p>
+            <div class="sq s1" role="radiogroup" aria-labelledby="s1t">
+              <input type="radio" name="s1" id="s1y" class="iy" aria-label="Yes: Lumo"><input type="radio" name="s1" id="s1n" class="in2" aria-label="Somewhere new">
+              <p class="qt"><i class="bdg" aria-hidden="true"></i><b id="s1t">Q1 · Where?</b><span class="res"><span class="ay">Lumo</span><span class="an"><i class="cs" aria-hidden="true"></i><s>Lumo</s>&nbsp;Somewhere new</span><label for="s1n" class="cy">change</label><label for="s1y" class="cn">change</label></span></p>
+              <div class="op">
+                <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Lumo, the place she liked in March. <small>From your memory: Family, 14 March.</small></span></p>
+                <div class="ch"><label class="y" for="s1y">Yes</label><label for="s1n">Somewhere new</label></div>
+              </div>
+            </div>
+            <div class="sq s2" role="radiogroup" aria-labelledby="s2t">
+              <input type="radio" name="s2" id="s2y" class="iy" aria-label="Yes: the four of you"><input type="radio" name="s2" id="s2n" class="in2" aria-label="Just you and Mum">
+              <p class="qt"><i class="bdg" aria-hidden="true"></i><b id="s2t">Q2 · Who comes?</b><span class="res"><span class="ay">The four of you</span><span class="an"><i class="cs" aria-hidden="true"></i><s>Four</s>&nbsp;You and Mum</span><label for="s2n" class="cy">change</label><label for="s2y" class="cn">change</label></span></p>
+              <div class="op">
+                <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>You, Mum, Anna and Mark, as last time.</span></p>
+                <div class="ch"><label class="y" for="s2y">Yes</label><label for="s2n">Just us two</label></div>
+              </div>
+            </div>
+            <p class="r2c"><i aria-hidden="true"></i>Round 2 · Q3 opens after Q1 and Q2</p>
+            <div class="r2">
+              <p class="rd">Round 2 · opened by your answers</p>
+              <div class="sq s3" role="radiogroup" aria-labelledby="s3t">
+                <input type="radio" name="s3" id="s3y" class="iy" aria-label="Yes: Friday at 18:00"><input type="radio" name="s3" id="s3n" class="in2" aria-label="Saturday at 10:00">
+                <p class="qt"><i class="bdg" aria-hidden="true"></i><b id="s3t">Q3 · When do I remind you?</b><span class="res"><span class="ay">Friday 18:00</span><span class="an"><i class="cs" aria-hidden="true"></i><s>Fri</s>&nbsp;Saturday 10:00</span><label for="s3n" class="cy">change</label><label for="s3y" class="cn">change</label></span></p>
+                <div class="op">
+                  <p class="rec"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Friday at 18:00, to book the table.</span></p>
+                  <div class="ch"><label class="y" for="s3y">Yes</label><label for="s3n">Saturday morning</label></div>
+                </div>
+              </div>
+            </div>
+            <div class="done" role="status">
+              <p><b>Settled.</b> Kept in Family: a reminder on <span class="w1">Friday at 18:00</span><span class="w2">Saturday at 10:00</span><span class="n1">, an invitation to Anna and Mark drafted for your yes</span>.</p>
+              <p class="rule">No table booked, nothing sent without you.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sec q" id="q1" aria-labelledby="h-q1">
-  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
-  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
   <div class="in">
     <p class="qn"><span>01</span></p>
     <h2 id="h-q1">Is my data really mine?</h2>
@@ -380,27 +477,27 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 </section>
 
 <section class="sec q gate" id="q2" aria-labelledby="h-q2">
-  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
-  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
   <div class="in">
     <p class="qn"><span>02</span></p>
     <h2 id="h-q2">What will it actually do for me?</h2>
     <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Six kinds of work, prepared for you and finished on your yes.</span></p>
     <ul class="cand">
-      <li><p>Reminds you at the right time and place</p><i class="f"></i><i class="s"></i></li>
-      <li><p>Builds sites and shops on your domain</p><i class="f"></i><i class="s"></i></li>
-      <li><p>Writes posts, tracks competitors, crunches data</p><i class="f"></i><i class="s"></i></li>
-      <li><p>Runs your projects and to-dos</p><i class="f"></i><i class="s"></i></li>
-      <li><p>Turns books into courses</p><i class="f"></i><i class="s"></i></li>
-      <li><p>Shops for you, and you press the pay button</p><i class="f"></i><i class="s"></i></li>
+      <li><p>Reminds you at the right time and place</p><i class="st" style="--h:96px"></i><i class="limb" aria-hidden="true"></i></li>
+      <li><p>Builds sites and shops on your domain</p><i class="st" style="--h:150px"></i><i class="limb" aria-hidden="true"></i></li>
+      <li><p>Writes posts, tracks competitors, crunches data</p><i class="st" style="--h:62px"></i><i class="limb" aria-hidden="true"></i></li>
+      <li><p>Runs your projects and to-dos</p><i class="st" style="--h:130px"></i><i class="limb" aria-hidden="true"></i></li>
+      <li><p>Turns books into courses</p><i class="st" style="--h:70px"></i><i class="limb" aria-hidden="true"></i></li>
+      <li><p>Shops for you, and you press the pay button</p><i class="st" style="--h:112px"></i><i class="limb" aria-hidden="true"></i></li>
     </ul>
     <p class="note">A reminder tied to a place shows up when you open the mini app near that place.</p>
   </div>
 </section>
 
 <section class="sec q" id="q3" aria-labelledby="h-q3">
-  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
-  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
   <div class="in">
     <p class="qn"><span>03</span></p>
     <h2 id="h-q3">Will it keep up with how I live?</h2>
@@ -427,17 +524,19 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 </section>
 
 <section class="sec q" id="q4" aria-labelledby="h-q4">
-  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
-  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
   <div class="in">
     <p class="qn"><span>04</span></p>
     <h2 id="h-q4">Do I need a server, or to code?</h2>
     <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>No. A home computer and Telegram are enough. Ready in three steps.</span></p>
-    <ol class="steps">
-      <li><div class="pl"><p class="num">1</p><h3>Install</h3><p>Give Claude on your computer one link; it sets Fractera up.</p></div></li>
-      <li><div class="pl"><p class="num">2</p><h3>Connect your AI</h3><p>Works with your Claude subscription, Pro or higher.</p></div></li>
-      <li><div class="pl"><p class="num">3</p><h3>Chat in Telegram</h3><p>That's it.</p></div></li>
-    </ol>
+    <div class="hrow"><i class="limb rl" aria-hidden="true"></i>
+      <ol class="steps">
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="pl"><p class="num">1</p><h3>Install</h3><p>Give Claude on your computer one link; it sets Fractera up.</p></div></li>
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="pl"><p class="num">2</p><h3>Connect your AI</h3><p>Works with your Claude subscription, Pro or higher.</p></div></li>
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="pl"><p class="num">3</p><h3>Chat in Telegram</h3><p>That's it.</p></div></li>
+      </ol>
+    </div>
     <div class="req">
       <div><b>Which models?</b><p>Claude models: Haiku, Sonnet and Opus, each for its kind of task.</p></div>
       <div><b>What computer?</b><p>8 GB of memory works. 16 GB is better.</p></div>
@@ -447,8 +546,8 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 </section>
 
 <section class="sec q gate" id="q5" aria-labelledby="h-q5">
-  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
-  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
   <div class="in">
     <p class="qn"><span>05</span></p>
     <h2 id="h-q5">Why not a hosted assistant?</h2>
@@ -469,35 +568,41 @@ h1 .ar{width:.86em;height:.7em;margin:0}
 </section>
 
 <section class="sec q" id="q6" aria-labelledby="h-q6">
-  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
-  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i><i class="arm b"></i><i class="fr b"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
   <div class="in">
     <p class="qn"><span>06</span></p>
-    <h2 id="h-q6">What does it cost, and can my team use it?</h2>
-    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Nothing. You pay only for your Claude subscription, and for a server if you rent one.</span></p>
-    <div class="price">
-      <div class="tag"><p class="z">Free</p><p>Open source, MIT. Anyone can check what it does.</p></div>
-      <ul class="facts">
-        <li><b>Your team can use it, each person with a role.</b></li>
-        <li><b>What does Telegram see?</b> What you send in the chat. Your files and memory are stored on your computer.</li>
-        <li><b>What does Claude see?</b> What a task needs, and nothing more.</li>
-        <li><b>What do you pay for?</b> Your Claude subscription, and a server only if you rent one.</li>
-      </ul>
+    <h2 id="h-q6">What does it cost?</h2>
+    <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Nothing for Fractera itself.</span></p>
+    <div class="bill">
+      <div class="hrow"><i class="limb rl" aria-hidden="true"></i>
+        <ul class="tags">
+          <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt big1"><b>Fractera</b><p>Free, open source, MIT.</p></div></li>
+          <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt"><b>Claude</b><p>The subscription you pay for, Pro or higher.</p></div></li>
+          <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt sm"><b>A server</b><p>Only if you rent one.</p></div></li>
+        </ul>
+      </div>
+      <div class="team">
+        <h3>Can my team use it?</h3>
+        <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Yes, each person with a role.</span></p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sec trail" id="trail" aria-labelledby="h-trail">
-  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
-  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="fr"></i><i class="arm l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="wr b"></i></div>
   <div class="in">
     <p class="qn"><span>The paper trail</span></p>
     <h2 id="h-trail">What the skill left behind</h2>
     <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Questions, answers and four words. No colours: those were never its job.</span></p>
-    <div class="files">
-      <div class="file"><p class="fn"><a href="docs/ROUNDS.md">ROUNDS.md</a></p><p>Twelve questions in two rounds, each with its recommended answer, and the answers as they were given.</p></div>
-      <div class="file"><p class="fn"><a href="docs/GLOSSARY.md">GLOSSARY.md</a></p><p>Four words settled the moment they were agreed: Assistant, Fractera, Topic, Yes.</p></div>
-      <div class="file"><p class="fn">docs/adr/</p><p>Empty. No decision passed all three gates: hard to reverse, surprising without context, a real trade-off.</p></div>
+    <div class="hrow"><i class="limb rl" aria-hidden="true"></i>
+      <ul class="files">
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="file"><p class="fn"><a href="docs/ROUNDS.md">ROUNDS.md</a></p><p>Twelve questions in two rounds, each with its recommended answer, and the answers as they were given.</p></div></li>
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="file"><p class="fn"><a href="docs/GLOSSARY.md">GLOSSARY.md</a></p><p>Four words settled the moment they were agreed: Assistant, Fractera, Topic, Yes.</p></div></li>
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="file"><p class="fn">docs/adr/</p><p>Empty. No decision passed all three gates: hard to reverse, surprising without context, a real trade-off.</p></div></li>
+      </ul>
     </div>
     <div class="diff">
       <div class="q">Q1 · The look. Where the answer differed from the recommendation.</div>
@@ -508,30 +613,42 @@ h1 .ar{width:.86em;height:.7em;margin:0}
   </div>
 </section>
 
-<!-- The one bud left: everything above is settled, this is the visitor's -->
+<!-- The one bud left: the tree once more, small; everything on it is settled but the bud -->
 <section class="sec last" id="yes" aria-labelledby="h-yes">
-  <div class="art sh" aria-hidden="true"><i class="tk end"></i><i class="wr"></i><i class="arm"></i><i class="arm l"></i><i class="fr l"></i><i class="foot"></i><i class="foot p"></i></div>
-  <div class="art" aria-hidden="true"><i class="tk end"></i><i class="wr"></i><i class="arm"></i><i class="arm l"></i><i class="fr l"></i><i class="foot"></i><i class="foot p"></i></div>
+  <div class="art sh" aria-hidden="true"><i class="tk end"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="foot"></i><i class="foot p"></i></div>
+  <div class="art" aria-hidden="true"><i class="tk end"></i><i class="wr"></i><i class="arm"></i><i class="elb"></i><i class="up"></i><i class="fr"></i><i class="arm l"></i><i class="elb l"></i><i class="up l"></i><i class="fr l"></i><i class="foot"></i><i class="foot p"></i></div>
   <div class="in">
     <p class="qn"><span>07</span></p>
     <p class="kick">Your assistant. Finally yours.</p>
     <h2 id="h-yes">Shall it start working for you?</h2>
-    <a class="bud" href="https://t.me/hello_agentic_world"><i aria-hidden="true"></i>Yes, get Fractera free</a><br>
+    <div class="mini">
+      <a class="bud" href="https://t.me/hello_agentic_world"><span>Yes, get Fractera free</span><i aria-hidden="true"></i></a>
+      <nav class="mrow" aria-label="The six settled questions"><i class="limb" aria-hidden="true"></i>
+        <a class="ms" href="#q1" style="--x:5%;--h:64px"><b>01</b><i class="st"></i></a>
+        <a class="ms" href="#q2" style="--x:15%;--h:112px"><b>02</b><i class="st"></i></a>
+        <a class="ms" href="#q3" style="--x:25%;--h:80px"><b>03</b><i class="st"></i></a>
+        <a class="ms" href="#q4" style="--x:35%;--h:126px"><b>04</b><i class="st"></i></a>
+        <a class="ms" href="#q5" style="--x:45%;--h:72px"><b>05</b><i class="st"></i></a>
+        <a class="ms" href="#q6" style="--x:55%;--h:100px"><b>06</b><i class="st"></i></a>
+        <i class="st b7" aria-hidden="true"></i>
+      </nav>
+    </div>
     <a class="code" href="https://github.com/Fractera/web4-node-starter-kit">Read the code first</a>
   </div>
 </section>
 
 </main>
-<script>/* The sun follows the pointer on a computer: the shadow copy of the tree swings opposite it, the wires of that part draw taut.
-   Never while scrolling, never on a phone, never with reduced motion. */
-(function(){var mq=matchMedia("(hover:hover) and (min-width:68.01rem) and (prefers-reduced-motion:no-preference)"),cur=null,sc=0,t;
+<script>/* One sun for the whole page, on a computer only: the pointer moves it, every hard shadow follows (one pair of variables on
+   main); the wires of the part under the pointer draw taut. Never while scrolling, never on a phone, never with reduced motion. */
+(function(){var mq=matchMedia("(hover:hover) and (min-width:68.01rem) and (prefers-reduced-motion:no-preference)"),m=document.querySelector("main"),cur=null,sc=0,t;
 function off(){if(cur){cur.classList.remove("live");cur=null}}
+function rest(){m.style.removeProperty("--sx");m.style.removeProperty("--sy");off()}
+(mq.addEventListener?mq.addEventListener("change",function(){if(!mq.matches)rest()}):0);
 addEventListener("scroll",function(){sc=1;off();clearTimeout(t);t=setTimeout(function(){sc=0},160)},{passive:true});
-document.addEventListener("pointermove",function(e){if(!mq.matches||sc||e.pointerType!=="mouse")return;var s=e.target.closest?e.target.closest(".sec"):null;
-if(s!==cur){if(cur){cur.classList.remove("live");cur.style.removeProperty("--sx");cur.style.removeProperty("--sy")}cur=s;if(s)s.classList.add("live")}
-if(!s)return;var r=s.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=Math.min(Math.max((e.clientY-r.top)/Math.max(r.height,1)-.5,-.5),.5);
-s.style.setProperty("--sx",(9-dx*44).toFixed(1)+"px");s.style.setProperty("--sy",(8-dy*16).toFixed(1)+"px")},{passive:true});
-document.documentElement.addEventListener("mouseleave",function(){if(cur){cur.style.removeProperty("--sx");cur.style.removeProperty("--sy")}off()});
+document.addEventListener("pointermove",function(e){if(!mq.matches||sc||e.pointerType!=="mouse")return;
+var dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;m.style.setProperty("--sx",(9-dx*20).toFixed(1)+"px");m.style.setProperty("--sy",(8-dy*10).toFixed(1)+"px");
+var s=e.target.closest?e.target.closest(".sec"):null;if(s!==cur){off();cur=s;if(s)s.classList.add("live")}},{passive:true});
+document.documentElement.addEventListener("mouseleave",rest);
 })();</script>
 <!-- fractera-cta:start -->
 <style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}

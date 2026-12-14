@@ -45,7 +45,7 @@ file alone; what no line here says is not written.
    - «It's working if» the glossary changes during the session term by term, reads as pure vocabulary, codebase questions are not
      asked of you, and ADRs are few.
    - «Nobody is happy with the name»; a rename to `grill-domain-model` is suggested.
-8. The showcase brief — `.claude/skills/build-skills/skills/next-design-preview/brief.md` of this element: Yulia's text (§1) and the
+8. The showcase brief — `.claude/skills/build-skills/skills/next-design-preview/brief.md` of this element: the co-founder's text (§1) and the
    truth table (§2) — every product fact on the page.
 9. This page's own run of the skill — `docs/ROUNDS.md`, `docs/GLOSSARY.md` (and `docs/adr/` if any) next to this file.
 
@@ -59,7 +59,8 @@ the page is the builder's, drawn from the answers recorded in `docs/ROUNDS.md`.
 - The headline «Who decides? ➡️ You.» and every «❓ number / ➡️ answer» pair — the round format of grilling (source 3); the wording
   of the headline and its 40 % line — answer 2 of `docs/ROUNDS.md`.
 - «Your personal AI assistant in Telegram», the lead, the chips, the six jobs, the three steps, the requirements, the comparison, the
-  price and «Your team can use it, each person with a role» — Yulia's text and the truth table (source 8); the team line — answer 6.
+  bill of 06 and «Can my team use it? ➡️ Yes, each person with a role.» — the co-founder's text and the truth table (source 8); the
+  team line — answer 6; 06 as one question with the bill as three tags — the core's look at the first build (2026-12-14).
 - The living scene (two rounds, a recommendation on its own line, «yes» or another answer that cuts the branch, the reminder opened
   only after both answers) — grilling's frontier rule (source 3) and answer 4; what the assistant does and does not do in it —
   answer 4 («it books no table and sends nothing before the yes»).
@@ -67,4 +68,5 @@ the page is the builder's, drawn from the answers recorded in `docs/ROUNDS.md`.
 - The paper-trail section: ROUNDS.md, GLOSSARY.md, an empty `docs/adr/` with the three gates — sources 4, 6 and 7; who answered and
   the one divergent question — answer 5.
 - The espalier, the saffron wall, the steel, the hard shadow, the gates, Unbounded and Schibsted Grotesk, the pointer's sun — the
-  builder's, from answers 1, 8, 9, 10, 11 and 12; none of it from the skill.
+  builder's, from answers 1, 8, 9, 10, 11 and 12; the stamped leaf in mirrored pairs, the shoots on the arm under «You.», the
+  small tree of the last section and the one sun for the whole page — the core's look at the first build; none of it from the skill.
