@@ -15,7 +15,7 @@
 //   - the band of the home's three buttons after the page's end (step 3-15, `npm run preview:cta -- <slug>`).
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { PUBLIC, attr, falseWords, previewSlugs, readPreview, telegramLinks, visibleText } from './preview-lib.mjs'
+import { PUBLIC, attr, falseWords, misleadingLinks, previewSlugs, readPreview, telegramLinks, visibleText } from './preview-lib.mjs'
 
 const LINKS = ['https://fractera.ai', 'https://github.com/Fractera/web4-node-starter-kit']
 const MAX = 350 * 1024
@@ -50,6 +50,7 @@ export function judge(slug) {
   for (const l of LINKS) if (!html.includes(`href="${l}"`)) no.push(`the real link ${l} is missing`)
   // Every call leads to https://fractera.ai, never to Telegram (Roma, Telegram 817, 2026-12-14); the one allowed address is his order 745.
   for (const l of telegramLinks(html)) no.push(`a Telegram link stands on the page: ${l} (every call leads to https://fractera.ai)`)
+  for (const w of misleadingLinks(html)) no.push(`a link to fractera.ai says «${w}»: its words must not name Telegram`)
 
   if (!/<html\b[^>]*\slang=["'][a-z-]+["']/i.test(html)) no.push('<html> has no lang')
   if (!/<title>[^<]{3,}<\/title>/i.test(html)) no.push('no <title>')
@@ -96,6 +97,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!d.isDirectory()) continue
     for (const f of [join(PUBLIC, d.name, 'index.html'), join(PUBLIC, d.name, 'five-styles', 'index.html')]) {
       if (!existsSync(f)) continue
+      for (const w of misleadingLinks(readFileSync(f, 'utf8'))) { fails++; console.log(`  ✗ public/${d.name}: a link to fractera.ai says «${w}» (its words must not name Telegram)`) }
       for (const l of telegramLinks(readFileSync(f, 'utf8'))) { fails++; console.log(`  ✗ public/${d.name}: a Telegram link ${l} (every call leads to https://fractera.ai)`) }
     }
   }

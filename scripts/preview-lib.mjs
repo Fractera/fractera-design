@@ -96,6 +96,16 @@ export function falseWords() {
 // которая ведёт на группу». Every call leads to https://fractera.ai, never to Telegram. The one exception is his own order (745):
 // «Add your skill» → the link below. Any other t.me / telegram.me / telegram.dog address is refused by check:preview and check:home.
 export const TELEGRAM_ALLOWED = 'https://t.me/claude_ai_agents_in_telegram?direct'
+// A link to fractera.ai must say where it leads: its words never name Telegram (Roma, 2026-12-14).
+export function misleadingLinks(text) {
+  const out = []
+  for (const m of String(text).matchAll(/<a\b[^>]*\bhref=["']https:\/\/fractera\.ai\/?["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    const words = m[1].replace(/<[^>]*>/g, '').trim()
+    if (/telegram/i.test(words)) out.push(words)
+  }
+  return out
+}
+
 export function telegramLinks(text) {
   const found = String(text).match(/(?:https?:)?(?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/[^\s"'<>)\\]*/gi) ?? []
   return found.filter((l) => l !== TELEGRAM_ALLOWED)
