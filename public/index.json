@@ -277,6 +277,27 @@
         "visual": "a machined espalier on a saffron wall in one hard sun: one trunk, wires with wall pins, one stamped leaf split along its rib set in mirrored 45° pairs at one pitch on every arm and shoot; arms leave the trunk and turn up through rounded elbows into shoots with fruit; every bar, strap and plate hangs from an arm that starts at the trunk; the tree's shadow is a hard copy moved by one transform, one pair of sun variables for every shadow, swinging with the pointer on a computer only; two gate sections on steel (six jobs on two tiers of leafy shoots, the comparison as a real table with fruit vs cut stubs); 06 a bill of three hanging tags of unequal size; a paper-trail section links the skill's real ROUNDS.md and GLOSSARY.md and says no ADR passed; the last section draws the tree again small — six shoots numbered 01–06 linking back, the seventh and tallest ending in the open bud under a headline-scale button; the living scene is a grilling round of one fixed height: «Dinner for Mum on Saturday» → Q1 where, Q2 who, each settled question folding to one line with «change» → round 2 opens Q3 the reminder → settled"
       },
       "skillPage": "/en/grill-with-docs-skill"
+    },
+    {
+      "id": "anthropics/skills@canvas-design",
+      "slug": "canvas-design",
+      "skill": "canvas-design",
+      "source": "anthropics/skills",
+      "licence": "Apache-2.0",
+      "page": "/canvas-design/",
+      "shots": {
+        "desktop": "/canvas-design/desktop.png",
+        "phone": "/canvas-design/phone.png"
+      },
+      "made": "2026-12-14",
+      "by": "design.fractera.ai",
+      "fingerprint": {
+        "hero": "the skill's own canvas is the first screen: the whole drawing hangs on a wall of its own ground colour, and under it a museum wall label — «Fig. 1 · Quiet Tending» kicker, the headline in Italiana, the line, two buttons, the four facts with drawn marks between them — beside the living scene, one hour of 60 marks with one open ring",
+        "fonts": "Italiana (headlines, numerals) + Jura 300/500 (text, clinical labels) — both from the skill's canvas-fonts; on the canvas drawn as outlines",
+        "palette": "fired-clay ground #6E2B1F (canvas and page alike), bone strokes #EEE2CB, still dots #B07E68, clinical labels #D9BFA8, one cool celadon #9ED8C3 only on open rings and the buttons",
+        "visual": "a drawing from an imaginary discipline: one day as 1,440 marks, 24 rows of 60 — still dots, bone strokes kept while you slept, a few celadon open rings that wait for a yes; hour numerals at the left, quarter brackets i–iv at the right, the large numeral 1440 and a legend drawn with the marks; the skill's philosophy «Quiet Tending» linked as philosophy.md, the full PNG and the code that drew it; every section stands on its own crop of the same canvas (the night passages, the sparse day, one ring close, the legend, the quarters, the foot); FAQ markers are rings that fill when opened; the last section ends the day's last row in a ring that is the button"
+      },
+      "skillPage": "/en/canvas-design-skill"
     }
   ],
   "boards": [

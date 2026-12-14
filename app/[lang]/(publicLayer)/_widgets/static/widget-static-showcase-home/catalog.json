@@ -33,6 +33,17 @@
       "repo": "https://github.com/nexu-io/open-design"
     },
     {
+      "id": "mattpocock/skills@grill-with-docs",
+      "name": "Grill With Docs",
+      "by": "mattpocock/skills",
+      "href": "/en/grill-with-docs-skill",
+      "ready": true,
+      "preview": "grill-with-docs",
+      "note": "This skill is a short wrapper that tells the agent to invoke two other skills, one for relentless questioning of a plan and one for domain…",
+      "stars": 310203,
+      "repo": "https://github.com/mattpocock/skills"
+    },
+    {
       "id": "mattpocock/skills@prototype",
       "name": "Prototype",
       "by": "mattpocock/skills",
@@ -121,15 +132,15 @@
       "repo": "https://github.com/wondelai/skills"
     },
     {
-      "id": "mattpocock/skills@grill-with-docs",
-      "name": "Grill With Docs",
-      "by": "mattpocock/skills",
-      "href": "/en/grill-with-docs-skill",
+      "id": "anthropics/skills@canvas-design",
+      "name": "Canvas Design",
+      "by": "anthropics/skills",
+      "href": "/en/canvas-design-skill",
       "ready": true,
-      "preview": "grill-with-docs",
-      "note": "This skill is a short wrapper that tells the agent to invoke two other skills, one for relentless questioning of a plan and one for domain…",
-      "stars": 310203,
-      "repo": "https://github.com/mattpocock/skills"
+      "preview": "canvas-design",
+      "note": "This skill tells an agent to design a static poster or artwork as a PNG or PDF.",
+      "stars": 186768,
+      "repo": "https://github.com/anthropics/skills"
     },
     {
       "id": "cline/skills@frontend-design",
@@ -383,16 +394,6 @@
       "note": "This skill guides an agent to visit a public website with a headless browser and pull out its visual building blocks, such as colours…",
       "stars": 267,
       "repo": "https://github.com/arvindrk/extract-design-system"
-    },
-    {
-      "id": "anthropics/skills@canvas-design",
-      "name": "Canvas Design",
-      "by": "anthropics/skills",
-      "href": "/en/canvas-design-skill",
-      "ready": false,
-      "note": "This skill tells an agent to design a static poster or artwork as a PNG or PDF.",
-      "stars": 186768,
-      "repo": "https://github.com/anthropics/skills"
     },
     {
       "id": "uizze/uizze@image-to-ui",

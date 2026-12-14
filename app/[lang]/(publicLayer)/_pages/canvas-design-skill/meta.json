@@ -1,7 +1,9 @@
 {
   "order": 139,
-  "noindex": true,
-  "ogImage": "/og-default.png",
+  "words": "hand",
+  "ogImage": "/canvas-design/og.png",
+  "heroImage": "/canvas-design/desktop.png",
+  "heroAlt": "The first screen of the Canvas Design design preview",
   "sourceCode": {
     "id": "anthropics/skills@canvas-design",
     "codeRepository": "https://github.com/anthropics/skills",

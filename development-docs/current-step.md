@@ -123,3 +123,5 @@ scratchpad (`section-held/`); it was pulled from this build. The skeleton guard 
 
 - 2026-12-12, Telegram 37: stars on the cards, kept in the browser. Build: «ok go to build» (card 06dc9365).
 - 2026-12-12, Telegram 35: «скрипт нужен только один раз чтобы создать статику при сборке».
+
+**3-19 canvas-design description + finish — DONE** 2026-12-14 (texts pass, the core's task). /en/canvas-design-skill from SOURCES.md (new lines 5-6 for the two drawings and the studio), 1504 words, humanizer over the whole text, no dashes; the card line en/ru; one false sentence in /en/grill-with-docs-skill mended; copy in outbox/preview/canvas-design/description.md; preview:finish 6 of 6, prebuild exit 0.

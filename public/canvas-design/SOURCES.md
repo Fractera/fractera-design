@@ -40,3 +40,19 @@ file alone; what no line here says is not written.
   the large numeral, the rings a little thicker.
 - What the skill does not do: web pages. The page around the picture (sections on crops of the same canvas, `canvas/crops.mjs`) is
   built by the same philosophy by the builder; the skill gave the philosophy and the picture.
+
+## Added for the description (2026-12-14)
+
+5. The two drawings — `canvas/draw-table.mjs` and `canvas/draw.mjs`, their own first lines (read 2026-12-14)
+   - The first drawing was a table: one day as 1,440 marks, 24 rows of 60, 4800 × 3200, kept as `canvas/table.png`.
+   - The second, the work of the page, is a disc: a spiral of 24 turns, one turn an hour, 60 marks a turn, minute 0 at the top,
+     midnight at the outer edge, 6° a minute, 4800 × 4800, «1440» in its heart. «A drawing, not a record.»
+   - The philosophy (`canvas/philosophy.md`, 514 words), the picture (`canvas/canvas.png`) and the code are linked from this page
+     under «About this work».
+6. How the design studio uses a skill — the two descriptions already published on this site, `/en/mattpocock-prototype-skill` and
+   `/en/grill-with-docs-skill` (written from their own SOURCES.md; read 2026-12-14)
+   - In the Fractera design studio a Claude agent draws a page with each design skill. A round: pick up to five skills, add an
+     optional brief, generate and compare on a computer and a phone while the live site stays as it is; the element's own agent builds
+     the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription; the studio
+     and its skills are free.
+   - The approved winner's colours, fonts and shapes become the element's design; the others go to the archive.
