@@ -200,3 +200,7 @@
 .dp .end .g{transform-origin:50% 0;scale:.7}
 @media (max-width:68rem){.dp .end .g{scale:.532}}
 @media (max-width:44rem){.dp .end .g{scale:.364}}
+/* Roma 2026-12-14 (Telegram 823): the phone stands at the laptop's right edge at every width, over no word and no key, and it is there before the pointer comes */
+.dp .end .g{opacity:1!important;animation:none!important}
+@media (max-width:68rem){.dp .end .g{--gx:378px!important;--gy:156px!important}.dp .end .lp{margin-left:-420px}}
+@media (max-width:44rem){.dp .end .g{scale:.328;--gx:368px!important;--gy:462px!important}.dp .end .lp{margin-left:-409px}.dp .end .v{margin-bottom:-92px}}
