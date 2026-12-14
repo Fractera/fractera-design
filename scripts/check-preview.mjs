@@ -10,13 +10,14 @@
 //   - every <img> with width, height and its inline blur;
 //   - CREDITS.md and SOURCES.md beside the page;
 //   - none of the false words of brief.md §2 in the visible text;
+//   - no t.me / telegram.me link at all (Roma 817: every call leads to https://fractera.ai);
 //   - index.html under 350 KB;
 //   - the band of the home's three buttons after the page's end (step 3-15, `npm run preview:cta -- <slug>`).
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { PUBLIC, attr, falseWords, previewSlugs, readPreview, visibleText } from './preview-lib.mjs'
+import { PUBLIC, attr, falseWords, previewSlugs, readPreview, telegramLinks, visibleText } from './preview-lib.mjs'
 
-const LINKS = ['https://t.me/hello_agentic_world', 'https://github.com/Fractera/web4-node-starter-kit']
+const LINKS = ['https://fractera.ai', 'https://github.com/Fractera/web4-node-starter-kit']
 const MAX = 350 * 1024
 
 export function judge(slug) {
@@ -47,6 +48,8 @@ export function judge(slug) {
     if (!v.startsWith('data:') && !v.startsWith('#') && bad('url', v)) no.push(`url(${v.slice(0, 60)}) leaves the folder`)
   }
   for (const l of LINKS) if (!html.includes(`href="${l}"`)) no.push(`the real link ${l} is missing`)
+  // Every call leads to https://fractera.ai, never to Telegram (Roma, Telegram 817, 2026-12-14); the one allowed address is his order 745.
+  for (const l of telegramLinks(html)) no.push(`a Telegram link stands on the page: ${l} (every call leads to https://fractera.ai)`)
 
   if (!/<html\b[^>]*\slang=["'][a-z-]+["']/i.test(html)) no.push('<html> has no lang')
   if (!/<title>[^<]{3,}<\/title>/i.test(html)) no.push('no <title>')
@@ -87,6 +90,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     fails += no.length
     if (no.length) { console.log(`  ✗ ${s}`); for (const n of no) console.log(`    - ${n}`) }
     else console.log(`  ✓ ${s}`)
+  }
+  // The older pages and the boards have no previews/<slug>.json, but the rule is for every page of public/ (Roma 817): scan them all.
+  if (!one) for (const d of readdirSync(PUBLIC, { withFileTypes: true })) {
+    if (!d.isDirectory()) continue
+    for (const f of [join(PUBLIC, d.name, 'index.html'), join(PUBLIC, d.name, 'five-styles', 'index.html')]) {
+      if (!existsSync(f)) continue
+      for (const l of telegramLinks(readFileSync(f, 'utf8'))) { fails++; console.log(`  ✗ public/${d.name}: a Telegram link ${l} (every call leads to https://fractera.ai)`) }
+    }
   }
   if (fails) { console.log(`===PREVIEW_FAILED=== ${fails} defect(s)`); process.exit(1) }
   console.log(`===PREVIEW_OK=== ${slugs.length} preview(s) with a small file pass brief.md §4-5${slugs.length ? '' : ' (none yet)'}`)

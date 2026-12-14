@@ -91,3 +91,13 @@ export function falseWords() {
   }
   return { anywhere, whole }
 }
+
+// Roma, Telegram 817, 2026-12-14: «все кнопки в проекте должны вести на сайт корень Fractera https://fractera.ai … ни одной ссылки,
+// которая ведёт на группу». Every call leads to https://fractera.ai, never to Telegram. The one exception is his own order (745):
+// «Add your skill» → the link below. Any other t.me / telegram.me / telegram.dog address is refused by check:preview and check:home.
+export const TELEGRAM_ALLOWED = 'https://t.me/claude_ai_agents_in_telegram?direct'
+export function telegramLinks(text) {
+  const found = String(text).match(/(?:https?:)?(?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/[^\s"'<>)\\]*/gi) ?? []
+  return found.filter((l) => l !== TELEGRAM_ALLOWED)
+}
+

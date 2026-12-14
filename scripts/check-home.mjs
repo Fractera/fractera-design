@@ -7,6 +7,7 @@
 //   page anchors and numbers, one search field, one .skadd, no .more.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { telegramLinks } from './preview-lib.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
 const W = join(ROOT, 'app', '[lang]', '(publicLayer)', '_widgets', 'static', 'widget-static-showcase-home')
@@ -22,6 +23,13 @@ const parts = JSON.parse(src.slice(src.indexOf('= ', decl) + 2))
 // over «Choose a skill» on a phone). The rule spoils itself first: a hero with .pgp instead of .pv must be refused, or the guard is blind.
 const heroProblem = (hero) => (count(hero, /<div class="pv"/g) !== 2 || /class="pgp"/.test(hero) ? 'the two design cards are not div.pv (and no .pgp in the hero)' : '')
 for (const [l, p] of Object.entries(parts)) if (!heroProblem(p.hero.replace(/class="pv"/g, 'class="pgp"'))) no(`check-home itself: a spoiled hero ${l} (.pv → .pgp) passed`)
+// No call of the home leads to Telegram but the one «Add your skill» (Roma 745); every other button leads to https://fractera.ai (Roma 817,
+// 2026-12-14). The rule spoils itself on every run: a group link must be refused, the allowed one must pass.
+if (!telegramLinks('<a href="https://t.me/hello_agentic_world">').length) no('check-home itself: a spoiled group link passed')
+if (telegramLinks('<a href="https://t.me/claude_ai_agents_in_telegram?direct">').length) no('check-home itself: the allowed «Add your skill» link was refused')
+for (const f of ['parts.ts', 'words.json', 'markdown.ts', 'home-html.ts', 'pages.ts', 'cards.ts', 'index.tsx']) {
+  for (const t of telegramLinks(readFileSync(join(W, f), 'utf8'))) no(`${f}: a Telegram link ${t} (every call leads to https://fractera.ai)`)
+}
 for (const [l, p] of Object.entries(parts)) {
   if (heroProblem(p.hero)) no(`parts.ts ${l}.hero: ${heroProblem(p.hero)}`)
   for (const [k, v] of Object.entries(p)) if (typeof v === 'string' && v.includes('<!--')) no(`parts.ts ${l}.${k} holds an HTML comment`)

@@ -294,7 +294,7 @@ Written by the core's main agent at your birth on 2026-12-12; yours to keep true
 
 ### The laws of this element
 
-(Nothing yet. What only this element does, and the laws of it, are written here by its agent in the build process.)
+- Every call leads to https://fractera.ai, never to Telegram (Roma, Telegram 817, 2026-12-14: «все кнопки в проекте должны вести на сайт корень Fractera https://fractera.ai … ни одной ссылки, которая ведёт на группу»). The one exception is his order 745: «Add your skill» → https://t.me/claude_ai_agents_in_telegram?direct. `check:preview` and `check:home` refuse every other t.me / telegram.me link.
 
 ## 12. Evolution
 

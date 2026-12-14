@@ -166,8 +166,11 @@ sections: «пусть лучше работает так как мы сдела
 - **Licences:** a picture is drawn in code, taken from the showcase's assets, or carries a free licence (CC0; CC BY with its credit on
   the page); fonts only under SIL OFL or Apache. Each file's source and licence — one line in `public/<slug>/CREDITS.md`. No picture
   without a known licence, no real person's face, no one's logo.
-- `<meta name="robots" content="noindex, nofollow">`, no canonical; real links only: install https://t.me/hello_agentic_world · code
-  https://github.com/Fractera/web4-node-starter-kit.
+- `<meta name="robots" content="noindex, nofollow">`, no canonical; real links only: install https://fractera.ai · code
+  https://github.com/Fractera/web4-node-starter-kit. **Every call leads to https://fractera.ai, never to Telegram** (Roma, Telegram 817,
+  2026-12-14: «все кнопки в проекте должны вести на сайт корень Fractera https://fractera.ai … ни одной ссылки, которая ведёт на группу»);
+  no `t.me` or `telegram.me` address on a page, in a template or in a script — the one exception is his own order (745): «Add your skill» →
+  https://t.me/claude_ai_agents_in_telegram?direct, on the home only. `check:preview` and `check:home` refuse every other one.
 - Without JS everything reads; the phone is first-class; motion and weight by §4.
 - What a page must pass before it is called done (the core checks it, SKILL.md «Who looks»): 1440×900, 393×852, 360×640, 820×1180;
   console clean (no 404); no horizontal overflow; contrast; reduced motion; a still phone; the layers and the speed of §4. Shots
