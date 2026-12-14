@@ -64,15 +64,15 @@ p,li,td{text-wrap:pretty}
   background:linear-gradient(transparent 16px,var(--hl) 16px 18px,transparent 18px),linear-gradient(transparent 16px,var(--ink) 16px 24px,transparent 24px),var(--lh) 10px 0/34px 40px repeat-x}
 .arm::before{content:"";position:absolute;left:-3px;top:12px;width:12px;height:16px;border-radius:2px;background:var(--ink)}
 .elb{left:calc(var(--cx) - 48px);top:calc(var(--ay) - 18px);width:22px;height:22px;border:solid var(--ink);border-width:0 8px 8px 0;border-bottom-right-radius:18px}
-.up{left:calc(var(--cx) - 50px);width:40px;height:var(--uh,46px);top:calc(var(--ay) - 18px - var(--uh,46px));
+.up{left:calc(var(--cx) - 50px);width:40px;height:var(--uh,40px);top:calc(var(--ay) - 18px - var(--uh,40px));
   background:linear-gradient(90deg,transparent 16px,var(--ink) 16px 24px,transparent 24px),var(--lv) 0 calc(100% - 6px)/40px 34px repeat-y}
-.fr{width:24px;height:24px;border-radius:50%;left:calc(var(--cx) - 42px);top:calc(var(--ay) - 40px - var(--uh,46px));
+.fr{width:24px;height:24px;border-radius:50%;left:calc(var(--cx) - 42px);top:calc(var(--ay) - 40px - var(--uh,40px));
   background:radial-gradient(circle at 34% 32%,var(--hl) 0 3px,transparent 4px),var(--red)}
 .arm.l{left:calc(var(--tx) - 34px);width:34px;background-position:0 0,0 0,-4px 0}
 .arm.l::before{display:none}
 .elb.l{left:calc(var(--tx) - 56px);border-width:0 0 8px 8px;border-radius:0 0 0 18px}
-.up.l{left:calc(var(--tx) - 72px);--uh:30px}
-.fr.l{left:calc(var(--tx) - 64px);--uh:30px}
+.up.l{left:calc(var(--tx) - 72px)}
+.fr.l{left:calc(var(--tx) - 64px)}
 .l{display:none!important}
 .tip{left:calc(var(--tx) - 7px);width:calc(var(--tw) + 14px);height:16px;top:calc(var(--ay) - 46px);border-radius:3px;background:var(--ink)}
 .tk.top{top:calc(var(--ay) - 40px)}
@@ -92,6 +92,10 @@ p,li,td{text-wrap:pretty}
   background:linear-gradient(90deg,transparent 16px,var(--shc) 16px 24px,transparent 24px),var(--lvs) 0 calc(100% - 22px)/40px 34px repeat-y}
 .st::after{content:"";position:absolute;left:8px;top:-22px;width:24px;height:24px;border-radius:50%;
   background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.4) 0 3px,transparent 4px),var(--red);box-shadow:var(--sx) var(--sy) 0 var(--shc)}
+/* a machine stamps whole leaves: an arm carries only the pairs that fit whole (space), a shoot is a whole number of pitches */
+.arm,.limb{background-repeat:no-repeat,no-repeat,space no-repeat}
+.limb::before{background-repeat:no-repeat,space no-repeat}
+@supports (width:round(down,10px,3px)){.st{height:calc(max(round(down,var(--h,60px) - 22px,34px),34px) + 22px)}}
 .in{position:relative;z-index:1;max-width:1680px}
 .qn{margin:0 0 clamp(18px,2.4vw,34px);height:28px;line-height:28px;display:flex;align-items:center;gap:10px;font:900 22px/28px var(--d)}
 .qn span{background:var(--bg);padding:0 12px 0 6px;margin-left:-6px}
@@ -129,12 +133,12 @@ h1 svg.ar{width:.86em;height:.7em;margin:0}
 .hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(460px,31vw,600px));gap:clamp(28px,4vw,72px);align-items:start;margin-top:calc(var(--S)*.42)}
 .sub{font:850 clamp(18px,3.18vw,68px)/1.06 var(--t);letter-spacing:-.015em;max-width:19ch}
 .lead{margin-top:clamp(12px,1.4vw,22px);font-size:clamp(16px,1.35vw,22px);max-width:36ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,2vw,30px)}
+.cta{display:flex;flex-wrap:wrap;gap:24px;margin-top:clamp(18px,2vw,30px)}
 .btn,.btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:4px;font:800 18px/1 var(--t);text-decoration:none}
-.btn{background:var(--red);color:#fff;box-shadow:calc(var(--sx)*.6) calc(var(--sy)*.6) 0 var(--steel)}
+.btn{background:var(--red);color:#fff;box-shadow:clamp(-10px,calc(var(--sx)*.6),10px) clamp(-10px,calc(var(--sy)*.6),10px) 0 var(--steel)}
 .btn2{border:2.5px solid var(--steel);color:var(--steel)}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.chips{list-style:none;padding:0;margin:clamp(18px,2vw,28px) 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:15px}
+.chips{list-style:none;padding:0;margin:clamp(18px,2vw,28px) 0 0;display:grid;grid-template-columns:repeat(2,max-content);gap:10px 24px;font-weight:700;font-size:15px}
 .chips li{display:flex;align-items:center;gap:8px}
 .chips li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--steel)}
 /* the arm under «You.»: from the trunk across the screen to the plate's right edge; shoots stand on it */
@@ -250,17 +254,17 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .key span{display:inline-flex;align-items:center;gap:8px}
 
 /* ── 06 the bill: three tags of unequal size on one arm, and the team ─────── */
-.bill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(28px,4vw,72px);align-items:start}
-.tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,.8fr);gap:clamp(14px,2vw,28px);align-items:start}
+.tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
 .bt{background:var(--steel);color:#F4F1E8;border-radius:6px;padding:22px 20px 22px;box-shadow:var(--sx) var(--sy) 0 var(--shade)}
 .bt b{display:block;font:900 clamp(17px,1.4vw,22px)/1.15 var(--d);color:var(--wall)}
 .bt p{margin-top:10px;font-size:16px}
-.bt.big1{padding:28px 26px 30px}
-.bt.big1 b{font-size:clamp(40px,4.6vw,84px);line-height:.95}
+.bt.big1{padding:28px 26px 30px;container-type:inline-size}
+.bt.big1 b{font-size:calc(100cqi / 6.3);line-height:.95;white-space:nowrap}
 .bt.big1 p{font:800 clamp(17px,1.4vw,22px)/1.3 var(--t)}
 .bt.sm{padding:16px 16px 18px}
-.team{padding-top:58px}
-.team .ans{font-size:clamp(19px,1.7vw,26px);margin:12px 0 0}
+.bt.tm{background:transparent;color:var(--steel);border:4px solid var(--steel);box-shadow:var(--sx) var(--sy) 0 var(--shade)}
+.bt.tm h3{font-size:clamp(16px,1.3vw,20px)}
+.bt.tm .ans{font-size:clamp(17px,1.5vw,22px);margin:10px 0 0;color:var(--steel)}
 
 /* ── the paper trail ──────────────────────────────────────────────────── */
 .files{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
@@ -279,11 +283,13 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 /* ── the open bud: the whole tree once more, small, and the one decision left ─────────────── */
 .last{padding-bottom:190px}
 .kick{font:900 clamp(18px,1.6vw,26px)/1.2 var(--d);margin-bottom:12px}
-.mini{margin-top:clamp(30px,4vw,60px)}
+.mini{margin-top:clamp(30px,4vw,60px);container-type:inline-size}
 .bud{display:flex;align-items:center;justify-content:space-between;gap:20px;width:50%;min-height:110px;margin-left:auto;padding:18px 26px 18px 34px;border-radius:8px 56px 56px 8px;
-  background:var(--steel);color:var(--wall);font:900 clamp(22px,2.2vw,44px)/1.1 var(--d);text-decoration:none;box-shadow:var(--sx) var(--sy) 0 var(--shade)}
+  background:var(--steel);color:var(--wall);font:900 22px/1.1 var(--d);font-size:clamp(18px,calc((50cqi - 130px)/15.8),44px);text-decoration:none;
+  box-shadow:clamp(-10px,var(--sx),10px) clamp(-10px,var(--sy),10px) 0 var(--shade)}
+.bud .nw{white-space:nowrap}
 .bud i{flex:none;width:34px;height:42px;border-radius:50%/60% 60% 40% 40%;border:4px solid var(--wall)}
-.mrow{position:relative;height:230px}
+.mrow{position:relative;height:246px}
 .mrow>.limb{left:var(--to);right:0;bottom:0}
 .ms{position:absolute;bottom:20px;left:var(--x);width:44px;margin-left:-22px;height:calc(var(--h) + 62px);text-decoration:none;color:var(--steel)}
 .ms .st{bottom:0;left:2px}
@@ -308,8 +314,8 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media (max-width:1279px){.hs .st.tall{--h:calc(var(--S)*.95)!important}}
 @media (max-width:1180px){
   .req{grid-template-columns:minmax(0,1fr)}
-  .tags{grid-template-columns:minmax(0,1fr)}
 }
+@media (min-width:1700px){.chips{grid-template-columns:repeat(4,max-content)}}
 @media (max-width:900px){
   :root{--gap:72px}
   .hgrid,.two,.rhy,.bill{grid-template-columns:minmax(0,1fr)}
@@ -324,20 +330,18 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
   .hrow>.limb.rl{display:none}
   .hg>.lk{display:block}
   .steps,.files,.tags{grid-template-columns:minmax(0,1fr)}
-  .bt.big1 b{font-size:clamp(36px,9vw,64px)}
-  .team{padding-top:0}
   .bracket{max-width:260px}
   .cand{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cand li:nth-child(3n+1)>.limb{display:none}
   .cand li:nth-child(2n+1)>.limb{display:block}
-  .bud{width:100%}
+  .bud{width:100%;font-size:clamp(18px,calc((100cqi - 130px)/15.8),44px)}
 }
 @media (max-width:34rem){
   :root{--tx:12px;--tw:10px;--gap:26px;--pr:16px;--ay:50px;--pitch:120px}
   .hero{--S:calc((100vw - 60px)/6.6)}
   .elb,.up{display:none}
-  .arm{width:calc(var(--cx) - var(--tx) - var(--tw) - 18px);background-position:0 0,0 0,2px 0}
-  .fr{width:18px;height:18px;left:calc(var(--cx) - 22px);top:calc(var(--ay) - 9px)}
+  .arm{display:none}
+  .fr{width:18px;height:18px;left:calc(var(--cx) - 30px);top:calc(var(--ay) - 9px)}
   .sub{font-size:max(18px,calc(var(--S)*.44))}
   .qn{font-size:18px}
   .house ul,.out,.g4,.diff{grid-template-columns:minmax(0,1fr)}
@@ -354,12 +358,13 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
   .cand p{font-size:15px;padding-bottom:30px}
   .bud{font-size:18px;padding:16px 18px 16px 22px;min-height:96px}
   .bud i{width:26px;height:32px}
-  .mrow{height:190px}
+  .mrow{height:212px}
+  .chips{grid-template-columns:minmax(0,1fr)}
   .ms{width:34px;margin-left:-17px}
   .ms .st{left:-3px}
   .ms b{font-size:13px}
   .st.b7{left:calc(100% - 51px)}
-  .ms:nth-of-type(1){--x:7%!important}.ms:nth-of-type(2){--x:20%!important}.ms:nth-of-type(3){--x:33%!important}.ms:nth-of-type(4){--x:46%!important}.ms:nth-of-type(5){--x:59%!important}.ms:nth-of-type(6){--x:72%!important}
+  .ms:nth-of-type(1){--x:7%!important;--h:56px!important}.ms:nth-of-type(2){--x:20%!important;--h:90px!important}.ms:nth-of-type(3){--x:33%!important;--h:56px!important}.ms:nth-of-type(4){--x:46%!important;--h:90px!important}.ms:nth-of-type(5){--x:59%!important;--h:56px!important}.ms:nth-of-type(6){--x:72%!important;--h:90px!important}
   .foot{left:0;width:calc(var(--tw) + 36px)}
   .foot.p{left:0;width:calc(var(--tw) + 26px)}
 }
@@ -574,18 +579,13 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
     <p class="qn"><span>06</span></p>
     <h2 id="h-q6">What does it cost?</h2>
     <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Nothing for Fractera itself.</span></p>
-    <div class="bill">
-      <div class="hrow"><i class="limb rl" aria-hidden="true"></i>
-        <ul class="tags">
-          <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt big1"><b>Fractera</b><p>Free, open source, MIT.</p></div></li>
-          <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt"><b>Claude</b><p>The subscription you pay for, Pro or higher.</p></div></li>
-          <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt sm"><b>A server</b><p>Only if you rent one.</p></div></li>
-        </ul>
-      </div>
-      <div class="team">
-        <h3>Can my team use it?</h3>
-        <p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Yes, each person with a role.</span></p>
-      </div>
+    <div class="hrow"><i class="limb rl" aria-hidden="true"></i>
+      <ul class="tags">
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt big1"><b>Fractera</b><p>Free, open source, MIT.</p></div></li>
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt"><b>Claude</b><p>The subscription you pay for, Pro or higher.</p></div></li>
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt sm"><b>A server</b><p>Only if you rent one.</p></div></li>
+        <li class="hg"><i class="limb lk" aria-hidden="true"></i><div class="bt tm"><h3>Can my team use it?</h3><p class="ans"><svg class="ar" viewBox="0 0 22 18" aria-hidden="true"><use href="#a"/></svg><span>Yes, each person with a role.</span></p></div></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -622,14 +622,14 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
     <p class="kick">Your assistant. Finally yours.</p>
     <h2 id="h-yes">Shall it start working for you?</h2>
     <div class="mini">
-      <a class="bud" href="https://t.me/hello_agentic_world"><span>Yes, get Fractera free</span><i aria-hidden="true"></i></a>
+      <a class="bud" href="https://t.me/hello_agentic_world"><span>Yes, get <span class="nw">Fractera free</span></span><i aria-hidden="true"></i></a>
       <nav class="mrow" aria-label="The six settled questions"><i class="limb" aria-hidden="true"></i>
-        <a class="ms" href="#q1" style="--x:5%;--h:64px"><b>01</b><i class="st"></i></a>
-        <a class="ms" href="#q2" style="--x:15%;--h:112px"><b>02</b><i class="st"></i></a>
-        <a class="ms" href="#q3" style="--x:25%;--h:80px"><b>03</b><i class="st"></i></a>
-        <a class="ms" href="#q4" style="--x:35%;--h:126px"><b>04</b><i class="st"></i></a>
-        <a class="ms" href="#q5" style="--x:45%;--h:72px"><b>05</b><i class="st"></i></a>
-        <a class="ms" href="#q6" style="--x:55%;--h:100px"><b>06</b><i class="st"></i></a>
+        <a class="ms" href="#q1" style="--x:5%;--h:56px"><b>01</b><i class="st"></i></a>
+        <a class="ms" href="#q2" style="--x:15%;--h:124px"><b>02</b><i class="st"></i></a>
+        <a class="ms" href="#q3" style="--x:25%;--h:90px"><b>03</b><i class="st"></i></a>
+        <a class="ms" href="#q4" style="--x:35%;--h:124px"><b>04</b><i class="st"></i></a>
+        <a class="ms" href="#q5" style="--x:45%;--h:56px"><b>05</b><i class="st"></i></a>
+        <a class="ms" href="#q6" style="--x:55%;--h:90px"><b>06</b><i class="st"></i></a>
         <i class="st b7" aria-hidden="true"></i>
       </nav>
     </div>
