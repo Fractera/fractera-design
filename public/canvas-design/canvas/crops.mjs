@@ -12,17 +12,17 @@ mkdirSync(out, { recursive: true });
 const S = 4800, C = S / 2;
 
 // [name, plate, x, y, w, h, [widths], avif quality]
-// The bands are chosen by a search (round 2 of the core's look): every edge passes through a gap, no bone wedge and no ring is cut
-// by it; only still clay wedges may be. They are 3 : 1, the one proportion where the bright rim can be cut whole.
+// The bands are the core's own cuts (round 3): the arc runs through the whole width, wedges cut by the edge as in the hero.
 const PH = (560 * S) / 980;                                     // the phone's window: the middle 560 px of a 980 px disc
 const CUTS = [
   ["disc", "disc-clay", 0, 0, S, S, [2600], 50],                // the first screen and the tablet
   ["disc-phone", "disc-clay", C - PH / 2, C - PH / 2, PH, PH, [1680], 50], // only what the phone's window shows, at 3x
   ["rim-phone", "disc-clay", 945.5, 3188, 2909, 1612, [1170], 55], // the lower arc of the rim above the phone's headline, at 3x
   ["end", "disc-night", 0, 0, S, S, [1800, 1000], 50],         // the last room: the whole disc on oxblood
-  ["band-rim", "disc-clay", 1624, 4252, 1320, 440, [2400, 1200], 55], // the bright rim at the foot: 34 whole bone wedges
-  ["band-day", "disc-clay", 2420, 800, 1050, 350, [2400, 1200], 55],  // the sparse afternoon: six whole wedges
-  ["band-ring", "disc-clay", 740, 1380, 900, 300, [2400, 1200], 55],  // 13:51, one giant open ring among wedges
+  ["band-rim", "disc-clay", 960, 4076, 2880, 720, [2880, 1440], 55],        // the bright rim at the foot, edge to edge (the core's cut, round 3)
+  ["band-rim-phone", "disc-clay", 1500, 3890, 1800, 900, [1170], 55],      // the same rim for a phone, 2 : 1
+  ["band-ring", "disc-clay", 3670, 2698.5, 620, 129, [2880, 1440], 55],    // one giant open ring among wedges
+  ["band-ring-phone", "disc-clay", 3918, 2698.5, 335, 129, [1170], 55],   // the same ring for a phone
 ];
 
 for (const [name, plate, x, y, w, h, widths, q] of CUTS) {

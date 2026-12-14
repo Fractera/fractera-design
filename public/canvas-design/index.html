@@ -85,8 +85,10 @@ p{margin:0;text-wrap:pretty}
 
 /* bands: arcs of the same disc, close, no words */
 .band{margin:0;background:var(--clay)}
-.band{display:flex;justify-content:center}
-.band img{display:flex;width:min(100%,clamp(390px,60vw,1140px));height:auto;aspect-ratio:3/1}
+.band img{display:flex;width:100%;height:auto}
+.rim-band img{aspect-ratio:4/1}
+.ring-band img{aspect-ratio:620/129}
+@media (max-width:47.5rem){.rim-band img{aspect-ratio:2/1}.ring-band img{aspect-ratio:335/129}}
 
 .sec{padding:clamp(48px,6.5vw,120px) var(--pad);display:grid;gap:clamp(26px,3vw,52px)}
 .sec h2{font-size:clamp(38px,3.6vw + 10px,84px);line-height:1.04;max-width:18ch}
@@ -317,7 +319,7 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-rim-1200.avif 1200w, img/band-rim-2400.avif 2400w" sizes="(max-width:44rem) 100vw, 1140px"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoIAAMAA4BaJZACdAEfbIkj2AD+PkOWSF2V/oG0Ukk3Hv3uWikVyOwhuwQAAA=='/%3E%3C/svg%3E&quot;)" loading="lazy" srcset="img/band-rim-1200.webp 1200w, img/band-rim-2400.webp 2400w" sizes="(max-width:44rem) 100vw, 1140px" src="img/band-rim-2400.webp" width="1200" height="400" alt=""></picture></figure>
+  <figure class="band rim-band" aria-hidden="true"><picture><source type="image/avif" media="(max-width:47.5rem)" srcset="img/band-rim-phone-1170.avif"><source type="image/webp" media="(max-width:47.5rem)" srcset="img/band-rim-phone-1170.webp"><source type="image/avif" srcset="img/band-rim-1440.avif 1440w, img/band-rim-2880.avif 2880w" sizes="100vw"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoIAAIAA4BaJZgCdAD5ik6qAAD+wVHEEyM8xATUdOGHjCaSdHdnsRkaWAA='/%3E%3C/svg%3E&quot;)" loading="lazy" srcset="img/band-rim-1440.webp 1440w, img/band-rim-2880.webp 2880w" sizes="100vw" src="img/band-rim-2880.webp" width="1440" height="360" alt=""></picture></figure>
 
   <section class="room" aria-labelledby="h-does">
     <div class="sec">
@@ -335,8 +337,6 @@ p{margin:0;text-wrap:pretty}
       </ul>
     </div>
   </section>
-
-  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-day-1200.avif 1200w, img/band-day-2400.avif 2400w" sizes="(max-width:44rem) 100vw, 1140px"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoIAAMAA4BaJaACdAEegkfKZAAA/tyYVCC9iXBK1XzhWRYvctFYF6lb9dFEAAAA'/%3E%3C/svg%3E&quot;)" loading="lazy" srcset="img/band-day-1200.webp 1200w, img/band-day-2400.webp 2400w" sizes="(max-width:44rem) 100vw, 1140px" src="img/band-day-2400.webp" width="1200" height="400" alt=""></picture></figure>
 
   <section id="how" class="room light" aria-labelledby="h-how">
     <div class="sec">
@@ -368,7 +368,7 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-ring-1200.avif 1200w, img/band-ring-2400.avif 2400w" sizes="(max-width:44rem) 100vw, 1140px"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoIAAMAA4BaJaACdAFAAAD+7qewGZknkSXS5rnxd2I4y6AAAAA='/%3E%3C/svg%3E&quot;)" loading="lazy" srcset="img/band-ring-1200.webp 1200w, img/band-ring-2400.webp 2400w" sizes="(max-width:44rem) 100vw, 1140px" src="img/band-ring-2400.webp" width="1200" height="400" alt=""></picture></figure>
+  <figure class="band ring-band" aria-hidden="true"><picture><source type="image/avif" media="(max-width:47.5rem)" srcset="img/band-ring-phone-1170.avif"><source type="image/webp" media="(max-width:47.5rem)" srcset="img/band-ring-phone-1170.webp"><source type="image/avif" srcset="img/band-ring-1440.avif 1440w, img/band-ring-2880.avif 2880w" sizes="100vw"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAABwAQCdASoIAAIAA4BaJagCdAFAAAD+7k508pIMJ1NRsj8kYTSW3fF3YjjJIAAA'/%3E%3C/svg%3E&quot;)" loading="lazy" srcset="img/band-ring-1440.webp 1440w, img/band-ring-2880.webp 2880w" sizes="100vw" src="img/band-ring-2880.webp" width="1440" height="300" alt=""></picture></figure>
 
   <section class="room" aria-labelledby="h-cmp">
     <div class="sec">
