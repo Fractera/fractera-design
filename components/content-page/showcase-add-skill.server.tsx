@@ -18,9 +18,9 @@ export function ShowcaseAddSkill({ lang }: { lang: string }) {
       id="add-skill"
       aria-labelledby="add-skill-t"
       data-showcase-add-skill=""
-      className="mt-6 grid grid-cols-[1fr_1.05fr] gap-12 rounded-[32px] p-[52px] text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16),0_40px_80px_-40px_rgb(0_0_0/0.8)] [background-image:radial-gradient(90%_120%_at_100%_0%,rgb(16_185_129/0.2),transparent_55%),radial-gradient(80%_110%_at_0%_100%,rgb(209_32_58/0.22),transparent_60%),linear-gradient(#2c2a6b,#191a4b)] max-[68rem]:grid-cols-1 max-[68rem]:gap-8 max-[44rem]:rounded-[26px] max-[44rem]:px-5 max-[44rem]:py-7"
+      className="mt-6 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-12 rounded-[32px] p-[52px] text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16),0_40px_80px_-40px_rgb(0_0_0/0.8)] [background-image:radial-gradient(90%_120%_at_100%_0%,rgb(16_185_129/0.2),transparent_55%),radial-gradient(80%_110%_at_0%_100%,rgb(209_32_58/0.22),transparent_60%),linear-gradient(#2c2a6b,#191a4b)] max-[68rem]:grid-cols-[minmax(0,1fr)] max-[68rem]:gap-8 max-[44rem]:rounded-[26px] max-[44rem]:px-5 max-[44rem]:py-7"
       data-block="q3c20">
-      <div data-block="q3c21">
+      <div className="min-w-0" data-block="q3c21">
         <div className="inline-flex items-center gap-2.5 text-[0.9688rem] font-medium text-white" data-block="q3c22">
           <span className="grid size-8 place-items-center rounded-[10px] bg-[#10b981] text-white">
             <Plus aria-hidden className="size-[18px]" strokeWidth={2.6} />
@@ -35,7 +35,7 @@ export function ShowcaseAddSkill({ lang }: { lang: string }) {
           rel="noopener"
           className={cn(
             buttonVariants({ variant: 'bare', size: 'bare' }),
-            'min-h-[58px] gap-3 rounded-[18px] border-0 bg-[#d1203a] px-7 text-[1.125rem] font-semibold text-white no-underline shadow-[0_20px_36px_-14px_rgb(209_32_58/0.7)] transition-none active:not-aria-[haspopup]:translate-y-0 [&_svg:not([class*=size-])]:size-5 [@media(hover:hover)_and_(min-width:68rem)]:hover:bg-[#b3122f] max-[44rem]:w-full max-[44rem]:px-[18px] max-[44rem]:text-base',
+            'min-h-[58px] gap-3 rounded-[18px] border-0 bg-[#d1203a] px-7 text-[1.125rem] font-semibold text-white no-underline shadow-[0_20px_36px_-14px_rgb(209_32_58/0.7)] transition-none active:not-aria-[haspopup]:translate-y-0 [&_svg:not([class*=size-])]:size-5 [@media(hover:hover)_and_(min-width:68rem)]:hover:bg-[#b3122f] max-[44rem]:w-full max-[44rem]:px-[18px] max-[44rem]:text-base max-[44rem]:whitespace-nowrap max-[22.4375rem]:h-auto max-[22.4375rem]:gap-2 max-[22.4375rem]:px-3.5 max-[22.4375rem]:py-2.5 max-[22.4375rem]:text-center max-[22.4375rem]:whitespace-normal',
           )}
         >
           {w.cta}
@@ -43,16 +43,16 @@ export function ShowcaseAddSkill({ lang }: { lang: string }) {
         </a>
         <P className="mt-3.5 mb-0 text-[0.9063rem] leading-[1.5] text-white/65 md:text-[0.9063rem]">{w.note}</P>
       </div>
-      <ol className="m-0 grid list-none gap-3 p-0" data-block="q3c23">
+      <ol className="m-0 grid min-w-0 list-none gap-3 p-0" data-block="q3c23">
         {w.steps.map(([title, text], i) => (
-          <li key={i} className="grid grid-cols-[40px_1fr] gap-4 rounded-[20px] bg-white/[0.06] px-5 py-[18px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]" data-block="q3c24">
-            <b className="grid size-10 place-items-center rounded-xl bg-[linear-gradient(#fff6e4,#ffd9a4)] text-[1.0625rem] font-bold text-[#4a1020]">{i + 1}</b>
-            <div data-block="q3c25">
+          <li key={i} className="grid grid-cols-[40px_minmax(0,1fr)] gap-4 rounded-[20px] bg-white/[0.06] px-5 py-[18px] max-[44rem]:grid-cols-[34px_minmax(0,1fr)] max-[44rem]:gap-3 max-[44rem]:p-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]" data-block="q3c24">
+            <b className="grid size-10 place-items-center rounded-xl max-[44rem]:size-[34px] max-[44rem]:text-[0.9375rem] bg-[linear-gradient(#fff6e4,#ffd9a4)] text-[1.0625rem] font-bold text-[#4a1020]">{i + 1}</b>
+            <div className="min-w-0" data-block="q3c25">
               <H3 className="mt-0.5 mb-1 text-[1.125rem] leading-[1.3] font-semibold text-white md:text-[1.125rem]">{title}</H3>
               <P className="m-0 text-[0.9688rem] leading-[1.5] text-white/75 md:text-[0.9688rem]">{text}</P>
               {i === 0 && link && (
-                <div className="mt-2.5 flex items-stretch gap-2" data-block="q3c27">
-                  <code className="block min-w-0 flex-1 rounded-[10px] bg-[rgb(6_9_25/0.6)] px-3 py-2.5 font-mono text-[0.875rem] leading-[1.4] break-words text-[#bbf7d0] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] max-[44rem]:text-[0.7813rem]">
+                <div className="mt-2.5 flex min-w-0 items-stretch gap-2 max-[44rem]:-ml-[46px] max-[22.4375rem]:flex-wrap" data-block="q3c27">
+                  <code className="block min-w-0 flex-1 rounded-[10px] bg-[rgb(6_9_25/0.6)] px-3 py-2.5 font-mono text-[0.875rem] leading-[1.4] text-[#bbf7d0] [overflow-wrap:anywhere] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] max-[44rem]:p-2.5 max-[44rem]:text-[0.7813rem] max-[24.3125rem]:px-1.5 max-[24.3125rem]:text-[0.7188rem] max-[22.4375rem]:basis-full">
                     {name}]<wbr />({link}
                   </code>
                   <ShowcaseCopyLine text={w.code} label={w.copy} done={w.copied} />

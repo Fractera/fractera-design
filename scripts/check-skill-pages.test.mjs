@@ -46,6 +46,9 @@ const ctaCases = [
   ['the header lost its actions', (s) => ({ ...s, [FILES[2]]: s[FILES[2]].replace('{actions}', '') }), 1],
   ['no «Add your skill»', (s) => ({ ...s, [FILES[0]]: s[FILES[0]].replace('<ShowcaseAddSkill', '<Nothing') }), 1],
   ['«Add your skill» after the questions', (s) => ({ ...s, [FILES[1]]: s[FILES[1]].replace('{beforeFaq}\n              <PostBody body={bodyItems.slice(at)}', '<PostBody body={bodyItems.slice(at)}') }), 1],
+  ['the code row lost min-w-0', (s) => ({ ...s, [FILES[4]]: s[FILES[4]].replace('flex min-w-0 items-stretch', 'flex items-stretch') }), 1],
+  ['the code row lost its phone rule', (s) => ({ ...s, [FILES[4]]: s[FILES[4]].replace(' max-[44rem]:-ml-[46px]', '') }), 1],
+  ['the steps column is 1fr again', (s) => ({ ...s, [FILES[4]]: s[FILES[4]].replace('grid-cols-[40px_minmax(0,1fr)]', 'grid-cols-[40px_1fr]') }), 1],
 ]
 for (const [name, spoil, want] of ctaCases) {
   const got = ctaProblems(spoil(real)).length

@@ -26,7 +26,7 @@ export function ShowcaseCopyLine({ text, label, done }: { text: string; label: s
       size="bare"
       onClick={copy}
       aria-label={copied ? done : label}
-      className="w-[42px] flex-none rounded-[10px] bg-white/12 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#ffd9a4] [@media(hover:hover)]:hover:bg-white/20"
+      className="w-[42px] flex-none max-[22.4375rem]:h-[42px] max-[22.4375rem]:w-full rounded-[10px] bg-white/12 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#ffd9a4] [@media(hover:hover)]:hover:bg-white/20"
       data-block="q3c26">
       {copied ? <Check aria-hidden className="size-[18px] text-[#bbf7d0]" strokeWidth={2.4} /> : <Copy aria-hidden className="size-[18px]" strokeWidth={2} />}
     </Button>

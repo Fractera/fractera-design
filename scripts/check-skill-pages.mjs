@@ -80,6 +80,11 @@ const CTA_WIRES = [
   ['lib/content/create-content-page.tsx', /beforeFaq=\{meta\.sourceCode \? <ShowcaseAddSkill\b/, 'the template does not give a skill page «Add your skill» (beforeFaq → ShowcaseAddSkill)'],
   ['components/content-page/standard-content-page.tsx', /findIndex\(b => b\.kind === 'section-faq'\)[\s\S]*\{beforeFaq\}\s*<PostBody body=\{bodyItems\.slice\(at\)\}/, '«Add your skill» does not stand right before the questions'],
   ['components/content-page/showcase-add-skill.server.tsx', /export function ShowcaseAddSkill/, 'no ShowcaseAddSkill'],
+  // Rule 9 (2026-12-14, the core's measure of cf71e68: «Add your skill» ended at 438 px on a 320–430 px phone): the code row keeps min-width 0 and
+  // starts under the step's number across the whole step on a phone (-46 px = number 34 + gap 12); the columns are minmax(0, …).
+  ['components/content-page/showcase-add-skill.server.tsx', /data-block="q3c27"/, 'no code row (q3c27)'],
+  ['components/content-page/showcase-add-skill.server.tsx', /className="[^"]*\bmin-w-0\b[^"]*\bmax-\[44rem\]:-ml-\[46px\][^"]*" data-block="q3c27"/, 'the code row lost min-w-0 or its phone rule (max-[44rem]:-ml-[46px])'],
+  ['components/content-page/showcase-add-skill.server.tsx', /grid-cols-\[minmax\(0,1fr\)_minmax\(0,1\.05fr\)\][\s\S]*grid-cols-\[40px_minmax\(0,1fr\)\]/, 'the section\'s grid columns are not minmax(0, …)'],
 ]
 
 /** Rule 7 over the given sources ({ path: text }); [] when the template still draws the group and the card. */
