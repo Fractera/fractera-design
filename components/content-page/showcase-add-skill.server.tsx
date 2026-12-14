@@ -52,7 +52,7 @@ export function ShowcaseAddSkill({ lang }: { lang: string }) {
               <P className="m-0 text-[0.9688rem] leading-[1.5] text-white/75 md:text-[0.9688rem]">{text}</P>
               {i === 0 && link && (
                 <div className="mt-2.5 flex min-w-0 items-stretch gap-2 max-[44rem]:-ml-[46px] max-[22.4375rem]:flex-wrap" data-block="q3c27">
-                  <code className="block min-w-0 flex-1 rounded-[10px] bg-[rgb(6_9_25/0.6)] px-3 py-2.5 font-mono text-[0.875rem] leading-[1.4] text-[#bbf7d0] [overflow-wrap:anywhere] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] max-[44rem]:p-2.5 max-[44rem]:text-[0.7813rem] max-[24.3125rem]:px-1.5 max-[24.3125rem]:text-[0.7188rem] max-[22.4375rem]:basis-full">
+                  <code className="block min-w-0 flex-1 rounded-[10px] bg-[rgb(6_9_25/0.6)] px-3 py-2.5 font-mono text-[0.875rem] leading-[1.4] text-[#bbf7d0] [overflow-wrap:anywhere] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] tracking-[0] max-[44rem]:px-1.5 max-[44rem]:py-2.5 max-[44rem]:text-[0.7188rem] max-[24.3125rem]:px-1 max-[24.3125rem]:text-[0.6875rem] max-[22.4375rem]:basis-full">
                     {name}]<wbr />({link}
                   </code>
                   <ShowcaseCopyLine text={w.code} label={w.copy} done={w.copied} />
