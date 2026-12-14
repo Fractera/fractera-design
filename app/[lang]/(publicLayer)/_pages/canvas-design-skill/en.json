@@ -60,7 +60,7 @@
     },
     {
       "kind": "text-p",
-      "text": "Because the subject has to live inside the picture as a quiet reference, somebody has to choose one. The skill does not choose it for you. Our own run took a plain subject, one day lived minute by minute, and the section on our preview below shows what that became.",
+      "text": "The subject lives inside the picture as a quiet reference, and the skill takes it from your request before it draws anything. The plainer you name it, the better. Our own run took a plain one, one day lived minute by minute, and the section on our preview below shows what that became.",
       "bid": "uer5p"
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You do not need to find typefaces. The skill's folder holds 81 font files, open fonts that each come with their own SIL Open Font License text. The list includes Italiana, Jura, Big Shoulders, Boldonse, Gloock, IBM Plex, Instrument, Work Sans and Young Serif. The instructions say to take fonts from that folder, and to treat the typography as part of the art. Our preview used Italiana and Jura from it.",
+      "text": "You do not need to find typefaces. The skill's folder holds 81 font files, open fonts that each come with their own SIL Open Font License text. The list includes Italiana, Jura, Big Shoulders, Boldonse, Gloock, IBM Plex, Instrument, Work Sans and Young Serif. The instructions say to take fonts from that folder, and to treat the typography as part of the art. If the picture needs another typeface, the skill may download one. Our preview used Italiana and Jura from the folder.",
       "bid": "rmabq"
     },
     {
@@ -120,7 +120,7 @@
     },
     {
       "kind": "text-p",
-      "text": "Text is held to a minimum on purpose. A poster that must carry a long announcement, a price list or a legal line is a poor match. Fonts come only from the bundled folder, so a brand typeface needs another route. Nothing may overlap and nothing may run off the page, which rules out some loud, crowded styles. And because the skill never copies existing artists, you cannot ask it for a look in the manner of a named artist and expect it to oblige.",
+      "text": "Text is held to a minimum on purpose. A poster that must carry a long announcement, a price list or a legal line is a poor match. Nothing may overlap and nothing may run off the page, so a collage is a poor match. And because the skill never copies existing artists, you cannot ask it for a look in the manner of a named artist and expect it to oblige.",
       "bid": "takmq"
     },
     {
@@ -170,7 +170,7 @@
     },
     {
       "kind": "text-p",
-      "text": "The last pass added no shape. It balanced the head, the field and the foot, set the legend on the baseline of the large numeral, and made the rings a little thicker.",
+      "text": "The last pass on the first drawing added no shape: it balanced the head, the field and the foot and made the rings a little thicker. The disc came after it, as a drawing of its own.",
       "bid": "ar9bk"
     },
     {
@@ -248,7 +248,7 @@
         },
         {
           "q": "What do I need to give it?",
-          "a": "A subject to hide in the work, and patience for a second pass. The fonts come with the skill."
+          "a": "A request that names a subject, and patience for a second pass. The fonts come with the skill."
         },
         {
           "q": "When should I pick a different skill?",

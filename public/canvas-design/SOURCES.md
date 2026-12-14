@@ -56,3 +56,16 @@ file alone; what no line here says is not written.
      the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription; the studio
      and its skills are free.
    - The approved winner's colours, fonts and shapes become the element's design; the others go to the archive.
+
+## Corrected after the core read the description against SKILL.md (2026-12-14)
+
+7. SKILL.md, section «Deducing the subtle reference» (read by the core 2026-12-14)
+   - «Identify the subtle conceptual thread from the original request»: the skill takes the subject from the request itself, before
+     it draws anything.
+8. SKILL.md, the fonts (read by the core 2026-12-14)
+   - «Download and use whatever fonts are needed to make this a reality»: the skill may download a font; the bundled folder is not a limit.
+9. SKILL.md, the canvas rules (read by the core 2026-12-14)
+   - Nothing overlaps and nothing runs off the page, yet loud type is allowed: «A punk venue poster might have larger, more
+     aggressive type». A collage is the poor match, not every loud style.
+10. The final pass belongs to the FIRST drawing (the table): it added no shape, balanced the head, the field and the foot, and made the
+    rings a little thicker. The disc came after it as a drawing of its own (`canvas/draw-table.mjs`, then `canvas/draw.mjs`).
