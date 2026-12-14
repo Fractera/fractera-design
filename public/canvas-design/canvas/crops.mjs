@@ -1,37 +1,36 @@
-// crops.mjs — the details of the canvas the page stands on: each section sees a part of the same work close.
-// Rendered from canvas.svg (the vector the skill drew), so a close detail stays sharp. No mark is added or moved.
-// Run from this folder's parent: NODE_PATH=<dir with sharp> node canvas/crops.mjs
+// crops.mjs — the page's pictures, cut from the plates that draw.mjs writes (disc-clay.svg, disc-night.svg: the disc without words,
+// its heart empty). No mark is added or moved; a close detail is rendered from the vector, so it stays sharp.
+// Run: NODE_PATH=<dir with sharp> node crops.mjs <dir with the two plates> <out dir: ../img>
 import { readFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const sharp = require("sharp");
 
-const here = new URL(".", import.meta.url).pathname;
-const svg = readFileSync(here + "canvas.svg");
-const out = here + "../img/";
+const [plates, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
+const S = 4800, C = S / 2, RO = 0.48 * S, P = (RO - 0.195 * S) / 24, D = Math.PI / 180;
+const at = (h, m) => { const r = RO - P * (h + m / 60 + 0.5), a = (m * 6 - 90) * D; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+const [gx, gy] = at(13, 51);
 
-// [name, x, y, w, h] in canvas units (4800 × 3200), [widths written]
-const CROPS = [
-  ["hero", 0, 0, 4800, 3200, [3200, 1600, 800]],
-  ["night", 360, 624, 4320, 616, [2880]],      // 00–06: the long passages kept while you slept
-  ["ring", 1312, 1328, 896, 256, [1792]],            // 09:17, one ring, close
-  ["day", 360, 1672, 4320, 528, [2880]],       // 12–16: the sparse day
-  ["legend", 2480, 2800, 1920, 260, [1920]],         // still · kept · waits
-  ["quarters", 4300, 600, 500, 2160, [500]],         // the four brackets of the day
-  ["foot", 300, 2740, 4300, 400, [2880]],      // 1440 and «a day, drawn»
+// [name, plate, x, y, w, h, [widths], avif quality]
+const CUTS = [
+  ["disc", "disc-clay", 0, 0, S, S, [2600, 1200], 50],          // the first screen; 1200 is the phone's light disc
+  ["end", "disc-night", 0, 0, S, S, [1800, 1000], 50],         // the last room: the whole disc on oxblood
+  ["band-rim", "disc-clay", 80, 2060, 1440, 360, [2880], 55],   // the bright rim at the left: the night passages, close
+  ["band-day", "disc-clay", 1500, 3560, 1800, 450, [2880], 55], // the sparse afternoon turns at the foot
+  ["band-ring", "disc-clay", gx - 360, gy - 90, 720, 180, [2880], 55], // 13:51, one giant open ring among wedges
 ];
 
-for (const [name, x, y, w, h, widths] of CROPS) {
+for (const [name, plate, x, y, w, h, widths, q] of CUTS) {
+  const src = readFileSync(join(plates, `${plate}.svg`), "utf8");
   for (const width of widths) {
-    const density = Math.max(72, Math.ceil((72 * width) / w));
-    const scale = density / 72;
-    const img = sharp(svg, { density })
-      .extract({ left: Math.round(x * scale), top: Math.round(y * scale), width: Math.round(w * scale), height: Math.round(h * scale) })
-      .resize({ width });
-    const buf = await img.png().toBuffer();
-    await sharp(buf).webp({ quality: 82, smartSubsample: true }).toFile(`${out}${name}-${width}.webp`);
-    await sharp(buf).avif({ quality: 60 }).toFile(`${out}${name}-${width}.avif`);
+    // the window is the viewBox itself: only the cut is rendered, at the width it is written
+    const svg = src.replace(`width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"`,
+      `width="${width}" height="${Math.round((width * h) / w)}" viewBox="${x.toFixed(2)} ${y.toFixed(2)} ${w} ${h}"`);
+    const png = await sharp(Buffer.from(svg)).png().toBuffer();
+    await sharp(png).webp({ quality: 80 }).toFile(join(out, `${name}-${width}.webp`));
+    await sharp(png).avif({ quality: q }).toFile(join(out, `${name}-${width}.avif`));
   }
 }
-console.log("crops", CROPS.length);
+console.log("cut", CUTS.length);

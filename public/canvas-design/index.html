@@ -4,257 +4,263 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fractera — Quiet Tending · a page by the Canvas Design skill</title>
-<meta name="description" content="Your personal AI assistant in Telegram, on your own computer or server. A preview drawn with the canvas-design skill: one day as 1,440 marks.">
+<meta name="description" content="Your personal AI assistant in Telegram, on your own computer or server. A preview drawn with the canvas-design skill: one day as 1,440 marks on one disc.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#6E2B1F">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
 <style>
 @font-face{font-family:"Italiana";src:url("../assets/fonts/italiana-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Jura";src:url("../assets/fonts/jura-300-normal.woff2") format("woff2");font-weight:300;font-display:swap}
-@font-face{font-family:"Jura";src:url("../assets/fonts/jura-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Jura";src:url("../assets/fonts/jura-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-display:swap}
 :root{
-  --clay:#6E2B1F;--clay-2:#62261B;--bone:#EEE2CB;--still:#B07E68;--label:#D9BFA8;--cool:#9ED8C3;--hair:rgba(217,191,168,.38);
+  --clay:#6E2B1F;--night:#2B0F0A;--bone:#EEE2CB;--still:#B07E68;--label:#D9BFA8;--cool:#9ED8C3;--hair:rgba(217,191,168,.42);
+  --ink:var(--bone);--soft:var(--label);--mark-still:var(--still);--mark-stroke:var(--bone);--ring:var(--cool);
   --pad:clamp(20px,5vw,96px);--gap:clamp(20px,3vw,48px);
   --serif:"Italiana","Didot","Bodoni 72",Georgia,serif;--sans:"Jura","Trebuchet MS",system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--clay);color:var(--bone);-webkit-text-size-adjust:100%}
-body{margin:0;font:500 clamp(17px,1.05vw + 8px,20px)/1.6 var(--sans);letter-spacing:.01em;overflow-x:clip}
+body{margin:0;font:600 clamp(18px,.45vw + 13px,20px)/1.6 var(--sans);overflow-x:clip}
 img,svg{max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:.005em;text-wrap:balance}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:.005em;text-wrap:balance}
+h3{font:600 clamp(21px,.6vw + 15px,25px)/1.2 var(--sans);margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;margin:-1px;padding:0}
-.kick{font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--label);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.kick b{font-weight:500;color:var(--bone)}
-.kick::before{content:"";width:28px;height:1px;background:var(--label);flex:none}
-.lede{font-size:clamp(18px,1.2vw + 9px,23px);color:var(--bone);max-width:38ch}
-.mute{color:var(--label)}
 
-/* the marks, the page's only ornament: a still dot, a stroke, an open ring */
-.m{display:inline-flex;flex:none;align-items:center;justify-content:center;width:14px;height:22px;vertical-align:middle}
+/* rooms: clay, the light room, the night */
+.room{background:var(--clay);color:var(--ink)}
+.room.light{--ink:#6E2B1F;--soft:#7E4333;--hair:rgba(110,43,31,.34);--mark-still:#C59E86;--mark-stroke:#6E2B1F;--ring:#2E7C63;background:var(--bone);color:var(--ink)}
+.room.night{--hair:rgba(217,191,168,.3);background:var(--night)}
+
+.kick{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.kick b{font-weight:700;color:var(--ink)}
+.kick::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+.lede{font-size:clamp(19px,.7vw + 13px,24px);line-height:1.5;max-width:40ch}
+.soft{color:var(--soft)}
+
+/* the marks: a still wedge, a worked wedge, an open ring */
+.m{display:inline-flex;flex:none;align-items:center;justify-content:center;width:14px;height:24px;vertical-align:middle}
 .m::before{content:"";flex:none}
-.m.d::before{width:5px;height:5px;border-radius:50%;background:var(--still)}
-.m.s::before{width:4px;height:18px;border-radius:2px;background:var(--bone)}
-.m.r::before{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--cool)}
+.m.d::before{width:4px;height:8px;border-radius:1px;background:var(--mark-still)}
+.m.s::before{width:6px;height:20px;border-radius:1px;background:var(--mark-stroke)}
+.m.r::before{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ring)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:12px 26px;border-radius:999px;font:500 17px/1.2 var(--sans);letter-spacing:.04em;text-decoration:none;text-align:center;cursor:pointer;white-space:nowrap}
-.btn.go{background:var(--cool);color:#24130E;border:2px solid var(--cool)}
-.btn.go::before{content:"";width:12px;height:12px;border-radius:50%;border:2.5px solid #24130E;flex:none}
-.btn.ghost{border:2px solid var(--hair);color:var(--bone)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--cool);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 26px;border-radius:999px;font:600 17px/1.2 var(--sans);letter-spacing:.03em;text-decoration:none;text-align:center;cursor:pointer;white-space:nowrap}
+.btn.go{background:var(--cool);color:var(--night);border:2px solid var(--cool)}
+.btn.go::before{content:"";width:12px;height:12px;border-radius:50%;border:2.5px solid var(--night);flex:none}
+.btn.ghost{border:2px solid var(--hair);color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--cool);outline-offset:4px}
 
-/* 1 — the work and its wall label */
-.hero{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:100svh}
-.work{margin:0;position:relative;min-height:44svh}
-.work picture{position:absolute;inset:0;display:flex}
-.work img{width:100%;height:100%;object-fit:contain;background-size:contain!important}
-.wall{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--gap);align-items:end;padding:clamp(18px,2.2vw,36px) var(--pad) clamp(24px,3vw,44px);border-top:1px solid var(--hair)}
-.label{display:grid;gap:clamp(12px,1.4vw,20px);min-width:0}
-.hero h1{font-size:clamp(2.5rem,4vw + .6rem,5.6rem);line-height:1.02;color:var(--bone)}
-.hero .lede{max-width:46ch}
-.acts{display:flex;flex-wrap:wrap;gap:12px 16px}
-.facts{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font:500 13px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--label);margin:0;padding:0;list-style:none}
-.facts li{display:inline-flex;align-items:center;gap:6px}
-.facts li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--still);margin:0 8px 0 2px}
+/* 1 — the work, and its label at the left */
+.hero{position:relative;overflow:hidden;min-height:max(100svh,640px);display:flex;align-items:center}
+.rim{display:none}
+.label{position:relative;z-index:1;display:grid;gap:clamp(14px,1.5vw,22px);width:calc(37.5vw - var(--pad) - 24px);margin-left:var(--pad);padding:48px 0}
+.hero h1{font-size:clamp(44px,5.2vw - 4px,104px);line-height:1.02}
+.acts{display:flex;flex-wrap:wrap;gap:12px 14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:0;padding:0;list-style:none;font:600 12px/1.45 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.facts li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;align-items:baseline}
+.facts li::before{content:"";width:5px;height:9px;border-radius:1px;background:var(--still);transform:translateY(1px)}
 
-/* the living scene: one hour of the same day */
-.scene{min-width:0;display:grid;gap:14px;padding:clamp(16px,1.6vw,24px);border:1px solid var(--hair);border-radius:4px;background:var(--clay-2)}
-.scene .kick::before{width:16px}
-.row{width:100%;height:auto;display:flex}
-.row .rg{fill:none;stroke:var(--cool);stroke-width:2.2}
-.row .dn{fill:var(--cool);opacity:0}
-.states{display:grid;min-height:150px}
-.states>div{grid-area:1/1;display:grid;gap:10px;align-content:start}
+/* the disc: 89 % of the window across, its centre at 82 % and half the height; the scene lives in its heart */
+.orb{position:absolute;width:89vw;height:89vw;left:37.5vw;top:calc(50% - 44.5vw)}
+.spin{position:absolute;inset:0}
+.spin img{width:100%;height:100%;display:flex}
+.spin svg{position:absolute;inset:0;width:100%;height:100%}
+.spin .rg{fill:none;stroke:var(--cool)}
+.scene{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23vw;text-align:center;display:grid}
+.states{display:grid}
+.states>div{grid-area:1/1;display:grid;gap:10px;justify-items:center;align-content:center}
 .st-b{visibility:hidden}
-.states .q{font-family:var(--serif);font-size:clamp(1.6rem,1.6vw + .6rem,2.3rem);line-height:1.1}
-.states .btn{justify-self:start}
-.lnk{font:500 14px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--label);text-decoration:underline;text-underline-offset:4px;cursor:pointer;justify-self:start}
-#yes:checked~.row .rg{fill:var(--cool)}
-#yes:checked~.states .st-a{visibility:hidden}
-#yes:checked~.states .st-b{visibility:visible}
-#yes:focus-visible~.states label{outline:3px solid var(--cool);outline-offset:4px}
+.when{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--label);display:inline-flex;align-items:center;gap:8px}
+.when i{width:13px;height:13px;border-radius:50%;border:2.5px solid var(--cool);flex:none}
+.say{font-size:17px;line-height:1.45}
+.q{font-family:var(--serif);font-size:clamp(28px,1.2vw + 12px,38px);line-height:1.1}
+.lnk{font:600 13px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--label);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#yes:checked~.spin .rg{fill:var(--cool)}
+#yes:checked~.scene .when i{background:var(--cool)}
+#yes:checked~.scene .st-a{visibility:hidden}
+#yes:checked~.scene .st-b{visibility:visible}
+#yes:focus-visible~.scene label{outline:3px solid var(--cool);outline-offset:4px}
 
-/* a detail: a crop of the same canvas, edge to edge, above its section */
-.detail{margin:0;position:relative;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.detail img{display:flex;width:100%;height:clamp(150px,17vw,340px);object-fit:cover}
-.detail figcaption{position:absolute;right:var(--pad);bottom:10px;font:500 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--label);background:var(--clay);padding:4px 8px}
-.sec{padding:clamp(44px,6vw,112px) var(--pad);display:grid;gap:clamp(24px,3vw,48px)}
-.sec h2{font-size:clamp(2.2rem,3.6vw + .5rem,5rem);line-height:1.04;max-width:18ch}
+/* bands: arcs of the same disc, close, no words */
+.band{margin:0;background:var(--clay)}
+.band img{display:flex;width:100%;height:clamp(140px,17vw,320px);object-fit:cover}
+
+.sec{padding:clamp(48px,6.5vw,120px) var(--pad);display:grid;gap:clamp(26px,3vw,52px)}
+.sec h2{font-size:clamp(38px,3.6vw + 10px,84px);line-height:1.04;max-width:18ch}
 .head{display:grid;gap:16px}
 
 /* 2 — four things it keeps */
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:0;padding:0;list-style:none}
 .four li{display:grid;gap:12px;align-content:start;border-top:1px solid var(--hair);padding-top:18px;min-width:0}
-.four .no{font:500 12px/1 var(--sans);letter-spacing:.24em;color:var(--label)}
-.four h3{font-size:clamp(1.6rem,1.3vw + .7rem,2.2rem);line-height:1.1}
+.no{font:600 12px/1 var(--sans);letter-spacing:.12em;color:var(--soft)}
 .four h3 .m{margin-right:6px}
 
 /* 3 — one flow */
 .flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
-.flow .lede{max-width:34ch}
-.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--gap);margin:0}
-.pairs div{display:grid;gap:6px;min-width:0}
-.pairs dt{font-family:var(--serif);font-size:clamp(1.5rem,1vw + .8rem,2rem);line-height:1.1}
-.pairs dd{margin:0;color:var(--label)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px var(--gap);margin:0}
+.pairs div{display:grid;gap:8px;min-width:0;border-top:1px solid var(--hair);padding-top:16px}
+.pairs dt{font:600 clamp(21px,.6vw + 15px,25px)/1.2 var(--sans)}
+.pairs dd{margin:0;color:var(--soft)}
 
 /* 4 — what it does: a legend */
-.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
 .legend li{display:grid;gap:14px;align-content:start;padding:clamp(18px,2vw,30px);border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);min-width:0}
 .legend .marks{display:flex;flex-wrap:nowrap;overflow:hidden}
-.legend .no{font:500 12px/1 var(--sans);letter-spacing:.24em;color:var(--label)}
-.legend h3{font-size:clamp(1.45rem,1vw + .8rem,2rem);line-height:1.12}
-.legend p{color:var(--label);font-size:.92em}
+.legend p{color:var(--soft)}
 
-/* 5 — three steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin:0;padding:0;list-style:none;position:relative}
+/* 5 — three steps (the light room) */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin:0;padding:0;list-style:none}
 .steps li{display:grid;gap:12px;align-content:start;min-width:0}
-.steps .big{display:flex;align-items:center;gap:14px}
-.steps .big span{font-family:var(--serif);font-size:clamp(3rem,4vw,5rem);line-height:1}
-.steps .big::after{content:"";flex:1 1 auto;height:1px;background:var(--hair)}
-.steps h3{font-size:clamp(1.6rem,1.3vw + .7rem,2.2rem);line-height:1.1}
-.steps p{color:var(--label)}
+.big{display:flex;align-items:center;gap:14px}
+.big span{font-family:var(--serif);font-size:clamp(52px,4vw + 12px,92px);line-height:1}
+.big::after{content:"";flex:1 1 auto;height:1px;background:var(--hair)}
+.steps p{color:var(--soft)}
 
 /* 6 — it lives with you: four quarters */
-.yours{display:grid;grid-template-columns:minmax(0,clamp(90px,10vw,170px)) minmax(0,1fr);gap:var(--gap);align-items:stretch}
-.yours .q-img{margin:0;display:flex}
-.yours .q-img img{width:100%;height:100%;max-height:720px;object-fit:contain;object-position:50% 0}
-.quarters{display:grid;gap:0;margin:0;padding:0;list-style:none}
-.quarters li{display:grid;grid-template-columns:minmax(0,4.5rem) minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--hair);min-width:0}
-.quarters li:first-child{border-top:1px solid var(--hair)}
-.quarters .rn{font-family:var(--serif);font-size:clamp(2rem,2vw + .8rem,3rem);line-height:1;color:var(--label)}
-.quarters h3{font-size:clamp(1.5rem,1vw + .8rem,2rem);line-height:1.12;margin-bottom:6px}
-.quarters p{color:var(--label)}
+.quarters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);margin:0;padding:0;list-style:none}
+.quarters li{display:grid;grid-template-columns:minmax(0,4.5rem) minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--hair);min-width:0}
+.rn{font-family:var(--serif);font-size:clamp(40px,2vw + 22px,60px);line-height:1;color:var(--soft)}
+.quarters h3{margin-bottom:6px}
+.quarters p{color:var(--soft)}
 
 /* 7 — the comparison */
 .cmp{width:100%;border-collapse:collapse;table-layout:fixed}
-.cmp th,.cmp td{text-align:left;padding:16px 14px 16px 0;border-bottom:1px solid var(--hair);vertical-align:top;overflow-wrap:anywhere}
-.cmp thead th{font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
-.cmp tbody th{font:500 13px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
-.cmp td.f{color:var(--bone)}
+.cmp th,.cmp td{text-align:left;padding:16px 14px 16px 0;border-bottom:1px solid var(--hair);vertical-align:top;overflow-wrap:break-word}
+.cmp thead th{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.cmp tbody th{font:600 13px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.cmp td.f{color:var(--ink)}
 .cmp td.f .m{margin-right:4px}
-.cmp td.h{color:var(--still)}
+.cmp td.h{color:var(--soft)}
 .cmp col.c1{width:24%}
 
-/* 8 — questions at the wall */
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);align-items:start}
-.faq details{border-bottom:1px solid var(--hair);min-width:0}
-.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:baseline;padding:20px 0;font-family:var(--serif);font-size:clamp(1.4rem,1vw + .7rem,1.9rem);line-height:1.15}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"";width:13px;height:13px;border-radius:50%;border:2.5px solid var(--cool);transform:translateY(1px)}
-.faq details[open] summary::before{background:var(--cool)}
-.faq details p{padding:0 0 22px 36px;color:var(--label)}
+/* 8 — questions at the wall: every ring closed, every answer in view */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);margin:0}
+.faq div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px 14px;padding:22px 0;border-top:1px solid var(--hair);min-width:0}
+.faq div::before{content:"";grid-row:1;grid-column:1;width:13px;height:13px;border-radius:50%;background:var(--cool);margin-top:.4em}
+.faq dt{grid-row:1;grid-column:2;font:600 clamp(20px,.5vw + 15px,23px)/1.25 var(--sans)}
+.faq dd{grid-column:2;margin:0;color:var(--soft)}
 
 /* 9 — about this work */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
-.about blockquote{margin:0;font-family:var(--serif);font-size:clamp(2rem,3vw + .4rem,4rem);line-height:1.08;text-wrap:balance}
-.about blockquote footer{margin-top:16px;font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
-.about .txt{display:grid;gap:16px}
-.about .txt p{color:var(--label)}
-.files{display:grid;gap:0;margin:8px 0 0;padding:0;list-style:none}
+.about blockquote{margin:0;font-family:var(--serif);font-size:clamp(34px,3vw + 10px,66px);line-height:1.08;text-wrap:balance}
+.about blockquote footer{margin-top:16px;font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.txt{display:grid;gap:16px}
+.txt p{color:var(--soft)}
+.files{display:grid;margin:8px 0 0;padding:0;list-style:none}
 .files a{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair);text-decoration:none}
 .files li:first-child a{border-top:1px solid var(--hair)}
-.files a span:nth-child(2){font-family:var(--serif);font-size:clamp(1.35rem,1vw + .7rem,1.8rem);line-height:1.15}
-.files a small{font:500 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--label);text-align:right}
+.files a span:nth-child(2){font:600 20px/1.25 var(--sans)}
+.files a small{font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right}
 .files a:hover span:nth-child(2){text-decoration:underline;text-underline-offset:6px}
 
-/* 10 — the day's last row, ending in the ring that is the button */
-.end{padding-bottom:clamp(56px,7vw,128px)}
-.end h2{font-size:clamp(3rem,7.4vw + .4rem,10.5rem);line-height:.98;max-width:none}
-.last{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2vw,32px);align-items:center}
-.trail{height:56px;background:
-  radial-gradient(circle at 50% 50%,var(--still) 0 3px,transparent 3.5px) 0 50%/28px 56px repeat-x}
-.ring-btn{display:inline-flex;align-items:center;gap:.5em;font:400 clamp(1.9rem,3.6vw + .3rem,5rem)/1 var(--serif);letter-spacing:.01em;color:var(--bone);text-decoration:none;border:clamp(4px,.45vw,7px) solid var(--cool);border-radius:999px;padding:.38em .9em .42em;white-space:nowrap}
-.ring-btn::before{content:"";width:.42em;height:.42em;border-radius:50%;background:var(--cool);flex:none}
-.ring-btn:hover{background:var(--cool);color:#24130E}
-.ring-btn:hover::before{background:#24130E}
-.foot-note{color:var(--label);font-size:.92em;overflow-wrap:anywhere}
+/* 10 — the night: the whole disc, and in its heart the button; the day closes */
+.end .sec{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.end .head{gap:22px;align-self:center}
+.end h2{font-size:clamp(46px,3.6vw + 10px,110px);line-height:.98;max-width:9ch}
+.plate{margin:0;position:relative;width:min(56vw,88svh,1000px);aspect-ratio:1}
+.plate img{width:100%;height:100%;display:flex}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;border:clamp(4px,.5vw,8px) solid var(--cool);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;text-decoration:none;color:var(--bone);background:var(--clay)}
+.seal small{font:700 clamp(12px,.9vw,16px)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.seal b{font:400 clamp(28px,3.4vw,62px)/1 var(--serif)}
+.seal:hover,.seal:focus-visible{background:var(--cool);color:var(--night)}
+.foot-note{color:var(--soft);font-size:.92em;overflow-wrap:anywhere}
 
-/* computer: the scene and the ring answer the pointer, and calm down after */
-@media (hover:hover) and (min-width:68.01rem) and (prefers-reduced-motion:no-preference){
-  .row .rg{transition:fill .5s ease}
-  .ring-btn,.ring-btn::before{transition:background-color .35s ease,color .35s ease}
-  .scene:hover .row .rg{stroke-width:3}
+/* computer: under the pointer the disc turns by one minute, six degrees, and comes back when the pointer leaves */
+@media (hover:hover) and (min-width:68.75rem) and (prefers-reduced-motion:no-preference){
+  .spin{transition:transform 1.8s cubic-bezier(.22,.61,.2,1)}
+  .orb.turn .spin,.orb:focus-within .spin{transform:rotate(6deg)}
+  .spin .rg{transition:fill .5s ease}
+  .seal{transition:background-color .4s ease,color .4s ease}
 }
-/* phone: nothing moves, one column */
+/* phone: nothing moves */
 @media (max-width:68rem),(hover:none){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .orb.turn .spin,.orb:focus-within .spin{transform:none}
 }
-@media (max-width:68rem){
-  .hero{min-height:0;grid-template-rows:auto auto}
-  .work{min-height:0}
-  .work picture{position:static}
-  .work img{height:auto}
-  .wall{grid-template-columns:minmax(0,1fr)}
+@media (max-width:68.6875rem){
+  .hero{display:grid;min-height:0}
+  .rim{display:flex;position:relative;height:230px;overflow:hidden;margin:0}
+  .rim img{position:absolute;width:max(640px,165vw);max-width:none;height:auto;left:50%;bottom:14px;transform:translateX(-50%)}
+  .label{width:auto;margin:0;padding:28px var(--pad) 8px}
+  .hero h1{font-size:clamp(40px,10vw,76px)}
+  .orb{position:relative;left:auto;top:auto;width:100%;height:560px;overflow:hidden}
+  .spin{inset:auto;width:980px;height:980px;max-width:none;left:50%;top:50%;margin:-490px 0 0 -490px}
+  .spin img{max-width:none}
+  .scene{width:min(272px,100vw - 48px)}
   .four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow,.about{grid-template-columns:minmax(0,1fr)}
   .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .faq{grid-template-columns:minmax(0,1fr)}
+  .end .sec{grid-template-columns:minmax(0,1fr)}
+  .end h2{max-width:none}
+  .plate{width:min(100%,640px);justify-self:center}
 }
 @media (max-width:44rem){
-  .four,.legend,.steps,.pairs{grid-template-columns:minmax(0,1fr)}
-  .yours{grid-template-columns:minmax(0,1fr)}
-  .yours .q-img{display:none}
+  .four,.legend,.steps,.pairs,.quarters,.faq{grid-template-columns:minmax(0,1fr)}
   .quarters li{grid-template-columns:minmax(0,3rem) minmax(0,1fr);gap:12px}
-  .last{grid-template-columns:minmax(0,1fr)}
-  .trail{height:28px}
-  .ring-btn{justify-content:center;font-size:clamp(1.5rem,7.2vw,1.9rem);border-width:4px}
-  .cmp th,.cmp td{padding-right:8px;font-size:15px}
-  .cmp tbody th{font-size:11px;letter-spacing:.08em}
-  .cmp thead th{font-size:11px;letter-spacing:.06em}
-  .cmp col.c1{width:27%}
+  .facts{gap:8px 12px;letter-spacing:.08em}
+  .facts li{grid-template-columns:6px minmax(0,1fr);gap:8px}
+  .cmp th,.cmp td{padding-right:8px;font-size:16px}
+  .cmp tbody th{font-size:12px;letter-spacing:.04em}
+  .cmp thead th{letter-spacing:.04em}
+  .cmp col.c1{width:28%}
   .files a{grid-template-columns:14px minmax(0,1fr)}
   .files a small{grid-column:2;text-align:left}
-  .detail figcaption{font-size:10px;letter-spacing:.14em}
+  .end .sec{padding-left:0;padding-right:0}
+  .end .head{padding:0 var(--pad)}
+  .plate{width:100%}
+  .seal{width:35%;border-width:3px;gap:.15em}
+  .seal small{font-size:12px}
+  .seal b{font-size:26px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <figure class="work">
-    <picture>
-      <source type="image/avif" media="(max-width:68rem)" srcset="img/hero-1600.avif">
-      <source type="image/avif" srcset="img/hero-3200.avif">
-      <source type="image/webp" media="(max-width:68rem)" srcset="img/hero-1600.webp">
-      <img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoIAAUAA4BaJaACdAFAAAD+7tPb3LRSK8XdiOMkgAA='/%3E%3C/svg%3E&quot;)" height="1067" src="img/hero-3200.webp" width="1600" fetchpriority="high" data-eager alt="Quiet Tending: a drawing of one day as 1,440 marks in 24 rows of 60 on a fired-clay ground. Most marks are still dots, long runs of pale strokes fill the night rows, and five open celadon rings wait. Hour numerals at the left, brackets i to iv at the right, the numeral 1440 and a legend at the foot.">
-    </picture>
+<header class="hero room">
+  <figure class="rim" aria-hidden="true">
+    <picture><source type="image/avif" srcset="img/disc-1200.avif"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoIAAgAA4BaJaACdAD0sn9mUAD+5OM5lS3c4x9htYODcmnewMC24wmknR7ec2dv+QAAAA=='/%3E%3C/svg%3E&quot;)" height="1200" src="img/disc-1200.webp" width="1200" loading="lazy" alt=""></picture>
   </figure>
 
-  <div class="wall">
-    <div class="label">
-      <p class="kick">Fig. 1 <b>Quiet Tending</b> drawn by code · 1,440 marks</p>
-      <h1>Your personal AI assistant in Telegram</h1>
-      <p class="lede">Fractera runs AI agents privately, on your own computer or server.</p>
-      <div class="acts">
-        <a class="btn go" href="https://t.me/hello_agentic_world">Get Fractera free</a>
-        <a class="btn ghost" href="#how">See how it works</a>
-      </div>
-      <ul class="facts">
-        <li><a href="https://github.com/Fractera/web4-node-starter-kit">Open source</a></li>
-        <li>Your data stays yours</li>
-        <li>Works with your Claude subscription</li>
-        <li>Free</li>
-      </ul>
+  <div class="label">
+    <p class="kick">Fig. 1 <b>Quiet Tending</b> one disc · 1,440 marks</p>
+    <h1>Your personal AI assistant in Telegram</h1>
+    <p class="lede">Fractera runs AI agents privately, on your own computer or server.</p>
+    <div class="acts">
+      <a class="btn go" href="https://t.me/hello_agentic_world">Get Fractera free</a>
+      <a class="btn ghost" href="#how">See how it works</a>
     </div>
+    <ul class="facts">
+      <li><a href="https://github.com/Fractera/web4-node-starter-kit">Open source</a></li>
+      <li>Your data stays yours</li>
+      <li>Works with your Claude subscription</li>
+      <li>Free</li>
+    </ul>
+  </div>
 
-    <section class="scene" data-scene aria-label="One hour of the drawing: the assistant has a post ready and waits for your yes">
-      <input type="checkbox" id="yes" class="sr">
-      <p class="kick">Detail <b>06:00 – 06:59</b></p>
-      <svg class="row" viewBox="0 0 600 44" role="img" aria-label="Sixty marks for one hour: four strokes at 06:12 to 06:15, an open ring at 06:42">
-        <g fill="#B07E68"><circle cx="5" cy="22" r="1.7"/><circle cx="15" cy="22" r="1.7"/><circle cx="25" cy="22" r="1.7"/><circle cx="35" cy="22" r="1.7"/><circle cx="45" cy="22" r="1.7"/><circle cx="55" cy="22" r="1.7"/><circle cx="65" cy="22" r="1.7"/><circle cx="75" cy="22" r="1.7"/><circle cx="85" cy="22" r="1.7"/><circle cx="95" cy="22" r="1.7"/><circle cx="105" cy="22" r="1.7"/><circle cx="115" cy="22" r="1.7"/><circle cx="165" cy="22" r="1.7"/><circle cx="175" cy="22" r="1.7"/><circle cx="185" cy="22" r="1.7"/><circle cx="195" cy="22" r="1.7"/><circle cx="205" cy="22" r="1.7"/><circle cx="215" cy="22" r="1.7"/><circle cx="225" cy="22" r="1.7"/><circle cx="235" cy="22" r="1.7"/><circle cx="245" cy="22" r="1.7"/><circle cx="255" cy="22" r="1.7"/><circle cx="265" cy="22" r="1.7"/><circle cx="275" cy="22" r="1.7"/><circle cx="285" cy="22" r="1.7"/><circle cx="295" cy="22" r="1.7"/><circle cx="305" cy="22" r="1.7"/><circle cx="315" cy="22" r="1.7"/><circle cx="325" cy="22" r="1.7"/><circle cx="335" cy="22" r="1.7"/><circle cx="345" cy="22" r="1.7"/><circle cx="355" cy="22" r="1.7"/><circle cx="365" cy="22" r="1.7"/><circle cx="375" cy="22" r="1.7"/><circle cx="385" cy="22" r="1.7"/><circle cx="395" cy="22" r="1.7"/><circle cx="405" cy="22" r="1.7"/><circle cx="415" cy="22" r="1.7"/><circle cx="435" cy="22" r="1.7"/><circle cx="445" cy="22" r="1.7"/><circle cx="455" cy="22" r="1.7"/><circle cx="465" cy="22" r="1.7"/><circle cx="475" cy="22" r="1.7"/><circle cx="485" cy="22" r="1.7"/><circle cx="495" cy="22" r="1.7"/><circle cx="505" cy="22" r="1.7"/><circle cx="515" cy="22" r="1.7"/><circle cx="525" cy="22" r="1.7"/><circle cx="535" cy="22" r="1.7"/><circle cx="545" cy="22" r="1.7"/><circle cx="555" cy="22" r="1.7"/><circle cx="565" cy="22" r="1.7"/><circle cx="575" cy="22" r="1.7"/><circle cx="585" cy="22" r="1.7"/><circle cx="595" cy="22" r="1.7"/></g>
-        <g fill="#EEE2CB"><rect x="123.6" y="13" width="2.8" height="18" rx="1.4"/><rect x="133.6" y="13" width="2.8" height="18" rx="1.4"/><rect x="143.6" y="13" width="2.8" height="18" rx="1.4"/><rect x="153.6" y="13" width="2.8" height="18" rx="1.4"/></g>
-        <circle class="rg" cx="425" cy="22" r="7"/>
-      </svg>
+  <div class="orb" data-scene aria-label="The day as one disc; in its heart the assistant has a post ready and waits for your yes">
+    <input type="checkbox" id="yes" class="sr">
+    <div class="spin">
+      <picture>
+        <source type="image/avif" media="(max-width:68.6875rem)" srcset="img/disc-1200.avif">
+        <source type="image/avif" srcset="img/disc-2600.avif">
+        <source type="image/webp" media="(max-width:68.6875rem)" srcset="img/disc-1200.webp">
+        <img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoIAAgAA4BaJaACdAD0sn9mUAD+5OM5lS3c4x9htYODcmnewMC24wmknR7ec2dv+QAAAA=='/%3E%3C/svg%3E&quot;)" height="1300" src="img/disc-2600.webp" width="1300" fetchpriority="high" data-eager alt="Quiet Tending: one day as 1,440 marks on a spiral disc of 24 turns, one turn an hour, midnight at the rim and the evening near the heart. Most marks are small still wedges, the outer night turns burn with bone wedges, five celadon open rings wait.">
+      </picture>
+      <svg viewBox="0 0 4800 4800" aria-hidden="true"><circle class="rg" cx="599.08" cy="2985.15" r="38.76" stroke-width="12.54"/></svg>
+    </div>
+    <section class="scene" aria-label="06:42 — a post waits for your yes">
       <div class="states">
         <div class="st-a">
-          <p>While you slept, it wrote Saturday's post for your bakery's channel and kept it for you.</p>
+          <p class="when"><i></i>06:42</p>
+          <p class="say">While you slept, it wrote Saturday's post for your bakery's channel and kept it for you.</p>
           <p class="q">Publish it now?</p>
           <label for="yes" class="btn go">Yes, publish</label>
         </div>
         <div class="st-b" aria-live="polite">
-          <p>Posted at 06:43. The ring is closed: nothing went out before your yes.</p>
+          <p class="when"><i></i>06:43</p>
+          <p class="say">Posted at 06:43. The ring is closed: nothing went out before your yes.</p>
           <p class="q">One ring fewer.</p>
           <label for="yes" class="lnk">See the question again</label>
         </div>
@@ -264,30 +270,24 @@ p{margin:0;text-wrap:pretty}
 </header>
 
 <main>
-  <section class="kept" aria-labelledby="h-kept">
-    <figure class="detail">
-      <picture><source type="image/avif" srcset="img/night-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 40'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAABwAQCdASoIAAEAA4BaJaACdAFAAAD+7q8bGE0k6Pbzmzt/yAAAAA=='/%3E%3C/svg%3E&quot;)" height="206" src="img/night-2880.webp" width="1440" alt="Detail of the canvas: the night rows 00 to 06, long passages of pale strokes."></picture>
-      <figcaption>Fig. 2 · 00 – 06</figcaption>
-    </figure>
+  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-rim-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoIAAIAA4BaJagCdAEQFAQ+AAD+qlNcxvdJdLkN+LuxGRxgAAA='/%3E%3C/svg%3E&quot;)" height="360" src="img/band-rim-2880.webp" width="1440" alt=""></picture></figure>
+
+  <section class="room" aria-labelledby="h-kept">
     <div class="sec">
       <div class="head">
-        <p class="kick">Fig. 2 <b>The night passages</b></p>
+        <p class="kick">Fig. 2 <b>The night turns</b></p>
         <h2 id="h-kept">What it keeps, while the hours stay still.</h2>
       </div>
       <ul class="four">
-        <li><span class="no">2a</span><h3><span class="m s" aria-hidden="true"></span>Your data stays yours.</h3><p class="mute">Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server.</p></li>
-        <li><span class="no">2b</span><h3><span class="m s" aria-hidden="true"></span>Smart memory.</h3><p class="mute">Fractera comes with a built-in memory. It remembers what matters and gives the AI only what the task needs. Better answers, with the Claude subscription you already pay for.</p></li>
-        <li><span class="no">2c</span><h3><span class="m s" aria-hidden="true"></span>Lives in Telegram.</h3><p class="mute">Text it or send a voice note. Each topic gets its own section in a Telegram mini app created by the Fractera agent once you install it. Files, tasks and notes, one tap away.</p></li>
-        <li><span class="no">2d</span><h3><span class="m r" aria-hidden="true"></span>Knows you. Acts for you.</h3><p class="mute">It learns your habits, people and priorities, keeps the right context for every task, brings things up before you ask, and asks before it acts.</p></li>
+        <li><span class="no">2a</span><h3><span class="m s" aria-hidden="true"></span>Your data stays yours.</h3><p class="soft">Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server.</p></li>
+        <li><span class="no">2b</span><h3><span class="m s" aria-hidden="true"></span>Smart memory.</h3><p class="soft">Fractera comes with a built-in memory. It remembers what matters and gives the AI only what the task needs. Better answers, with the Claude subscription you already pay for.</p></li>
+        <li><span class="no">2c</span><h3><span class="m s" aria-hidden="true"></span>Lives in Telegram.</h3><p class="soft">Text it or send a voice note. Each topic gets its own section in a Telegram mini app created by the Fractera agent once you install it. Files, tasks and notes, one tap away.</p></li>
+        <li><span class="no">2d</span><h3><span class="m r" aria-hidden="true"></span>Knows you. Acts for you.</h3><p class="soft">It learns your habits, people and priorities, keeps the right context for every task, brings things up before you ask, and asks before it acts.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="flow-sec" aria-labelledby="h-flow">
-    <figure class="detail">
-      <picture><source type="image/avif" srcset="img/day-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 40'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoIAAEAA4BaJaACdAFAAAD+7tPb3LRSK8XdiOMkgAA='/%3E%3C/svg%3E&quot;)" height="176" src="img/day-2880.webp" width="1440" alt="Detail of the canvas: the afternoon rows 12 to 16, sparse short strokes and one open ring."></picture>
-      <figcaption>Fig. 3 · 12 – 16</figcaption>
-    </figure>
+  <section class="room" aria-labelledby="h-flow">
     <div class="sec">
       <p class="kick">Fig. 3 <b>The sparse day</b></p>
       <div class="flow">
@@ -305,11 +305,7 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <section aria-labelledby="h-does">
-    <figure class="detail">
-      <picture><source type="image/avif" srcset="img/legend-1920.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 40'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoIAAEAA4BaJaACdAFAAAD+7tPb3LRSK8XdiOMkgAA='/%3E%3C/svg%3E&quot;)" height="260" src="img/legend-1920.webp" width="1920" alt="Detail of the canvas: the legend — still, kept while you slept, waits for your yes."></picture>
-      <figcaption>Fig. 4 · the legend</figcaption>
-    </figure>
+  <section class="room" aria-labelledby="h-does">
     <div class="sec">
       <div class="head">
         <p class="kick">Fig. 4 <b>A legend of six marks</b></p>
@@ -326,11 +322,9 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <section id="how" aria-labelledby="h-how">
-    <figure class="detail">
-      <picture><source type="image/avif" srcset="img/ring-1792.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoIAAIAA4BaJaACdAFAAAD+7tPb3LRSK8XdiOMkgAA='/%3E%3C/svg%3E&quot;)" height="512" src="img/ring-1792.webp" width="1792" alt="A close detail of the canvas: one open ring among still dots, at 09:17."></picture>
-      <figcaption>Fig. 5 · 09:17, close</figcaption>
-    </figure>
+  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-day-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoIAAIAA4BaJaACdAFAAAD+7qY73LRWBepW/XRVAAA='/%3E%3C/svg%3E&quot;)" height="360" src="img/band-day-2880.webp" width="1440" alt=""></picture></figure>
+
+  <section id="how" class="room light" aria-labelledby="h-how">
     <div class="sec">
       <div class="head">
         <p class="kick">Fig. 5 <b>Three marks</b></p>
@@ -344,26 +338,25 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <section aria-labelledby="h-yours">
+  <section class="room light" aria-labelledby="h-yours">
     <div class="sec">
       <div class="head">
         <p class="kick">Fig. 6 <b>Four quarters of the day</b></p>
         <h2 id="h-yours">Your assistant lives with you.</h2>
         <p class="lede">Most AI assistants run in their company's cloud. Fractera runs on yours: your home computer, or a server you rent.</p>
       </div>
-      <div class="yours">
-        <figure class="q-img"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 1400'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAgCdASoIACMAPu1qrlCppaQiqqgBMB2JYwDMHB3QQAD+7HDYjDW6/I53pUYJiAAAAA=='/%3E%3C/svg%3E&quot;)" height="734" src="img/quarters-500.webp" width="170" alt="Detail of the canvas: the four brackets i to iv at its right margin."></figure>
-        <ul class="quarters">
-          <li><span class="rn">i</span><div><h3>Open code.</h3><p>Anyone can check what it does.</p></div></li>
-          <li><span class="rn">ii</span><div><h3>Asks first.</h3><p>Nothing is paid, posted or sent without your yes.</p></div></li>
-          <li><span class="rn">iii</span><div><h3>Your keys.</h3><p>AI accounts and passwords stay with you.</p></div></li>
-          <li><span class="rn">iv</span><div><h3>Your memory.</h3><p>See what it remembers, with the date and the source.</p></div></li>
-        </ul>
-      </div>
+      <ul class="quarters">
+        <li><span class="rn">i</span><div><h3>Open code.</h3><p>Anyone can check what it does.</p></div></li>
+        <li><span class="rn">ii</span><div><h3>Asks first.</h3><p>Nothing is paid, posted or sent without your yes.</p></div></li>
+        <li><span class="rn">iii</span><div><h3>Your keys.</h3><p>AI accounts and passwords stay with you.</p></div></li>
+        <li><span class="rn">iv</span><div><h3>Your memory.</h3><p>See what it remembers, with the date and the source.</p></div></li>
+      </ul>
     </div>
   </section>
 
-  <section aria-labelledby="h-cmp">
+  <figure class="band" aria-hidden="true"><picture><source type="image/avif" srcset="img/band-ring-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoIAAIAA4BaJaACdAFAAAD+7n+30bXW9y0VgXqVv10UQAAA'/%3E%3C/svg%3E&quot;)" height="360" src="img/band-ring-2880.webp" width="1440" alt=""></picture></figure>
+
+  <section class="room" aria-labelledby="h-cmp">
     <div class="sec">
       <div class="head">
         <p class="kick">Fig. 7 <b>Side by side</b></p>
@@ -384,29 +377,25 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <section aria-labelledby="h-faq">
+  <section class="room" aria-labelledby="h-faq">
     <div class="sec">
       <div class="head">
-        <p class="kick">Fig. 8 <b>Open rings</b></p>
+        <p class="kick">Fig. 8 <b>Closed rings</b></p>
         <h2 id="h-faq">Questions at the wall.</h2>
       </div>
-      <div class="faq">
-        <div>
-          <details><summary>Do I need a server?</summary><p>No. A home computer works. Use a server if you want it on 24/7.</p></details>
-          <details><summary>Do I need to code?</summary><p>No. Give Claude on your computer one link; it sets Fractera up. Then just Telegram.</p></details>
-          <details><summary>Which AI models work?</summary><p>Your Claude subscription, Pro or higher. Claude models (Haiku, Sonnet, Opus) by kind of task.</p></details>
-          <details><summary>What computer do I need?</summary><p>8 GB RAM. 16 GB is better.</p></details>
-        </div>
-        <div>
-          <details><summary>Can my team use it?</summary><p>Yes. Shared work spaces with roles.</p></details>
-          <details><summary>Is it really free?</summary><p>Yes. You pay only for your Claude subscription, and for a server if you rent one.</p></details>
-          <details><summary>What does Telegram see?</summary><p>What you send in the chat. Everything else is stored on your computer, and Claude receives what a task needs.</p></details>
-        </div>
-      </div>
+      <dl class="faq">
+        <div><dt>Do I need a server?</dt><dd>No. A home computer works. Use a server if you want it on 24/7, round the clock.</dd></div>
+        <div><dt>Do I need to code?</dt><dd>No. Give Claude on your computer one link; it sets Fractera up. Then just Telegram.</dd></div>
+        <div><dt>Which AI models work?</dt><dd>Your Claude subscription, Pro or higher. Claude models (Haiku, Sonnet, Opus) by kind of task.</dd></div>
+        <div><dt>What computer do I need?</dt><dd>8 GB RAM. 16 GB is better.</dd></div>
+        <div><dt>Can my team use it?</dt><dd>Yes. Shared work spaces with roles for a team.</dd></div>
+        <div><dt>Is it really free?</dt><dd>Yes. You pay only for your Claude subscription, and for a server if you rent one.</dd></div>
+        <div><dt>What does Telegram see?</dt><dd>What you send in the chat. Everything else is stored on your computer, and Claude receives what a task needs.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section aria-labelledby="h-about">
+  <section class="room" aria-labelledby="h-about">
     <div class="sec">
       <div class="head">
         <p class="kick">Fig. 9 <b>About this work</b></p>
@@ -418,34 +407,38 @@ p{margin:0;text-wrap:pretty}
           <footer>Quiet Tending · the philosophy</footer>
         </blockquote>
         <div class="txt">
-          <p>The Canvas Design skill makes one work of visual art, a PNG or a PDF. It wrote a design philosophy first, named the movement Quiet Tending, and only then drew the canvas by code: one day as 1,440 marks, 24 rows of 60. It is a drawing, not a record of anyone's day.</p>
-          <p>The skill says nothing about web pages. It gave the philosophy and the picture; the page around them is built by the same philosophy, each section on a detail of the same canvas.</p>
+          <p>The Canvas Design skill makes one work of visual art, a PNG or a PDF. It wrote a design philosophy first, named the movement Quiet Tending, and only then drew the canvas by code: one day as 1,440 marks, 24 turns of 60. It is a drawing, not a record of anyone's day.</p>
+          <p>Drawn twice: first as a table, then as a disc.</p>
+          <p>The skill says nothing about web pages. It gave the philosophy and the picture; the page around them is built by the same philosophy, each band an arc of the same disc.</p>
           <ul class="files">
             <li><a href="canvas/philosophy.md"><span class="m d" aria-hidden="true"></span><span>Read the philosophy</span><small>philosophy.md</small></a></li>
-            <li><a href="canvas/canvas.png" download="quiet-tending-4800x3200.png"><span class="m s" aria-hidden="true"></span><span>Open the full picture</span><small>PNG · 4800 × 3200</small></a></li>
+            <li><a href="canvas/canvas.png" download="quiet-tending-4800x4800.png"><span class="m s" aria-hidden="true"></span><span>Open the full picture</span><small>PNG · 4800 × 4800</small></a></li>
             <li><a href="canvas/draw.mjs"><span class="m r" aria-hidden="true"></span><span>The code that drew it</span><small>draw.mjs</small></a></li>
+            <li><a href="canvas/table.png"><span class="m d" aria-hidden="true"></span><span>The first drawing, a table</span><small>table.png</small></a></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="end" aria-labelledby="h-end">
-    <figure class="detail">
-      <picture><source type="image/avif" srcset="img/foot-2880.avif"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 40'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAABwAQCdASoIAAEAA4BaJaACdAFAAAD+7tzUnxhNJOj285s7f8gAAA=='/%3E%3C/svg%3E&quot;)" height="134" src="img/foot-2880.webp" width="1440" alt="Detail of the canvas: its foot, the numeral 1440 and the legend."></picture>
-      <figcaption>Fig. 10 · 23:59</figcaption>
-    </figure>
+  <section class="room night end" aria-labelledby="h-end">
     <div class="sec">
-      <p class="kick">Fig. 10 <b>The last row</b></p>
-      <h2 id="h-end">Your assistant. Finally yours.</h2>
-      <div class="last">
-        <div class="trail" aria-hidden="true"></div>
-        <a class="ring-btn" href="https://t.me/hello_agentic_world">Get Fractera free</a>
+      <div class="head">
+        <p class="kick">Fig. 10 <b>The last turn</b></p>
+        <h2 id="h-end">Your assistant. Finally yours.</h2>
+        <p class="foot-note">Open source: <a href="https://github.com/Fractera/web4-node-starter-kit">github.com/<wbr>Fractera/<wbr>web4-node-starter-kit</a></p>
       </div>
-      <p class="foot-note">Open source: <a href="https://github.com/Fractera/web4-node-starter-kit">github.com/<wbr>Fractera/<wbr>web4-node-starter-kit</a></p>
+      <figure class="plate">
+        <picture><source type="image/avif" media="(max-width:68.6875rem)" srcset="img/end-1000.avif"><source type="image/avif" srcset="img/end-1800.avif"><source type="image/webp" media="(max-width:68.6875rem)" srcset="img/end-1000.webp"><img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoIAAgAA4BaJZgCdADzfgtNAAD+6UtzMtcvgoQxBRdcUBzsMYHwupcBWDahVyAmC5etFkXkc8IileS4AAA='/%3E%3C/svg%3E&quot;)" height="900" src="img/end-1800.webp" width="900" alt="The whole disc of the day on the night's oxblood: 24 turns of marks around an empty heart."></picture>
+        <a class="seal" href="https://t.me/hello_agentic_world"><small>Get</small><b>Fractera</b><small>free</small></a>
+      </figure>
     </div>
   </section>
 </main>
+<script>/* the disc turns one minute only under a pointer that really moves on a computer: a scroll moves no pointer, a phone has none */
+(()=>{const o=document.querySelector(".orb");if(!o||!matchMedia("(hover:hover) and (min-width:68.75rem)").matches)return;
+o.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&(e.movementX||e.movementY))o.classList.add("turn")});
+o.addEventListener("pointerleave",()=>o.classList.remove("turn"))})()</script>
 <!-- fractera-cta:start -->
 <style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
 .fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
