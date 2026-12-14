@@ -2,7 +2,7 @@
 // ✗ 945ffa7: the cards were written inside the package's HTML comment — curl counted 108, a browser showed 0 and React reported #418.
 // So every count is made AFTER the comments are taken out of the answer, as a browser reads it.
 //   static (prebuild): parts.ts has no comment, the grid is one `<ul class="grid">{{CARDS}}</ul>`, one recipe, one {{ANCHORS}} and one
-//   {{PAGER}} (pages of 20, step 3-16), one search field, one «Add your skill», no «show all», the flipping sort button (3-17);
+//   {{PAGER}} (pages of 20, step 3-16), one search field, one «Add your skill», no «show all», the flipping sort button (3-17), the hero's two cards div.pv (spoiled once on every run);
 //   --url: the live answer, comments out — li.c = the number of cards, li.c.t = the previews, one .made, one nav.pgr with ceil(cards/20)
 //   page anchors and numbers, one search field, one .skadd, no .more.
 import { readFileSync } from 'node:fs'
@@ -18,7 +18,12 @@ const visible = (html) => html.replace(/<!--[\s\S]*?-->/g, '')
 const src = readFileSync(join(W, 'parts.ts'), 'utf8')
 const decl = src.indexOf('export const PARTS')
 const parts = JSON.parse(src.slice(src.indexOf('= ', decl) + 2))
+// The hero's two design cards are framed by .pv (2026-12-14: a rename of the pager's classes turned them into .pgp — unframed, full size,
+// over «Choose a skill» on a phone). The rule spoils itself first: a hero with .pgp instead of .pv must be refused, or the guard is blind.
+const heroProblem = (hero) => (count(hero, /<div class="pv"/g) !== 2 || /class="pgp"/.test(hero) ? 'the two design cards are not div.pv (and no .pgp in the hero)' : '')
+for (const [l, p] of Object.entries(parts)) if (!heroProblem(p.hero.replace(/class="pv"/g, 'class="pgp"'))) no(`check-home itself: a spoiled hero ${l} (.pv → .pgp) passed`)
 for (const [l, p] of Object.entries(parts)) {
+  if (heroProblem(p.hero)) no(`parts.ts ${l}.hero: ${heroProblem(p.hero)}`)
   for (const [k, v] of Object.entries(p)) if (typeof v === 'string' && v.includes('<!--')) no(`parts.ts ${l}.${k} holds an HTML comment`)
   if (count(p.library, /<ul class="grid">\{\{CARDS\}\}<\/ul>/g) !== 1) no(`parts.ts ${l}.library: the grid is not one <ul class="grid">{{CARDS}}</ul>`)
   if (count(visible(p.library), /class="made"/g) !== 1) no(`parts.ts ${l}.library: not one recipe (.made)`)
