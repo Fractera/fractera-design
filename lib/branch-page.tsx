@@ -13,6 +13,7 @@ import { brand } from '@/lib/brand'
 import { ALL_ROLES, rolesThatSee } from '@/lib/roles'
 import { snippetPath } from '@/lib/snippet/page-snippet'
 import type { KindSet } from '@/components/sections/page-body'
+import { Faq } from '@/components/sections/section-faq'
 
 /** 458-3: картинка страницы для соцсетей — её свой сниппет рядом с ней (`<страница>/snippet.png`); своя картинка в `meta.ogImage`
  *  сильнее, а прежняя общая `/og-default.png` больше не подставляется (у публичной страницы всегда есть своя). Закрытые ветки
@@ -36,6 +37,17 @@ function bareWidgets(page: TreePage, lang: string, set: WidgetSet | undefined) {
   return wordsIn(page, lang).body
     .filter((b) => b.kind.startsWith('widget-'))
     .map((b, i) => <Fragment key={`${b.kind}-${i}`}>{set?.[b.kind]?.(lang) ?? null}</Fragment>)
+}
+
+// 3-22 (Roma, 2026-12-16): a bare page (the showcase's home) also draws its questions and answers, under the widgets, in a page-wide column.
+function bareFaq(page: TreePage, lang: string) {
+  return wordsIn(page, lang).body
+    .filter((b): b is Extract<PageItem, { kind: 'section-faq' }> => b.kind === 'section-faq')
+    .map((b, i) => (
+      <div key={`faq-${i}`} className="mx-auto w-full max-w-3xl px-6 pb-16">
+        <Faq title={b.title} items={b.items} />
+      </div>
+    ))
 }
 
 const ARCHITECT_PAGE = /^\/([a-z]{2})\/architect\/(build\/[a-z-]+)$/
@@ -150,7 +162,7 @@ export function rootPage(opts: { segments: string[]; subPath: string; titleInBod
     if (tree?.meta.bare) {
       return (
         <PageAddress page={`/${lang}${opts.subPath}`} file={dataFile(tree, [...opts.segments, '_data'], lang)}>
-          <main className="flex-1">{bareWidgets(tree, lang, opts.widgets)}</main>
+          <main className="flex-1">{bareWidgets(tree, lang, opts.widgets)}{bareFaq(tree, lang)}</main>
         </PageAddress>
       )
     }

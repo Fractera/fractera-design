@@ -98,9 +98,14 @@ export const getPlatformConfig = cache((): PlatformConfig => {
 
   const saved = (raw.features ?? {}) as Record<string, unknown>;
   let fromOwnFile: boolean | null = null;
+  const OWN_FILE_WINS: FeatureKey[] = ["cookieBanner"];
+  const ownWins: Partial<Record<FeatureKey, boolean>> = {};
   try {
-    const own = JSON.parse(readFileSync(CONFIG_PATH, "utf8")) as { features?: { viewportBadge?: unknown } };
+    const own = JSON.parse(readFileSync(CONFIG_PATH, "utf8")) as { features?: Record<string, unknown> };
     if (typeof own.features?.viewportBadge === "boolean") fromOwnFile = own.features.viewportBadge;
+    // 3-22 (Roma, 2026-12-16): this showcase is a public catalog — its cookie banner is on.
+    // This switch is this element's own file's word, stronger than the project's copy (like viewportBadge below).
+    for (const k of OWN_FILE_WINS) if (typeof own.features?.[k] === "boolean") ownWins[k] = own.features[k] as boolean;
   } catch { /* своего файла нет — решает копия или умолчание */ }
   const features = {} as Record<FeatureKey, boolean>;
   const explicit = {} as Record<FeatureKey, boolean>;
@@ -112,6 +117,12 @@ export const getPlatformConfig = cache((): PlatformConfig => {
 
   // 333-4: ИНДИКАТОР ШИРИНЫ — ИНСТРУМЕНТ РАЗРАБОТЧИКА ЭТОГО ЭЛЕМЕНТА, А НЕ РЕШЕНИЕ ПРОЕКТА. Его закрывает архитектор кнопкой
   // (`/api/settings/platform` пишет свой файл); своё значение сильнее копии CONFIG — иначе закрытие не действовало бы при связи.
+  for (const k of OWN_FILE_WINS) {
+    if (typeof ownWins[k] === "boolean") {
+      features[k] = ownWins[k] as boolean;
+      explicit[k] = true;
+    }
+  }
   if (fromOwnFile !== null) {
     features.viewportBadge = fromOwnFile
     explicit.viewportBadge = true

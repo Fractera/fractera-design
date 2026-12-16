@@ -4,6 +4,7 @@
   "faq": false,
   "languageSwitcher": false,
   "features": {
-    "viewportBadge": false
+    "viewportBadge": false,
+    "cookieBanner": true
   }
 }

@@ -53,6 +53,10 @@ This repository is one **element** of a Fractera node: a small server with its o
 
 Self-hosted AI workspace for solo developers using Claude Code. Install it there, and the design studio, with this catalog, is ready on your own machine.
 
+<p align="center">
+  <a href="https://github.com/Fractera/fractera-design"><img src="public/video/git-star.gif" alt="Star the project on GitHub" width="400"></a>
+</p>
+
 ## Links
 
 | | |

@@ -6,6 +6,25 @@
     {
       "kind": "widget-static-showcase-home",
       "bid": "hm002"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is Fractera Design?",
+          "a": "A free catalog of design skills for Claude Code. Each skill has its own page and a preview of the same landing page it draws, on desktop and on a phone, so you can pick a look by eye."
+        },
+        {
+          "q": "Do I need to know how to code?",
+          "a": "No. You describe your site in one sentence, in text or by voice, and the agent builds it in the look you approve. The whole path runs in Telegram, on your phone."
+        },
+        {
+          "q": "How much does it cost, and where do I start?",
+          "a": "Browsing the catalog is free. To use a skill on your own site, [get Fractera free](https://fractera.ai) and pick a look there."
+        }
+      ],
+      "bid": "dgtci"
     }
   ]
 }
