@@ -6,6 +6,8 @@
 
 # Current step
 
+**3-21 GitHub README — DONE** 2026-12-16 (Roma, terminal: «красиво оформи этот репозиторий» after renaming it to Fractera/fractera-design). README.md rewritten as the repository's front page (badges, the first screen public/og-home-en.jpg full width, SEO text, a pointer to Fractera/web4-node-starter-kit); About text and topics handed to Roma (no token here). No site code, no deploy. Push check: npm run github:self.
+
 **3-19 round 3, the core's mechanical edit — HANDED** 2026-12-14: the core's own band cuts taken as given (round 2's order was wrong: the whole-wedge search left small fragments floating on clay): band-rim 960 4076 2880 720 and its phone 1500 3890 1800 900, band-ring 3670 2698.5 620 129 and its phone 3918 2698.5 335 129; band-day and its figure gone; both bands edge to edge, 4/1 and 620/129, up to 760 px the phone's files at 2/1 and 335/129.
 
 **3-19 round 2 of the core's look at 335a974 — HANDED** 2026-12-14: the rim band moved between Fig. 3 and Fig. 4; the three bands re-cut by a search (canvas/crops.mjs) so every edge runs through a gap, no bone wedge or ring cut, 3 : 1 (the only proportion where the rim cuts whole), drawn at 3 : 1 centred on clay; the phone's disc window 48 px under the facts between two hairlines, its own crop disc-phone-1680 (the window's 560 px at 3x) and the rim's own crop rim-phone-1170, the tablet on disc-2600, disc-1200 retired; the heart's words and button grow with the disc from 1100 px; align-content start in pairs, faq, quarters; the quote breaks «filled; / it is kept.». The first and the last screen untouched.
