@@ -13,28 +13,8 @@ html:not(.dark) [data-showcase-shell] [data-project-footer] {
 body:has(.dp.home) { overflow-x: clip; }
 .dark body:has(.dp.home) { background: #060919; }
 
-/* The footer as parts/4-footer-look: the column of the cards (1240 px, the side padding of .cat), the label in ordinary letters,
-   round buttons, «Powered by Fractera» at 14 px (its text and link untouched). */
-[data-showcase-shell] [data-project-footer] > div:first-child {
-  box-sizing: content-box; max-width: 1240px; margin-inline: auto; padding: 30px clamp(20px, 5vw, 72px) 34px;
-}
-[data-showcase-shell] [data-project-footer] > div:first-child > div:first-child > p {
-  font-family: inherit; text-transform: none; letter-spacing: normal; font-size: .9688rem; font-weight: 620; color: var(--hd, currentColor);
-}
-.dark [data-showcase-shell] [data-project-footer] { --hd: #fff; }
-html:not(.dark) [data-showcase-shell] [data-project-footer] { --hd: #2b0f16; }
-[data-showcase-shell] [data-project-footer] :is(button, [role="combobox"]) {
-  min-width: 44px; height: 44px; padding-inline: 12px; border-radius: 14px; border: 0;
-  background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); color: var(--hd);
-}
-html:not(.dark) [data-showcase-shell] [data-project-footer] :is(button, [role="combobox"]) { background: #fff; box-shadow: inset 0 0 0 1px rgb(120 50 40 / .16); }
-[data-showcase-shell] [data-project-footer-mark] { height: auto; padding: 10px 0 12px; }
-[data-showcase-shell] [data-project-footer-mark] a { font-size: 14px; line-height: 1.4; }
-@media (max-width: 44rem) { [data-showcase-shell] [data-project-footer] > div:first-child { padding-inline: 16px; } }
-
-/* The header: Blog and Starters stand on the header itself — no boxes of their own when the page scrolls under it. */
-[data-showcase-shell] [data-project-header] nav :is(a, button) { background: transparent; }
-@media (hover: hover) { [data-showcase-shell] [data-project-header] nav :is(a, button):hover { background: var(--accent); } }
+/* 3-26 (Roma 913): the header and the footer have no look of their own — the template's own components exactly as on projects.fractera.ai
+   and fractera.ai (one implementation on the three sites); only the token colours above stay the site's. */
 
 /* Phones and tablets: nothing on the whole page moves (Roma 568 from his iPhone: «анимация на iPhone это признак дурного тона»; core task
    2026-12-12). No transition, no animation, no gliding scroll; a hover that moves a thing stays still where a finger «hovers». */

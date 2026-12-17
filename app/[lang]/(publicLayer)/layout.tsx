@@ -1,6 +1,6 @@
 import { ProjectHeader } from "@/components/shell/project-header"
 import { ProjectFooter } from "@/components/shell/project-footer"
-import { showcaseShell, LANGUAGES } from "@/lib/showcase/shell"
+import { showcaseShell, LANGUAGES, SHELL_FONT } from "@/lib/showcase/shell"
 import { versioned } from "@/lib/showcase/versioned"
 
 // THE PUBLIC FACE OF THIS SHOWCASE (step 3-11; the core's task for Roma, 2026-12-12). Core step 925 left a native element's public page
@@ -13,11 +13,11 @@ export default async function PublicLayerLayout({ children, params }: { children
   return (
     <>
       <link rel="stylesheet" href={versioned("/home/shell.css")} precedence="default" />
-      <div className="contents" data-showcase-shell data-block="hs001">
+      <div className="contents" style={{ fontFamily: SHELL_FONT }} data-showcase-shell data-block="hs001">
         <ProjectHeader data={data} />
       </div>
       {children}
-      <div className="contents" data-showcase-shell data-block="hs003">
+      <div className="contents" style={{ fontFamily: SHELL_FONT }} data-showcase-shell data-block="hs003">
         <ProjectFooter data={data} surface={{ languages: LANGUAGES }} />
       </div>
     </>

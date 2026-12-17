@@ -7,12 +7,16 @@ import type { ShellData, ShellGroup } from "@/components/shell/shell-types"
 // Fractera name leads to fractera.ai, then Blog and Starters there, and no sign-in button (3-22, Roma 2026-12-16; this native element
 // signs nobody in: core step 925); the footer — the four legal pages of fractera.ai, the width, day and night, the two languages.
 export const PROJECT = "https://fractera.ai"
+// 3-25/3-26 (Roma 909, 913): the header and the footer only keep the template's default font stack, as on projects.fractera.ai
+// (Tailwind's default); the rest of the pages keep the design's Geologica.
+export const SHELL_FONT = 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"'
 export const LANGUAGES = ["en", "ru"]
 
 // 3-23 (Roma, Telegram 905, 2026-12-17): the same header on both sites, design.fractera.ai and projects.fractera.ai — the Fractera
-// mark, then exactly two links, Projects and Design; the site you are on is marked current. Change a name or an address here only.
-export const CURRENT_SITE: "projects" | "design" = "design"
-export const SITE_LINKS: Array<{ id: "projects" | "design"; href: (lang: string) => string; label: Record<string, string> }> = [
+// mark, then three links, Projects and Design; the site you are on is marked current. Change a name or an address here only.
+export const CURRENT_SITE: "start" | "projects" | "design" = "design"
+export const SITE_LINKS: Array<{ id: "start" | "projects" | "design"; href: (lang: string) => string; label: Record<string, string> }> = [
+  { id: "start", href: (lang) => `https://fractera.ai/${lang}`, label: { en: "Start", ru: "Старт" } },
   { id: "projects", href: (lang) => `https://projects.fractera.ai/${lang}`, label: { en: "Projects", ru: "Проекты" } },
   { id: "design", href: (lang) => `https://design.fractera.ai/${lang}`, label: { en: "Design", ru: "Дизайн" } },
 ]
