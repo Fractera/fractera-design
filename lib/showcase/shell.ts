@@ -42,7 +42,7 @@ export function showcaseShell(lang: string): ShellData {
   const word = (m: Record<string, string>) => m[lang] ?? m.en
   return {
     ...base,
-    brand: "Fractera",
+    brand: ownName(lang), // 3-28 (Roma): the footer's © line names the site itself, as on projects
     // 3-23 (Roma 905, 907): the header's left is the avatar with the site's OWN name — here «Design» / «Дизайн», never «Fractera»;
     // the two links are the menu's groups, drawn by the template's own menu exactly as on projects.fractera.ai (3-24, Roma 909). The footer's © stays Fractera.
     siteName: ownName(lang),
