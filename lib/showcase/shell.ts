@@ -20,6 +20,7 @@ export const SITE_LINKS: Array<{ id: "start" | "projects" | "design"; href: (lan
   { id: "projects", href: (lang) => `https://projects.fractera.ai/${lang}`, label: { en: "Projects", ru: "Проекты" } },
   { id: "design", href: (lang) => `https://design.fractera.ai/${lang}`, label: { en: "Design", ru: "Дизайн" } },
 ]
+const FOOTER_HOME: Record<string, string> = { en: "Home", ru: "Начало" }
 const FOOTER: Array<[string, Record<string, string>]> = [
   ["privacy", { en: "Privacy", ru: "Конфиденциальность" }],
   ["terms", { en: "Terms", ru: "Условия" }],
@@ -48,7 +49,11 @@ export function showcaseShell(lang: string): ShellData {
     home: `${PROJECT}/${lang}`,
     menuOn: true,
     top: SITE_LINKS.map((l, i) => group(l.id, word(l.label), l.href(lang), i)),
-    footer: FOOTER.map(([path, m], i) => group(path, word(m), `${PROJECT}/${lang}/${path}`, i)),
+    // 3-27 (Roma 915): the footer of the three sites carries the three site links, then the four legal pages.
+    footer: [
+      ...SITE_LINKS.map((l, i) => group(`site-${l.id}`, word(l.id === "start" ? FOOTER_HOME : l.label), l.href(lang), i)),
+      ...FOOTER.map(([path, m], i) => group(path, word(m), `${PROJECT}/${lang}/${path}`, SITE_LINKS.length + i)),
+    ],
     account: null,
     toggles: { theme: true, width: true, language: true },
     socials: [],

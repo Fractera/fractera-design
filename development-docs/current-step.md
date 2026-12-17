@@ -6,6 +6,8 @@
 
 # Current step
 
+**3-27 footer: three site links — DONE** 2026-12-17 (the core's task; Roma, Telegram 915). The footer's groups in lib/showcase/shell.ts: «Home» (the footer's word for the start link: «Начало» in ru), Projects, Design to the three sites, then the four legal pages. The «Powered by Fractera» strip is the template's own, untouched, default size since 3-26.
+
 **3-26 one header and footer on three sites — DONE** 2026-12-17 (the core's task; Roma, Telegram 913; replaces 3-25's font-only task, which it contains): three links «Старт» → fractera.ai, «Проекты», «Дизайн» (lib/showcase/shell.ts SITE_LINKS); the template's default font stack on the header AND the footer wrappers (SHELL_FONT); public/home/shell.css loses its footer look (1240 px column, round buttons, 14 px mark) and the transparent nav rule — the template's own footer/header as on projects; the token colours stay; «Powered by Fractera» untouched in HTML. The footer's © name is the site's own name, as on projects.
 
 **3-25 header font — folded into 3-26** 2026-12-17 (the core's task after its live check: the header's computed font was Geologica, projects has the template default). Only the header wrapper (layout, data-block hs001) gets font-family HEADER_FONT (lib/showcase/shell.ts), the default stack of projects; sizes and weights come from the same template classes; the rest keeps Geologica.
