@@ -39,11 +39,11 @@ export function showcaseShell(lang: string): ShellData {
     ...base,
     brand: "Fractera",
     // 3-23 (Roma 905, 907): the header's left is the avatar with the site's OWN name — here «Design» / «Дизайн», never «Fractera»;
-    // the two links stand beside it (the layout's navSlot). The footer's © stays Fractera.
+    // the two links are the menu's groups, drawn by the template's own menu exactly as on projects.fractera.ai (3-24, Roma 909). The footer's © stays Fractera.
     siteName: ownName(lang),
     home: `${PROJECT}/${lang}`,
-    menuOn: false,
-    top: [],
+    menuOn: true,
+    top: SITE_LINKS.map((l, i) => group(l.id, word(l.label), l.href(lang), i)),
     footer: FOOTER.map(([path, m], i) => group(path, word(m), `${PROJECT}/${lang}/${path}`, i)),
     account: null,
     toggles: { theme: true, width: true, language: true },
