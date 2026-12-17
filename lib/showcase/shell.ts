@@ -1,7 +1,6 @@
 import "server-only"
 import { siteShellData } from "@/lib/shell/site-shell-data"
 import type { ShellData, ShellGroup } from "@/components/shell/shell-types"
-import { siteName } from "@/lib/showcase/site-name"
 
 // THE SHOWCASE'S HEADER AND FOOTER — ONE PLACE TO EDIT THEM (step 3-11; the core's task for Roma, 2026-12-12). The template's own
 // header and footer (`components/shell/`), drawn from this data instead of the project's menu: the header as on fractera.ai — the
@@ -10,9 +9,12 @@ import { siteName } from "@/lib/showcase/site-name"
 export const PROJECT = "https://fractera.ai"
 export const LANGUAGES = ["en", "ru"]
 
-const TOP: Array<[string, string, Record<string, string>]> = [
-  ["blog", "blog", { en: "Blog", ru: "Блог" }],
-  ["starters", "starters", { en: "Starters", ru: "Стартеры" }],
+// 3-23 (Roma, Telegram 905, 2026-12-17): the same header on both sites, design.fractera.ai and projects.fractera.ai — the Fractera
+// mark, then exactly two links, Projects and Design; the site you are on is marked current. Change a name or an address here only.
+export const CURRENT_SITE: "projects" | "design" = "design"
+export const SITE_LINKS: Array<{ id: "projects" | "design"; href: (lang: string) => string; label: Record<string, string> }> = [
+  { id: "projects", href: (lang) => `https://projects.fractera.ai/${lang}`, label: { en: "Projects", ru: "Проекты" } },
+  { id: "design", href: (lang) => `https://design.fractera.ai/${lang}`, label: { en: "Design", ru: "Дизайн" } },
 ]
 const FOOTER: Array<[string, Record<string, string>]> = [
   ["privacy", { en: "Privacy", ru: "Конфиденциальность" }],
@@ -25,17 +27,23 @@ const group = (slug: string, label: string, href: string, order: number): ShellG
   slug, label, href, order, childrenAsDropdown: false, roles: "", children: [],
 })
 
+const ownName = (lang: string): string => {
+  const own = SITE_LINKS.find((l) => l.id === CURRENT_SITE)!.label
+  return own[lang] ?? own.en
+}
+
 export function showcaseShell(lang: string): ShellData {
   const base = siteShellData(lang)
   const word = (m: Record<string, string>) => m[lang] ?? m.en
   return {
     ...base,
     brand: "Fractera",
-    // The header names the site (Roma 605: «должно быть название дизайн»); the footer's © stays Fractera.
-    siteName: siteName(lang),
+    // 3-23 (Roma 905, 907): the header's left is the avatar with the site's OWN name — here «Design» / «Дизайн», never «Fractera»;
+    // the two links stand beside it (the layout's navSlot). The footer's © stays Fractera.
+    siteName: ownName(lang),
     home: `${PROJECT}/${lang}`,
-    menuOn: true,
-    top: TOP.map(([slug, path, m], i) => group(slug, word(m), `${PROJECT}/${lang}/${path}`, i)),
+    menuOn: false,
+    top: [],
     footer: FOOTER.map(([path, m], i) => group(path, word(m), `${PROJECT}/${lang}/${path}`, i)),
     account: null,
     toggles: { theme: true, width: true, language: true },

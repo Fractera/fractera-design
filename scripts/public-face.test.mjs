@@ -38,9 +38,9 @@ t('the public layer: no account of this element; a header only as the showcase\'
   } else assert.match(pub, /<FooterMenu lang=\{lang\} bare \/>/)
 })
 t('negative: a header with this element\'s account is refused', () => {
-  const bad = pub.replace('<ProjectHeader data={data} />', '<ProjectHeader data={data} rightSlot={<AccountButton />} />')
+  const bad = pub.replace('<ProjectHeader', '<ProjectHeader rightSlot={<AccountButton />}')
   assert.throws(() => assert.doesNotMatch(bad, /<TopMenu\b|AccountButton/))
-  const signIn = pub.replace('<ProjectHeader data={data} />', '<ProjectHeader data={data} rightSlot={<a href="/login">Sign in</a>} />')
+  const signIn = pub.replace('<ProjectHeader', '<ProjectHeader rightSlot={<a href="/login">Sign in</a>}')
   assert.throws(() => assert.doesNotMatch(signIn, /rightSlot|SIGN_IN|\/login/))
   const own = shell.replace('account: null', 'account: base.account')
   assert.throws(() => assert.match(own, /account: null/))
